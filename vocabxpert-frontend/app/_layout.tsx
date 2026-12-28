@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import '../src/i18n/i18n'; // Importe o arquivo de configuração do i18n
 
 import { appStorage } from '@/src/storage/appStorage';
+import { restoreDevUser } from '@/src/storage/restoreDevUser';
 import { useAppFonts } from '@/src/theme/typography';
 import { ProfileProvider } from '@/src/contexts/ProfileContext';
 SplashScreen.preventAutoHideAsync();
@@ -23,6 +24,8 @@ export default function RootLayout() {
   useEffect(() => {
     async function checkOnboarding() {
       try {
+        await restoreDevUser();
+
         const onboarded = await appStorage.getItem('onboarded');
 
         setOnboardingStatus(
