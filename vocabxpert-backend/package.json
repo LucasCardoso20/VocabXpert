@@ -9,7 +9,8 @@
     "typecheck": "pnpm -r typecheck",
     "db:generate": "prisma generate --config prisma.config.ts",
     "db:migrate": "prisma migrate dev --config prisma.config.ts",
-    "db:studio": "prisma studio --config prisma.config.ts"
+    "db:studio": "prisma studio --config prisma.config.ts",
+    "db:users": "pnpm --filter @vocabxpert/api exec tsx src/scripts/list-users.ts"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",

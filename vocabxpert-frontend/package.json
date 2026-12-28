@@ -3,7 +3,8 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
-    "start": "expo start",
+    "start": "node scripts/start.js",
+    "start:usb": "adb reverse tcp:8081 tcp:8081 && adb reverse tcp:3000 tcp:3000 && node scripts/start.js --localhost",
     "android": "expo start --android",
     "build": "expo build",
     "ios": "expo start --ios",
