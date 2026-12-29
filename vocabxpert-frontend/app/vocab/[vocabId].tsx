@@ -2,6 +2,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -20,6 +21,10 @@ import { radio } from '../../src/theme/radio';
 import { fetchVocabDetail, type VocabDetail } from '../../src/screens/vocab/services/vocabDetailService';
 import { useTranslation } from 'react-i18next';
 import { useProfile } from '../../src/contexts/ProfileContext';
+import {
+  cacheInitialStudyExercise,
+  createStudySession,
+} from '../../src/screens/study/services/studyService';
 
 type TabKey = 'examples' | 'notes';
 
@@ -76,13 +81,37 @@ export default function VocabDetailScreen() {
     });
   }, [activeLanguage?.language, detail?.word]);
 
-  const onPractice = useCallback(() => {
-    // Ajuste a rota conforme seu app (ex: /study/exercise?vocabId=...)
-    router.push({
-      pathname: '/study/exercise',
-      params: { vocabId: String(vocabId) },
-    });
-  }, [router, vocabId]);
+  const [startingPractice, setStartingPractice] = useState(false);
+  const onPractice = useCallback(async () => {
+    if (!detail) return;
+
+    try {
+      setStartingPractice(true);
+
+      const session = await createStudySession({
+        listId: detail.listId,
+        vocabId: detail.id,
+        exerciseType: 'RANDOM',
+        scope: 'ALL',
+        limit: 1,
+        direction: 'WORD_TO_TRANSLATION',
+      });
+
+      if (!session.firstExercise) throw new Error('NO_EXERCISE');
+
+      await cacheInitialStudyExercise(session.sessionId, session.firstExercise);
+
+      router.push({
+        pathname: '/study/exercise',
+        params: { sessionId: session.sessionId },
+      });
+    } catch (e: any) {
+      console.error('Erro ao praticar palavra:', e?.response?.data || e?.message || e);
+      Alert.alert(t('practiceWord.errorTitle'), t('practiceWord.errorMessage'));
+    } finally {
+      setStartingPractice(false);
+    }
+  }, [detail, router, t]);
 
   if (loading) {
     return (
@@ -196,8 +225,16 @@ export default function VocabDetailScreen() {
         )}
 
         <View style={styles.bottomPad}>
-          <Pressable style={styles.primaryBtn} onPress={onPractice}>
-            <Text style={styles.primaryBtnText}>{t('vocab.detail.practiceWord')}</Text>
+          <Pressable
+            style={styles.primaryBtn}
+            onPress={onPractice}
+            disabled={startingPractice}
+          >
+            {startingPractice ? (
+              <ActivityIndicator size="small" color="#fff" />
+            ) : (
+              <Text style={styles.primaryBtnText}>{t('vocab.detail.practiceWord')}</Text>
+            )}
           </Pressable>
         </View>
       </ScrollView>

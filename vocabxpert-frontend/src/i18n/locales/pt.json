@@ -169,6 +169,10 @@
       "loadFailed": "Não foi possível carregar a página inicial. Verifique se o servidor está ligado."
     }
   },
+  "practiceWord": {
+    "errorTitle": "Erro ao praticar",
+    "errorMessage": "Não foi possível abrir o exercício. Tente novamente."
+  },
   "languagesScreen": {
     "alerts": {
       "activateErrorTitle": "Erro de Ativação",
