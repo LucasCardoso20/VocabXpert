@@ -50,6 +50,8 @@ export type StudyList = {
 
 export type CreateStudySessionBody = {
   listId: string;
+  /** Pratica só esta palavra. */
+  vocabId?: string;
   exerciseType: SessionExerciseType;
   enabledExerciseTypes?: ConcreteExerciseType[];
   scope: StudyScope;

@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from "fastify";
 import { prisma } from "@vocabxpert/db";
 
+import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 import { ProgressOverviewResponseSchema } from "../http/progress.js";
 
 const DAYS_IN_ACTIVITY = 7;
@@ -66,7 +67,17 @@ function calculateCurrentStreak(reviewDates: Date[], now: Date) {
 }
 
 export const progressRoutes: FastifyPluginAsync = async (app) => {
-  app.get("/progress/overview", async (req) => {
+  app.get("/progress/overview", async (req, reply) => {
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
+
+    const inActiveLanguage = { list: { learningLanguageId: activeLanguage.id } };
     const now = new Date();
     const activity = buildActivityDays(now);
     const activityStartDate = new Date(`${activity[0].date}T00:00:00.000Z`);
@@ -81,6 +92,7 @@ export const progressRoutes: FastifyPluginAsync = async (app) => {
       prisma.vocab.findMany({
         where: {
           userId: req.userId,
+          ...inActiveLanguage,
         },
         select: {
           id: true,
@@ -100,12 +112,14 @@ export const progressRoutes: FastifyPluginAsync = async (app) => {
       prisma.vocabReview.count({
         where: {
           userId: req.userId,
+          vocab: inActiveLanguage,
         },
       }),
 
       prisma.studyAttempt.aggregate({
         where: {
           userId: req.userId,
+          exercise: { vocab: inActiveLanguage },
           aiScore: {
             not: null,
           },
@@ -118,6 +132,7 @@ export const progressRoutes: FastifyPluginAsync = async (app) => {
       prisma.vocabReview.findMany({
         where: {
           userId: req.userId,
+          vocab: inActiveLanguage,
           createdAt: {
             gte: activityStartDate,
           },
@@ -130,6 +145,7 @@ export const progressRoutes: FastifyPluginAsync = async (app) => {
       prisma.vocabReview.findMany({
         where: {
           userId: req.userId,
+          vocab: inActiveLanguage,
         },
         select: {
           createdAt: true,

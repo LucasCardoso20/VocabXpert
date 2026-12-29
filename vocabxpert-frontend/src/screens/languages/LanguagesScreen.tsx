@@ -28,17 +28,16 @@ import { spacing } from '@/src/theme/spacing';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-const { t } = useTranslation(); // Inicialize o hook de tradução
-
 const AVAILABLE_LANGUAGES = [
-  { code: 'en', nameKey: t('languagesScreen.languageNames.en'), flag: '🇺🇸' },
-  { code: 'es', nameKey: t('languagesScreen.languageNames.es'), flag: '🇪🇸' },
-  { code: 'fr', nameKey: t('languagesScreen.languageNames.fr'), flag: '🇫🇷' },
-  { code: 'it', nameKey: t('languagesScreen.languageNames.it'), flag: '🇮🇹' },
-  { code: 'de', nameKey: t('languagesScreen.languageNames.de'), flag: '🇩🇪' },
-  { code: 'ja', nameKey: t('languagesScreen.languageNames.ja'), flag: '🇯🇵' },
-  { code: 'ko', nameKey: t('languagesScreen.languageNames.ko'), flag: '🇰🇷' },
-  { code: 'zh', nameKey: t('languagesScreen.languageNames.zh'), flag: '🇨🇳' },
+  { code: 'en', nameKey: 'languagesScreen.languageNames.en', flag: '🇺🇸' },
+  { code: 'pt', nameKey: 'languagesScreen.languageNames.pt', flag: '🇧🇷' },
+  { code: 'es', nameKey: 'languagesScreen.languageNames.es', flag: '🇪🇸' },
+  { code: 'fr', nameKey: 'languagesScreen.languageNames.fr', flag: '🇫🇷' },
+  { code: 'it', nameKey: 'languagesScreen.languageNames.it', flag: '🇮🇹' },
+  { code: 'de', nameKey: 'languagesScreen.languageNames.de', flag: '🇩🇪' },
+  { code: 'ja', nameKey: 'languagesScreen.languageNames.ja', flag: '🇯🇵' },
+  { code: 'ko', nameKey: 'languagesScreen.languageNames.ko', flag: '🇰🇷' },
+  { code: 'zh', nameKey: 'languagesScreen.languageNames.zh', flag: '🇨🇳' },
 ];
 
 const LEVEL_OPTIONS: Array<{
@@ -48,18 +47,18 @@ const LEVEL_OPTIONS: Array<{
 }> = [
   {
     value: 'BEGINNER',
-    labelKey: t('languagesScreen.levels.beginner.label'),
-    descriptionKey: t('languagesScreen.levels.beginner.description'),
+    labelKey: 'languagesScreen.levels.beginner.label',
+    descriptionKey: 'languagesScreen.levels.beginner.description',
   },
   {
     value: 'INTERMEDIATE',
-    labelKey: t('languagesScreen.levels.intermediate.label'),
-    descriptionKey: t('languagesScreen.levels.intermediate.description'),
+    labelKey: 'languagesScreen.levels.intermediate.label',
+    descriptionKey: 'languagesScreen.levels.intermediate.description',
   },
   {
     value: 'ADVANCED',
-    labelKey: t('languagesScreen.levels.advanced.label'),
-    descriptionKey: t('languagesScreen.levels.advanced.description'),
+    labelKey: 'languagesScreen.levels.advanced.label',
+    descriptionKey: 'languagesScreen.levels.advanced.description',
   },
 ];
 
@@ -127,9 +126,11 @@ export default function LanguagesScreen() {
     );
 
     return AVAILABLE_LANGUAGES.filter(
-      (language) => !currentCodes.has(language.code)
+      (language) =>
+        !currentCodes.has(language.code) &&
+        language.code !== profile?.nativeLanguage
     );
-  }, [profile?.languages]);
+  }, [profile?.languages, profile?.nativeLanguage]);
 
   function openAddModal() {
     setSelectedLanguageCode(availableToAdd[0]?.code ?? '');
@@ -237,13 +238,49 @@ export default function LanguagesScreen() {
   }
 
   function confirmDelete(language: LearningLanguage) {
-    const languageData = getLanguageData(language.language);
-    const isActive = language.id === activeLanguage?.id;
+    const name = getLanguageName(t, getLanguageData(language.language));
 
-    /* ... aqui falta o restante da função no seu trecho original —
-       provavelmente um Alert.alert de confirmação de exclusão com
-       botões de cancelar/excluir, e a chamada para deletar o idioma.
-       Me manda essa parte que eu completo com as chaves de tradução. */
+    if ((profile?.languages.length ?? 0) <= 1) {
+      Alert.alert(
+        t('languagesScreen.alerts.lastLanguageTitle'),
+        t('languagesScreen.alerts.lastLanguageMessage')
+      );
+      return;
+    }
+
+    Alert.alert(
+      t('languagesScreen.alerts.deleteTitle', { name }),
+      t('languagesScreen.alerts.deleteMessage', { name }),
+      [
+        { text: t('common.cancel'), style: 'cancel' },
+        {
+          text: t('common.delete'),
+          style: 'destructive',
+          onPress: () => void handleDelete(language.id),
+        },
+      ]
+    );
+  }
+
+  async function handleDelete(languageId: string) {
+    try {
+      setChangingLanguageId(languageId);
+
+      await deleteLearningLanguage(languageId);
+      await refreshProfile();
+    } catch (error: any) {
+      console.error(
+        '[LanguagesScreen] delete error:',
+        error?.response?.data ?? error?.message ?? error
+      );
+
+      Alert.alert(
+        t('languagesScreen.alerts.deleteErrorTitle'),
+        t('languagesScreen.alerts.deleteErrorMessage')
+      );
+    } finally {
+      setChangingLanguageId(null);
+    }
   }
 
   if (isLoadingProfile || !profile) {

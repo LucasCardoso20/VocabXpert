@@ -1,5 +1,6 @@
 import type { FastifyPluginAsync } from "fastify";
 import { prisma } from "@vocabxpert/db";
+import { canonicalLanguageCode, languageCodeVariants } from "../lib/languages.js";
 
 import {
   createLearningLanguageBodySchema,
@@ -84,7 +85,7 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
         id: user.id,
         displayName: user.displayName,
         email: user.email,
-        nativeLanguage: user.nativeLanguage,
+        nativeLanguage: canonicalLanguageCode(user.nativeLanguage),
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
 
@@ -94,7 +95,7 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
 
         languages: user.learningLanguages.map((language) => ({
           id: language.id,
-          language: language.language,
+          language: canonicalLanguageCode(language.language),
           level: language.level,
           isActive: language.id === user.activeLearningLanguageId,
           listCount: language._count.lists,
@@ -181,12 +182,10 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
         };
       }
 
-      const existing = await tx.userLearningLanguage.findUnique({
+      const existing = await tx.userLearningLanguage.findFirst({
         where: {
-          userId_language: {
-            userId: req.userId,
-            language: body.language,
-          },
+          userId: req.userId,
+          language: { in: languageCodeVariants(body.language) },
         },
         select: {
           id: true,
@@ -405,6 +404,7 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
         ok: true,
         activeLanguage: {
           ...language,
+          language: canonicalLanguageCode(language.language),
           isActive: true,
         },
       });

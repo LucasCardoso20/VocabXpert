@@ -27,6 +27,8 @@ export const ConcreteExerciseTypeSchema: z.ZodTypeAny = z.enum([
 
 export const CreateStudySessionBodySchema = z.object({
   listId: z.string().uuid(),
+  // Pratica só esta palavra; scope e limit são ignorados.
+  vocabId: z.string().uuid().optional(),
   exerciseType: SessionExerciseTypeSchema.optional().default("RANDOM"),
   enabledExerciseTypes: z.array(ConcreteExerciseTypeSchema).optional(), // ✅ sem RANDOM
   scope: StudyScopeSchema.optional().default("DUE"),

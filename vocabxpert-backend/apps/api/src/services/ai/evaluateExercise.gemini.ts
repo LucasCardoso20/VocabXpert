@@ -3,6 +3,7 @@
 import { GenerativeModel } from "@google/generative-ai";
 import { ExerciseType } from "@vocabxpert/db";
 import { z } from "zod";
+import { languageNameForPrompt } from "../../lib/languages.js";
 import { callGeminiWithResilience } from "./geminiClient.js";
 
 const IssueSchema = z.object({
@@ -77,8 +78,8 @@ You are an AI assistant specialized in evaluating language learning exercises.
 Evaluate a CREATE_SENTENCE exercise.
 
 Student profile:
-- Native language: "${input.nativeLanguage}"
-- Target language: "${input.targetLanguage}"
+- Native language: "${languageNameForPrompt(input.nativeLanguage)}"
+- Target language: "${languageNameForPrompt(input.targetLanguage)}"
 
 Exercise requirements:
 - Required word: "${input.expected.word}"
@@ -105,7 +106,7 @@ Verdict rules:
 - "UNKNOWN": Use only when the sentence may be valid but cannot be assessed confidently.
 
 Feedback rules:
-- Write concise, encouraging feedback in the student's native language: "${input.nativeLanguage}".
+- Write concise, encouraging feedback in the student's native language: "${languageNameForPrompt(input.nativeLanguage)}".
 - Explain what was correct or what needs improvement.
 - If the sentence is not perfectly correct, provide a 'correctedSentence' field with a suggested corrected version.
 - If there are specific issues, list them in the 'issues' array. Each issue should have a 'type' (grammar, spelling, vocabulary, meaning, other) and an 'explanation' in the student's native language.

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { canonicalLanguageCode } from "../lib/languages.js";
 
 export const targetLevelSchema = z.enum([
   "BEGINNER",
@@ -14,7 +15,7 @@ export const updateProfileBodySchema = z
       .trim()
       .min(2)
       .max(10)
-      .transform((value) => value.toLowerCase())
+      .transform(canonicalLanguageCode)
       .optional(),
   })
   .refine(
@@ -31,7 +32,7 @@ export const createLearningLanguageBodySchema = z.object({
     .trim()
     .min(2)
     .max(10)
-    .transform((value) => value.toLowerCase()),
+    .transform(canonicalLanguageCode),
 
   level: targetLevelSchema,
 

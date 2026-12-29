@@ -7,8 +7,8 @@ export const languages = [
   { id: 'it', name: 'Italiano', flag: '🇮🇹' },
   { id: 'fr', name: 'Francês', flag: '🇫🇷' },
   { id: 'de', name: 'Alemão', flag: '🇩🇪' },
-  { id: 'jp', name: 'Japonês', flag: '🇯🇵' },
-  { id: 'cn', name: 'Chinês', flag: '🇨🇳' },
+  { id: 'ja', name: 'Japonês', flag: '🇯🇵' },
+  { id: 'zh', name: 'Chinês', flag: '🇨🇳' },
 ];
 
 export const levels = [
