@@ -61,7 +61,8 @@
       "noResultsText": "No vocabulary matches your search.",
       "title": "Nothing here yet",
       "text": "Add your first vocabulary to this list!",
-      "addVocabButton": "Add Vocabulary"
+      "addVocabButton": "Add Vocabulary",
+      "addFirstVocab": "Add your first word to this list!"
     },
     "deleteAlert": {
       "title": "Delete Vocabulary",
@@ -77,7 +78,11 @@
     "loadingProfile": "Loading profile...",
     "errors": {
       "loadFailed": "Could not load profile data.",
-      "updateFailed": "Could not update profile. Please try again."
+      "updateFailed": "Could not update profile. Please try again.",
+      "saveProfileTitle": "Could not save",
+      "saveProfileMessage": "Your profile could not be updated. Please try again.",
+      "saveInterestsTitle": "Could not save",
+      "saveInterestsMessage": "Your interests could not be updated. Please try again."
     },
     "title": "My Profile",
     "subtitle": "Manage your personal information and preferences.",
@@ -91,7 +96,8 @@
     },
     "interestsSection": {
       "title": "Interests",
-      "editButton": "Edit Interests"
+      "editButton": "Edit Interests",
+      "emptyState": "No interests selected."
     },
     "manageLanguagesButton": "Manage Languages",
     "saveButton": "Save",
@@ -117,11 +123,19 @@
         "addFailed": "Could not add custom interest.",
         "alreadyExists": "This interest already exists.",
         "emptyName": "Interest name cannot be empty."
-      }
+      },
+      "emptyAlertTitle": "Attention",
+      "emptyAlertMessage": "The interest cannot be empty.",
+      "existsAlertTitle": "Attention",
+      "existsAlertMessage": "This interest has already been added or is already in the list."
     }
+  },
+  "modalScreen": {
+    "title": "Information"
   },
   "home": {
     "loading": "Loading home data...",
+    "greeting": "Hello,",
     "title": "Welcome back, {{displayName}}!",
     "subtitle": "Ready to learn something new today?",
     "studyButton": "Start Study",
@@ -151,7 +165,8 @@
     "vocabLists": {
       "title": "Vocabulary Lists",
       "flashcardsCount_one": "{{count}} flashcard",
-      "flashcardsCount_other": "{{count}} flashcards"
+      "flashcardsCount_other": "{{count}} flashcards",
+      "empty": "No lists yet."
     },
     "errors": {
       "loadFailed": "Could not load the home page. Check that the server is running."
@@ -233,7 +248,8 @@
     "loading": "Loading...",
     "retry": "Retry",
     "back": "Back",
-    "create": "Create"
+    "create": "Create",
+    "tryAgain": "Try again"
   },
   "progressScreen": {
     "alerts": {
@@ -264,15 +280,31 @@
     "studyButton": "Start Study",
     "streak": {
       "startNow": "Start now",
-      "zero": "0 days"
+      "zero": "0 days",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "label_one": "{{count}} day of study in a row",
+      "label_other": "{{count}} days of study in a row"
     },
     "performance": {
-      "empty": "No performance data yet."
+      "empty": "No performance data yet.",
+      "excellent": "Excellent! You are mastering your vocabulary.",
+      "good": "Good job! Keep it up.",
+      "practicing": "Keep practicing to improve your score."
     },
     "attention": {
       "title": "Your Attention",
       "subtitle": "Items that need your attention.",
-      "empty": "No items need your attention."
+      "empty": "No items need your attention.",
+      "dueNow_one": "{{count}} word to review now",
+      "dueNow_other": "{{count}} words to review now",
+      "newVocabs_one": "{{count}} new word to study",
+      "newVocabs_other": "{{count}} new words to study",
+      "scheduled_one": "{{count}} word scheduled for review",
+      "scheduled_other": "{{count}} words scheduled for review"
+    },
+    "errors": {
+      "loadFailed": "Could not load your progress."
     }
   },
   "reviewScreen": {
@@ -329,6 +361,12 @@
       "count_one": "{{count}} word",
       "count_other": "{{count}} words",
       "empty": "No words in this review list."
+    },
+    "status": {
+      "due": "Due",
+      "new": "New",
+      "learning": "Learning",
+      "scheduled": "Scheduled"
     }
   },
   "studyConfig": {
@@ -437,7 +475,202 @@
         "examples": "Examples",
         "notes": "Notes"
       },
-      "practiceWord": "Practice Word"
+      "practiceWord": "Practice Word",
+      "errors": {
+        "loadFailed": "Could not load this word.",
+        "notFound": "Word not found."
+      },
+      "retry": "Try again",
+      "back": "Back",
+      "noExamples": "No examples yet.",
+      "noNotes": "No notes yet."
+    },
+    "myVocabs": {
+      "alerts": {
+        "noWordToSpeak": "There is no word to pronounce.",
+        "noLanguageSelected": "Select an active language to hear the pronunciation."
+      }
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "Loading exercise...",
+      "backToStudy": "Back to Study",
+      "finishTitle": "Session complete!",
+      "finishText": "You finished all the exercises in this session.",
+      "noExerciseAvailable": "No exercise available.",
+      "endSessionButton": "End session",
+      "evaluating": "Checking...",
+      "checkAnswer": "Check answer",
+      "nextExercise": "Next exercise",
+      "score": "Score: {{score}}%",
+      "nextReviewDate": "Next review: {{date}}",
+      "reviewSoon": "You will see this word again soon.",
+      "choiceInstruction": {
+        "multipleChoice": "Choose the correct translation",
+        "cloze": "Complete the sentence",
+        "chooseExample": "Choose the correct example"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "Word unavailable",
+        "sentenceUnavailable": "Sentence unavailable",
+        "chooseExampleWithWord": "Which sentence uses \"{{word}}\" correctly?",
+        "chooseExampleDefault": "Which sentence uses the word correctly?"
+      },
+      "choice": {
+        "optionsUnavailable": "The options for this exercise are not available."
+      },
+      "label": {
+        "flashcard": "Flashcard",
+        "multipleChoice": "Multiple choice",
+        "cloze": "Fill in the blanks",
+        "chooseExample": "Choose the example",
+        "wordOrder": "Word order",
+        "match": "Match",
+        "dictation": "Dictation",
+        "createSentence": "Create a sentence",
+        "default": "Exercise"
+      },
+      "verdict": {
+        "correct": "Correct!",
+        "partial": "Almost there!",
+        "incorrect": "Incorrect",
+        "unavailable": "Result unavailable"
+      },
+      "nextReview": {
+        "pending": "to be scheduled",
+        "invalid": "invalid date"
+      },
+      "direction": {
+        "wordToTranslation": "Word → Translation",
+        "translationToWord": "Translation → Word"
+      },
+      "unsupported": {
+        "title": "Exercise not available",
+        "description1": "This app does not support this exercise type yet:",
+        "description2": "End this session and start another one with a different format."
+      },
+      "flashcard": {
+        "eyebrow": "What is the translation?",
+        "defaultWord": "Word",
+        "placeholder": "Type your answer"
+      },
+      "dictation": {
+        "eyebrow": "Listen and write",
+        "audioTitle": "Listen carefully",
+        "audioDescription": "Tap to listen and write what you hear.",
+        "speedLabel": "Speed",
+        "speedNormal": "Normal",
+        "speedSlow": "Slow",
+        "replay": "Listen",
+        "skip": "I can't listen now",
+        "skipping": "Skipping...",
+        "hint": "Hint: {{hint}}",
+        "placeholder": "Write what you heard",
+        "correctAnswerTitle": "Correct answer"
+      },
+      "createSentence": {
+        "eyebrow": "Create a sentence with the word",
+        "defaultWord": "Word",
+        "requirementUseWord": "Use the word in the sentence",
+        "requirementMinWords_one": "Write at least {{count}} word",
+        "requirementMinWords_other": "Write at least {{count}} words",
+        "requirementLanguage": "Write in the language you are learning",
+        "placeholder": "Write your sentence",
+        "wordCount": "word(s)",
+        "correctionTitle": "Corrected sentence",
+        "issuesTitle": "What to improve"
+      },
+      "wordOrder": {
+        "eyebrow": "Build the sentence",
+        "instruction": "Tap the words to put them in the correct order.",
+        "emptyText": "Your sentence will appear here",
+        "availableLabel": "Available words",
+        "correctionTitle": "Correction",
+        "correctionDescription": "Words in the right position are green. Words out of place are red.",
+        "correctAnswerTitle": "Correct sentence"
+      },
+      "match": {
+        "eyebrow": "Match the pairs",
+        "instruction": "Tap a word and then its translation.",
+        "pairsUnavailable": "The pairs for this exercise are not available.",
+        "wordsColumn": "Words",
+        "translationsColumn": "Translations",
+        "progress": "{{matched}} of {{total}} pairs matched",
+        "correctionTitle": "Pair correction",
+        "correctionDescription": "See the correct translation of each word.",
+        "yourAnswer": "Your answer:",
+        "notMatched": "not matched",
+        "correctAnswer": "Correct: {{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "Study session not found.",
+        "initialExerciseNotFound": "The first exercise could not be found.",
+        "loadExerciseFailed": "Could not load the exercise.",
+        "dictationTextMissing": "The dictation text is not available.",
+        "dictationLocaleMissing": "The dictation language is not available.",
+        "dictationPlaybackFailed": "Could not play the audio.",
+        "matchPairsNotLoaded": "The pairs were not loaded.",
+        "typeNotAvailable": "The {{type}} exercise type is not available yet.",
+        "invalidResponseShape": "The answer is not in the expected format.",
+        "exerciseNotFound": "Exercise not found.",
+        "evaluateFailed": "Could not check your answer. Please try again.",
+        "nextExerciseFailed": "Could not load the next exercise.",
+        "skipFailed": "Could not skip the exercise."
+      },
+      "alerts": {
+        "chooseAnswerTitle": "Choose an answer",
+        "chooseAnswerMessage": "Select an option before checking.",
+        "typeAnswerTitle": "Type an answer",
+        "typeAnswerMessage": "Write your answer before checking.",
+        "buildSentenceTitle": "Build the sentence",
+        "buildSentenceMessage": "Tap the words to build the sentence before checking.",
+        "incompleteSentenceTitle": "Incomplete sentence",
+        "incompleteSentenceMessage": "Use all the available words.",
+        "completeAllPairsTitle": "Pairs missing",
+        "completeAllPairsMessage": "Match all the pairs before checking.",
+        "typeWhatYouHeardTitle": "Write what you heard",
+        "typeWhatYouHeardMessage": "Type the sentence from the audio before checking.",
+        "writeSentenceTitle": "Write a sentence",
+        "writeSentenceMessage": "Create a sentence with the word before checking.",
+        "endSessionTitle": "End session?",
+        "endSessionMessage": "You can start another session whenever you want.",
+        "continueStudying": "Keep studying",
+        "endSessionConfirm": "End"
+      }
+    },
+    "results": {
+      "preparing": "Preparing your results...",
+      "unavailableTitle": "Results unavailable",
+      "unavailableText": "The results of this session could not be loaded.",
+      "sessionCompleted": "Session complete!",
+      "performanceLabel": "Performance",
+      "performance": {
+        "excellent": "Excellent!",
+        "veryGood": "Very good!",
+        "goodProgress": "Good progress!",
+        "keepPracticing": "Keep practicing!"
+      },
+      "sessionSummary": "Session summary",
+      "metrics": {
+        "answered": "Answered",
+        "duration": "Duration",
+        "known": "Known",
+        "review": "To review",
+        "skipped": "Skipped"
+      },
+      "results": "Results",
+      "correct": "Correct",
+      "partial": "Partial",
+      "incorrect": "Incorrect",
+      "skipped": "Skipped",
+      "exercisesPracticed": "Exercises practiced",
+      "exercisesSkipped": "Exercises skipped",
+      "timesCount_one": "{{count}} time",
+      "timesCount_other": "{{count}} times",
+      "viewReviews": "View reviews",
+      "studyAgain": "Study again",
+      "backToHome": "Back to home"
     }
   },
   "onboarding": {

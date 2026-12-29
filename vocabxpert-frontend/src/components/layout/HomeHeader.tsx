@@ -14,6 +14,7 @@ import { useProfile } from '@/src/contexts/ProfileContext';
 import { getShadow } from '@/src/theme/shadows';
 import { colors } from '@/src/theme/colors';
 import { spacing } from '@/src/theme/spacing';
+import { useTranslation } from 'react-i18next';
 import { useRouter } from 'expo-router';
 
 const languageFlags: Record<string, string> = {
@@ -59,6 +60,7 @@ function getLanguageName(languageCode?: string) {
 }
 
 export default function HomeHeader() {
+  const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -107,7 +109,7 @@ export default function HomeHeader() {
           </View>
 
           <View>
-            <Text style={styles.hello}>Hello,</Text>
+            <Text style={styles.hello}>{t('home.greeting')}</Text>
 
             <Text style={styles.name} numberOfLines={1}>
               {isLoadingProfile ? 'Carregando...' : `${userName}!`}
