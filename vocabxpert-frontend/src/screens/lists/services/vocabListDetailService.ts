@@ -12,6 +12,7 @@ export type VocabListItem = {
 export type VocabListDetail = {
   id: string;
   name: string;
+  isDefault: boolean;
   items: VocabListItem[];
 };
 
@@ -41,6 +42,15 @@ export async function fetchVocabListDetail(listId: string): Promise<VocabListDet
   return {
     id: listId,
     name: list?.name ?? 'Lista',
+    isDefault: list?.isDefault ?? false,
     items: vocabsRes.data?.items ?? [],
   };
+}
+
+export async function renameList(listId: string, name: string): Promise<void> {
+  await apiClient.patch(`/lists/${listId}`, { name });
+}
+
+export async function deleteList(listId: string): Promise<void> {
+  await apiClient.delete(`/lists/${listId}`);
 }

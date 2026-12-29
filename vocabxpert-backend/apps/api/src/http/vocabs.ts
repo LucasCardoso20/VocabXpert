@@ -7,6 +7,16 @@ export const CreateVocabBodySchema = z.object({
   examples: z.array(z.string().min(1)).max(5).optional(),
 });
 
+// Só os campos enviados são alterados. "examples" substitui a lista inteira.
+export const UpdateVocabBodySchema = z
+  .object({
+    listId: z.string().uuid(),
+    word: z.string().trim().min(1),
+    translation: z.string().trim().nullable(),
+    examples: z.array(z.string().trim().min(1)).max(20),
+  })
+  .partial();
+
 export const VocabNoteSchema = z.object({
   id: z.string().uuid(),
   text: z.string(),

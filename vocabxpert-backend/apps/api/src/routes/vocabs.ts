@@ -6,6 +6,7 @@ import {
   CreateVocabResponseSchema,
   PreviewVocabBodySchema,
   PreviewVocabResponseSchema,
+  UpdateVocabBodySchema,
   VocabDetailSchema,
 } from "../http/vocabs.js";
 import { enrichVocabViaGemini } from "../services/ai/enrichVocab.gemini.js";
@@ -156,6 +157,95 @@ app.post("/vocabs", async (req, reply) => {
       examples: vocab.examples,
       notes: vocab.notes,
     });
+  });
+
+  // PATCH /vocabs/:vocabId (editar palavra, tradução, exemplos ou mudar de lista)
+  // O progresso das revisões é mantido.
+  app.patch("/vocabs/:vocabId", async (req, reply) => {
+    const { vocabId } = req.params as { vocabId: string };
+
+    const parsed = UpdateVocabBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.status(400).send({ ok: false, error: "INVALID_BODY", issues: parsed.error.issues });
+    }
+    const body = parsed.data;
+
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
+
+    const vocab = await prisma.vocab.findFirst({
+      where: { id: vocabId, userId: req.userId, list: { learningLanguageId: activeLanguage.id } },
+      select: { id: true, listId: true },
+    });
+    if (!vocab) return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
+
+    if (body.listId && body.listId !== vocab.listId) {
+      const list = await prisma.vocabList.findFirst({
+        where: { id: body.listId, userId: req.userId, learningLanguageId: activeLanguage.id },
+        select: { id: true },
+      });
+      if (!list) return reply.status(404).send({ ok: false, error: "LIST_NOT_FOUND" });
+    }
+
+    try {
+      const updated = await prisma.vocab.update({
+        where: { id: vocab.id },
+        data: {
+          listId: body.listId,
+          ...(body.word !== undefined ? wordFields(body.word) : {}),
+          translation: body.translation === undefined ? undefined : body.translation || null,
+          examples: body.examples
+            ? { deleteMany: {}, create: body.examples.map((text) => ({ text })) }
+            : undefined,
+        },
+        include: {
+          examples: { select: { id: true, text: true } },
+          notes: { select: { id: true, text: true, createdAt: true }, orderBy: { createdAt: "desc" } },
+        },
+      });
+
+      return VocabDetailSchema.parse(updated);
+    } catch (e) {
+      if (isPrismaP2002(e)) {
+        return reply.status(409).send({
+          ok: false,
+          error: "VOCAB_ALREADY_EXISTS",
+          fields: ["listId", "wordNormalized"],
+        });
+      }
+      throw e;
+    }
+  });
+
+  // DELETE /vocabs/:vocabId
+  // Apaga também exemplos, notas, revisões e progresso da palavra (cascade no banco).
+  app.delete("/vocabs/:vocabId", async (req, reply) => {
+    const { vocabId } = req.params as { vocabId: string };
+
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
+
+    const { count } = await prisma.vocab.deleteMany({
+      where: { id: vocabId, userId: req.userId, list: { learningLanguageId: activeLanguage.id } },
+    });
+
+    if (count === 0) {
+      return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
+    }
+
+    return { ok: true };
   });
 
   // POST /vocabs/:vocabId/notes

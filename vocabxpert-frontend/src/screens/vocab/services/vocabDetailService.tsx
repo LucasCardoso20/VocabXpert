@@ -35,3 +35,19 @@ export async function fetchVocabDetail(vocabId: string): Promise<VocabDetail> {
   // Ajuste fino caso o backend embrulhe em { ok: true, ... }
   return data as VocabDetail;
 }
+
+export type UpdateVocabPayload = {
+  listId: string;
+  word: string;
+  translation: string | null;
+  examples: string[];
+};
+
+export async function updateVocab(vocabId: string, payload: UpdateVocabPayload): Promise<VocabDetail> {
+  const { data } = await apiClient.patch<VocabDetail>(`/vocabs/${vocabId}`, payload);
+  return data;
+}
+
+export async function deleteVocab(vocabId: string): Promise<void> {
+  await apiClient.delete(`/vocabs/${vocabId}`);
+}

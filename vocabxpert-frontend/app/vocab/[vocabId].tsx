@@ -17,7 +17,8 @@ import { colors } from '../../src/theme/colors';
 import { spacing } from '../../src/theme/spacing';
 import { radio } from '../../src/theme/radio';
 
-import { fetchVocabDetail, type VocabDetail } from '../../src/screens/vocab/services/vocabDetailService';
+import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
+import { deleteVocab, fetchVocabDetail, type VocabDetail } from '../../src/screens/vocab/services/vocabDetailService';
 import { useTranslation } from 'react-i18next';
 
 type TabKey = 'examples' | 'notes';
@@ -31,6 +32,7 @@ export default function VocabDetailScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [detail, setDetail] = useState<VocabDetail | null>(null);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const load = useCallback(async () => {
     if (!vocabId) return;
@@ -113,14 +115,35 @@ export default function VocabDetailScreen() {
       >
         {/* Header */}
         <View style={styles.innerHeader}>
-          <Pressable style={styles.backBtn} onPress={() => router.back()} hitSlop={10}>
-            <Ionicons name="chevron-back" size={22} color={colors.text} />
-          </Pressable>
+          {/* mesma largura dos botões da direita, pra manter o título centralizado */}
+          <View style={styles.headerSide}>
+            <Pressable style={styles.backBtn} onPress={() => router.back()} hitSlop={10}>
+              <Ionicons name="chevron-back" size={22} color={colors.text} />
+            </Pressable>
+          </View>
 
           <Text style={styles.innerTitle}>{t('vocab.detail.title')}</Text>
 
-          {/* espaço pra manter centralizado */}
-          <View style={{ width: 36 }} />
+          <View style={styles.headerActions}>
+            <Pressable
+              style={styles.backBtn}
+              onPress={() =>
+                router.push({ pathname: '/vocab/edit/[vocabId]', params: { vocabId: detail.id } })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={t('editVocab.title')}
+            >
+              <Ionicons name="create-outline" size={22} color={colors.text} />
+            </Pressable>
+            <Pressable
+              style={styles.backBtn}
+              onPress={() => setConfirmingDelete(true)}
+              accessibilityRole="button"
+              accessibilityLabel={t('editVocab.delete')}
+            >
+              <Ionicons name="trash-outline" size={20} color={colors.danger} />
+            </Pressable>
+          </View>
         </View>
 
         {/* Hero card */}
@@ -199,6 +222,19 @@ export default function VocabDetailScreen() {
           </Pressable>
         </View>
       </ScrollView>
+
+      <ConfirmDeleteModal
+        visible={confirmingDelete}
+        title={t('editVocab.deleteTitle', { word: detail.word })}
+        message={t('editVocab.deleteMessage')}
+        errorMessage={t('editVocab.deleteFailed')}
+        onClose={() => setConfirmingDelete(false)}
+        onConfirm={async () => {
+          await deleteVocab(detail.id);
+          setConfirmingDelete(false);
+          router.back();
+        }}
+      />
     </View>
   );
 }
@@ -249,6 +285,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  headerSide: { width: 76 },
+  headerActions: { width: 76, flexDirection: 'row', gap: 4 },
   innerTitle: {
     fontSize: 16,
     color: colors.text,
