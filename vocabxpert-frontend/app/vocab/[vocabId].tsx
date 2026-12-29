@@ -19,12 +19,14 @@ import { radio } from '../../src/theme/radio';
 
 import { fetchVocabDetail, type VocabDetail } from '../../src/screens/vocab/services/vocabDetailService';
 import { useTranslation } from 'react-i18next';
+import { useProfile } from '../../src/contexts/ProfileContext';
 
 type TabKey = 'examples' | 'notes';
 
 export default function VocabDetailScreen() {
   const router = useRouter();
   const { t } = useTranslation(); // Inicialize o hook de tradução
+  const { activeLanguage } = useProfile();
   const { vocabId } = useLocalSearchParams<{ vocabId: string }>();
 
   const [activeTab, setActiveTab] = useState<TabKey>('examples');
@@ -68,11 +70,11 @@ export default function VocabDetailScreen() {
 
     Speech.stop();
     Speech.speak(word, {
-      language: 'en',
+      language: activeLanguage?.language,
       rate: 0.95,
       pitch: 1.0,
     });
-  }, [detail?.word]);
+  }, [activeLanguage?.language, detail?.word]);
 
   const onPractice = useCallback(() => {
     // Ajuste a rota conforme seu app (ex: /study/exercise?vocabId=...)

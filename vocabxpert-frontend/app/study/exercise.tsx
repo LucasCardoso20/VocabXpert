@@ -53,6 +53,7 @@ type FlashcardPayload = {
 
 type WordOrderPayload = {
   tokens?: string[];
+  orderedTokens?: string[];
   targetSentence?: string;
   mustIncludeWord?: string;
 };
@@ -404,6 +405,11 @@ const dictationPayload = useMemo<DictationPayload | null>(() => {
 }, [exercise]);
 
   const correctWordOrderTokens = useMemo(() => {
+  // Em japonês e chinês a frase não tem espaços, então o servidor envia os blocos.
+  if (wordOrderPayload?.orderedTokens) {
+    return wordOrderPayload.orderedTokens;
+  }
+
   const targetSentence = wordOrderPayload?.targetSentence;
 
   if (!targetSentence) {
@@ -414,7 +420,7 @@ const dictationPayload = useMemo<DictationPayload | null>(() => {
     .split(/\s+/)
     .map((token) => token.trim())
     .filter(Boolean);
-}, [wordOrderPayload?.targetSentence]);
+}, [wordOrderPayload]);
 
 const createSentencePayload = useMemo<CreateSentencePayload | null>(() => {
   if (exercise?.type !== 'CREATE_SENTENCE') {
@@ -1304,13 +1310,15 @@ const unsupported =
       returnKeyType="default"
     />
 
-    <Text style={styles.createSentenceWordCount}>
-      {createdSentence
-        .trim()
-        .split(/\s+/)
-        .filter(Boolean).length}{' '}
-      {t('study.exercise.createSentence.wordCount')}
-    </Text>
+    {(createSentencePayload?.constraints?.minWords ?? 0) > 0 && (
+      <Text style={styles.createSentenceWordCount}>
+        {createdSentence
+          .trim()
+          .split(/\s+/)
+          .filter(Boolean).length}{' '}
+        {t('study.exercise.createSentence.wordCount')}
+      </Text>
+    )}
   </View>
 )}
 

@@ -1,4 +1,5 @@
 import { prisma } from "@vocabxpert/db";
+import { canonicalLanguageCode } from "./languages.js";
 
 export async function getActiveLearningLanguage(userId: string) {
   const user = await prisma.user.findUnique({
@@ -21,5 +22,8 @@ export async function getActiveLearningLanguage(userId: string) {
     return null;
   }
 
-  return user.activeLearningLanguage;
+  return {
+    ...user.activeLearningLanguage,
+    language: canonicalLanguageCode(user.activeLearningLanguage.language),
+  };
 }

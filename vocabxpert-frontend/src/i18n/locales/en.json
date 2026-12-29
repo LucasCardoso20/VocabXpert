@@ -168,7 +168,13 @@
       "addErrorTitle": "Error Adding Language",
       "addErrorMessage": "Could not add language. Please try again.",
       "updateErrorTitle": "Error Updating Language",
-      "updateErrorMessage": "Could not update language. Please try again."
+      "updateErrorMessage": "Could not update language. Please try again.",
+      "lastLanguageTitle": "This is your only language",
+      "lastLanguageMessage": "Add another language before deleting this one.",
+      "deleteTitle": "Delete {{name}}?",
+      "deleteMessage": "All {{name}} lists, words and reviews will be erased. This can't be undone.",
+      "deleteErrorTitle": "Error Deleting Language",
+      "deleteErrorMessage": "Could not delete the language. Please try again."
     },
     "loading": "Loading languages...",
     "title": "My Languages",

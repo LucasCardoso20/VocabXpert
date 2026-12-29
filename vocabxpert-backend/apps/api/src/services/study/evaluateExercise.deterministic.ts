@@ -15,11 +15,17 @@ function norm(s: string) {
   return s
     .trim()
     .toLowerCase()
+    .normalize("NFKC") // Junta acentos digitados em separado e converte letras de largura total
     // .normalize("NFKD") // REMOVIDO: Para manter acentos e cedilhas
     // .replace(/[\u0300-\u036f]/g, "") // REMOVIDO: Para manter acentos e cedilhas
     .replace(/[^\p{L}\p{N}]+/gu, " ") // Isso ainda remove pontuações e caracteres especiais
     .trim()
     .replace(/\s+/g, " ");
+}
+
+// Para japonês e chinês, em que os espaços não fazem parte da escrita
+function normWithoutSpaces(s: string) {
+  return norm(s).replace(/ /g, "");
 }
 
 // NOVA FUNÇÃO: normLoose - para comparações mais flexíveis (ignora acentos)
@@ -133,8 +139,9 @@ export function evaluateExerciseDeterministic(input: {
     if (!Array.isArray(r?.tokens) || !r.tokens.every((t: any) => typeof t === "string")) return null;
     if (typeof p?.targetSentence !== "string") return null;
 
-    const got = norm(r.tokens.join(" "));
-    const exp = norm(p.targetSentence);
+    // Só a ordem importa: em japonês e chinês a frase original não tem espaços
+    const got = normWithoutSpaces(r.tokens.join(" "));
+    const exp = normWithoutSpaces(p.targetSentence);
 
     return got === exp ? result("CORRECT", "Correct order.") : result("INCORRECT", "Incorrect order.");
   }
@@ -144,7 +151,9 @@ export function evaluateExerciseDeterministic(input: {
     if (typeof p?.textToDictate !== "string") return null;
     if (typeof r?.text !== "string") return null;
 
-    return norm(r.text) === norm(p.textToDictate)
+    const normalize = /^(ja|zh)\b/.test(p.locale ?? "") ? normWithoutSpaces : norm;
+
+    return normalize(r.text) === normalize(p.textToDictate)
       ? result("CORRECT", "Correct.")
       : result("INCORRECT", `Incorrect. Expected: ${p.textToDictate}`);
   }

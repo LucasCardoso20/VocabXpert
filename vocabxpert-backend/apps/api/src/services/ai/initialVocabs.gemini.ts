@@ -2,6 +2,7 @@
 
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { z } from "zod";
+import { languageNameForPrompt } from "../../lib/languages.js";
 import { callGeminiWithResilience } from "./geminiClient.js"; // ✅ Importar o cliente resiliente
 
 const InitialVocabItemSchema = z.object({
@@ -50,11 +51,12 @@ export async function generateInitialVocabsViaGemini(
     `Constraints:`,
     `- Output must be a JSON array with exactly ${input.count} items.`,
     `- Each item must follow this exact structure: { "word": string, "translation": string, "examples": string[] }`,
-    `- "word": A relevant vocabulary word in the target language (${input.targetLanguage}).`,
-    `- "translation": The translation of the word in the native language (${input.nativeLanguage}).`,
+    `- "word": A relevant vocabulary word in the target language (${languageNameForPrompt(input.targetLanguage)}).`,
+    `- "translation": The translation of the word in the native language (${languageNameForPrompt(input.nativeLanguage)}).`,
     `- "examples": An array containing exactly ONE short example sentence in the target language.`,
     `  * CRITICAL: The example sentence MUST be strictly appropriate for a ${input.level} learner.`,
     `  * CRITICAL: The example sentence MUST be contextually related to the user's interests: ${input.interests.join(", ") || "everyday life"}.`,
+    `  * CRITICAL: The example sentence MUST contain the "word" written exactly as in the "word" field, not conjugated or inflected.`,
     `- Avoid duplicate words.`,
     ``,
     `Return the JSON array now:`

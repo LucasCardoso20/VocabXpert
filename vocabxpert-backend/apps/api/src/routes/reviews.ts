@@ -6,13 +6,24 @@ import {
   ReviewDashboardQuerySchema,
   ReviewDashboardResponseSchema,
 } from "../http/reviews.js";
+import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 import { applyReviewToProgress } from "../services/srs/updateProgress.js";
 
 export const reviewsRoutes: FastifyPluginAsync = async (app) => {
-    app.get("/reviews/lists", async (req) => {
+  app.get("/reviews/lists", async (req, reply) => {
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
+
     const lists = await prisma.vocabList.findMany({
       where: {
         userId: req.userId,
+        learningLanguageId: activeLanguage.id,
       },
       select: {
         id: true,
@@ -33,11 +44,20 @@ export const reviewsRoutes: FastifyPluginAsync = async (app) => {
   app.get("/reviews/dashboard", async (req, reply) => {
     const query = ReviewDashboardQuerySchema.parse(req.query);
     const now = new Date();
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
 
     const list = await prisma.vocabList.findFirst({
       where: {
         id: query.listId,
         userId: req.userId,
+        learningLanguageId: activeLanguage.id,
       },
       select: {
         id: true,
@@ -151,9 +171,22 @@ export const reviewsRoutes: FastifyPluginAsync = async (app) => {
     const { vocabId } = req.params as { vocabId: string };
     const body = CreateReviewBodySchema.parse(req.body);
 
-    // ownership: vocab tem que ser do user
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
+
+    // ownership: vocab tem que ser do user e do idioma ativo
     const vocab = await prisma.vocab.findFirst({
-      where: { id: vocabId, userId: req.userId },
+      where: {
+        id: vocabId,
+        userId: req.userId,
+        list: { learningLanguageId: activeLanguage.id },
+      },
       select: { id: true },
     });
 
