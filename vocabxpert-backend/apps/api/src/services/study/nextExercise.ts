@@ -17,6 +17,7 @@ export async function createNextExerciseForSession(input: { sessionId: string; u
     select: {
       id: true,
       listId: true,
+      list: { select: { learningLanguage: { select: { language: true } } } },
       exerciseType: true,
       enabledExerciseTypes: true,
       direction: true,
@@ -77,7 +78,8 @@ if (!user) {
   exerciseType: session.exerciseType as ExerciseType,
   direction: normalizeDirection(session.direction),
   enabledExerciseTypes: session.enabledExerciseTypes as any,
-  targetLanguage: user.targetLanguage,
+  // O idioma é o da lista estudada, não o que estiver ativo no perfil.
+  language: session.list.learningLanguage?.language ?? user.targetLanguage,
 });
 
   const exercise = await prisma.studyExercise.create({

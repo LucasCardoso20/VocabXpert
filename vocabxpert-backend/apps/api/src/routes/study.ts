@@ -85,12 +85,24 @@ export const studyRoutes: FastifyPluginAsync = async (app) => {
     });
     if (!list) return reply.status(404).send({ ok: false, error: "LIST_NOT_FOUND" });
 
-    const vocabIds = await selectVocabIds({
-      userId: req.userId,
-      listId: body.listId,
-      scope: body.scope,
-      limit: body.limit,
-    });
+    let vocabIds: string[];
+
+    if (body.vocabId) {
+      const vocab = await prisma.vocab.findFirst({
+        where: { id: body.vocabId, userId: req.userId, listId: body.listId },
+        select: { id: true },
+      });
+      if (!vocab) return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
+
+      vocabIds = [vocab.id];
+    } else {
+      vocabIds = await selectVocabIds({
+        userId: req.userId,
+        listId: body.listId,
+        scope: body.scope,
+        limit: body.limit,
+      });
+    }
 
     const session = await prisma.studySession.create({
       data: {

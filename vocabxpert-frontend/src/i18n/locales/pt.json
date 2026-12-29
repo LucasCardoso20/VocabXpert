@@ -221,6 +221,10 @@
       "loadFailed": "Não foi possível carregar a página inicial. Verifique se o servidor está ligado."
     }
   },
+  "practiceWord": {
+    "errorTitle": "Erro ao praticar",
+    "errorMessage": "Não foi possível abrir o exercício. Tente novamente."
+  },
   "languagesScreen": {
     "alerts": {
       "activateErrorTitle": "Erro de Ativação",
@@ -232,7 +236,13 @@
       "addErrorTitle": "Erro ao Adicionar Idioma",
       "addErrorMessage": "Não foi possível adicionar o idioma. Por favor, tente novamente.",
       "updateErrorTitle": "Erro ao Atualizar Idioma",
-      "updateErrorMessage": "Não foi possível atualizar o idioma. Por favor, tente novamente."
+      "updateErrorMessage": "Não foi possível atualizar o idioma. Por favor, tente novamente.",
+      "lastLanguageTitle": "Este é seu único idioma",
+      "lastLanguageMessage": "Adicione outro idioma antes de excluir este.",
+      "deleteTitle": "Excluir {{name}}?",
+      "deleteMessage": "Todas as listas, palavras e revisões de {{name}} serão apagadas. Não dá para desfazer.",
+      "deleteErrorTitle": "Erro ao Excluir Idioma",
+      "deleteErrorMessage": "Não foi possível excluir o idioma. Por favor, tente novamente."
     },
     "loading": "Carregando idiomas...",
     "title": "Meus Idiomas",
