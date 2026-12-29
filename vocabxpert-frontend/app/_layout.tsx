@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import '../src/i18n/i18n'; // Importe o arquivo de configuração do i18n
 
 import { appStorage } from '@/src/storage/appStorage';
+import { restoreDevUser } from '@/src/storage/restoreDevUser';
 import { useAppFonts } from '@/src/theme/typography';
 import { ProfileProvider } from '@/src/contexts/ProfileContext';
 SplashScreen.preventAutoHideAsync();
@@ -15,6 +16,7 @@ type OnboardingStatus = 'loading' | 'completed' | 'not_completed';
 
 export default function RootLayout() {
   const { t } = useTranslation(); // Inicialize o hook de tradução
+  const router = useRouter();
   const fontsLoaded = useAppFonts();
 
   const [onboardingStatus, setOnboardingStatus] =
@@ -23,6 +25,8 @@ export default function RootLayout() {
   useEffect(() => {
     async function checkOnboarding() {
       try {
+        await restoreDevUser();
+
         const onboarded = await appStorage.getItem('onboarded');
 
         setOnboardingStatus(
@@ -38,6 +42,13 @@ export default function RootLayout() {
 
     void checkOnboarding();
   }, []);
+
+  // O Expo Router sempre abre a rota "/", mesmo com outro initialRouteName.
+  useEffect(() => {
+    if (fontsLoaded && onboardingStatus === 'not_completed') {
+      router.replace('/onboarding');
+    }
+  }, [fontsLoaded, onboardingStatus, router]);
 
   const onLayoutRootView = useCallback(async () => {
     if (fontsLoaded && onboardingStatus !== 'loading') {

@@ -41,8 +41,8 @@ const OnboardingStep2: React.FC<Step2Props> = ({
           {levels.map((lvl) => (
             <SelectionBox
               key={lvl.id}
-              label={lvl.label}
-              description={lvl.description}
+              label={t(lvl.label)}
+              description={t(lvl.description)}
               icon={<GraphIcon color={colors.primary} size={24} />}
               isSelected={level === lvl.id}
               onPress={() => onLevelChange(lvl.id)}

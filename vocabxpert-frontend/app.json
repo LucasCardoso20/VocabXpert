@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "vocabxpert-frontend",
+    "name": "VocabXpert",
     "slug": "vocabxpert-frontend",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -14,9 +14,11 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.vocabxpert.app"
     },
     "android": {
+      "package": "com.vocabxpert.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"

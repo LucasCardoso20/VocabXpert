@@ -2,8 +2,9 @@
 
 import axios from 'axios';
 import { appStorage } from '../storage/appStorage';
+import { getApiBaseUrl } from './baseUrl';
 
-const API_BASE_URL = 'http://192.168.100.51:3000';
+const API_BASE_URL = getApiBaseUrl();
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

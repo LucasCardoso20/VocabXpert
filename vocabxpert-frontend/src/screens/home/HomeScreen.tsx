@@ -1,5 +1,5 @@
 // app/index.tsx (ou onde sua HomeScreen está definida)
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -11,7 +11,6 @@ import {
   Alert, // Importar Alert para exibir mensagens de erro
 } from 'react-native';
 import { useRouter } from 'expo-router';
-import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import * as Speech from 'expo-speech'; // Importar expo-speech
 import HomeSearchBar from './components/HomeSearchBar';
@@ -36,9 +35,6 @@ export default function HomeScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [speakingWordId, setSpeakingWordId] = useState<string | null>(null); // Estado para controlar qual palavra está sendo falada
-
-  // Evita duplicar o load: um no mount + outro no primeiro focus
-  const didInitialLoadRef = useRef(false);
 
   const loadHome = useCallback(async (isRefresh = false) => {
     if (isLoadingProfile) {
@@ -66,21 +62,13 @@ export default function HomeScreen() {
     }
   }, [isLoadingProfile, t]); // Adicionar isLoadingProfile e t como dependências
 
-  // Recarrega a home quando o idioma ativo muda
+  // Carrega quando o perfil termina de carregar e quando o idioma ativo muda.
+  // Sem idioma ativo também carrega; senão a tela ficaria em "carregando" para sempre.
   useEffect(() => {
-    if (!isLoadingProfile && activeLanguage) {
+    if (!isLoadingProfile) {
       loadHome();
     }
   }, [activeLanguage, isLoadingProfile, loadHome]);
-
-  useFocusEffect(
-    useCallback(() => {
-      if (!didInitialLoadRef.current) {
-        loadHome();
-        didInitialLoadRef.current = true;
-      }
-    }, [loadHome])
-  );
 
   // Função para lidar com a reprodução de áudio
  const handleSpeak = useCallback(
