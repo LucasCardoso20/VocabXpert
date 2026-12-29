@@ -116,6 +116,15 @@ export default function RootLayout() {
           />
 
           <Stack.Screen
+            name="vocab/edit/[vocabId]"
+            options={{
+              headerShown: true,
+              title: t('editVocab.title'),
+              presentation: 'card',
+            }}
+          />
+
+          <Stack.Screen
             name="study/exercise"
             options={{ headerShown: false }}
           />

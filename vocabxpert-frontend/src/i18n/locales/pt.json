@@ -512,5 +512,28 @@
       "label": "Avançado",
       "description": "Fluente na maioria das situações, consegue ler textos complexos."
     }
+  },
+  "editVocab": {
+    "title": "Editar palavra",
+    "delete": "Excluir palavra",
+    "deleteTitle": "Excluir \"{{word}}\"?",
+    "deleteMessage": "Os exemplos, as notas e o progresso desta palavra também serão excluídos. Não dá para desfazer.",
+    "deleteFailed": "Não foi possível excluir a palavra. Tente novamente.",
+    "duplicate": "Esta palavra já existe nesta lista.",
+    "loadFailed": "Não foi possível carregar a palavra.",
+    "saveFailed": "Não foi possível salvar as alterações. Tente novamente."
+  },
+  "manageList": {
+    "options": "Opções da lista",
+    "vocabOptions": "Opções de {{word}}",
+    "rename": "Renomear lista",
+    "renameFailed": "Não foi possível renomear a lista. Tente novamente.",
+    "delete": "Excluir lista",
+    "deleteTitle": "Excluir \"{{name}}\"?",
+    "deleteMessage_one": "A palavra desta lista e o progresso dela também serão excluídos. Não dá para desfazer.",
+    "deleteMessage_many": "As {{count}} palavras desta lista e o progresso delas também serão excluídos. Não dá para desfazer.",
+    "deleteMessage_other": "As {{count}} palavras desta lista e o progresso delas também serão excluídos. Não dá para desfazer.",
+    "deleteEmptyMessage": "Esta lista está vazia. Não dá para desfazer.",
+    "deleteFailed": "Não foi possível excluir a lista. Tente novamente."
   }
 }

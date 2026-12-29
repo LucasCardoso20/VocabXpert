@@ -15,6 +15,10 @@ export const CreateListBodySchema = z.object({
   name: z.string().min(1).max(60),
 });
 
+export const UpdateListBodySchema = z.object({
+  name: z.string().trim().min(1).max(60),
+});
+
 export const CreateListResponseSchema = z.object({
   id: z.string().uuid(),
   name: z.string(),
