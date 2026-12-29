@@ -1419,6 +1419,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  firebaseUid: 'firebaseUid',
   email: 'email',
   passwordHash: 'passwordHash',
   displayName: 'displayName',

@@ -26,6 +26,7 @@ export type AggregateUser = {
 
 export type UserMinAggregateOutputType = {
   id: string | null
+  firebaseUid: string | null
   email: string | null
   passwordHash: string | null
   displayName: string | null
@@ -39,6 +40,7 @@ export type UserMinAggregateOutputType = {
 
 export type UserMaxAggregateOutputType = {
   id: string | null
+  firebaseUid: string | null
   email: string | null
   passwordHash: string | null
   displayName: string | null
@@ -52,6 +54,7 @@ export type UserMaxAggregateOutputType = {
 
 export type UserCountAggregateOutputType = {
   id: number
+  firebaseUid: number
   email: number
   passwordHash: number
   displayName: number
@@ -67,6 +70,7 @@ export type UserCountAggregateOutputType = {
 
 export type UserMinAggregateInputType = {
   id?: true
+  firebaseUid?: true
   email?: true
   passwordHash?: true
   displayName?: true
@@ -80,6 +84,7 @@ export type UserMinAggregateInputType = {
 
 export type UserMaxAggregateInputType = {
   id?: true
+  firebaseUid?: true
   email?: true
   passwordHash?: true
   displayName?: true
@@ -93,6 +98,7 @@ export type UserMaxAggregateInputType = {
 
 export type UserCountAggregateInputType = {
   id?: true
+  firebaseUid?: true
   email?: true
   passwordHash?: true
   displayName?: true
@@ -179,6 +185,7 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type UserGroupByOutputType = {
   id: string
+  firebaseUid: string | null
   email: string | null
   passwordHash: string | null
   displayName: string
@@ -213,6 +220,7 @@ export type UserWhereInput = {
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
+  firebaseUid?: Prisma.StringNullableFilter<"User"> | string | null
   email?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   displayName?: Prisma.StringFilter<"User"> | string
@@ -236,6 +244,7 @@ export type UserWhereInput = {
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  firebaseUid?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -259,6 +268,7 @@ export type UserOrderByWithRelationInput = {
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  firebaseUid?: string
   email?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
@@ -281,10 +291,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   studyAttempts?: Prisma.StudyAttemptListRelationFilter
   learningLanguages?: Prisma.UserLearningLanguageListRelationFilter
   activeLearningLanguage?: Prisma.XOR<Prisma.UserLearningLanguageNullableScalarRelationFilter, Prisma.UserLearningLanguageWhereInput> | null
-}, "id" | "email">
+}, "id" | "firebaseUid" | "email">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  firebaseUid?: Prisma.SortOrderInput | Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -304,6 +315,7 @@ export type UserScalarWhereWithAggregatesInput = {
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
+  firebaseUid?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   displayName?: Prisma.StringWithAggregatesFilter<"User"> | string
@@ -317,6 +329,7 @@ export type UserScalarWhereWithAggregatesInput = {
 
 export type UserCreateInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -339,6 +352,7 @@ export type UserCreateInput = {
 
 export type UserUncheckedCreateInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -361,6 +375,7 @@ export type UserUncheckedCreateInput = {
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -383,6 +398,7 @@ export type UserUpdateInput = {
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -405,6 +421,7 @@ export type UserUncheckedUpdateInput = {
 
 export type UserCreateManyInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -418,6 +435,7 @@ export type UserCreateManyInput = {
 
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -430,6 +448,7 @@ export type UserUpdateManyMutationInput = {
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -443,6 +462,7 @@ export type UserUncheckedUpdateManyInput = {
 
 export type UserCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  firebaseUid?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -456,6 +476,7 @@ export type UserCountOrderByAggregateInput = {
 
 export type UserMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  firebaseUid?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -469,6 +490,7 @@ export type UserMaxOrderByAggregateInput = {
 
 export type UserMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  firebaseUid?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
   displayName?: Prisma.SortOrder
@@ -681,6 +703,7 @@ export type UserUpdateOneRequiredWithoutStudyAttemptsNestedInput = {
 
 export type UserCreateWithoutLearningLanguagesInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -702,6 +725,7 @@ export type UserCreateWithoutLearningLanguagesInput = {
 
 export type UserUncheckedCreateWithoutLearningLanguagesInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -728,6 +752,7 @@ export type UserCreateOrConnectWithoutLearningLanguagesInput = {
 
 export type UserCreateWithoutActiveLearningLanguageInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -749,6 +774,7 @@ export type UserCreateWithoutActiveLearningLanguageInput = {
 
 export type UserUncheckedCreateWithoutActiveLearningLanguageInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -791,6 +817,7 @@ export type UserUpdateToOneWithWhereWithoutLearningLanguagesInput = {
 
 export type UserUpdateWithoutLearningLanguagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -812,6 +839,7 @@ export type UserUpdateWithoutLearningLanguagesInput = {
 
 export type UserUncheckedUpdateWithoutLearningLanguagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -852,6 +880,7 @@ export type UserScalarWhereInput = {
   OR?: Prisma.UserScalarWhereInput[]
   NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
+  firebaseUid?: Prisma.StringNullableFilter<"User"> | string | null
   email?: Prisma.StringNullableFilter<"User"> | string | null
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   displayName?: Prisma.StringFilter<"User"> | string
@@ -865,6 +894,7 @@ export type UserScalarWhereInput = {
 
 export type UserCreateWithoutInterestsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -886,6 +916,7 @@ export type UserCreateWithoutInterestsInput = {
 
 export type UserUncheckedCreateWithoutInterestsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -923,6 +954,7 @@ export type UserUpdateToOneWithWhereWithoutInterestsInput = {
 
 export type UserUpdateWithoutInterestsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -944,6 +976,7 @@ export type UserUpdateWithoutInterestsInput = {
 
 export type UserUncheckedUpdateWithoutInterestsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -965,6 +998,7 @@ export type UserUncheckedUpdateWithoutInterestsInput = {
 
 export type UserCreateWithoutListsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -986,6 +1020,7 @@ export type UserCreateWithoutListsInput = {
 
 export type UserUncheckedCreateWithoutListsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1023,6 +1058,7 @@ export type UserUpdateToOneWithWhereWithoutListsInput = {
 
 export type UserUpdateWithoutListsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1044,6 +1080,7 @@ export type UserUpdateWithoutListsInput = {
 
 export type UserUncheckedUpdateWithoutListsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1065,6 +1102,7 @@ export type UserUncheckedUpdateWithoutListsInput = {
 
 export type UserCreateWithoutVocabsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1086,6 +1124,7 @@ export type UserCreateWithoutVocabsInput = {
 
 export type UserUncheckedCreateWithoutVocabsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1123,6 +1162,7 @@ export type UserUpdateToOneWithWhereWithoutVocabsInput = {
 
 export type UserUpdateWithoutVocabsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1144,6 +1184,7 @@ export type UserUpdateWithoutVocabsInput = {
 
 export type UserUncheckedUpdateWithoutVocabsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1165,6 +1206,7 @@ export type UserUncheckedUpdateWithoutVocabsInput = {
 
 export type UserCreateWithoutReviewsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1186,6 +1228,7 @@ export type UserCreateWithoutReviewsInput = {
 
 export type UserUncheckedCreateWithoutReviewsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1223,6 +1266,7 @@ export type UserUpdateToOneWithWhereWithoutReviewsInput = {
 
 export type UserUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1244,6 +1288,7 @@ export type UserUpdateWithoutReviewsInput = {
 
 export type UserUncheckedUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1265,6 +1310,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
 
 export type UserCreateWithoutProgressesInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1286,6 +1332,7 @@ export type UserCreateWithoutProgressesInput = {
 
 export type UserUncheckedCreateWithoutProgressesInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1323,6 +1370,7 @@ export type UserUpdateToOneWithWhereWithoutProgressesInput = {
 
 export type UserUpdateWithoutProgressesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1344,6 +1392,7 @@ export type UserUpdateWithoutProgressesInput = {
 
 export type UserUncheckedUpdateWithoutProgressesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1365,6 +1414,7 @@ export type UserUncheckedUpdateWithoutProgressesInput = {
 
 export type UserCreateWithoutStudySessionsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1386,6 +1436,7 @@ export type UserCreateWithoutStudySessionsInput = {
 
 export type UserUncheckedCreateWithoutStudySessionsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1423,6 +1474,7 @@ export type UserUpdateToOneWithWhereWithoutStudySessionsInput = {
 
 export type UserUpdateWithoutStudySessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1444,6 +1496,7 @@ export type UserUpdateWithoutStudySessionsInput = {
 
 export type UserUncheckedUpdateWithoutStudySessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1465,6 +1518,7 @@ export type UserUncheckedUpdateWithoutStudySessionsInput = {
 
 export type UserCreateWithoutStudyExercisesInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1486,6 +1540,7 @@ export type UserCreateWithoutStudyExercisesInput = {
 
 export type UserUncheckedCreateWithoutStudyExercisesInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1523,6 +1578,7 @@ export type UserUpdateToOneWithWhereWithoutStudyExercisesInput = {
 
 export type UserUpdateWithoutStudyExercisesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1544,6 +1600,7 @@ export type UserUpdateWithoutStudyExercisesInput = {
 
 export type UserUncheckedUpdateWithoutStudyExercisesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1565,6 +1622,7 @@ export type UserUncheckedUpdateWithoutStudyExercisesInput = {
 
 export type UserCreateWithoutStudyAttemptsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1586,6 +1644,7 @@ export type UserCreateWithoutStudyAttemptsInput = {
 
 export type UserUncheckedCreateWithoutStudyAttemptsInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1623,6 +1682,7 @@ export type UserUpdateToOneWithWhereWithoutStudyAttemptsInput = {
 
 export type UserUpdateWithoutStudyAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1644,6 +1704,7 @@ export type UserUpdateWithoutStudyAttemptsInput = {
 
 export type UserUncheckedUpdateWithoutStudyAttemptsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1665,6 +1726,7 @@ export type UserUncheckedUpdateWithoutStudyAttemptsInput = {
 
 export type UserCreateManyActiveLearningLanguageInput = {
   id?: string
+  firebaseUid?: string | null
   email?: string | null
   passwordHash?: string | null
   displayName?: string
@@ -1677,6 +1739,7 @@ export type UserCreateManyActiveLearningLanguageInput = {
 
 export type UserUpdateWithoutActiveLearningLanguageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1698,6 +1761,7 @@ export type UserUpdateWithoutActiveLearningLanguageInput = {
 
 export type UserUncheckedUpdateWithoutActiveLearningLanguageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1719,6 +1783,7 @@ export type UserUncheckedUpdateWithoutActiveLearningLanguageInput = {
 
 export type UserUncheckedUpdateManyWithoutActiveLearningLanguageInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1834,6 +1899,7 @@ export type UserCountOutputTypeCountLearningLanguagesArgs<ExtArgs extends runtim
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  firebaseUid?: boolean
   email?: boolean
   passwordHash?: boolean
   displayName?: boolean
@@ -1858,6 +1924,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  firebaseUid?: boolean
   email?: boolean
   passwordHash?: boolean
   displayName?: boolean
@@ -1872,6 +1939,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  firebaseUid?: boolean
   email?: boolean
   passwordHash?: boolean
   displayName?: boolean
@@ -1886,6 +1954,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type UserSelectScalar = {
   id?: boolean
+  firebaseUid?: boolean
   email?: boolean
   passwordHash?: boolean
   displayName?: boolean
@@ -1897,7 +1966,7 @@ export type UserSelectScalar = {
   activeLearningLanguageId?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "displayName" | "nativeLanguage" | "targetLanguage" | "level" | "createdAt" | "updatedAt" | "activeLearningLanguageId", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firebaseUid" | "email" | "passwordHash" | "displayName" | "nativeLanguage" | "targetLanguage" | "level" | "createdAt" | "updatedAt" | "activeLearningLanguageId", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   interests?: boolean | Prisma.User$interestsArgs<ExtArgs>
   lists?: boolean | Prisma.User$listsArgs<ExtArgs>
@@ -1934,6 +2003,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
+    firebaseUid: string | null
     email: string | null
     passwordHash: string | null
     displayName: string
@@ -2377,6 +2447,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface UserFieldRefs {
   readonly id: Prisma.FieldRef<"User", 'String'>
+  readonly firebaseUid: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly displayName: Prisma.FieldRef<"User", 'String'>

@@ -1258,6 +1258,7 @@ export declare const TransactionIsolationLevel: {
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel];
 export declare const UserScalarFieldEnum: {
     readonly id: "id";
+    readonly firebaseUid: "firebaseUid";
     readonly email: "email";
     readonly passwordHash: "passwordHash";
     readonly displayName: "displayName";

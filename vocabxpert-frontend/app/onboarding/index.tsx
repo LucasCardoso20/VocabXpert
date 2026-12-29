@@ -2,11 +2,9 @@
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { View, StyleSheet, Alert, Animated, Easing } from 'react-native';
-import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
-import { appStorage } from '../../src/storage/appStorage';
 import apiClient from '../../src/api/client';
-import { useProfile } from '../../src/contexts/ProfileContext';
+import { useAuth } from '../../src/contexts/AuthContext';
 
 import OnboardingHeader from '../../src/components/onboarding/OnboardingHeader';
 import OnboardingStep1 from './step1';
@@ -28,8 +26,7 @@ interface OnboardingData {
 const TOTAL_STEPS = 3;
 
 const OnboardingFlow: React.FC = () => {
-  const router = useRouter();
-  const { refreshProfile } = useProfile();
+  const { completeOnboarding } = useAuth();
   const { t } = useTranslation(); // Inicialize o hook de tradução
   const [currentStep, setCurrentStep] = useState(1);
   const [onboardingData, setOnboardingData] = useState<OnboardingData>({
@@ -93,7 +90,6 @@ useEffect(() => {
         const response = await apiClient.post(
           '/onboarding',
           {
-            userName: 'Usuário Anônimo',
             nativeLanguage: onboardingData.nativeLanguage,
             targetLanguage: onboardingData.targetLanguage,
             level: onboardingData.level,
@@ -105,16 +101,10 @@ useEffect(() => {
           }
         );
 
-        const { userId, defaultListId } = response.data;
-
-        // Salvar userId e defaultListId (se necessário) e marcar onboarding como completo
-        await appStorage.setItem('x-user-id', userId);
-        await appStorage.setItem('default-list-id', defaultListId); // Salvar a lista padrão
-        await appStorage.setItem('onboarded', 'true');
-        await refreshProfile();
+        // Salva o usuário e libera a tela principal.
+        await completeOnboarding(response.data);
 
         Alert.alert(t('onboarding.flow.alerts.successTitle'), t('onboarding.flow.alerts.successMessage')); // Usando a chave de tradução
-        router.replace('/(tabs)'); // Redireciona para a tela principal
       } catch (error: any) {
         console.error('Erro no onboarding:', error.response?.data || error.message);
         Alert.alert(t('onboarding.flow.alerts.errorTitle'), t('onboarding.flow.alerts.errorMessage')); // Usando a chave de tradução
@@ -125,7 +115,7 @@ useEffect(() => {
     }
     setNavDirection('forward');
     setCurrentStep(prev => prev + 1);
-  }, [currentStep, onboardingData, refreshProfile, router]);
+  }, [currentStep, onboardingData, completeOnboarding, t]);
 
   const handleBack = useCallback(() => {
     if (currentStep > 1) {

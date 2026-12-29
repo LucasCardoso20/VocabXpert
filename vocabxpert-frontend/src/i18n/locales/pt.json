@@ -1,4 +1,56 @@
 {
+  "auth": {
+    "signIn": {
+      "title": "Entrar",
+      "subtitle": "Entre para ver suas palavras em qualquer aparelho.",
+      "submit": "Entrar",
+      "forgot": "Esqueci minha senha",
+      "switch": "Ainda não tenho conta"
+    },
+    "signUp": {
+      "title": "Criar conta",
+      "subtitle": "Suas palavras ficam guardadas na sua conta.",
+      "submit": "Criar conta",
+      "switch": "Já tenho conta"
+    },
+    "reset": {
+      "title": "Recuperar senha",
+      "subtitle": "Enviaremos um link para você criar uma nova senha.",
+      "submit": "Enviar link",
+      "sent": "Se houver uma conta com esse e-mail, o link chega em alguns minutos. Confira também o spam.",
+      "switch": "Voltar para entrar"
+    },
+    "fields": {
+      "name": "Nome",
+      "email": "E-mail",
+      "password": "Senha",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha"
+    },
+    "linkWords": {
+      "title": "Encontramos suas palavras",
+      "message": "Este aparelho tem palavras salvas antes de existir login. Quer guardá-las nesta conta?",
+      "keep": "Guardar nesta conta",
+      "startFresh": "Começar do zero",
+      "failed": "Não foi possível guardar as palavras agora. Verifique a conexão e tente de novo."
+    },
+    "signOut": "Sair da conta",
+    "errors": {
+      "nameRequired": "Digite seu nome.",
+      "passwordRequired": "Digite sua senha.",
+      "invalidEmail": "Digite um e-mail válido.",
+      "weakPassword": "Use uma senha mais forte, com pelo menos 6 caracteres.",
+      "emailInUse": "Já existe uma conta com esse e-mail. Tente entrar.",
+      "wrongCredentials": "E-mail ou senha incorretos.",
+      "tooManyAttempts": "Muitas tentativas. Espere alguns minutos e tente de novo.",
+      "disabled": "Esta conta foi desativada.",
+      "sessionExpired": "Sua sessão expirou. Entre de novo.",
+      "network": "Sem conexão com a internet. Tente de novo.",
+      "server": "Sua conta está certa, mas o servidor do VocabXpert não respondeu. Tente entrar de novo em instantes.",
+      "notConfigured": "O login ainda não foi configurado no Firebase.",
+      "unknown": "Algo deu errado. Tente de novo."
+    }
+  },
   "rootLayout": {
     "titles": {
       "profile": "Perfil",

@@ -15,6 +15,8 @@ enum TargetLevel {
 
 model User {
   id             String  @id @default(uuid())
+  // Conta do Firebase Authentication. Nulo: usuário criado antes do login.
+  firebaseUid    String? @unique
   email          String? @unique
   passwordHash   String?
   displayName    String   @default("Usuário")

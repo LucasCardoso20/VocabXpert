@@ -92,6 +92,7 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 });
 export const UserScalarFieldEnum = {
     id: 'id',
+    firebaseUid: 'firebaseUid',
     email: 'email',
     passwordHash: 'passwordHash',
     displayName: 'displayName',

@@ -2,16 +2,23 @@ import type { FastifyPluginAsync } from "fastify";
 import { prisma } from "@vocabxpert/db";
 import { OnboardingBodySchema, OnboardingResponseSchema } from "../http/onboarding.js";
 import { generateInitialVocabsViaGemini } from "../services/ai/initialVocabs.gemini.js";
+import { availableEmail, findRegisteredUser } from "../services/auth/registeredUser.ts";
 import { wordFields } from "../utils/wordFields.js";
 
 const INITIAL_VOCABS_COUNT = 10;
 
 export const onboardingRoutes: FastifyPluginAsync = async (app) => {
-  app.post("/onboarding", async (req, reply) => {
+  app.post("/onboarding", { config: { auth: "account" } }, async (req, reply) => {
     const startedAt = Date.now();
 
     // 0) Parse + log de entrada
     const body = OnboardingBodySchema.parse(req.body);
+
+    // Repetir o cadastro (ex.: a resposta se perdeu na rede) não cria outro usuário.
+    const existing = await findRegisteredUser(req.account.uid);
+    if (existing) return reply.send(existing);
+
+    const email = await availableEmail(req.account.email);
 
     const interestNames = [...body.interests, ...body.customInterests]
       .map((s) => s.trim())
@@ -35,9 +42,10 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
   // atuais do app e do Gemini ainda podem depender desses campos.
   const user = await tx.user.create({
     data: {
-      email: null,
+      firebaseUid: req.account.uid,
+      email,
       passwordHash: null,
-      displayName: body.userName?.trim() || "Usuário",
+      displayName: body.userName?.trim() || req.account.name || "Usuário",
       nativeLanguage: body.nativeLanguage,
       targetLanguage: body.targetLanguage,
       level: body.level,
