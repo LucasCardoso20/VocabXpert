@@ -282,7 +282,7 @@ export default function StudyConfigScreen() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>{t('studyConfig.loadingText')}</Text> {/* 'Preparando seu estudo...' */}
+        <Text style={styles.loadingText}>{t('studyConfig.loadingText')}</Text>{/* 'Preparando seu estudo...' */}
       </View>
     );
   }
@@ -293,7 +293,7 @@ export default function StudyConfigScreen() {
         <Text style={styles.errorText}>{error}</Text>
 
         <Pressable style={styles.primaryBtn} onPress={loadScreenData}>
-          <Text style={styles.primaryBtnText}>{t('common.tryAgain')}</Text> {/* 'Tentar novamente' */}
+          <Text style={styles.primaryBtnText}>{t('common.tryAgain')}</Text>{/* 'Tentar novamente' */}
         </Pressable>
       </View>
     );
@@ -306,14 +306,14 @@ export default function StudyConfigScreen() {
       showsVerticalScrollIndicator={false}
     >
       <View>
-        <Text style={styles.title}>{t('studyConfig.title')}</Text> {/* 'Hora de estudar' */}
+        <Text style={styles.title}>{t('studyConfig.title')}</Text>{/* 'Hora de estudar' */}
         <Text style={styles.subtitle}>
           {t('studyConfig.subtitle')} {/* 'Configure uma sessão rápida e mantenha o vocabulário afiado.' */}
         </Text>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.sectionTitle}>{t('studyConfig.listSection.title')}</Text> {/* 'Lista de vocabulários' */}
+        <Text style={styles.sectionTitle}>{t('studyConfig.listSection.title')}</Text>{/* 'Lista de vocabulários' */}
 
         {lists.length === 0 ? (
           <Text style={styles.emptyText}>
@@ -350,7 +350,7 @@ export default function StudyConfigScreen() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.sectionTitle}>{t('studyConfig.reviewSection.title')}</Text> {/* 'O que revisar?' */}
+        <Text style={styles.sectionTitle}>{t('studyConfig.reviewSection.title')}</Text>{/* 'O que revisar?' */}
 
         <View style={styles.chipsWrap}>
           {(config?.scopes ?? ['DUE', 'ALL', 'LAST_10']).map((item) => {
@@ -394,7 +394,7 @@ export default function StudyConfigScreen() {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.sectionTitle}>{t('studyConfig.directionSection.title')}</Text> {/* 'Direção' */}
+        <Text style={styles.sectionTitle}>{t('studyConfig.directionSection.title')}</Text>{/* 'Direção' */}
 
         <View style={styles.chipsWrap}>
           {(
@@ -418,7 +418,7 @@ export default function StudyConfigScreen() {
       </View>
 
          <View style={styles.card}>
-  <Text style={styles.sectionTitle}>{t('studyConfig.exerciseFormatSection.title')}</Text> {/* 'Formato do exercício' */}
+  <Text style={styles.sectionTitle}>{t('studyConfig.exerciseFormatSection.title')}</Text>{/* 'Formato do exercício' */}
 
   <View style={styles.chipsWrap}>
   {EXERCISE_OPTIONS.filter((option) =>
@@ -468,7 +468,7 @@ export default function StudyConfigScreen() {
     color={colors.primary}
   />
 
-  <Text style={styles.reviewBtnText}>{t('studyConfig.viewReviewsButton')}</Text> {/* 'Ver minhas revisões' */}
+  <Text style={styles.reviewBtnText}>{t('studyConfig.viewReviewsButton')}</Text>{/* 'Ver minhas revisões' */}
 </Pressable>
 
       <Pressable

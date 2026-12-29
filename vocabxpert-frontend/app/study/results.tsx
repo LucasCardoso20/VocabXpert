@@ -149,7 +149,7 @@ export default function StudyResultsScreen() {
 
           <View style={styles.performanceCircle}>
             <Text style={styles.performanceValue}>{performance}%</Text>
-            <Text style={styles.performanceLabel}>{t('study.results.performance')}</Text>
+            <Text style={styles.performanceLabel}>{t('study.results.performanceLabel')}</Text>
           </View>
         </View>
 

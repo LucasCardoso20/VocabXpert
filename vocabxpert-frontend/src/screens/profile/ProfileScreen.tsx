@@ -202,7 +202,7 @@ export default function ProfileScreen() {
 
     // Verifica se já existe na lista de interesses padrão ou nos selecionados
     const existsInAppInterests = INTEREST_OPTIONS.some(
-      (interest) => interest.label.toLowerCase() === trimmedText.toLowerCase()
+      (interest) => t(interest.label).toLowerCase() === trimmedText.toLowerCase()
     );
     const existsInSelected = selectedInterests.some(
       (id) => id.toLowerCase() === trimmedText.toLowerCase()
@@ -226,7 +226,7 @@ export default function ProfileScreen() {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>{t('profile.loadingProfile')}</Text> {/* 'Carregando perfil...' */}
+        <Text style={styles.loadingText}>{t('profile.loadingProfile')}</Text>{/* 'Carregando perfil...' */}
       </View>
     );
   }
@@ -242,7 +242,7 @@ export default function ProfileScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View>
-          <Text style={styles.title}>{t('profile.title')}</Text> {/* 'Meu perfil' */}
+          <Text style={styles.title}>{t('profile.title')}</Text>{/* 'Meu perfil' */}
 
           <Text style={styles.subtitle}>
             {t('profile.subtitle')} {/* 'Gerencie suas informações pessoais e preferências.' */}
@@ -252,7 +252,7 @@ export default function ProfileScreen() {
         {/* Nome exibido */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{t('profile.displayNameSection.title')}</Text> {/* 'Nome exibido' */}
+            <Text style={styles.cardTitle}>{t('profile.displayNameSection.title')}</Text>{/* 'Nome exibido' */}
 
             <TouchableOpacity
               onPress={() => setIsEditingName(true)}
@@ -268,7 +268,7 @@ export default function ProfileScreen() {
         {/* Idioma nativo */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{t('profile.nativeLanguageSection.title')}</Text> {/* 'Idioma nativo' */}
+            <Text style={styles.cardTitle}>{t('profile.nativeLanguageSection.title')}</Text>{/* 'Idioma nativo' */}
 
             <TouchableOpacity
               onPress={() => setIsEditingNativeLanguage(true)}
@@ -291,7 +291,7 @@ export default function ProfileScreen() {
                 {/* Interesses */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{t('profile.interestsSection.title')}</Text> {/* 'Interesses' */}
+            <Text style={styles.cardTitle}>{t('profile.interestsSection.title')}</Text>{/* 'Interesses' */}
 
             <TouchableOpacity
               onPress={() => setIsEditingInterests(true)}
@@ -327,7 +327,7 @@ export default function ProfileScreen() {
                       </Text>
                     )}
                     <Text style={styles.interestChipText}>
-                      {onboardingOption?.label ?? customInterestNamesMap[interest.id] ?? interest.name}
+                      {onboardingOption ? t(onboardingOption.label) : customInterestNamesMap[interest.id] ?? interest.name}
                     </Text>
                   </View>
                 );
@@ -395,7 +395,7 @@ export default function ProfileScreen() {
           >
             <View style={styles.modalHeader}>
               <View>
-                <Text style={styles.modalTitle}>{t('profile.editNameModal.title')}</Text> {/* 'Editar nome' */}
+                <Text style={styles.modalTitle}>{t('profile.editNameModal.title')}</Text>{/* 'Editar nome' */}
                 <Text style={styles.modalSubtitle}>
                   {t('profile.editNameModal.subtitle')} {/* 'Como você gostaria de ser chamado?' */}
                 </Text>
@@ -460,7 +460,7 @@ export default function ProfileScreen() {
 >
             <View style={styles.modalHeader}>
               <View>
-                <Text style={styles.modalTitle}>{t('profile.editNativeLanguageModal.title')}</Text> {/* 'Idioma nativo' */}
+                <Text style={styles.modalTitle}>{t('profile.editNativeLanguageModal.title')}</Text>{/* 'Idioma nativo' */}
                 <Text style={styles.modalSubtitle}>
                   {t('profile.editNativeLanguageModal.subtitle')} {/* 'Qual é o seu idioma principal?' */}
                 </Text>
@@ -556,7 +556,7 @@ export default function ProfileScreen() {
 >
             <View style={styles.modalHeader}>
               <View>
-                <Text style={styles.modalTitle}>{t('profile.editInterestsModal.title')}</Text> {/* 'Interesses' */}
+                <Text style={styles.modalTitle}>{t('profile.editInterestsModal.title')}</Text>{/* 'Interesses' */}
                 <Text style={styles.modalSubtitle}>
                   {t('profile.editInterestsModal.subtitle')} {/* 'Escolha tópicos que te interessam.' */}
                 </Text>
@@ -597,7 +597,7 @@ export default function ProfileScreen() {
                       ]}
                       disabled={customInterestText.trim() === '' || isSaving}
                     >
-                      <Text style={styles.addCustomInterestButtonText}>{t('common.add')}</Text> {/* 'Adicionar' */}
+                      <Text style={styles.addCustomInterestButtonText}>{t('common.add')}</Text>{/* 'Adicionar' */}
                     </TouchableOpacity>
                   </View>
                 ) : (
@@ -607,7 +607,7 @@ export default function ProfileScreen() {
                     disabled={isSaving}
                   >
                     <Ionicons name="add-circle-outline" size={20} color={colors.primary} />
-                    <Text style={styles.addCustomInterestToggleText}>{t('profile.customInterest.addCustomInterestButton')}</Text> {/* 'Adicionar interesse personalizado' */}
+                    <Text style={styles.addCustomInterestToggleText}>{t('profile.customInterest.addCustomInterestButton')}</Text>{/* 'Adicionar interesse personalizado' */}
                   </TouchableOpacity>
                 )}
               </View>
@@ -637,7 +637,7 @@ export default function ProfileScreen() {
                           isSelected && styles.interestChipModalTextSelected,
                         ]}
                       >
-                        {option.label}
+                        {t(option.label)}
                       </Text>
                     </TouchableOpacity>
                   );
@@ -654,7 +654,7 @@ export default function ProfileScreen() {
                     const standardOption = ONBOARDING_INTERESTS.find(
                       (opt) => opt.id === customId
                     );
-                    const displayText = standardOption?.label ?? customInterestNamesMap[customId] ?? customId;
+                    const displayText = standardOption ? t(standardOption.label) : customInterestNamesMap[customId] ?? customId;
 
                     return (
                       <TouchableOpacity
