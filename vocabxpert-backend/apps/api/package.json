@@ -8,7 +8,7 @@
     "build": "tsc",
     "lint": "echo \"(api) add eslint later\"",
     "typecheck": "tsc --noEmit",
-    "test": "cross-env NODE_OPTIONS='--experimental-vm-modules' jest --runInBand",       
+    "test": "cross-env NODE_OPTIONS='--experimental-vm-modules' jest --runInBand",
     "test:watch": "cross-env NODE_OPTIONS='--experimental-vm-modules' jest --watch --runInBand"
   },
   "dependencies": {
@@ -20,6 +20,7 @@
     "dotenv": "^16.4.5",
     "fastify": "^5.0.0",
     "fastify-plugin": "^5.1.0",
+    "jose": "^6",
     "pino": "^9.4.0",
     "zod": "^3.24.1"
   },

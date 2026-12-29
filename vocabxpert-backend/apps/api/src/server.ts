@@ -7,19 +7,29 @@ import Fastify from "fastify";
 import { prisma } from "@vocabxpert/db";
 import "dotenv/config";
 import { HealthResponseSchema } from "@vocabxpert/shared";
-import userContext from "./plugins/user-context.js";
+import { authPlugin } from "./plugins/auth.ts";
+import { createFirebaseTokenVerifier } from "./services/auth/firebaseToken.ts";
 
 //Routes
+import { authRoutes } from "./routes/auth.ts";
 import { onboardingRoutes } from "./routes/onboarding.js";
 import { listsRoutes } from "./routes/lists.js";
 import { vocabsRoutes } from "./routes/vocabs.js";
 import { studyRoutes } from "./routes/study.js";
 import formbody from "@fastify/formbody";
-import { userIdGuardPlugin } from "./plugins/userIdGuard.js";
 import { reviewsRoutes } from "./routes/reviews.js";
 import { tooltipRoutes } from "./routes/tooltip.js";
 import { progressRoutes } from "./routes/progress.ts";
 import { profileRoutes } from "./routes/profile.ts";
+
+const firebaseProjectId = process.env.FIREBASE_PROJECT_ID?.trim();
+
+if (!firebaseProjectId) {
+  console.error(
+    "Falta FIREBASE_PROJECT_ID no arquivo vocabxpert-backend/.env. Veja .env.example."
+  );
+  process.exit(1);
+}
 
 const app = Fastify({
   logger: true
@@ -35,6 +45,7 @@ await app.register(cors, {
 
   allowedHeaders: [
     'Content-Type',
+    'Authorization',
     'x-user-id',
   ],
 });
@@ -64,7 +75,19 @@ app.setErrorHandler((err, req, reply) => {
 
 app.register(formbody);
 
-app.get("/health", async () => {
+await app.register(authPlugin, {
+  verifyToken: createFirebaseTokenVerifier(firebaseProjectId),
+  findUserId: async (firebaseUid) => {
+    const user = await prisma.user.findUnique({
+      where: { firebaseUid },
+      select: { id: true },
+    });
+
+    return user?.id ?? null;
+  },
+});
+
+app.get("/health", { config: { auth: "public" } }, async () => {
   const payload = {
     ok: true as const,
     service: "vocabxpert-api",
@@ -77,18 +100,17 @@ app.get("/health", async () => {
 });
 
 if (process.env.NODE_ENV !== "production") {
-  app.get("/debug/db", async () => {
+  app.get("/debug/db", { config: { auth: "public" } }, async () => {
     const userCount = await prisma.user.count();
     return { ok: true, userCount };
   });
 }
 app.register(onboardingRoutes);
-app.register(userContext);
+app.register(authRoutes);
 app.register(listsRoutes);
 app.register(profileRoutes);
 app.register(vocabsRoutes);
 app.register(studyRoutes);
-app.register(userIdGuardPlugin);
 app.register(reviewsRoutes);
 app.register(tooltipRoutes);
 app.register(progressRoutes);

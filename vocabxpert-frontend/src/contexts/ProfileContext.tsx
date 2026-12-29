@@ -7,7 +7,7 @@ import React, {
   useState,
 } from 'react';
 
-import { appStorage } from '../storage/appStorage';
+import { useAuth } from './AuthContext';
 import {
   activateLearningLanguage,
   getProfile,
@@ -32,15 +32,14 @@ export function ProfileProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const { userId } = useAuth();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [isLoadingProfile, setIsLoadingProfile] = useState(true);
   const [profileError, setProfileError] = useState<string | null>(null);
 
   const refreshProfile = useCallback(async () => {
-    const userId = await appStorage.getItem('x-user-id');
-
     /**
-     * Durante o onboarding ainda não existe usuário persistido.
+     * Sem login, ou durante o onboarding, ainda não existe usuário.
      * Não chamamos GET /profile nesse caso.
      */
     if (!userId) {
@@ -67,7 +66,7 @@ export function ProfileProvider({
     } finally {
       setIsLoadingProfile(false);
     }
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
     void refreshProfile();

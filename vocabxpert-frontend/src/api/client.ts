@@ -1,7 +1,7 @@
 // src/api/client.ts
 
 import axios from 'axios';
-import { appStorage } from '../storage/appStorage';
+import { getIdToken } from '../services/auth/session';
 import { getApiBaseUrl } from './baseUrl';
 
 const API_BASE_URL = getApiBaseUrl();
@@ -17,10 +17,10 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
   async (config) => {
-    const userId = await appStorage.getItem('x-user-id');
+    const idToken = await getIdToken();
 
-    if (userId) {
-      config.headers['x-user-id'] = userId;
+    if (idToken) {
+      config.headers.Authorization = `Bearer ${idToken}`;
     }
 
     return config;

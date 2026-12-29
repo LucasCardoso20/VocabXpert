@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useAuth } from '@/src/contexts/AuthContext';
 import { useProfile } from '@/src/contexts/ProfileContext';
 import {
   updateInterests,
@@ -55,6 +56,7 @@ export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation(); // Adicionado o hook de tradução
 
+  const { signOut } = useAuth();
   const { profile, isLoadingProfile, refreshProfile } = useProfile();
   const [customInterestText, setCustomInterestText] = useState('');
   const [isAddingCustomInterest, setIsAddingCustomInterest] = useState(false);
@@ -351,6 +353,23 @@ export default function ProfileScreen() {
             size={18}
             color={colors.muted}
           />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.manageLanguagesButton}
+          activeOpacity={0.8}
+          onPress={() => void signOut()}
+        >
+          <Ionicons name="log-out-outline" size={19} color={colors.muted} />
+
+          <View style={{ flex: 1 }}>
+            <Text style={styles.manageLanguagesButtonText}>
+              {t('auth.signOut')}
+            </Text>
+            {profile.email ? (
+              <Text style={styles.emptyText}>{profile.email}</Text>
+            ) : null}
+          </View>
         </TouchableOpacity>
       </ScrollView>
 

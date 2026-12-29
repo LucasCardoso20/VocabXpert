@@ -1,4 +1,56 @@
 {
+  "auth": {
+    "signIn": {
+      "title": "Sign in",
+      "subtitle": "Sign in to see your words on any device.",
+      "submit": "Sign in",
+      "forgot": "Forgot my password",
+      "switch": "I don't have an account yet"
+    },
+    "signUp": {
+      "title": "Create account",
+      "subtitle": "Your words are kept in your account.",
+      "submit": "Create account",
+      "switch": "I already have an account"
+    },
+    "reset": {
+      "title": "Reset password",
+      "subtitle": "We'll send you a link to create a new password.",
+      "submit": "Send link",
+      "sent": "If there is an account with this email, the link will arrive in a few minutes. Check your spam folder too.",
+      "switch": "Back to sign in"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "linkWords": {
+      "title": "We found your words",
+      "message": "This device has words saved before accounts existed. Do you want to keep them in this account?",
+      "keep": "Keep in this account",
+      "startFresh": "Start from scratch",
+      "failed": "Could not keep your words right now. Check your connection and try again."
+    },
+    "signOut": "Sign out",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "passwordRequired": "Enter your password.",
+      "invalidEmail": "Enter a valid email.",
+      "weakPassword": "Use a stronger password with at least 6 characters.",
+      "emailInUse": "An account with this email already exists. Try signing in.",
+      "wrongCredentials": "Wrong email or password.",
+      "tooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
+      "disabled": "This account has been disabled.",
+      "sessionExpired": "Your session has expired. Sign in again.",
+      "network": "No internet connection. Try again.",
+      "server": "Your account is fine, but the VocabXpert server did not respond. Try signing in again shortly.",
+      "notConfigured": "Sign-in has not been set up in Firebase yet.",
+      "unknown": "Something went wrong. Try again."
+    }
+  },
   "rootLayout": {
     "titles": {
       "profile": "Profile",

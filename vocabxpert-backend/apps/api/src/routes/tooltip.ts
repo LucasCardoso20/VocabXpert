@@ -83,6 +83,12 @@ export const tooltipRoutes: FastifyPluginAsync = async (app) => {
     });
     if (!user) return reply.status(404).send({ ok: false, error: "USER_NOT_FOUND" });
 
+    const list = await prisma.vocabList.findFirst({
+      where: { id: body.listId, userId: req.userId },
+      select: { id: true },
+    });
+    if (!list) return reply.status(404).send({ ok: false, error: "LIST_NOT_FOUND" });
+
     const wordNormalized = normalizeWord(body.word);
 
     // tenta achar existente
