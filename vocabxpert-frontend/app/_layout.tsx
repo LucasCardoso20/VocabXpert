@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
@@ -16,6 +16,7 @@ type OnboardingStatus = 'loading' | 'completed' | 'not_completed';
 
 export default function RootLayout() {
   const { t } = useTranslation(); // Inicialize o hook de tradução
+  const router = useRouter();
   const fontsLoaded = useAppFonts();
 
   const [onboardingStatus, setOnboardingStatus] =
@@ -41,6 +42,13 @@ export default function RootLayout() {
 
     void checkOnboarding();
   }, []);
+
+  // O Expo Router sempre abre a rota "/", mesmo com outro initialRouteName.
+  useEffect(() => {
+    if (fontsLoaded && onboardingStatus === 'not_completed') {
+      router.replace('/onboarding');
+    }
+  }, [fontsLoaded, onboardingStatus, router]);
 
   const onLayoutRootView = useCallback(async () => {
     if (fontsLoaded && onboardingStatus !== 'loading') {

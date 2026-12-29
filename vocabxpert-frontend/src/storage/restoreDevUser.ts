@@ -1,14 +1,16 @@
 import { appStorage } from './appStorage';
 
 /**
- * Só em desenvolvimento: entra no app com um usuário que já existe no banco.
+ * Só em desenvolvimento e no app de teste (perfil preview): entra no app com um usuário que já existe no banco.
  *
  * O app não tem login, então uma instalação nova começa sem usuário.
  * Defina EXPO_PUBLIC_DEV_USER_ID no .env.local, abra o app uma vez e
  * depois remova a linha: o id fica salvo no aparelho.
  */
 export async function restoreDevUser(): Promise<void> {
-  if (!__DEV__) {
+  const isTestBuild = process.env.EXPO_PUBLIC_APP_VARIANT === 'preview';
+
+  if (!__DEV__ && !isTestBuild) {
     return;
   }
 

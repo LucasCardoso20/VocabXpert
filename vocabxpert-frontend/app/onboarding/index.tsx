@@ -6,6 +6,7 @@ import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import { appStorage } from '../../src/storage/appStorage';
 import apiClient from '../../src/api/client';
+import { useProfile } from '../../src/contexts/ProfileContext';
 
 import OnboardingHeader from '../../src/components/onboarding/OnboardingHeader';
 import OnboardingStep1 from './step1';
@@ -28,6 +29,7 @@ const TOTAL_STEPS = 3;
 
 const OnboardingFlow: React.FC = () => {
   const router = useRouter();
+  const { refreshProfile } = useProfile();
   const { t } = useTranslation(); // Inicialize o hook de tradução
   const [currentStep, setCurrentStep] = useState(1);
   const [onboardingData, setOnboardingData] = useState<OnboardingData>({
@@ -109,6 +111,7 @@ useEffect(() => {
         await appStorage.setItem('x-user-id', userId);
         await appStorage.setItem('default-list-id', defaultListId); // Salvar a lista padrão
         await appStorage.setItem('onboarded', 'true');
+        await refreshProfile();
 
         Alert.alert(t('onboarding.flow.alerts.successTitle'), t('onboarding.flow.alerts.successMessage')); // Usando a chave de tradução
         router.replace('/(tabs)'); // Redireciona para a tela principal
@@ -122,7 +125,7 @@ useEffect(() => {
     }
     setNavDirection('forward');
     setCurrentStep(prev => prev + 1);
-  }, [currentStep, onboardingData, router]);
+  }, [currentStep, onboardingData, refreshProfile, router]);
 
   const handleBack = useCallback(() => {
     if (currentStep > 1) {
