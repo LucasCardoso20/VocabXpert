@@ -564,5 +564,27 @@
       "label": "Advanced",
       "description": "Fluent in most situations, can read complex texts."
     }
+  },
+  "editVocab": {
+    "title": "Edit word",
+    "delete": "Delete word",
+    "deleteTitle": "Delete \"{{word}}\"?",
+    "deleteMessage": "Its examples, notes and progress will be deleted too. This can't be undone.",
+    "deleteFailed": "Could not delete the word. Please try again.",
+    "duplicate": "This word already exists in this list.",
+    "loadFailed": "Could not load the word.",
+    "saveFailed": "Could not save the changes. Please try again."
+  },
+  "manageList": {
+    "options": "List options",
+    "vocabOptions": "Options for {{word}}",
+    "rename": "Rename list",
+    "renameFailed": "Could not rename the list. Please try again.",
+    "delete": "Delete list",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteMessage_one": "The word in this list and its progress will be deleted too. This can't be undone.",
+    "deleteMessage_other": "The {{count}} words in this list and their progress will be deleted too. This can't be undone.",
+    "deleteEmptyMessage": "This list is empty. This can't be undone.",
+    "deleteFailed": "Could not delete the list. Please try again."
   }
 }

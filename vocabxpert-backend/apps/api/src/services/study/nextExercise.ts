@@ -46,7 +46,19 @@ if (!user) {
 
   const vocabIds = parseVocabIds(session.vocabIds);
 
-  if (session.currentIndex >= vocabIds.length) {
+  // Pula palavras apagadas ou movidas para outra lista depois que a sessão começou.
+  const available = new Set(
+    (
+      await prisma.vocab.findMany({
+        where: { id: { in: vocabIds }, userId: input.userId, listId: session.listId },
+        select: { id: true },
+      })
+    ).map((v) => v.id)
+  );
+  let index = session.currentIndex;
+  while (index < vocabIds.length && !available.has(vocabIds[index])) index++;
+
+  if (index >= vocabIds.length) {
     const now = new Date();
     const updatedSession = await prisma.studySession.update({
       where: { id: session.id },
@@ -56,7 +68,7 @@ if (!user) {
     return { kind: "DONE" as const, exercise: null };
   }
 
-  const vocabId = vocabIds[session.currentIndex];
+  const vocabId = vocabIds[index];
 
   const gen: GeneratedExercise = await generateExercise({
   userId: input.userId,
@@ -89,7 +101,7 @@ if (!user) {
 
   await prisma.studySession.update({
     where: { id: session.id },
-    data: { currentIndex: { increment: 1 } },
+    data: { currentIndex: index + 1 },
   });
 
   return { kind: "OK" as const, exercise };

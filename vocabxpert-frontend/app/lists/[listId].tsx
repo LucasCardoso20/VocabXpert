@@ -18,11 +18,19 @@ import { spacing } from '../../src/theme/spacing';
 import { radio } from '../../src/theme/radio';
 
 import {
+  deleteList,
   fetchVocabListDetail,
+  renameList,
   type VocabListDetail,
   type VocabListItem,
 } from '../../src/screens/lists/services/vocabListDetailService';
+import { deleteVocab } from '../../src/screens/vocab/services/vocabDetailService';
+import RenameListModal from '../../src/screens/lists/RenameListModal';
+import ActionMenu, { type ActionMenuItem } from '../../src/components/common/ActionMenu';
+import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
 import { useTranslation } from 'react-i18next';
+
+type OpenModal = 'listMenu' | 'renameList' | 'deleteList' | 'vocabMenu' | 'deleteVocab' | null;
 
 export default function VocabListDetailScreen() {
   const { t } = useTranslation(); // Inicialize o hook de tradução
@@ -35,6 +43,10 @@ export default function VocabListDetailScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const [query, setQuery] = useState('');
+
+  const [openModal, setOpenModal] = useState<OpenModal>(null);
+  const [selectedVocab, setSelectedVocab] = useState<VocabListItem | null>(null);
+  const closeModal = useCallback(() => setOpenModal(null), []);
 
   const load = useCallback(
     async (isRefresh = false) => {
@@ -104,17 +116,28 @@ export default function VocabListDetailScreen() {
           )}
         </View>
 
-        <Ionicons name="chevron-forward" size={18} color={colors.muted} />
+        <Pressable
+          style={styles.rowMenuBtn}
+          onPress={() => {
+            setSelectedVocab(item);
+            setOpenModal('vocabMenu');
+          }}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={t('manageList.vocabOptions', { word: item.word })}
+        >
+          <Ionicons name="ellipsis-vertical" size={18} color={colors.muted} />
+        </Pressable>
       </Pressable>
     ),
-    [router]
+    [router, t]
   );
 
   if (loading) {
     return (
       <View style={styles.center}>
         <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.primaryBtnText}>{t('common.loading')}</Text> {/* Traduzido */}
+        <Text style={styles.primaryBtnText}>{t('common.loading')}</Text>
       </View>
     );
   }
@@ -122,18 +145,57 @@ export default function VocabListDetailScreen() {
   if (error || !data) {
     return (
       <View style={styles.center}>
-        <Text style={styles.errorText}>{error ?? t('vocabListDetail.errors.noData')}</Text> {/* Traduzido */}
+        <Text style={styles.errorText}>{error ?? t('vocabListDetail.errors.noData')}</Text>
 
         <Pressable style={styles.primaryBtn} onPress={() => load(false)}>
-          <Text style={styles.primaryBtnText}>{t('common.tryAgain')}</Text> {/* Traduzido */}
+          <Text style={styles.primaryBtnText}>{t('common.tryAgain')}</Text>
         </Pressable>
 
         <Pressable style={styles.secondaryBtn} onPress={() => router.back()}>
-          <Text style={styles.secondaryBtnText}>{t('common.back')}</Text> {/* Traduzido */}
+          <Text style={styles.secondaryBtnText}>{t('common.back')}</Text>
         </Pressable>
       </View>
     );
   }
+
+  const listActions: ActionMenuItem[] = [
+    {
+      label: t('manageList.rename'),
+      icon: 'create-outline',
+      onPress: () => setOpenModal('renameList'),
+    },
+  ];
+  // A lista padrão do idioma não pode ser apagada.
+  if (!data.isDefault) {
+    listActions.push({
+      label: t('manageList.delete'),
+      icon: 'trash-outline',
+      destructive: true,
+      onPress: () => setOpenModal('deleteList'),
+    });
+  }
+
+  const vocabActions: ActionMenuItem[] = [
+    {
+      label: t('editVocab.title'),
+      icon: 'create-outline',
+      onPress: () => {
+        closeModal();
+        if (selectedVocab) {
+          router.push({
+            pathname: '/vocab/edit/[vocabId]',
+            params: { vocabId: selectedVocab.id },
+          });
+        }
+      },
+    },
+    {
+      label: t('editVocab.delete'),
+      icon: 'trash-outline',
+      destructive: true,
+      onPress: () => setOpenModal('deleteVocab'),
+    },
+  ];
 
   return (
     <View style={styles.screen}>
@@ -143,14 +205,23 @@ export default function VocabListDetailScreen() {
           <Ionicons name="chevron-back" size={22} color={colors.text} />
         </Pressable>
 
-        <View style={{ flex: 1, alignItems: 'center' }}>
+        <View style={styles.headerCenter}>
           <Text style={styles.headerTitle} numberOfLines={1}>
             {data.name}
           </Text>
           <Text style={styles.headerSubtitle}>
-            {t('vocabListDetail.subtitle', { count: data.items.length })} {/* Traduzido com pluralização */}
+            {t('vocabListDetail.subtitle', { count: data.items.length })}
           </Text>
         </View>
+
+        <Pressable
+          style={styles.iconBtn}
+          onPress={() => setOpenModal('listMenu')}
+          accessibilityRole="button"
+          accessibilityLabel={t('manageList.options')}
+        >
+          <Ionicons name="ellipsis-horizontal" size={20} color={colors.text} />
+        </Pressable>
 
         {/* Botão + já manda listId pra /vocab/create */}
         <Pressable
@@ -197,10 +268,10 @@ export default function VocabListDetailScreen() {
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyTitle}>
-              {query.trim() ? t('vocabListDetail.empty.noResultsTitle') : t('vocabListDetail.empty.title')} {/* Traduzido */}
+              {query.trim() ? t('vocabListDetail.empty.noResultsTitle') : t('vocabListDetail.empty.title')}
             </Text>
             <Text style={styles.emptyText}>
-              {query.trim() ? t('vocabListDetail.empty.noResultsText') : t('vocabListDetail.empty.addFirstVocab')} {/* Traduzido */}
+              {query.trim() ? t('vocabListDetail.empty.noResultsText') : t('vocabListDetail.empty.addFirstVocab')}
             </Text>
 
             {!query.trim() && (
@@ -213,11 +284,64 @@ export default function VocabListDetailScreen() {
                   })
                 }
               >
-                <Text style={styles.primaryBtnText}>{t('vocabListDetail.empty.addVocabButton')}</Text> {/* Traduzido */}
+                <Text style={styles.primaryBtnText}>{t('vocabListDetail.empty.addVocabButton')}</Text>
               </Pressable>
             )}
           </View>
         }
+      />
+
+      <ActionMenu
+        visible={openModal === 'listMenu'}
+        title={data.name}
+        items={listActions}
+        onClose={closeModal}
+      />
+      <RenameListModal
+        visible={openModal === 'renameList'}
+        currentName={data.name}
+        onClose={closeModal}
+        onSave={async (name) => {
+          await renameList(data.id, name);
+          setData({ ...data, name });
+          closeModal();
+        }}
+      />
+      <ConfirmDeleteModal
+        visible={openModal === 'deleteList'}
+        title={t('manageList.deleteTitle', { name: data.name })}
+        message={
+          data.items.length
+            ? t('manageList.deleteMessage', { count: data.items.length })
+            : t('manageList.deleteEmptyMessage')
+        }
+        errorMessage={t('manageList.deleteFailed')}
+        onClose={closeModal}
+        onConfirm={async () => {
+          await deleteList(data.id);
+          closeModal();
+          router.back();
+        }}
+      />
+
+      <ActionMenu
+        visible={openModal === 'vocabMenu'}
+        title={selectedVocab?.word ?? ''}
+        items={vocabActions}
+        onClose={closeModal}
+      />
+      <ConfirmDeleteModal
+        visible={openModal === 'deleteVocab'}
+        title={t('editVocab.deleteTitle', { word: selectedVocab?.word ?? '' })}
+        message={t('editVocab.deleteMessage')}
+        errorMessage={t('editVocab.deleteFailed')}
+        onClose={closeModal}
+        onConfirm={async () => {
+          if (!selectedVocab) return;
+          await deleteVocab(selectedVocab.id);
+          setData({ ...data, items: data.items.filter((item) => item.id !== selectedVocab.id) });
+          closeModal();
+        }}
       />
     </View>
   );
@@ -251,6 +375,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.border,
+  },
+  headerCenter: { flex: 1, alignItems: 'center' },
+  rowMenuBtn: {
+    width: 32,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   addBtn: {
     backgroundColor: colors.primary,

@@ -92,6 +92,15 @@ function RootNavigator() {
               options={{ headerShown: false }}
             />
 
+            <Stack.Screen
+              name="vocab/edit/[vocabId]"
+              options={{
+                headerShown: true,
+                title: t('editVocab.title'),
+                presentation: 'card',
+              }}
+            />
+
             <Stack.Screen name="vocab/[vocabId]" />
             <Stack.Screen name="lists/[listId]" />
             <Stack.Screen name="modal" />
