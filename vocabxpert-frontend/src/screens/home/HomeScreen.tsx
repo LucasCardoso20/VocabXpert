@@ -1,5 +1,5 @@
 // app/index.tsx (ou onde sua HomeScreen está definida)
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -10,7 +10,7 @@ import {
   RefreshControl,
   Alert, // Importar Alert para exibir mensagens de erro
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import * as Speech from 'expo-speech'; // Importar expo-speech
 import HomeSearchBar from './components/HomeSearchBar';
@@ -19,7 +19,6 @@ import VocabListsSection from './components/VocabListsSection';
 import { fetchHomeData } from './services/homeService';
 import { VocabCard, VocabList } from './types';
 import { useProfile } from '@/src/contexts/ProfileContext';
-import HomeHeader from '@/src/components/layout/HomeHeader';
 import { colors } from '@/src/theme/colors';
 import { spacing } from '@/src/theme/spacing';
 
@@ -36,39 +35,54 @@ export default function HomeScreen() {
   const [error, setError] = useState<string | null>(null);
   const [speakingWordId, setSpeakingWordId] = useState<string | null>(null); // Estado para controlar qual palavra está sendo falada
 
+  // Idioma dos dados que já estão na tela; undefined enquanto nada foi carregado.
+  const loadedLanguageId = useRef<string | null | undefined>(undefined);
+  const activeLanguageId = activeLanguage?.id ?? null;
+
   const loadHome = useCallback(async (isRefresh = false) => {
     if (isLoadingProfile) {
       // Se o perfil ainda está carregando, não tenta carregar a home para evitar erros de activeLanguage
       return;
     }
 
+    // Se os dados deste idioma já estão na tela, atualiza sem mostrar "carregando".
+    const hasData = loadedLanguageId.current === activeLanguageId;
+
     if (isRefresh) {
       setRefreshing(true);
-    } else {
+    } else if (!hasData) {
       setLoading(true);
     }
-    setError(null);
 
     try {
       const data = await fetchHomeData();
       setVocabs(data.vocabs);
       setLists(data.lists);
+      setError(null);
+      loadedLanguageId.current = activeLanguageId;
     } catch (err) {
       console.error("Failed to load home data:", err);
-      setError(t('home.errors.loadFailed'));
+      // Uma falha ao atualizar em segundo plano não apaga o que já está na tela.
+      if (isRefresh || !hasData) {
+        loadedLanguageId.current = undefined;
+        setError(t('home.errors.loadFailed'));
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [isLoadingProfile, t]); // Adicionar isLoadingProfile e t como dependências
+  }, [activeLanguageId, isLoadingProfile, t]);
 
-  // Carrega quando o perfil termina de carregar e quando o idioma ativo muda.
+  // Carrega quando o perfil termina de carregar, quando o idioma ativo muda e sempre que
+  // a tela volta a ter foco (ex: depois de adicionar, editar ou apagar uma palavra).
   // Sem idioma ativo também carrega; senão a tela ficaria em "carregando" para sempre.
-  useEffect(() => {
-    if (!isLoadingProfile) {
-      loadHome();
-    }
-  }, [activeLanguage, isLoadingProfile, loadHome]);
+  useFocusEffect(
+    useCallback(() => {
+      if (!isLoadingProfile) {
+        loadHome();
+      }
+    }, [isLoadingProfile, loadHome])
+  );
 
   // Função para lidar com a reprodução de áudio
  const handleSpeak = useCallback(
@@ -129,7 +143,6 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <HomeHeader /> {/* Mantém o HomeHeader aqui, se ele for um componente separado */}
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}

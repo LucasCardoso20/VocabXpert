@@ -262,9 +262,9 @@ export default function CreateVocabScreen() {
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
-      <Text style={styles.title}>{t('createVocab.title')}</Text> {/* 'Adicionar Vocab' */}
+      <Text style={styles.title}>{t('createVocab.title')}</Text>{/* 'Adicionar Vocab' */}
 
-      <Text style={styles.label}>{t('createVocab.wordLabel')}</Text> {/* 'Palavra (EN)' */}
+      <Text style={styles.label}>{t('createVocab.wordLabel')}</Text>{/* 'Palavra (EN)' */}
       <TextInput
         style={styles.input}
         placeholder={t('createVocab.wordPlaceholder')} // 'ex: Appreciate'
@@ -280,7 +280,7 @@ export default function CreateVocabScreen() {
       />
 
       <View style={styles.rowBetween}>
-        <Text style={styles.label}>{t('createVocab.translationLabel')}</Text> {/* 'Tradução (PT)' */}
+        <Text style={styles.label}>{t('createVocab.translationLabel')}</Text>{/* 'Tradução (PT)' */}
         {previewLoading ? <ActivityIndicator size="small" color={colors.primary} /> : null}
       </View>
       <TextInput
@@ -292,9 +292,9 @@ export default function CreateVocabScreen() {
       />
 
       <View style={styles.rowBetween}>
-        <Text style={styles.label}>{t('createVocab.listLabel')}</Text> {/* 'Lista' */}
+        <Text style={styles.label}>{t('createVocab.listLabel')}</Text>{/* 'Lista' */}
         <Pressable onPress={() => setCreateListOpen(true)} hitSlop={10}>
-          <Text style={styles.linkText}>{t('createVocab.newListButton')}</Text> {/* '+ Nova lista' */}
+          <Text style={styles.linkText}>{t('createVocab.newListButton')}</Text>{/* '+ Nova lista' */}
         </Pressable>
       </View>
 
@@ -305,7 +305,7 @@ export default function CreateVocabScreen() {
         <Ionicons name="chevron-down" size={18} color={colors.muted} />
       </Pressable>
 
-      <Text style={[styles.label, { marginTop: spacing.s2 }]}>{t('createVocab.examplesLabel')}</Text> {/* 'Exemplos (opcional)' */}
+      <Text style={[styles.label, { marginTop: spacing.s2 }]}>{t('createVocab.examplesLabel')}</Text>{/* 'Exemplos (opcional)' */}
       {examples.map((ex, idx) => (
         <TextInput
           key={`ex-${idx}`}
@@ -331,7 +331,7 @@ export default function CreateVocabScreen() {
       </Pressable>
 
       <Pressable style={styles.cancelBtnInline} onPress={() => router.back()}>
-        <Text style={styles.cancelBtnInlineText}>{t('common.cancel')}</Text> {/* 'Cancelar' */}
+        <Text style={styles.cancelBtnInlineText}>{t('common.cancel')}</Text>{/* 'Cancelar' */}
       </Pressable>
 
       {/* Modal: selecionar lista */}
@@ -343,7 +343,7 @@ export default function CreateVocabScreen() {
       >
         <View style={styles.overlay}>
           <View style={styles.modal}>
-            <Text style={styles.modalTitle}>{t('createVocab.selectListModal.title')}</Text> {/* 'Selecione a lista' */}
+            <Text style={styles.modalTitle}>{t('createVocab.selectListModal.title')}</Text>{/* 'Selecione a lista' */}
 
             <ScrollView style={{ maxHeight: 360 }} contentContainerStyle={{ paddingVertical: 6 }}>
               {lists.map((list) => {
@@ -368,7 +368,7 @@ export default function CreateVocabScreen() {
             </ScrollView>
 
             <Pressable style={styles.modalCloseBtn} onPress={() => setListPickerOpen(false)}>
-              <Text style={styles.modalCloseBtnText}>{t('common.close')}</Text> {/* 'Fechar' */}
+              <Text style={styles.modalCloseBtnText}>{t('common.close')}</Text>{/* 'Fechar' */}
             </Pressable>
           </View>
         </View>
@@ -383,7 +383,7 @@ export default function CreateVocabScreen() {
       >
         <View style={styles.overlay}>
           <View style={styles.modal}>
-            <Text style={styles.modalTitle}>{t('createVocab.createListModal.title')}</Text> {/* 'Criar nova lista' */}
+            <Text style={styles.modalTitle}>{t('createVocab.createListModal.title')}</Text>{/* 'Criar nova lista' */}
 
             <TextInput
               style={styles.input}
@@ -400,7 +400,7 @@ export default function CreateVocabScreen() {
                 onPress={() => setCreateListOpen(false)}
                 disabled={creatingList}
               >
-                <Text style={styles.modalSecondaryBtnText}>{t('common.cancel')}</Text> {/* 'Cancelar' */}
+                <Text style={styles.modalSecondaryBtnText}>{t('common.cancel')}</Text>{/* 'Cancelar' */}
               </Pressable>
 
               <Pressable
