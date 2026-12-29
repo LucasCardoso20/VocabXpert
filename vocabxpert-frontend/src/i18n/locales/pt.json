@@ -164,6 +164,9 @@
       "title": "Listas de Vocabulário",
       "flashcardsCount_one": "{{count}} flashcard",
       "flashcardsCount_other": "{{count}} flashcards"
+    },
+    "errors": {
+      "loadFailed": "Não foi possível carregar a página inicial. Verifique se o servidor está ligado."
     }
   },
   "languagesScreen": {
@@ -435,6 +438,79 @@
     "createListModal": {
       "title": "Criar Nova Lista",
       "namePlaceholder": "Digite o nome da lista"
+    }
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "Continuar"
+    },
+    "languageDropdown": {
+      "placeholder": "Selecione um idioma"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "Atenção",
+        "selectLanguages": "Escolha seu idioma nativo e o idioma que quer aprender.",
+        "selectLevel": "Escolha seu nível.",
+        "selectInterest": "Escolha pelo menos um interesse.",
+        "successTitle": "Tudo pronto!",
+        "successMessage": "Seu perfil foi criado.",
+        "errorTitle": "Erro",
+        "errorMessage": "Não foi possível criar seu perfil. Verifique se o servidor está ligado e tente de novo."
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "Qual é o seu idioma nativo?",
+      "nativeLanguageLabel": "Idioma nativo",
+      "targetLanguageTitle": "Qual idioma você quer aprender?",
+      "searchPlaceholder": "Buscar idioma",
+      "continueButton": "Continuar"
+    },
+    "step2": {
+      "title": "Qual é o seu nível?"
+    },
+    "step3": {
+      "title": "Quais são seus interesses?",
+      "searchPlaceholder": "Buscar interesse",
+      "customInterestLabel": "Outro interesse",
+      "customInterestPlaceholder": "Digite um interesse",
+      "addButton": "Adicionar",
+      "startButton": "Começar",
+      "alerts": {
+        "attentionTitle": "Atenção",
+        "duplicateInterest": "Você já adicionou esse interesse."
+      }
+    },
+    "interests": {
+      "tv_series": "Séries",
+      "football": "Futebol",
+      "volleyball": "Vôlei",
+      "basketball": "Basquete",
+      "books": "Livros",
+      "nature": "Natureza",
+      "meditation": "Meditação",
+      "history": "História",
+      "philosophy": "Filosofia",
+      "psychology": "Psicologia",
+      "technology": "Tecnologia",
+      "music": "Música",
+      "travel": "Viagens",
+      "cooking": "Culinária",
+      "work": "Trabalho"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "Iniciante",
+      "description": "Começando, aprendendo frases básicas e gramática."
+    },
+    "intermediate": {
+      "label": "Intermediário",
+      "description": "Consegue conversar, entende a maioria dos textos comuns."
+    },
+    "advanced": {
+      "label": "Avançado",
+      "description": "Fluente na maioria das situações, consegue ler textos complexos."
     }
   }
 }

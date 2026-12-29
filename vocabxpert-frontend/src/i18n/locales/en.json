@@ -152,6 +152,9 @@
       "title": "Vocabulary Lists",
       "flashcardsCount_one": "{{count}} flashcard",
       "flashcardsCount_other": "{{count}} flashcards"
+    },
+    "errors": {
+      "loadFailed": "Could not load the home page. Check that the server is running."
     }
   },
   "languagesScreen": {
@@ -435,6 +438,79 @@
         "notes": "Notes"
       },
       "practiceWord": "Practice Word"
+    }
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "Continue"
+    },
+    "languageDropdown": {
+      "placeholder": "Select a language"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "Attention",
+        "selectLanguages": "Choose your native language and the language you want to learn.",
+        "selectLevel": "Choose your level.",
+        "selectInterest": "Choose at least one interest.",
+        "successTitle": "All set!",
+        "successMessage": "Your profile was created.",
+        "errorTitle": "Error",
+        "errorMessage": "Could not create your profile. Check that the server is running and try again."
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "What is your native language?",
+      "nativeLanguageLabel": "Native language",
+      "targetLanguageTitle": "Which language do you want to learn?",
+      "searchPlaceholder": "Search language",
+      "continueButton": "Continue"
+    },
+    "step2": {
+      "title": "What is your level?"
+    },
+    "step3": {
+      "title": "What are your interests?",
+      "searchPlaceholder": "Search interest",
+      "customInterestLabel": "Other interest",
+      "customInterestPlaceholder": "Type an interest",
+      "addButton": "Add",
+      "startButton": "Start",
+      "alerts": {
+        "attentionTitle": "Attention",
+        "duplicateInterest": "You already added this interest."
+      }
+    },
+    "interests": {
+      "tv_series": "TV series",
+      "football": "Football",
+      "volleyball": "Volleyball",
+      "basketball": "Basketball",
+      "books": "Books",
+      "nature": "Nature",
+      "meditation": "Meditation",
+      "history": "History",
+      "philosophy": "Philosophy",
+      "psychology": "Psychology",
+      "technology": "Technology",
+      "music": "Music",
+      "travel": "Travel",
+      "cooking": "Cooking",
+      "work": "Work"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "Beginner",
+      "description": "Starting out, learning basic phrases and grammar."
+    },
+    "intermediate": {
+      "label": "Intermediate",
+      "description": "Can converse, understands most common texts."
+    },
+    "advanced": {
+      "label": "Advanced",
+      "description": "Fluent in most situations, can read complex texts."
     }
   }
 }

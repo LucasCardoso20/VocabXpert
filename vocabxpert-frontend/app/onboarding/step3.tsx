@@ -48,9 +48,9 @@ const OnboardingStep3: React.FC<Step3Props> = ({
   const filteredInterests = useMemo(
     () =>
       interestsList.filter((interest) =>
-        interest.label.toLowerCase().includes(searchQuery.toLowerCase())
+        t(interest.label).toLowerCase().includes(searchQuery.toLowerCase())
       ),
-    [interestsList, searchQuery]
+    [interestsList, searchQuery, t]
   );
 
   const customSelectedInterests = useMemo(
@@ -152,7 +152,7 @@ const OnboardingStep3: React.FC<Step3Props> = ({
                   ]}
                   numberOfLines={2}
                 >
-                  {interest.label}
+                  {t(interest.label)}
                 </Text>
               </TouchableOpacity>
             );
