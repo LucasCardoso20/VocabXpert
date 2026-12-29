@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -206,31 +206,20 @@ export default function VocabReviewScreen() {
     return dashboard.summary.dueNow + dashboard.summary.newVocabs > 0;
   }, [dashboard]);
 
-  const loadInitialData = useCallback(async () => {
-    const studyLists = await fetchStudyLists();
+  /** Só o carregamento mais recente pode mudar a tela. */
+  const latestLoadRef = useRef(0);
 
-    setLists(studyLists);
-
-    const defaultList =
-      studyLists.find((list) => list.isDefault) ?? studyLists[0];
-
-    setSelectedListId(defaultList?.id ?? '');
-
-    return defaultList?.id ?? '';
-  }, []);
-
-  const loadDashboard = useCallback(async (listId: string) => {
-    if (!listId) {
-      setDashboard(null);
-      return;
-    }
-
-    const data = await fetchReviewDashboard(listId);
-    setDashboard(data);
-  }, []);
-
+  /**
+   * Sem listId, busca as listas do idioma ativo e abre a lista padrão.
+   *
+   * A lista chega por parâmetro, e não pelo estado: se esta função dependesse
+   * de selectedListId, o efeito abaixo rodaria de novo a cada carregamento.
+   */
   const loadScreen = useCallback(
-    async (isRefresh = false, reloadListsForCurrentLanguage = false) => {
+    async (listId: string, isRefresh = false) => {
+      const loadId = ++latestLoadRef.current;
+      const isLatest = () => loadId === latestLoadRef.current;
+
       try {
         if (isRefresh) {
           setRefreshing(true);
@@ -240,28 +229,36 @@ export default function VocabReviewScreen() {
 
         setError(null);
 
-        /**
-         * Ao trocar o idioma, a listId previamente selecionada pertence
-         * ao idioma anterior. Portanto, ela não pode ser reutilizada.
-         */
-        if (reloadListsForCurrentLanguage) {
+        let listIdToLoad = listId;
+
+        if (!listIdToLoad) {
           setDashboard(null);
           setLists([]);
           setSelectedListId('');
-        }
 
-        let listIdToLoad = selectedListId;
+          const studyLists = await fetchStudyLists();
 
-        if (reloadListsForCurrentLanguage || !listIdToLoad) {
-          listIdToLoad = await loadInitialData();
+          if (!isLatest()) return;
+
+          const defaultList =
+            studyLists.find((list) => list.isDefault) ?? studyLists[0];
+
+          listIdToLoad = defaultList?.id ?? '';
+
+          setLists(studyLists);
+          setSelectedListId(listIdToLoad);
         }
 
         if (listIdToLoad) {
-          await loadDashboard(listIdToLoad);
-        } else {
-          setDashboard(null);
+          const data = await fetchReviewDashboard(listIdToLoad);
+
+          if (!isLatest()) return;
+
+          setDashboard(data);
         }
       } catch (err: any) {
+        if (!isLatest()) return;
+
         console.error(
           '[VocabReviewScreen] load error:',
           err?.response?.data ?? err?.message ?? err
@@ -269,11 +266,13 @@ export default function VocabReviewScreen() {
 
         setError(t('reviewScreen.errors.loadFailed'));
       } finally {
-        setLoading(false);
-        setRefreshing(false);
+        if (isLatest()) {
+          setLoading(false);
+          setRefreshing(false);
+        }
       }
     },
-    [loadDashboard, loadInitialData, selectedListId, t]
+    [t]
   );
 
   useEffect(() => {
@@ -282,21 +281,30 @@ export default function VocabReviewScreen() {
     }
 
     /**
-     * true força a tela a esquecer a lista selecionada no idioma anterior
-     * e carregar a lista padrão do idioma recém-ativado.
+     * Ao trocar o idioma, a lista selecionada pertence ao idioma anterior.
+     * Por isso a tela recomeça pela lista padrão do idioma recém-ativado.
      */
-    void loadScreen(false, true);
+    void loadScreen('');
   }, [activeLanguage?.id, isLoadingProfile, loadScreen]);
 
   const selectList = useCallback(
     async (listId: string) => {
+      const loadId = ++latestLoadRef.current;
+      const isLatest = () => loadId === latestLoadRef.current;
+
       try {
         setSelectedListId(listId);
         setError(null);
         setRefreshing(true);
 
-        await loadDashboard(listId);
+        const data = await fetchReviewDashboard(listId);
+
+        if (!isLatest()) return;
+
+        setDashboard(data);
       } catch (err: any) {
+        if (!isLatest()) return;
+
         console.error(
           '[VocabReviewScreen] list change error:',
           err?.response?.data ?? err?.message ?? err
@@ -304,10 +312,12 @@ export default function VocabReviewScreen() {
 
         setError(t('reviewScreen.errors.listChangeFailed'));
       } finally {
-        setRefreshing(false);
+        if (isLatest()) {
+          setRefreshing(false);
+        }
       }
     },
-    [loadDashboard, t]
+    [t]
   );
 
   const startDueReview = useCallback(async () => {
@@ -337,7 +347,7 @@ export default function VocabReviewScreen() {
           t('reviewScreen.alerts.noWordsMessage')
         );
 
-        await loadDashboard(selectedListId);
+        setDashboard(await fetchReviewDashboard(selectedListId));
         return;
       }
 
@@ -365,7 +375,7 @@ export default function VocabReviewScreen() {
     } finally {
       setStarting(false);
     }
-  }, [loadDashboard, router, selectedListId, t]);
+  }, [router, selectedListId, t]);
 
   if (loading) {
     return (
@@ -382,7 +392,7 @@ export default function VocabReviewScreen() {
         <Ionicons name="cloud-offline-outline" size={40} color={colors.muted} />
         <Text style={styles.errorText}>{error}</Text>
 
-        <Pressable style={styles.primaryButton} onPress={() => loadScreen()}>
+        <Pressable style={styles.primaryButton} onPress={() => loadScreen(selectedListId)}>
           <Text style={styles.primaryButtonText}>{t('reviewScreen.retry')}</Text>
         </Pressable>
       </View>
@@ -397,7 +407,7 @@ export default function VocabReviewScreen() {
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
-          onRefresh={() => loadScreen(true)}
+          onRefresh={() => loadScreen(selectedListId, true)}
           tintColor={colors.primary}
         />
       }

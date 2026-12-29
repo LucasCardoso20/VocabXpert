@@ -36,7 +36,13 @@ apiClient.interceptors.response.use(
       console.error('API Error Status:', error.response.status);
       console.error('API Error Headers:', error.response.headers);
     } else if (error.request) {
-      console.error('API Error Request:', error.request);
+      // Nunca registre error.request nem error.config: eles levam o token de login.
+      console.error(
+        'API sem resposta:',
+        error.config?.method?.toUpperCase(),
+        error.config?.url,
+        error.code ?? error.message
+      );
     } else {
       console.error('API Error Message:', error.message);
     }
