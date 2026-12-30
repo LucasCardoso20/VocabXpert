@@ -55,8 +55,9 @@ export const VocabListItemSchema = z.object({
   examples: z.array(VocabExampleSchema),
 });
 
-export const AddNoteBodySchema = z.object({
-  text: z.string().min(1).max(500),
+// Usado para criar e para editar uma nota.
+export const NoteBodySchema = z.object({
+  text: z.string().trim().min(1).max(500),
 });
 
 export const PreviewVocabBodySchema = z.object({

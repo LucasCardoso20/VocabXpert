@@ -51,3 +51,17 @@ export async function updateVocab(vocabId: string, payload: UpdateVocabPayload):
 export async function deleteVocab(vocabId: string): Promise<void> {
   await apiClient.delete(`/vocabs/${vocabId}`);
 }
+
+export async function createNote(vocabId: string, text: string): Promise<VocabNote> {
+  const { data } = await apiClient.post<VocabNote>(`/vocabs/${vocabId}/notes`, { text });
+  return data;
+}
+
+export async function updateNote(vocabId: string, noteId: string, text: string): Promise<VocabNote> {
+  const { data } = await apiClient.patch<VocabNote>(`/vocabs/${vocabId}/notes/${noteId}`, { text });
+  return data;
+}
+
+export async function deleteNote(vocabId: string, noteId: string): Promise<void> {
+  await apiClient.delete(`/vocabs/${vocabId}/notes/${noteId}`);
+}

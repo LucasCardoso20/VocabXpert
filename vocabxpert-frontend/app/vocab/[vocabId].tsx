@@ -19,6 +19,7 @@ import { spacing } from '../../src/theme/spacing';
 import { radio } from '../../src/theme/radio';
 
 import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
+import VocabNotesPanel from '../../src/screens/vocab/VocabNotesPanel';
 import { deleteVocab, fetchVocabDetail, type VocabDetail } from '../../src/screens/vocab/services/vocabDetailService';
 import { useTranslation } from 'react-i18next';
 import { useProfile } from '../../src/contexts/ProfileContext';
@@ -233,18 +234,13 @@ export default function VocabDetailScreen() {
             )}
           </View>
         ) : (
-          /* Panel: notas */
-          <View style={{ gap: spacing.s3 }}>
-            {detail.notes?.length ? (
-              detail.notes.map((n) => (
-                <View key={n.id} style={styles.exampleCard}>
-                  <Text style={styles.noteText}>{n.text}</Text>
-                </View>
-              ))
-            ) : (
-              <Text style={styles.emptyText}>{t('vocab.detail.noNotes')}</Text>
-            )}
-          </View>
+          <VocabNotesPanel
+            vocabId={detail.id}
+            notes={detail.notes}
+            onChange={(update) =>
+              setDetail((prev) => prev && { ...prev, notes: update(prev.notes) })
+            }
+          />
         )}
 
         <View style={styles.bottomPad}>
@@ -418,12 +414,6 @@ const styles = StyleSheet.create({
   exampleEn: {
     color: colors.text,
     fontFamily: 'DM Sans Medium',
-    fontSize: 13.5,
-    lineHeight: 19,
-  },
-  noteText: {
-    color: colors.text,
-    fontFamily: 'DM Sans',
     fontSize: 13.5,
     lineHeight: 19,
   },

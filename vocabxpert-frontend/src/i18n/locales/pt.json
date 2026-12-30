@@ -830,5 +830,15 @@
     "deleteMessage_other": "As {{count}} palavras desta lista e o progresso delas também serão excluídos. Não dá para desfazer.",
     "deleteEmptyMessage": "Esta lista está vazia. Não dá para desfazer.",
     "deleteFailed": "Não foi possível excluir a lista. Tente novamente."
+  },
+  "vocabNotes": {
+    "add": "Adicionar nota",
+    "edit": "Editar nota",
+    "delete": "Excluir nota",
+    "placeholder": "Ex.: uma dica para lembrar, um sinônimo, onde você viu a palavra",
+    "saveFailed": "Não foi possível salvar a nota. Tente novamente.",
+    "deleteTitle": "Excluir esta nota?",
+    "deleteMessage": "Não dá para desfazer.",
+    "deleteFailed": "Não foi possível excluir a nota. Tente novamente."
   }
 }

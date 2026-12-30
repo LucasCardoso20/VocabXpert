@@ -1,9 +1,9 @@
 import type { FastifyPluginAsync } from "fastify";
 import { prisma } from "@vocabxpert/db";
 import {
-  AddNoteBodySchema,
   CreateVocabBodySchema,
   CreateVocabResponseSchema,
+  NoteBodySchema,
   PreviewVocabBodySchema,
   PreviewVocabResponseSchema,
   UpdateVocabBodySchema,
@@ -251,7 +251,11 @@ app.post("/vocabs", async (req, reply) => {
   // POST /vocabs/:vocabId/notes
   app.post("/vocabs/:vocabId/notes", async (req, reply) => {
     const { vocabId } = req.params as { vocabId: string };
-    const body = AddNoteBodySchema.parse(req.body);
+
+    const parsed = NoteBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.status(400).send({ ok: false, error: "INVALID_BODY", issues: parsed.error.issues });
+    }
 
     const activeLanguage = await getActiveLearningLanguage(req.userId);
 
@@ -263,44 +267,50 @@ app.post("/vocabs", async (req, reply) => {
     }
 
     const vocab = await prisma.vocab.findFirst({
-      where: {
-        id: vocabId,
-        userId: req.userId,
-      },
-      select: {
-        id: true,
-        listId: true,
-      },
+      where: { id: vocabId, userId: req.userId, list: { learningLanguageId: activeLanguage.id } },
+      select: { id: true },
     });
+    if (!vocab) return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
 
-    if (!vocab) {
-      return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
-    }
-
-    const list = await prisma.vocabList.findFirst({
-      where: {
-        id: vocab.listId,
-        userId: req.userId,
-        learningLanguageId: activeLanguage.id,
-      },
-      select: {
-        id: true,
-      },
-    });
-
-    if (!list) {
-      return reply.status(404).send({
-        ok: false,
-        error: "VOCAB_NOT_FOUND",
-      });
-    }
-
-    const note = await prisma.vocabNote.create({
-      data: { vocabId, text: body.text },
+    return prisma.vocabNote.create({
+      data: { vocabId: vocab.id, text: parsed.data.text },
       select: { id: true, text: true, createdAt: true },
     });
+  });
 
-    return note;
+  // PATCH /vocabs/:vocabId/notes/:noteId
+  app.patch("/vocabs/:vocabId/notes/:noteId", async (req, reply) => {
+    const { vocabId, noteId } = req.params as { vocabId: string; noteId: string };
+
+    const parsed = NoteBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.status(400).send({ ok: false, error: "INVALID_BODY", issues: parsed.error.issues });
+    }
+
+    // A nota só é encontrada pela palavra do próprio usuário.
+    const note = await prisma.vocabNote.findFirst({
+      where: { id: noteId, vocabId, vocab: { userId: req.userId } },
+      select: { id: true },
+    });
+    if (!note) return reply.status(404).send({ ok: false, error: "NOTE_NOT_FOUND" });
+
+    return prisma.vocabNote.update({
+      where: { id: note.id },
+      data: { text: parsed.data.text },
+      select: { id: true, text: true, createdAt: true },
+    });
+  });
+
+  // DELETE /vocabs/:vocabId/notes/:noteId
+  app.delete("/vocabs/:vocabId/notes/:noteId", async (req, reply) => {
+    const { vocabId, noteId } = req.params as { vocabId: string; noteId: string };
+
+    const { count } = await prisma.vocabNote.deleteMany({
+      where: { id: noteId, vocabId, vocab: { userId: req.userId } },
+    });
+    if (count === 0) return reply.status(404).send({ ok: false, error: "NOTE_NOT_FOUND" });
+
+    return { ok: true };
   });
 
   app.post('/vocabs/preview', async (req, reply) => {
