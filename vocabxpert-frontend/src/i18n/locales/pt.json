@@ -51,6 +51,10 @@
       "unknown": "Algo deu errado. Tente de novo."
     }
   },
+  "serverWake": {
+    "title": "Acordando o servidor…",
+    "message": "Depois de um tempo sem uso, isso leva cerca de um minuto."
+  },
   "rootLayout": {
     "titles": {
       "profile": "Perfil",

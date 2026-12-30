@@ -115,7 +115,8 @@ app.register(reviewsRoutes);
 app.register(tooltipRoutes);
 app.register(progressRoutes);
 
-const port = Number(process.env.API_PORT ?? 3000);
+// PORT é definida pela hospedagem; API_PORT, no computador.
+const port = Number(process.env.PORT ?? process.env.API_PORT ?? 3000);
 const host = "0.0.0.0";
 
 await app.listen({ port, host });

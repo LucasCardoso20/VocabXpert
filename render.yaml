@@ -1,0 +1,31 @@
+# Servidor do VocabXpert no Render (plano grátis), com o banco no Neon.
+# Passo a passo: vocabxpert-backend/HOSPEDAGEM.md
+# Referência: https://render.com/docs/blueprint-spec
+#
+# Este repositório é público: nenhum valor secreto entra aqui. As variáveis com
+# "sync: false" são preenchidas no painel do Render.
+services:
+  - type: web
+    name: vocabxpert-api
+    runtime: node
+    plan: free
+    # Perto do banco: o projeto no Neon deve ficar em AWS US East 1 (N. Virginia).
+    region: virginia
+    rootDir: vocabxpert-backend
+    # O plano grátis não tem etapa antes do deploy, então as migrações rodam no fim do build.
+    buildCommand: npx -y pnpm@9.0.0 install --frozen-lockfile --prod=false && npx -y pnpm@9.0.0 --filter @vocabxpert/db build && npx -y pnpm@9.0.0 db:deploy
+    startCommand: cd apps/api && node --import tsx src/server.ts
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: DATABASE_URL
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

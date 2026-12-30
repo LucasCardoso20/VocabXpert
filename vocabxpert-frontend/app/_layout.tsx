@@ -1,12 +1,15 @@
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import '../src/i18n/i18n'; // Importe o arquivo de configuração do i18n
 
+import { useIsServerWaking } from '@/src/api/serverWake';
+import ServerWakeNotice from '@/src/components/layout/ServerWakeNotice';
 import { AuthProvider, useAuth } from '@/src/contexts/AuthContext';
+import { colors } from '@/src/theme/colors';
 import { useAppFonts } from '@/src/theme/typography';
 import { ProfileProvider } from '@/src/contexts/ProfileContext';
 SplashScreen.preventAutoHideAsync();
@@ -23,16 +26,32 @@ function RootNavigator() {
   const { t } = useTranslation(); // Inicialize o hook de tradução
   const { status } = useAuth();
   const fontsLoaded = useAppFonts();
+  const isServerWaking = useIsServerWaking();
+  const [isSplashHidden, setIsSplashHidden] = useState(false);
 
   const onLayoutRootView = useCallback(async () => {
-    if (fontsLoaded && status !== 'loading') {
-      await SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, status]);
+    setIsSplashHidden(true);
+    await SplashScreen.hideAsync();
+  }, []);
 
   // Mantém a Splash Screen enquanto fontes e sessão são verificadas.
-  if (!fontsLoaded || status === 'loading') {
+  if (
+    !fontsLoaded ||
+    (status === 'loading' && !isServerWaking && !isSplashHidden)
+  ) {
     return null;
+  }
+
+  // A sessão depende do servidor, que ainda está acordando.
+  if (status === 'loading') {
+    return (
+      <View
+        style={{ flex: 1, backgroundColor: colors.background }}
+        onLayout={onLayoutRootView}
+      >
+        <ServerWakeNotice />
+      </View>
+    );
   }
 
   return (
@@ -122,6 +141,8 @@ function RootNavigator() {
           </Stack.Protected>
         </Stack>
       </ProfileProvider>
+
+      <ServerWakeNotice />
     </View>
   );
 }
