@@ -6,7 +6,12 @@ import { colors } from '../../../theme/colors';
 import { spacing } from '../../../theme/spacing';
 import { radio } from '../../../theme/radio';
 
-export default function HomeSearchBar() {
+interface Props {
+  value: string;
+  onChangeText: (text: string) => void;
+}
+
+export default function HomeSearchBar({ value, onChangeText }: Props) {
   const { t } = useTranslation(); // Inicialize o hook de tradução
 
   return (
@@ -17,26 +22,35 @@ export default function HomeSearchBar() {
           style={styles.input}
           placeholder={t('home.searchBar.placeholder')}
           placeholderTextColor={colors.light}
+          value={value}
+          onChangeText={onChangeText}
+          autoCorrect={false}
+          autoCapitalize="none"
+          returnKeyType="search"
+          accessibilityLabel={t('home.searchBar.placeholder')}
         />
+        {!!value && (
+          <Pressable
+            onPress={() => onChangeText('')}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel={t('home.searchBar.clear')}
+          >
+            <Ionicons name="close-circle" size={18} color={colors.muted} />
+          </Pressable>
+        )}
       </View>
-
-      <Pressable style={styles.filterBtn}>
-        <Ionicons name="options-outline" size={18} color={colors.muted} />
-      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   wrap: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s3,
     paddingHorizontal: spacing.s5,
+    paddingTop: spacing.s2,
     paddingBottom: spacing.s4,
   },
   searchBar: {
-    flex: 1,
     height: 50,
     borderRadius: radio.md,
     backgroundColor: colors.surface,
@@ -52,15 +66,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.text,
     fontFamily: 'DM Sans',
-  },
-  filterBtn: {
-    width: 50,
-    height: 50,
-    borderRadius: radio.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

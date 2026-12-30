@@ -414,7 +414,13 @@
       "viewProgress": "Ver Progresso Completo"
     },
     "searchBar": {
-      "placeholder": "Buscar vocabulário..."
+      "placeholder": "Buscar palavra ou lista...",
+      "clear": "Limpar busca",
+      "words": "Palavras",
+      "lists": "Listas",
+      "noResultsTitle": "Nenhum resultado encontrado",
+      "noResultsText": "Nenhuma palavra, tradução ou lista corresponde a \"{{query}}\".",
+      "incomplete": "Algumas listas não carregaram, então podem faltar resultados. Puxe para baixo para tentar de novo."
     },
     "myVocabs": {
       "title": "Meus Vocabulários",

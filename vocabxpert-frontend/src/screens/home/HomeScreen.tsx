@@ -1,5 +1,5 @@
 // app/index.tsx (ou onde sua HomeScreen está definida)
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -14,10 +14,12 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import * as Speech from 'expo-speech'; // Importar expo-speech
 import HomeSearchBar from './components/HomeSearchBar';
+import HomeSearchResults from './components/HomeSearchResults';
 import MyVocabsSection from './components/MyVocabsSection';
 import VocabListsSection from './components/VocabListsSection';
 import { fetchHomeData } from './services/homeService';
-import { VocabCard, VocabList } from './types';
+import { searchHome } from './searchHome';
+import { SearchableVocab, VocabCard, VocabList } from './types';
 import { useProfile } from '@/src/contexts/ProfileContext';
 import { colors } from '@/src/theme/colors';
 import { spacing } from '@/src/theme/spacing';
@@ -30,6 +32,9 @@ export default function HomeScreen() {
 
   const [vocabs, setVocabs] = useState<VocabCard[]>([]);
   const [lists, setLists] = useState<VocabList[]>([]);
+  const [searchableVocabs, setSearchableVocabs] = useState<SearchableVocab[]>([]);
+  const [searchIncomplete, setSearchIncomplete] = useState(false);
+  const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -58,6 +63,8 @@ export default function HomeScreen() {
       const data = await fetchHomeData();
       setVocabs(data.vocabs);
       setLists(data.lists);
+      setSearchableVocabs(data.searchableVocabs);
+      setSearchIncomplete(data.searchIncomplete);
       setError(null);
       loadedLanguageId.current = activeLanguageId;
     } catch (err) {
@@ -83,6 +90,19 @@ export default function HomeScreen() {
       }
     }, [isLoadingProfile, loadHome])
   );
+
+  const searchResults = useMemo(
+    () => searchHome(query, searchableVocabs, lists),
+    [query, searchableVocabs, lists]
+  );
+
+  const openVocab = (vocabId: string) => {
+    router.push({ pathname: '/vocab/[vocabId]', params: { vocabId } });
+  };
+
+  const openList = (listId: string) => {
+    router.push({ pathname: '/lists/[listId]', params: { listId } });
+  };
 
   // Função para lidar com a reprodução de áudio
  const handleSpeak = useCallback(
@@ -143,44 +163,44 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.content}
-        refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={() => loadHome(true)} />
-        }
-      >
-        <HomeSearchBar />
+      {/* Fica fora da rolagem para não perder o foco quando os resultados aparecem. */}
+      <HomeSearchBar value={query} onChangeText={setQuery} />
 
-        <MyVocabsSection
-          vocabs={vocabs}
-          onAddVocab={() => {
-            router.push('/vocab/create');
-          }}
-          onStartQuiz={() => {
-            router.push('/study');
-          }}
-          onPressVocab={(vocab) => {
-            router.push({
-              pathname: '/vocab/[vocabId]',
-              params: { vocabId: vocab.id },
-            });
-          }}
-          onPressSound={handleSpeak}
-          speakingWordId={speakingWordId}
+      {searchResults ? (
+        <HomeSearchResults
+          results={searchResults}
+          incomplete={searchIncomplete}
+          refreshing={refreshing}
+          onRefresh={() => loadHome(true)}
+          onPressVocab={openVocab}
+          onPressList={openList}
         />
+      ) : (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.content}
+          refreshControl={
+            <RefreshControl refreshing={refreshing} onRefresh={() => loadHome(true)} />
+          }
+        >
+          <MyVocabsSection
+            vocabs={vocabs}
+            onAddVocab={() => {
+              router.push('/vocab/create');
+            }}
+            onStartQuiz={() => {
+              router.push('/study');
+            }}
+            onPressVocab={(vocab) => openVocab(vocab.id)}
+            onPressSound={handleSpeak}
+            speakingWordId={speakingWordId}
+          />
 
-        <VocabListsSection
-          lists={lists}
-          onPressList={(list) => {
-            router.push({
-              pathname: '/lists/[listId]',
-              params: { listId: list.id },
-            });
-          }} />
+          <VocabListsSection lists={lists} onPressList={(list) => openList(list.id)} />
 
-        <View style={styles.bottomSpacer} />
-      </ScrollView>
+          <View style={styles.bottomSpacer} />
+        </ScrollView>
+      )}
 
       {refreshing && (
         <View style={styles.refreshBadge}>
@@ -193,7 +213,7 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
-  content: { paddingTop: spacing.s2, paddingBottom: spacing.s4 },
+  content: { paddingBottom: spacing.s4 },
   bottomSpacer: { height: 110 },
 
   center: {
