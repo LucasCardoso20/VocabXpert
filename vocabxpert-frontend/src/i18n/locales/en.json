@@ -51,6 +51,10 @@
       "unknown": "Something went wrong. Try again."
     }
   },
+  "serverWake": {
+    "title": "Waking up the server…",
+    "message": "After a while without use, this takes about a minute."
+  },
   "rootLayout": {
     "titles": {
       "profile": "Profile",

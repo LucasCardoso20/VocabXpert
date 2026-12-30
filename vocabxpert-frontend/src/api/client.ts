@@ -3,6 +3,7 @@
 import axios from 'axios';
 import { getIdToken } from '../services/auth/session';
 import { getApiBaseUrl } from './baseUrl';
+import { ensureServerAwake, markServerAwake } from './serverWake';
 
 const API_BASE_URL = getApiBaseUrl();
 
@@ -17,6 +18,9 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
   async (config) => {
+    // Vem antes do token, que poderia vencer durante a espera.
+    await ensureServerAwake();
+
     const idToken = await getIdToken();
 
     if (idToken) {
@@ -29,7 +33,11 @@ apiClient.interceptors.request.use(
 );
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    markServerAwake();
+
+    return response;
+  },
   (error) => {
     if (error.response) {
       console.error('API Error Response:', error.response.data);

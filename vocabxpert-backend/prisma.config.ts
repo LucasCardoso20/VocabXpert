@@ -21,6 +21,7 @@ export default defineConfig({
   },
 
   datasource: {
-    url: env('DATABASE_URL'),
+    // As migrações precisam da conexão direta. No Neon, ela é o mesmo endereço sem "-pooler".
+    url: env('DATABASE_URL').replace(/-pooler(?=\.[^/@]*neon\.tech)/, ''),
   },
 });
