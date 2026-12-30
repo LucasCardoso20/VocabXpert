@@ -829,5 +829,15 @@
     "deleteMessage_other": "The {{count}} words in this list and their progress will be deleted too. This can't be undone.",
     "deleteEmptyMessage": "This list is empty. This can't be undone.",
     "deleteFailed": "Could not delete the list. Please try again."
+  },
+  "vocabNotes": {
+    "add": "Add note",
+    "edit": "Edit note",
+    "delete": "Delete note",
+    "placeholder": "E.g. a memory tip, a synonym, where you saw the word",
+    "saveFailed": "Could not save the note. Try again.",
+    "deleteTitle": "Delete this note?",
+    "deleteMessage": "This can't be undone.",
+    "deleteFailed": "Could not delete the note. Try again."
   }
 }

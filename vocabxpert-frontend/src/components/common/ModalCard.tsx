@@ -8,15 +8,17 @@ interface Props {
   visible: boolean;
   title: string;
   onClose: () => void;
+  /** Prende o cartão no alto, para o teclado não cobrir os botões de um cartão alto. */
+  alignTop?: boolean;
   children: React.ReactNode;
 }
 
 /** Cartão centralizado sobre fundo escurecido. Tocar fora chama onClose. */
-export default function ModalCard({ visible, title, onClose, children }: Props) {
+export default function ModalCard({ visible, title, onClose, alignTop = false, children }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView
-        style={styles.container}
+        style={[styles.container, alignTop && styles.containerTop]}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <Pressable style={styles.backdrop} onPress={onClose} accessible={false} />
@@ -36,6 +38,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: spacing.s5,
   },
+  containerTop: { justifyContent: 'flex-start', paddingTop: 72 },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
     backgroundColor: colors.overlay,
