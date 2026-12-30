@@ -207,7 +207,13 @@
       "viewProgress": "View Full Progress"
     },
     "searchBar": {
-      "placeholder": "Search vocabulary..."
+      "placeholder": "Search words or lists...",
+      "clear": "Clear search",
+      "words": "Words",
+      "lists": "Lists",
+      "noResultsTitle": "No results found",
+      "noResultsText": "No word, translation or list matches \"{{query}}\".",
+      "incomplete": "Some lists did not load, so results may be missing. Pull down to try again."
     },
     "myVocabs": {
       "title": "My Vocabularies",

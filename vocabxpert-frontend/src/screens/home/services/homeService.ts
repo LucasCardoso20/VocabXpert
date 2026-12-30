@@ -1,6 +1,6 @@
 import { appStorage } from '../../../storage/appStorage';
 import apiClient from '../../../api/client';
-import { HomeData, VocabCard, VocabList } from '../types';
+import { HomeData, SearchableVocab, VocabCard, VocabList } from '../types';
 
 type ApiList = {
   id: string;
@@ -60,8 +60,10 @@ export async function fetchHomeData(): Promise<HomeData> {
     defaultVocabs = vocabsResponse.data?.items ?? [];
   }
 
-  // 3) Conta os vocabulários de cada lista do idioma ativo.
+  // 3) Conta os vocabulários de cada lista do idioma ativo e guarda as palavras para a busca.
   const countsByListId = new Map<string, number>();
+  const searchableVocabs: SearchableVocab[] = [];
+  let searchIncomplete = false;
 
   const countRequests = await Promise.allSettled(
     rawLists.map((list) =>
@@ -76,10 +78,19 @@ export async function fetchHomeData(): Promise<HomeData> {
       const items: ApiVocab[] = result.value.data?.items ?? [];
 
       countsByListId.set(list.id, items.length);
+      items.forEach((vocab) =>
+        searchableVocabs.push({
+          id: vocab.id,
+          word: vocab.word,
+          translation: vocab.translation,
+          listTitle: list.name,
+        })
+      );
       return;
     }
 
     countsByListId.set(list.id, 0);
+    searchIncomplete = true;
   });
 
   const vocabs: VocabCard[] = defaultVocabs.slice(0, 10).map((vocab) => ({
@@ -97,5 +108,7 @@ export async function fetchHomeData(): Promise<HomeData> {
   return {
     vocabs,
     lists,
+    searchableVocabs,
+    searchIncomplete,
   };
 }
