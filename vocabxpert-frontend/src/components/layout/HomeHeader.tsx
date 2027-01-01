@@ -41,7 +41,7 @@ const languageNames: Record<string, string> = {
   zh: 'Chinês',
 };
 
-export function getFlag(languageCode?: string) {
+function getFlag(languageCode?: string) {
   if (!languageCode) {
     return '🌐';
   }
@@ -437,3 +437,5 @@ modalFooter: {
     fontSize: 14,
   },
 });
+
+export { getFlag };
