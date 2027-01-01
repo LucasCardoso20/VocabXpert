@@ -35,6 +35,18 @@ export class AuthError extends Error {
   }
 }
 
+export type SessionEndCode = 'sessionExpired' | 'disabled';
+
+/** O Firebase não aceita mais o login salvo: só entrando de novo. */
+export function isSessionEnded(
+  error: unknown
+): error is AuthError & { code: SessionEndCode } {
+  return (
+    error instanceof AuthError &&
+    (error.code === 'sessionExpired' || error.code === 'disabled')
+  );
+}
+
 const ERROR_CODES: Record<string, AuthErrorCode> = {
   EMAIL_EXISTS: 'emailInUse',
   INVALID_LOGIN_CREDENTIALS: 'wrongCredentials',
