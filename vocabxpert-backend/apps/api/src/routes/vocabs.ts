@@ -183,7 +183,7 @@ app.post("/vocabs", async (req, reply) => {
 
     const vocab = await prisma.vocab.findFirst({
       where: { id: vocabId, userId: req.userId, list: { learningLanguageId: activeLanguage.id } },
-      select: { id: true, listId: true },
+      select: { id: true, listId: true, word: true, translation: true },
     });
     if (!vocab) return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
 
@@ -195,13 +195,21 @@ app.post("/vocabs", async (req, reply) => {
       if (!list) return reply.status(404).send({ ok: false, error: "LIST_NOT_FOUND" });
     }
 
+    const fields = body.word !== undefined ? wordFields(body.word) : undefined;
+    const translation = body.translation === undefined ? undefined : body.translation || null;
+    const meaningChanged =
+      (fields !== undefined && fields.word !== vocab.word) ||
+      (translation !== undefined && translation !== vocab.translation);
+
     try {
       const updated = await prisma.vocab.update({
         where: { id: vocab.id },
         data: {
           listId: body.listId,
-          ...(body.word !== undefined ? wordFields(body.word) : {}),
-          translation: body.translation === undefined ? undefined : body.translation || null,
+          ...fields,
+          translation,
+          // As frases com uso errado foram escritas para a palavra antiga.
+          misuses: meaningChanged ? [] : undefined,
           examples: body.examples
             ? { deleteMany: {}, create: body.examples.map((text) => ({ text })) }
             : undefined,
