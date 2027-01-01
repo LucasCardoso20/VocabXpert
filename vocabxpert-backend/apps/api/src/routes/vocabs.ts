@@ -4,12 +4,14 @@ import {
   CreateVocabBodySchema,
   CreateVocabResponseSchema,
   NoteBodySchema,
+  PreviewFromTranslationBodySchema,
   PreviewVocabBodySchema,
   PreviewVocabResponseSchema,
   UpdateVocabBodySchema,
   VocabDetailSchema,
 } from "../http/vocabs.js";
 import { enrichVocabViaGemini } from "../services/ai/enrichVocab.gemini.js";
+import { suggestWordsViaGemini } from "../services/ai/suggestWords.gemini.js";
 import { wordFields } from "../utils/wordFields.js";
 import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 
@@ -181,7 +183,7 @@ app.post("/vocabs", async (req, reply) => {
 
     const vocab = await prisma.vocab.findFirst({
       where: { id: vocabId, userId: req.userId, list: { learningLanguageId: activeLanguage.id } },
-      select: { id: true, listId: true },
+      select: { id: true, listId: true, word: true, translation: true },
     });
     if (!vocab) return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
 
@@ -193,13 +195,21 @@ app.post("/vocabs", async (req, reply) => {
       if (!list) return reply.status(404).send({ ok: false, error: "LIST_NOT_FOUND" });
     }
 
+    const fields = body.word !== undefined ? wordFields(body.word) : undefined;
+    const translation = body.translation === undefined ? undefined : body.translation || null;
+    const meaningChanged =
+      (fields !== undefined && fields.word !== vocab.word) ||
+      (translation !== undefined && translation !== vocab.translation);
+
     try {
       const updated = await prisma.vocab.update({
         where: { id: vocab.id },
         data: {
           listId: body.listId,
-          ...(body.word !== undefined ? wordFields(body.word) : {}),
-          translation: body.translation === undefined ? undefined : body.translation || null,
+          ...fields,
+          translation,
+          // As frases com uso errado foram escritas para a palavra antiga.
+          misuses: meaningChanged ? [] : undefined,
           examples: body.examples
             ? { deleteMany: {}, create: body.examples.map((text) => ({ text })) }
             : undefined,
@@ -347,5 +357,38 @@ app.post("/vocabs", async (req, reply) => {
       translation: enriched.translation ?? null,
       examples: (enriched.examples ?? []).slice(0, 3),
     });
+  });
+
+  // POST /vocabs/preview-from-translation
+  // Caminho inverso do preview: do idioma nativo para a palavra a aprender.
+  app.post("/vocabs/preview-from-translation", async (req, reply) => {
+    const parsed = PreviewFromTranslationBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.status(400).send({ ok: false, error: "INVALID_BODY", issues: parsed.error.issues });
+    }
+
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: { nativeLanguage: true },
+    });
+    if (!user) return reply.status(404).send({ ok: false, error: "USER_NOT_FOUND" });
+
+    const options = await suggestWordsViaGemini({
+      nativeLanguage: user.nativeLanguage,
+      targetLanguage: activeLanguage.language,
+      level: activeLanguage.level,
+      translation: parsed.data.translation,
+    });
+
+    return { options };
   });
 };

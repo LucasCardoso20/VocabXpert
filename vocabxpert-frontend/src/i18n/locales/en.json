@@ -81,6 +81,18 @@
     "wordPlaceholder": "Enter the word",
     "translationLabel": "Translation",
     "translationPlaceholder": "Enter the translation",
+    "translationFirstPlaceholder": "Type in your language",
+    "swap": {
+      "toTranslation": "Don't know the word? Start with the translation",
+      "toWord": "Start with the word"
+    },
+    "lookup": {
+      "loading": "Filling in...",
+      "meanings": "Which meaning do you want?",
+      "notFound": "We couldn't find a word for that. Check what you typed.",
+      "failed": "Couldn't fill this in right now.",
+      "retry": "Try again"
+    },
     "listLabel": "List",
     "newListLink": "Create new list",
     "examplesLabel": "Examples",

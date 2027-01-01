@@ -1308,6 +1308,7 @@ export declare const VocabScalarFieldEnum: {
     readonly createdAt: "createdAt";
     readonly updatedAt: "updatedAt";
     readonly wordNormalized: "wordNormalized";
+    readonly misuses: "misuses";
 };
 export type VocabScalarFieldEnum = (typeof VocabScalarFieldEnum)[keyof typeof VocabScalarFieldEnum];
 export declare const VocabExampleScalarFieldEnum: {

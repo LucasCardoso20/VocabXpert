@@ -81,6 +81,18 @@
     "wordPlaceholder": "Digite a palavra",
     "translationLabel": "Tradução",
     "translationPlaceholder": "Digite a tradução",
+    "translationFirstPlaceholder": "Digite no seu idioma",
+    "swap": {
+      "toTranslation": "Não sabe a palavra? Comece pela tradução",
+      "toWord": "Começar pela palavra"
+    },
+    "lookup": {
+      "loading": "Preenchendo...",
+      "meanings": "Qual significado você quer?",
+      "notFound": "Não encontramos uma palavra para isso. Confira o que você digitou.",
+      "failed": "Não foi possível preencher agora.",
+      "retry": "Tentar de novo"
+    },
     "listLabel": "Lista",
     "newListLink": "Criar nova lista",
     "examplesLabel": "Exemplos",

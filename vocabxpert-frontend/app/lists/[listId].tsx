@@ -25,7 +25,7 @@ import {
   type VocabListItem,
 } from '../../src/screens/lists/services/vocabListDetailService';
 import { deleteVocab } from '../../src/screens/vocab/services/vocabDetailService';
-import RenameListModal from '../../src/screens/lists/RenameListModal';
+import ListNameModal from '../../src/screens/lists/ListNameModal';
 import ActionMenu, { type ActionMenuItem } from '../../src/components/common/ActionMenu';
 import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
 import { useTranslation } from 'react-i18next';
@@ -298,9 +298,12 @@ export default function VocabListDetailScreen() {
         items={listActions}
         onClose={closeModal}
       />
-      <RenameListModal
+      <ListNameModal
         visible={openModal === 'renameList'}
-        currentName={getListName(data)}
+        title={t('manageList.rename')}
+        confirmLabel={t('common.save')}
+        errorMessage={t('manageList.renameFailed')}
+        initialName={getListName(data)}
         onClose={closeModal}
         onSave={async (name) => {
           // Sem mudança, a lista padrão continua com o nome traduzível.

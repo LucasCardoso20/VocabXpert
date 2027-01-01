@@ -10,23 +10,36 @@ import { spacing } from '../../theme/spacing';
 
 interface Props {
   visible: boolean;
-  currentName: string;
+  title: string;
+  confirmLabel: string;
+  errorMessage: string;
+  /** Nome que já vem preenchido. Vazio ao criar uma lista. */
+  initialName?: string;
   onClose: () => void;
   onSave: (name: string) => Promise<void>;
 }
 
-export default function RenameListModal({ visible, currentName, onClose, onSave }: Props) {
+/** Pede o nome de uma lista, para criar ou renomear. */
+export default function ListNameModal({
+  visible,
+  title,
+  confirmLabel,
+  errorMessage,
+  initialName = '',
+  onClose,
+  onSave,
+}: Props) {
   const { t } = useTranslation();
-  const [name, setName] = useState(currentName);
+  const [name, setName] = useState(initialName);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (visible) {
-      setName(currentName);
+      setName(initialName);
       setFailed(false);
     }
-  }, [visible, currentName]);
+  }, [visible, initialName]);
 
   const handleSave = async () => {
     setSaving(true);
@@ -45,7 +58,7 @@ export default function RenameListModal({ visible, currentName, onClose, onSave 
   };
 
   return (
-    <ModalCard visible={visible} title={t('manageList.rename')} onClose={handleClose}>
+    <ModalCard visible={visible} title={title} onClose={handleClose}>
       <TextInput
         style={styles.input}
         placeholder={t('addVocab.modals.listNamePlaceholder')}
@@ -56,12 +69,12 @@ export default function RenameListModal({ visible, currentName, onClose, onSave 
         autoFocus
       />
       <ModalActions
-        confirmLabel={t('common.save')}
+        confirmLabel={confirmLabel}
         onConfirm={handleSave}
         onCancel={handleClose}
         loading={saving}
         disabled={!name.trim()}
-        error={failed ? t('manageList.renameFailed') : null}
+        error={failed ? errorMessage : null}
       />
     </ModalCard>
   );

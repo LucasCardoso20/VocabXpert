@@ -417,3 +417,5 @@ modalFooter: {
     fontSize: 14,
   },
 });
+
+export { getFlag };

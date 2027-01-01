@@ -21,10 +21,14 @@ import { radio } from '../../src/theme/radio';
 import {
   createList,
   fetchUserLists,
+  previewFromTranslation,
   previewVocab,
   type ListItem,
+  type WordOption,
 } from '../../src/screens/vocab/services/createVocabService';
 
+import { getFlag } from '../../src/components/layout/HomeHeader';
+import { useProfile } from '../../src/contexts/ProfileContext';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { getListName } from '@/src/i18n/listName';
@@ -58,9 +62,23 @@ async function createVocab(payload: CreateVocabPayload) {
   return data;
 }
 
+/** Campo que a pessoa preenche. O outro, com os exemplos, é preenchido pela IA. */
+type Source = 'word' | 'translation';
+type LookupStatus = 'idle' | 'loading' | 'notFound' | 'failed';
+
+const LOOKUP_DELAY_MS = 650;
+const NO_EXAMPLES = ['', '', ''];
+
+const toExampleFields = (texts: string[]) =>
+  NO_EXAMPLES.map((empty, index) => texts[index]?.trim() ?? empty);
+
+/** Uma letra latina é só o começo da palavra, mas "猫" já é uma palavra. */
+const isLongEnough = (term: string) => term.length >= 2 || /[^\u0000-\u024f]/.test(term);
+
 export default function CreateVocabScreen() {
   const router = useRouter();
   const { t } = useTranslation(); // Inicialize o hook de tradução
+  const { profile, activeLanguage } = useProfile();
   const { listId: listIdFromParams } = useLocalSearchParams<{ listId?: string }>();
 
   const [lists, setLists] = useState<ListItem[]>([]);
@@ -75,12 +93,20 @@ export default function CreateVocabScreen() {
 
   const [word, setWord] = useState('');
   const [translation, setTranslation] = useState('');
-  const [examples, setExamples] = useState<string[]>(['', '', '']);
+  const [examples, setExamples] = useState<string[]>(NO_EXAMPLES);
 
-  const [previewLoading, setPreviewLoading] = useState(false);
+  const [source, setSource] = useState<Source>('word');
+  const [lookupStatus, setLookupStatus] = useState<LookupStatus>('idle');
+  const [options, setOptions] = useState<WordOption[]>([]);
+
+  // O que a pessoa escreveu à mão nunca é trocado pelo preenchimento automático.
+  const resultEdited = useRef(false);
+  const examplesEdited = useRef(false);
   const [saving, setSaving] = useState(false);
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastLookup = useRef(0);
+  const sourceInput = useRef<TextInput>(null);
 
   const selectedListName = useMemo(() => {
     const selected = lists.find((l) => l.id === selectedListId);
@@ -112,61 +138,115 @@ export default function CreateVocabScreen() {
     loadLists();
   }, [loadLists]);
 
-  const setExampleAt = useCallback((index: number, value: string) => {
-    setExamples((prev) => {
-      const next = [...prev];
-      next[index] = value;
-      return next;
-    });
+  const setExampleAt = (index: number, value: string) => {
+    const next = examples.map((text, i) => (i === index ? value : text));
+    examplesEdited.current = next.some((text) => text.trim().length > 0);
+    setExamples(next);
+  };
+
+  const fillExamples = (texts: string[]) => {
+    if (!examplesEdited.current) setExamples(toExampleFields(texts));
+  };
+
+  /** Descarta a busca agendada e a resposta de uma busca em andamento. */
+  const cancelLookup = useCallback(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = null;
+    lastLookup.current += 1;
   }, []);
 
-  const handleGeneratePreview = useCallback(
-    async (term: string) => {
-      const w = term.trim();
-      if (w.length < 2) return;
+  useEffect(() => cancelLookup, [cancelLookup]);
 
-      try {
-        setPreviewLoading(true);
-        const data = await previewVocab(w);
+  const runLookup = async (from: Source, term: string) => {
+    cancelLookup();
+    const lookup = lastLookup.current;
+    setLookupStatus('loading');
 
-        // Não sobrescreve se o usuário já digitou algo
-        if (!translation.trim() && data.translation) {
-          setTranslation(String(data.translation));
+    try {
+      if (from === 'word') {
+        const preview = await previewVocab(term);
+        if (lookup !== lastLookup.current) return;
+
+        if (!resultEdited.current) setTranslation(preview.translation);
+        fillExamples(preview.examples);
+      } else {
+        const found = await previewFromTranslation(term);
+        if (lookup !== lastLookup.current) return;
+
+        setOptions(found);
+        if (found.length === 0) {
+          setLookupStatus('notFound');
+          return;
         }
-
-        const hasManualExamples = examples.some((e) => e.trim().length > 0);
-        if (!hasManualExamples && Array.isArray(data.examples) && data.examples.length) {
-          const next = data.examples
-            .slice(0, 3)
-            .map((t: any) => String(t ?? '').trim());
-
-          while (next.length < 3) next.push('');
-          setExamples(next);
+        if (!resultEdited.current) {
+          setWord(found[0].word);
+          fillExamples(found[0].examples);
         }
-      } catch (e) {
-        // preview não deve quebrar a tela
-        console.warn('Preview falhou:', e);
-      } finally {
-        setPreviewLoading(false);
       }
-    },
-    [examples, translation]
-  );
+      setLookupStatus('idle');
+    } catch (e) {
+      if (lookup !== lastLookup.current) return;
+      console.warn('Preenchimento automático falhou:', e);
+      setLookupStatus('failed');
+    }
+  };
 
-  useEffect(() => {
-    if (debounceRef.current) clearTimeout(debounceRef.current);
+  /** O texto de origem mudou: limpa o que foi preenchido para o texto anterior e busca de novo. */
+  const startFrom = (from: Source, text: string, delay: number) => {
+    cancelLookup();
+    setOptions([]);
+    fillExamples([]);
+    setLookupStatus('idle');
 
-    const term = word.trim();
-    if (term.length < 2) return;
+    if (from === 'word') {
+      setWord(text);
+      if (!resultEdited.current) setTranslation('');
+    } else {
+      setTranslation(text);
+      if (!resultEdited.current) setWord('');
+    }
 
-    debounceRef.current = setTimeout(() => {
-      handleGeneratePreview(term);
-    }, 650);
+    const term = text.trim();
+    if (isLongEnough(term)) {
+      debounceRef.current = setTimeout(() => void runLookup(from, term), delay);
+    }
+  };
 
-    return () => {
-      if (debounceRef.current) clearTimeout(debounceRef.current);
-    };
-  }, [word, handleGeneratePreview]);
+  const editResult = (text: string) => {
+    resultEdited.current = text.trim().length > 0;
+
+    if (source === 'word') {
+      setTranslation(text);
+      return;
+    }
+    // Os exemplos usam a palavra antiga. Vazios, o servidor cria outros ao salvar.
+    setWord(text);
+    fillExamples([]);
+  };
+
+  const sourceText = source === 'word' ? word : translation;
+
+  /** Busca já, sem esperar a pausa na digitação. */
+  const flushLookup = () => {
+    if (debounceRef.current) void runLookup(source, sourceText.trim());
+  };
+
+  const swap = () => {
+    const next: Source = source === 'word' ? 'translation' : 'word';
+    const nextText = next === 'word' ? word : translation;
+
+    resultEdited.current = false;
+    setSource(next);
+    // Sem resultado ainda, o que foi digitado passa a valer no outro idioma.
+    startFrom(next, nextText.trim() ? nextText : sourceText, 0);
+    sourceInput.current?.focus();
+  };
+
+  const chooseOption = (option: WordOption) => {
+    resultEdited.current = false;
+    setWord(option.word);
+    fillExamples(option.examples);
+  };
 
   const canSubmit = useMemo(() => {
     return !!selectedListId && word.trim().length > 0 && !saving;
@@ -238,6 +318,21 @@ export default function CreateVocabScreen() {
     );
   }
 
+  const target: Source = source === 'word' ? 'translation' : 'word';
+  const swapLabel = t(`addVocab.swap.${source === 'word' ? 'toTranslation' : 'toWord'}`);
+
+  const renderFieldLabel = (field: Source) => (
+    <View style={styles.pairLabel}>
+      <Text style={styles.label}>{t(`addVocab.${field}Label`)}</Text>
+      <Text style={styles.flag}>
+        {getFlag(field === 'word' ? activeLanguage?.language : profile?.nativeLanguage)}
+      </Text>
+      {field === target && lookupStatus === 'loading' ? (
+        <ActivityIndicator size="small" color={colors.primary} />
+      ) : null}
+    </View>
+  );
+
   return (
     <ScrollView
       style={styles.container}
@@ -247,32 +342,106 @@ export default function CreateVocabScreen() {
     >
       <Text style={styles.title}>{t('addVocab.title')}</Text>
 
-      <Text style={styles.label}>{t('addVocab.wordLabel')}</Text>
-      <TextInput
-        style={styles.input}
-        placeholder={t('addVocab.wordPlaceholder')}
-        placeholderTextColor={colors.light}
-        value={word}
-        onChangeText={setWord}
-        autoCapitalize="none"
-        autoCorrect={false}
-        onBlur={() => {
-          const t = word.trim();
-          if (t.length >= 2 && !previewLoading) handleGeneratePreview(t);
-        }}
-      />
+      <View style={styles.pair}>
+        <View style={styles.pairField}>
+          {renderFieldLabel(source)}
+          <TextInput
+            ref={sourceInput}
+            style={styles.pairInput}
+            placeholder={t(
+              source === 'word'
+                ? 'addVocab.wordPlaceholder'
+                : 'addVocab.translationFirstPlaceholder'
+            )}
+            placeholderTextColor={colors.light}
+            value={sourceText}
+            onChangeText={(text) => startFrom(source, text, LOOKUP_DELAY_MS)}
+            onBlur={flushLookup}
+            autoCapitalize="none"
+            autoCorrect={source === 'translation'}
+            maxLength={120}
+            accessibilityLabel={t(`addVocab.${source}Label`)}
+          />
+        </View>
 
-      <View style={styles.rowBetween}>
-        <Text style={styles.label}>{t('addVocab.translationLabel')}</Text>
-        {previewLoading ? <ActivityIndicator size="small" color={colors.primary} /> : null}
+        <View style={styles.swapRow}>
+          <View style={styles.divider} />
+          <Pressable
+            style={({ pressed }) => [styles.swapBtn, pressed && styles.swapBtnPressed]}
+            onPress={swap}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={swapLabel}
+          >
+            <Ionicons name="swap-vertical" size={20} color={colors.primary} />
+          </Pressable>
+        </View>
+
+        <View style={styles.pairField}>
+          {renderFieldLabel(target)}
+          <TextInput
+            style={styles.pairInput}
+            placeholder={t(
+              lookupStatus === 'loading'
+                ? 'addVocab.lookup.loading'
+                : `addVocab.${target}Placeholder`
+            )}
+            placeholderTextColor={colors.light}
+            value={target === 'word' ? word : translation}
+            onChangeText={editResult}
+            autoCapitalize="none"
+            autoCorrect={target === 'translation'}
+            maxLength={120}
+            accessibilityLabel={t(`addVocab.${target}Label`)}
+          />
+        </View>
       </View>
-      <TextInput
-        style={styles.input}
-        placeholder={t('addVocab.translationPlaceholder')}
-        placeholderTextColor={colors.light}
-        value={translation}
-        onChangeText={setTranslation}
-      />
+
+      {lookupStatus === 'failed' || lookupStatus === 'notFound' ? (
+        <View style={styles.rowBetween} accessibilityLiveRegion="polite">
+          <Text style={styles.lookupMessage}>{t(`addVocab.lookup.${lookupStatus}`)}</Text>
+          {lookupStatus === 'failed' ? (
+            <Pressable
+              onPress={() => void runLookup(source, sourceText.trim())}
+              hitSlop={12}
+              accessibilityRole="button"
+            >
+              <Text style={styles.linkText}>{t('addVocab.lookup.retry')}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
+
+      {options.length > 1 ? (
+        <View style={styles.meanings}>
+          <Text style={styles.label}>{t('addVocab.lookup.meanings')}</Text>
+          <View style={styles.meaningsRow}>
+            {options.map((option) => {
+              const selected = option.word === word;
+              return (
+                <Pressable
+                  key={option.word}
+                  style={[styles.meaning, selected && styles.meaningSelected]}
+                  onPress={() => chooseOption(option)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: selected }}
+                >
+                  <Text style={[styles.meaningWord, selected && styles.meaningWordSelected]}>
+                    {option.word}
+                  </Text>
+                  {option.hint ? <Text style={styles.meaningHint}>{option.hint}</Text> : null}
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      ) : null}
+
+      {source === 'word' && !sourceText ? (
+        <Pressable style={styles.swapHint} onPress={swap} accessibilityRole="button">
+          <Text style={styles.linkText}>{swapLabel}</Text>
+        </Pressable>
+      ) : null}
 
       <View style={styles.rowBetween}>
         <Text style={styles.label}>{t('addVocab.listLabel')}</Text>
@@ -440,6 +609,66 @@ const styles = StyleSheet.create({
     fontFamily: 'DM Sans',
   },
   exampleInput: { minHeight: 56 },
+
+  pair: {
+    borderRadius: radio.md,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  pairField: { paddingHorizontal: spacing.s4, paddingVertical: spacing.s3 },
+  pairLabel: { height: 20, flexDirection: 'row', alignItems: 'center', gap: spacing.s2 },
+  flag: { fontSize: 15 },
+  pairInput: {
+    minHeight: 44,
+    marginRight: 52, // espaço do botão de troca
+    paddingVertical: spacing.s2,
+    color: colors.text,
+    fontSize: 18,
+    fontFamily: 'DM Sans Medium',
+  },
+
+  // O botão fica sobre a linha que separa os dois campos.
+  swapRow: { height: 1, justifyContent: 'center', zIndex: 1 },
+  divider: { height: 1, backgroundColor: colors.border },
+  swapBtn: {
+    position: 'absolute',
+    right: spacing.s4,
+    width: 44,
+    height: 44,
+    borderRadius: radio.full,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  swapBtnPressed: { backgroundColor: colors.primaryMid },
+  swapHint: { minHeight: 32, justifyContent: 'center' },
+  lookupMessage: {
+    flex: 1,
+    marginRight: spacing.s3,
+    color: colors.muted,
+    fontSize: 13,
+    fontFamily: 'DM Sans Medium',
+  },
+
+  meanings: { gap: spacing.s2 },
+  meaningsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.s2 },
+  meaning: {
+    minHeight: 48,
+    justifyContent: 'center',
+    borderRadius: radio.sm,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.s3,
+    paddingVertical: spacing.s2,
+  },
+  meaningSelected: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
+  meaningWord: { color: colors.text, fontFamily: 'DM Sans SemiBold', fontSize: 14 },
+  meaningWordSelected: { color: colors.primary },
+  meaningHint: { color: colors.muted, fontFamily: 'DM Sans', fontSize: 12 },
 
   selectBtn: {
     height: 50,

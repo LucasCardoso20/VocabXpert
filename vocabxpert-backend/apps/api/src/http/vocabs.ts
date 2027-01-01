@@ -68,3 +68,7 @@ export const PreviewVocabResponseSchema = z.object({
   translation: z.string().nullable(),
   examples: z.array(z.string()).default([]),
 });
+
+export const PreviewFromTranslationBodySchema = z.object({
+  translation: z.string().trim().min(1).max(120),
+});

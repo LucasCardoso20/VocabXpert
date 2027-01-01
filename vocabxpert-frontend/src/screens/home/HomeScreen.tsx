@@ -17,6 +17,8 @@ import HomeSearchBar from './components/HomeSearchBar';
 import HomeSearchResults from './components/HomeSearchResults';
 import MyVocabsSection from './components/MyVocabsSection';
 import VocabListsSection from './components/VocabListsSection';
+import ListNameModal from '../lists/ListNameModal';
+import { createList } from '../vocab/services/createVocabService';
 import { fetchHomeData } from './services/homeService';
 import { searchHome } from './searchHome';
 import { SearchableVocab, VocabCard, VocabList } from './types';
@@ -35,6 +37,7 @@ export default function HomeScreen() {
   const [searchableVocabs, setSearchableVocabs] = useState<SearchableVocab[]>([]);
   const [searchIncomplete, setSearchIncomplete] = useState(false);
   const [query, setQuery] = useState('');
+  const [createListOpen, setCreateListOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -102,6 +105,13 @@ export default function HomeScreen() {
 
   const openList = (listId: string) => {
     router.push({ pathname: '/lists/[listId]', params: { listId } });
+  };
+
+  // Abre a lista recém-criada, onde dá para adicionar palavras. A home recarrega ao voltar.
+  const handleCreateList = async (name: string) => {
+    const created = await createList(name);
+    setCreateListOpen(false);
+    openList(created.id);
   };
 
   // Função para lidar com a reprodução de áudio
@@ -196,11 +206,24 @@ export default function HomeScreen() {
             speakingWordId={speakingWordId}
           />
 
-          <VocabListsSection lists={lists} onPressList={(list) => openList(list.id)} />
+          <VocabListsSection
+            lists={lists}
+            onPressList={(list) => openList(list.id)}
+            onAddList={() => setCreateListOpen(true)}
+          />
 
           <View style={styles.bottomSpacer} />
         </ScrollView>
       )}
+
+      <ListNameModal
+        visible={createListOpen}
+        title={t('addVocab.modals.createListTitle')}
+        confirmLabel={t('addVocab.modals.create')}
+        errorMessage={t('addVocab.alerts.createListFailed')}
+        onClose={() => setCreateListOpen(false)}
+        onSave={handleCreateList}
+      />
 
       {refreshing && (
         <View style={styles.refreshBadge}>
