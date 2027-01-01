@@ -282,7 +282,9 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-                {/* Interesses */}
+        <WordRemindersCard />
+
+        {/* Interesses */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <Text style={styles.cardTitle}>{t('profile.interestsSection.title')}</Text>{/* 'Interesses' */}
@@ -329,8 +331,6 @@ export default function ProfileScreen() {
             </View>
           )}
         </View>
-
-        <WordRemindersCard />
 
         {/* Botão para gerenciar idiomas */}
         <TouchableOpacity

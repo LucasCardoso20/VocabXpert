@@ -106,8 +106,9 @@ async function schedule(startedIn: number) {
   const reminders = planReminders(data.items, now, next);
   const planned = new Set(reminders.map(({ identifier }) => identifier));
 
-  for (const { identifier } of pending) {
-    if (!planned.has(identifier)) {
+  for (const { identifier, data: { at } } of pending) {
+    // O Android pode entregar com até uma hora de atraso: a que já venceu ainda vai chegar.
+    if (at > now.getTime() && !planned.has(identifier)) {
       await Notifications.cancelScheduledNotificationAsync(identifier);
     }
   }

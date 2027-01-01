@@ -99,6 +99,9 @@ export default function HomeHeader() {
           <TouchableOpacity
             style={[styles.iconBtn, getShadow('sh1')]}
             activeOpacity={0.8}
+            onPress={() => router.push('/profile')}
+            accessibilityRole="button"
+            accessibilityLabel={t('wordReminders.title')}
           >
             <Ionicons
               name="notifications-outline"

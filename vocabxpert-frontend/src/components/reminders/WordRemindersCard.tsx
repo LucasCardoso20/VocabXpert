@@ -3,6 +3,7 @@ import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, StyleSheet, Switch, Text, View } from 'react-native';
 
+import { getDateLocale } from '@/src/i18n/i18n';
 import { REMINDER_HOURS } from '@/src/services/reminders/planReminders';
 import {
   areRemindersOn,
@@ -15,10 +16,17 @@ import { colors } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
 import { spacing } from '@/src/theme/spacing';
 
-const [morning, evening] = REMINDER_HOURS.map((hour) => `${hour}:00`);
+/** 9:00 em português, 9:00 AM em inglês. */
+function formatHour(hour: number) {
+  return new Date(2027, 0, 1, hour).toLocaleTimeString(getDateLocale(), {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+}
 
 export default function WordRemindersCard() {
   const { t } = useTranslation();
+  const [morning, evening] = REMINDER_HOURS.map(formatHour);
   const [isOn, setIsOn] = useState(false);
   const [isChanging, setIsChanging] = useState(false);
 

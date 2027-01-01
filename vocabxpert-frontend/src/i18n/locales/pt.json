@@ -57,7 +57,7 @@
   },
   "wordReminders": {
     "title": "Palavras do dia",
-    "description": "Duas notificações por dia, às {{morning}} e às {{evening}}, com uma palavra que você está aprendendo, a tradução e um exemplo.",
+    "description": "Duas notificações por dia, por volta das {{morning}} e das {{evening}}, com uma palavra que você está aprendendo, a tradução e um exemplo.",
     "noExample": "Toque para ver a palavra."
   },
   "rootLayout": {
