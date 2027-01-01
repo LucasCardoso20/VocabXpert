@@ -121,30 +121,36 @@ export default function MyVocabsSection({
                     style={styles.card}
                     onPress={() => onPressVocab?.(card)}
                   >
-                    <Pressable
-  style={styles.soundBtn}
-  onPress={(e) => {
-    e.stopPropagation();
-    onPressSound?.(card);
-  }}
->
-  <Ionicons
-    name={
-      speakingWordId === card.id
-        ? 'volume-high'
-        : 'volume-medium-outline'
-    }
-    size={15}
-    color={colors.light}
-  />
-</Pressable>
-
                     <Text style={styles.word} numberOfLines={2}>
                       {card.word}
                     </Text>
                     <Text style={styles.translation} numberOfLines={1}>
                       {card.translation}
                     </Text>
+
+                    {/* A área de toque (48) é maior que o círculo visível (40). */}
+                    <Pressable
+                      style={styles.soundBtn}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${t('vocab.detail.listenPronunciation')}: ${card.word}`}
+                      onPress={(e) => {
+                        e.stopPropagation();
+                        onPressSound?.(card);
+                      }}
+                    >
+                      {({ pressed }) => {
+                        const active = pressed || speakingWordId === card.id;
+                        return (
+                          <View style={[styles.soundCircle, active && styles.soundCircleActive]}>
+                            <Ionicons
+                              name={active ? 'volume-high' : 'volume-medium'}
+                              size={24}
+                              color={active ? '#fff' : colors.primary}
+                            />
+                          </View>
+                        );
+                      }}
+                    </Pressable>
                   </Pressable>
                 ))}
               </View>
@@ -225,29 +231,38 @@ const styles = StyleSheet.create({
     borderRadius: radio.md,
     backgroundColor: '#F2F5FF',
     padding: spacing.s3,
-    position: 'relative',
   },
+  // As margens negativas encostam a área de toque no canto do card.
   soundBtn: {
-    position: 'absolute',
-    right: 8,
-    top: 8,
-    width: 26,
-    height: 26,
-    borderRadius: 8,
+    width: 48,
+    height: 48,
+    alignSelf: 'flex-end',
+    marginTop: 'auto',
+    marginRight: -spacing.s2,
+    marginBottom: -spacing.s2,
     alignItems: 'center',
     justifyContent: 'center',
   },
+  soundCircle: {
+    width: 40,
+    height: 40,
+    borderRadius: radio.full,
+    backgroundColor: colors.primaryMid,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  soundCircleActive: {
+    backgroundColor: colors.primary,
+  },
   word: {
     marginTop: 2,
-    paddingRight: 22,
     fontSize: 13,
     lineHeight: 18,
     color: colors.text,
     fontFamily: 'DM Sans SemiBold',
-    flex: 1,
   },
   translation: {
-    marginTop: spacing.s2,
+    marginTop: spacing.s1,
     fontSize: 11.5,
     color: colors.muted,
     fontFamily: 'DM Sans',
