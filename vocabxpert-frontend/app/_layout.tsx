@@ -8,6 +8,7 @@ import '../src/i18n/i18n'; // Importe o arquivo de configuração do i18n
 
 import { useIsServerWaking } from '@/src/api/serverWake';
 import ServerWakeNotice from '@/src/components/layout/ServerWakeNotice';
+import WordReminderListener from '@/src/components/reminders/WordReminderListener';
 import { AuthProvider, useAuth } from '@/src/contexts/AuthContext';
 import { colors } from '@/src/theme/colors';
 import { useAppFonts } from '@/src/theme/typography';
@@ -141,6 +142,8 @@ function RootNavigator() {
           </Stack.Protected>
         </Stack>
       </ProfileProvider>
+
+      <WordReminderListener />
 
       <ServerWakeNotice />
     </View>

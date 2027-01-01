@@ -21,6 +21,7 @@ import { reviewsRoutes } from "./routes/reviews.js";
 import { tooltipRoutes } from "./routes/tooltip.js";
 import { progressRoutes } from "./routes/progress.ts";
 import { profileRoutes } from "./routes/profile.ts";
+import { remindersRoutes } from "./routes/reminders.ts";
 
 const firebaseProjectId = process.env.FIREBASE_PROJECT_ID?.trim();
 
@@ -114,6 +115,7 @@ app.register(studyRoutes);
 app.register(reviewsRoutes);
 app.register(tooltipRoutes);
 app.register(progressRoutes);
+app.register(remindersRoutes);
 
 // PORT é definida pela hospedagem; API_PORT, no computador.
 const port = Number(process.env.PORT ?? process.env.API_PORT ?? 3000);

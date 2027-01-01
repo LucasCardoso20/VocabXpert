@@ -15,6 +15,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import WordRemindersCard from '@/src/components/reminders/WordRemindersCard';
 import { useAuth } from '@/src/contexts/AuthContext';
 import { useProfile } from '@/src/contexts/ProfileContext';
 import {
@@ -281,7 +282,9 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-                {/* Interesses */}
+        <WordRemindersCard />
+
+        {/* Interesses */}
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <Text style={styles.cardTitle}>{t('profile.interestsSection.title')}</Text>{/* 'Interesses' */}

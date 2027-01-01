@@ -23,6 +23,7 @@ import { fetchHomeData } from './services/homeService';
 import { searchHome } from './searchHome';
 import { SearchableVocab, VocabCard, VocabList } from './types';
 import { useProfile } from '@/src/contexts/ProfileContext';
+import { syncWordReminders } from '@/src/services/reminders/wordReminders';
 import { colors } from '@/src/theme/colors';
 import { spacing } from '@/src/theme/spacing';
 
@@ -70,6 +71,7 @@ export default function HomeScreen() {
       setSearchIncomplete(data.searchIncomplete);
       setError(null);
       loadedLanguageId.current = activeLanguageId;
+      void syncWordReminders();
     } catch (err) {
       console.error("Failed to load home data:", err);
       // Uma falha ao atualizar em segundo plano não apaga o que já está na tela.
