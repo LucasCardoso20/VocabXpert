@@ -54,6 +54,24 @@ export async function previewVocab(word: string): Promise<{ translation: string;
   };
 }
 
+export type WordOption = {
+  word: string;
+  /** Poucas palavras que diferenciam este significado dos outros. */
+  hint: string;
+  examples: string[];
+};
+
+/** Caminho inverso de previewVocab: do idioma nativo para a palavra a aprender. */
+export async function previewFromTranslation(translation: string): Promise<WordOption[]> {
+  const { data } = await apiClient.post<{ options: WordOption[] }>(
+    '/vocabs/preview-from-translation',
+    { translation: translation.trim() },
+    { timeout: 20000 }
+  );
+
+  return data.options;
+}
+
 export async function createVocab(params: {
   listId: string;
   word: string;

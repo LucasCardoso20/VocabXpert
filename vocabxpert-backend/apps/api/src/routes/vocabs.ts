@@ -4,12 +4,14 @@ import {
   CreateVocabBodySchema,
   CreateVocabResponseSchema,
   NoteBodySchema,
+  PreviewFromTranslationBodySchema,
   PreviewVocabBodySchema,
   PreviewVocabResponseSchema,
   UpdateVocabBodySchema,
   VocabDetailSchema,
 } from "../http/vocabs.js";
 import { enrichVocabViaGemini } from "../services/ai/enrichVocab.gemini.js";
+import { suggestWordsViaGemini } from "../services/ai/suggestWords.gemini.js";
 import { wordFields } from "../utils/wordFields.js";
 import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 
@@ -347,5 +349,38 @@ app.post("/vocabs", async (req, reply) => {
       translation: enriched.translation ?? null,
       examples: (enriched.examples ?? []).slice(0, 3),
     });
+  });
+
+  // POST /vocabs/preview-from-translation
+  // Caminho inverso do preview: do idioma nativo para a palavra a aprender.
+  app.post("/vocabs/preview-from-translation", async (req, reply) => {
+    const parsed = PreviewFromTranslationBodySchema.safeParse(req.body);
+    if (!parsed.success) {
+      return reply.status(400).send({ ok: false, error: "INVALID_BODY", issues: parsed.error.issues });
+    }
+
+    const activeLanguage = await getActiveLearningLanguage(req.userId);
+
+    if (!activeLanguage) {
+      return reply.code(409).send({
+        ok: false,
+        error: "NO_ACTIVE_LEARNING_LANGUAGE",
+      });
+    }
+
+    const user = await prisma.user.findUnique({
+      where: { id: req.userId },
+      select: { nativeLanguage: true },
+    });
+    if (!user) return reply.status(404).send({ ok: false, error: "USER_NOT_FOUND" });
+
+    const options = await suggestWordsViaGemini({
+      nativeLanguage: user.nativeLanguage,
+      targetLanguage: activeLanguage.language,
+      level: activeLanguage.level,
+      translation: parsed.data.translation,
+    });
+
+    return { options };
   });
 };
