@@ -15,10 +15,12 @@ function extractJson(text: string) {
 }
 
 async function withTimeout<T>(p: Promise<T>, ms: number) {
-  return await Promise.race([
-    p,
-    new Promise<T>((_, rej) => setTimeout(() => rej(new Error("AI_TIMEOUT")), ms)),
-  ]);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, rej) => {
+    timer = setTimeout(() => rej(new Error("AI_TIMEOUT")), ms);
+  });
+
+  return await Promise.race([p, timeout]).finally(() => clearTimeout(timer));
 }
 
 function buildPrompt(input: {
@@ -45,12 +47,8 @@ function buildPrompt(input: {
   ].join("\n");
 }
 
-export async function enrichVocabViaGemini(input: {
-  nativeLanguage: string;
-  targetLanguage: string;
-  word: string;
-  level: string;
-}) {
+/** Envia o prompt à IA e devolve o JSON da resposta, ainda sem validar o formato. */
+export async function askGeminiForJson(prompt: string): Promise<unknown> {
   const apiKey = process.env.GEMINI_API_KEY;
   const modelName = process.env.GEMINI_MODEL; // gemini-2.5-flash
   if (!apiKey) throw new Error("MISSING_GEMINI_API_KEY");
@@ -59,11 +57,17 @@ export async function enrichVocabViaGemini(input: {
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({ model: modelName });
 
-  const prompt = buildPrompt(input);
-
   const result = await withTimeout(model.generateContent(prompt), 12000);
   const text = result.response.text().trim();
 
-  const obj = JSON.parse(extractJson(text));
-  return EnrichSchema.parse(obj);
+  return JSON.parse(extractJson(text));
+}
+
+export async function enrichVocabViaGemini(input: {
+  nativeLanguage: string;
+  targetLanguage: string;
+  word: string;
+  level: string;
+}) {
+  return EnrichSchema.parse(await askGeminiForJson(buildPrompt(input)));
 }
