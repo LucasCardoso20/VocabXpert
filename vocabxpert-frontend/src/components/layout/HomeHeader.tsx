@@ -29,34 +29,12 @@ const languageFlags: Record<string, string> = {
   zh: '🇨🇳',
 };
 
-const languageNames: Record<string, string> = {
-  en: 'Inglês',
-  es: 'Espanhol',
-  fr: 'Francês',
-  it: 'Italiano',
-  de: 'Alemão',
-  pt: 'Português',
-  ja: 'Japonês',
-  ko: 'Coreano',
-  zh: 'Chinês',
-};
-
 function getFlag(languageCode?: string) {
   if (!languageCode) {
     return '🌐';
   }
 
   return languageFlags[languageCode.toLowerCase()] ?? '🌐';
-}
-
-function getLanguageName(languageCode?: string) {
-  if (!languageCode) {
-    return 'Idioma';
-  }
-
-  const normalizedCode = languageCode.toLowerCase();
-
-  return languageNames[normalizedCode] ?? normalizedCode.toUpperCase();
 }
 
 export default function HomeHeader() {
@@ -76,7 +54,7 @@ export default function HomeHeader() {
     null
   );
 
-  const userName = profile?.displayName?.trim() || 'Usuário';
+  const userName = profile?.displayName?.trim() || t('home.header.defaultUserName');
 
   async function handleChangeLanguage(languageId: string) {
     if (languageId === activeLanguage?.id) {
@@ -112,7 +90,7 @@ export default function HomeHeader() {
             <Text style={styles.hello}>{t('home.greeting')}</Text>
 
             <Text style={styles.name} numberOfLines={1}>
-              {isLoadingProfile ? 'Carregando...' : `${userName}!`}
+              {isLoadingProfile ? t('common.loading') : `${userName}!`}
             </Text>
           </View>
         </View>
@@ -155,9 +133,9 @@ export default function HomeHeader() {
           <Pressable style={styles.modalCard} onPress={() => undefined}>
             <View style={styles.modalHeader}>
               <View>
-                <Text style={styles.modalTitle}>Idioma de estudo</Text>
+                <Text style={styles.modalTitle}>{t('home.header.languageTitle')}</Text>
                 <Text style={styles.modalSubtitle}>
-                  Escolha o contexto atual
+                  {t('home.header.languageSubtitle')}
                 </Text>
               </View>
 
@@ -190,11 +168,13 @@ export default function HomeHeader() {
 
                   <View style={styles.languageTextArea}>
                     <Text style={styles.languageName}>
-                      {getLanguageName(language.language)}
+                      {t(`languagesScreen.languageNames.${language.language}`, {
+                        defaultValue: language.language.toUpperCase(),
+                      })}
                     </Text>
 
                     <Text style={styles.languageLevel}>
-                      {language.level}
+                      {t(`levels.${language.level.toLowerCase()}.label`)}
                     </Text>
                   </View>
 
@@ -233,7 +213,7 @@ export default function HomeHeader() {
     />
 
     <Text style={styles.manageButtonText}>
-      Meu perfil
+      {t('home.header.myProfile')}
     </Text>
   </TouchableOpacity>
 
@@ -252,7 +232,7 @@ export default function HomeHeader() {
     />
 
     <Text style={styles.manageButtonText}>
-      Gerenciar idiomas
+      {t('home.header.manageLanguages')}
     </Text>
   </TouchableOpacity>
 </View>

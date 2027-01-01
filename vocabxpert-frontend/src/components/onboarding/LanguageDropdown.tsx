@@ -37,7 +37,7 @@ const LanguageDropdown: React.FC<LanguageDropdownProps> = ({ selectedLanguageId,
           {selectedLanguage ? (
             <>
               <Text style={styles.flag}>{selectedLanguage.flag}</Text>
-              <Text style={styles.selectedText}>{selectedLanguage.name}</Text>
+              <Text style={styles.selectedText}>{t(selectedLanguage.nameKey)}</Text>
             </>
           ) : (
             <Text style={styles.placeholderText}>{t('onboarding.languageDropdown.placeholder')}</Text>
@@ -63,7 +63,7 @@ const LanguageDropdown: React.FC<LanguageDropdownProps> = ({ selectedLanguageId,
                   onPress={() => handleSelect(item.id)}
                 >
                   <Text style={styles.flag}>{item.flag}</Text>
-                  <Text style={styles.optionText}>{item.name}</Text>
+                  <Text style={styles.optionText}>{t(item.nameKey)}</Text>
                   {selectedLanguageId === item.id && (
                     <CheckmarkIcon size={18} color={colors.primary} />
                   )}
