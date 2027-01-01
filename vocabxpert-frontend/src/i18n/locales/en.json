@@ -55,6 +55,11 @@
     "title": "Waking up the server…",
     "message": "After a while without use, this takes about a minute."
   },
+  "wordReminders": {
+    "title": "Daily words",
+    "description": "Two notifications a day, at {{morning}} and {{evening}}, each with a word you are learning, its translation and an example.",
+    "noExample": "Tap to see the word."
+  },
   "rootLayout": {
     "titles": {
       "profile": "Profile",

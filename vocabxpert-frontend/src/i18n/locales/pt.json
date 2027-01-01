@@ -55,6 +55,11 @@
     "title": "Acordando o servidor…",
     "message": "Depois de um tempo sem uso, isso leva cerca de um minuto."
   },
+  "wordReminders": {
+    "title": "Palavras do dia",
+    "description": "Duas notificações por dia, às {{morning}} e às {{evening}}, com uma palavra que você está aprendendo, a tradução e um exemplo.",
+    "noExample": "Toque para ver a palavra."
+  },
   "rootLayout": {
     "titles": {
       "profile": "Perfil",
