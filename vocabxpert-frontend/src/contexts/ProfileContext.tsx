@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 
 import { useAuth } from './AuthContext';
+import { isSessionEnded } from '../services/auth/firebaseAuth';
 import { setAppLanguage } from '../i18n/i18n';
 import {
   activateLearningLanguage,
@@ -57,14 +58,18 @@ export function ProfileProvider({
       const loadedProfile = await getProfile();
 
       setProfile(loadedProfile);
+      setIsLoadingProfile(false);
     } catch (error: any) {
+      // Continua em "carregando" até o login abrir, para a home não buscar
+      // dados de uma conta que acabou de sair.
+      if (isSessionEnded(error)) return;
+
       console.error(
         'Erro ao carregar perfil:',
         error?.response?.data || error?.message
       );
 
       setProfileError('Não foi possível carregar o perfil.');
-    } finally {
       setIsLoadingProfile(false);
     }
   }, [userId]);

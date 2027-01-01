@@ -18,6 +18,7 @@ import {
   createAccount,
   signInWithPassword,
   type FirebaseTokens,
+  type SessionEndCode,
 } from '../services/auth/firebaseAuth';
 import {
   endSession,
@@ -49,6 +50,8 @@ export type AuthStatus =
 type AuthContextValue = {
   status: AuthStatus;
   userId: string | null;
+  /** Por que o app voltou sozinho para o login; null se a pessoa saiu. */
+  sessionEndCode: SessionEndCode | null;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
@@ -78,6 +81,10 @@ async function keepLegacyUser() {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>('loading');
   const [userId, setUserId] = useState<string | null>(null);
+
+  const [sessionEndCode, setSessionEndCode] = useState<SessionEndCode | null>(
+    null
+  );
 
   const openApp = useCallback(async (user: RegisteredUser) => {
     await appStorage.setItem(USER_ID_KEY, user.userId);
@@ -120,7 +127,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [openApp]);
 
   useEffect(() => {
-    setSessionExpiredHandler(() => void signOut());
+    setSessionExpiredHandler((code) => {
+      setSessionEndCode(code);
+      void signOut();
+    });
 
     return () => setSessionExpiredHandler(null);
   }, [signOut]);
@@ -160,6 +170,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const enter = useCallback(
     async (tokens: FirebaseTokens) => {
       await startSession(tokens);
+      setSessionEndCode(null);
 
       try {
         await loadAccount();
@@ -221,6 +232,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => ({
       status,
       userId,
+      sessionEndCode,
       signIn,
       signUp,
       signOut,
@@ -228,7 +240,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       startFresh,
       completeOnboarding: openApp,
     }),
-    [status, userId, signIn, signUp, signOut, linkLegacyWords, startFresh, openApp]
+    [
+      status,
+      userId,
+      sessionEndCode,
+      signIn,
+      signUp,
+      signOut,
+      linkLegacyWords,
+      startFresh,
+      openApp,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

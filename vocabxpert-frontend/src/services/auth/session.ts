@@ -1,8 +1,9 @@
 import { appStorage } from '../../storage/appStorage';
 import {
-  AuthError,
+  isSessionEnded,
   refreshTokens,
   type FirebaseTokens,
+  type SessionEndCode,
 } from './firebaseAuth';
 
 const REFRESH_TOKEN_KEY = 'firebase-refresh-token';
@@ -12,9 +13,11 @@ let current: { idToken: string; expiresAt: number } | null = null;
 let pendingRefresh: Promise<string | null> | null = null;
 // Muda a cada entrada ou saída, para descartar renovações de uma sessão anterior.
 let sessionNumber = 0;
-let onExpired: (() => void) | null = null;
+let onExpired: ((code: SessionEndCode) => void) | null = null;
 
-export function setSessionExpiredHandler(handler: (() => void) | null) {
+export function setSessionExpiredHandler(
+  handler: ((code: SessionEndCode) => void) | null
+) {
   onExpired = handler;
 }
 
@@ -62,11 +65,9 @@ async function refresh(): Promise<string | null> {
 
     return tokens.idToken;
   } catch (error) {
-    const sessionIsOver =
-      error instanceof AuthError &&
-      (error.code === 'sessionExpired' || error.code === 'disabled');
-
-    if (sessionIsOver && startedIn === sessionNumber) onExpired?.();
+    if (isSessionEnded(error) && startedIn === sessionNumber) {
+      onExpired?.(error.code);
+    }
 
     throw error;
   }
