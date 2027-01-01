@@ -86,6 +86,18 @@
     "wordPlaceholder": "Enter the word",
     "translationLabel": "Translation",
     "translationPlaceholder": "Enter the translation",
+    "translationFirstPlaceholder": "Type in your language",
+    "swap": {
+      "toTranslation": "Don't know the word? Start with the translation",
+      "toWord": "Start with the word"
+    },
+    "lookup": {
+      "loading": "Filling in...",
+      "meanings": "Which meaning do you want?",
+      "notFound": "We couldn't find a word for that. Check what you typed.",
+      "failed": "Couldn't fill this in right now.",
+      "retry": "Try again"
+    },
     "listLabel": "List",
     "newListLink": "Create new list",
     "examplesLabel": "Examples",
@@ -195,6 +207,13 @@
     "title": "Information"
   },
   "home": {
+    "header": {
+      "defaultUserName": "User",
+      "languageTitle": "Study language",
+      "languageSubtitle": "Choose what you are studying now",
+      "myProfile": "My profile",
+      "manageLanguages": "Manage languages"
+    },
     "loading": "Loading home data...",
     "greeting": "Hello,",
     "title": "Welcome back, {{displayName}}!",
@@ -312,6 +331,7 @@
     }
   },
   "common": {
+    "defaultListName": "General List",
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
@@ -396,7 +416,7 @@
       "intervalValue_one": "{{count}} day",
       "intervalValue_other": "{{count}} days",
       "notStudiedYet": "Not studied yet",
-      "nextReview": "Next Review"
+      "nextReview": "Next Review: {{date}}"
     },
     "errors": {
       "loadFailed": "Could not load reviews.",
@@ -421,7 +441,7 @@
     "lists": {
       "title": "Review Lists",
       "empty": "No lists with reviews yet.",
-      "showingProgressOf": "Showing progress of:"
+      "showingProgressOf": "Showing progress of: {{name}}"
     },
     "summary": {
       "due": "Due",
@@ -466,7 +486,7 @@
     "listSection": {
       "title": "Select List",
       "emptyState": "No lists available. Create one first!",
-      "selectedList": "Selected List:"
+      "selectedList": "Selected List: {{listName}}"
     },
     "reviewSection": {
       "title": "Review Quantity",

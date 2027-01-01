@@ -2,8 +2,10 @@
 
 import { ExerciseType, Prisma, prisma } from "@vocabxpert/db";
 import { generateExercise, type GeneratedExercise } from "./generateExercise.js";
+import { prepareMisuses } from "./prepareMisuses.js";
+import { CONCRETE_EXERCISE_TYPES } from "./buildExercise.js";
 
-function parseVocabIds(v: unknown): string[] {
+function parseStrings(v: unknown): string[] {
   return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
 }
 
@@ -17,7 +19,7 @@ export async function createNextExerciseForSession(input: { sessionId: string; u
     select: {
       id: true,
       listId: true,
-      list: { select: { learningLanguage: { select: { language: true } } } },
+      list: { select: { learningLanguage: { select: { language: true, level: true } } } },
       exerciseType: true,
       enabledExerciseTypes: true,
       direction: true,
@@ -33,6 +35,7 @@ export async function createNextExerciseForSession(input: { sessionId: string; u
   where: { id: input.userId },
   select: {
     targetLanguage: true,
+    level: true,
   },
 });
 
@@ -45,7 +48,7 @@ if (!user) {
     return { kind: "DONE" as const, exercise: null };
   }
 
-  const vocabIds = parseVocabIds(session.vocabIds);
+  const vocabIds = parseStrings(session.vocabIds);
 
   // Pula palavras apagadas ou movidas para outra lista depois que a sessão começou.
   const available = new Set(
@@ -71,6 +74,29 @@ if (!user) {
 
   const vocabId = vocabIds[index];
 
+  // O idioma é o da lista estudada, não o que estiver ativo no perfil.
+  const { language, level } = session.list.learningLanguage ?? {
+    language: user.targetLanguage,
+    level: user.level,
+  };
+
+  const enabledTypes = parseStrings(session.enabledExerciseTypes);
+  const possibleTypes: readonly string[] =
+    session.exerciseType !== "RANDOM"
+      ? [session.exerciseType]
+      : enabledTypes.length > 0
+        ? enabledTypes
+        : CONCRETE_EXERCISE_TYPES;
+
+  if (possibleTypes.includes("CHOOSE_CORRECT_EXAMPLE")) {
+    await prepareMisuses({
+      vocabIds: vocabIds.slice(index).filter((id) => available.has(id)),
+      language,
+      level,
+      waitForFirst: possibleTypes.length === 1,
+    });
+  }
+
   const gen: GeneratedExercise = await generateExercise({
   userId: input.userId,
   listId: session.listId,
@@ -78,8 +104,7 @@ if (!user) {
   exerciseType: session.exerciseType as ExerciseType,
   direction: normalizeDirection(session.direction),
   enabledExerciseTypes: session.enabledExerciseTypes as any,
-  // O idioma é o da lista estudada, não o que estiver ativo no perfil.
-  language: session.list.learningLanguage?.language ?? user.targetLanguage,
+  language,
 });
 
   const exercise = await prisma.studyExercise.create({

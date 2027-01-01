@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 
 import { useAuth } from './AuthContext';
+import { setAppLanguage } from '../i18n/i18n';
 import {
   activateLearningLanguage,
   getProfile,
@@ -71,6 +72,15 @@ export function ProfileProvider({
   useEffect(() => {
     void refreshProfile();
   }, [refreshProfile]);
+
+  const nativeLanguage = profile?.nativeLanguage;
+
+  // A interface acompanha o idioma nativo, inclusive quando ele muda no perfil.
+  useEffect(() => {
+    if (nativeLanguage) {
+      void setAppLanguage(nativeLanguage);
+    }
+  }, [nativeLanguage]);
 
   const changeActiveLanguage = useCallback(
     async (languageId: string) => {

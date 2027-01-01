@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 interface Props {
   lists: VocabList[];
   onPressList?: (list: VocabList) => void;
-  onAddList?: () => void;
+  onAddList: () => void;
 }
 
 export default function VocabListsSection({ lists, onPressList, onAddList }: Props) {
@@ -23,9 +23,10 @@ export default function VocabListsSection({ lists, onPressList, onAddList }: Pro
 
         <Pressable
           style={styles.addBtn}
-          onPress={() => {
-            onAddList?.();
-          }}
+          onPress={onAddList}
+          hitSlop={10}
+          accessibilityRole="button"
+          accessibilityLabel={t('addVocab.modals.createListTitle')}
         >
           <Ionicons name="add" size={14} color="#fff" />
         </Pressable>

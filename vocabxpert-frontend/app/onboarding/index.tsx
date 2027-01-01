@@ -5,6 +5,7 @@ import { View, StyleSheet, Alert, Animated, Easing } from 'react-native';
 import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import apiClient from '../../src/api/client';
 import { useAuth } from '../../src/contexts/AuthContext';
+import { setAppLanguage } from '../../src/i18n/i18n';
 
 import OnboardingHeader from '../../src/components/onboarding/OnboardingHeader';
 import OnboardingStep1 from './step1';
@@ -131,7 +132,10 @@ useEffect(() => {
           <OnboardingStep1
             nativeLanguage={onboardingData.nativeLanguage}
             targetLanguage={onboardingData.targetLanguage}
-            onNativeLanguageChange={(langId) => updateOnboardingData('nativeLanguage', langId)}
+            onNativeLanguageChange={(langId) => {
+              updateOnboardingData('nativeLanguage', langId);
+              void setAppLanguage(langId);
+            }}
             onTargetLanguageChange={(langId) => updateOnboardingData('targetLanguage', langId)}
             onNext={handleNext}
             onBack={handleBack} // ✅ Passando onBack

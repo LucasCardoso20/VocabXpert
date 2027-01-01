@@ -108,7 +108,8 @@ export const VocabScalarFieldEnum = {
     translation: 'translation',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt',
-    wordNormalized: 'wordNormalized'
+    wordNormalized: 'wordNormalized',
+    misuses: 'misuses'
 };
 export const VocabExampleScalarFieldEnum = {
     id: 'id',

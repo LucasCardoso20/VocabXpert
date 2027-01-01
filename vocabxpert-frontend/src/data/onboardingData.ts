@@ -1,14 +1,14 @@
 // src/data/onboardingData.ts
 
 export const languages = [
-  { id: 'pt', name: 'Português', flag: '🇧🇷' },
-  { id: 'en', name: 'Inglês', flag: '🇺🇸' },
-  { id: 'es', name: 'Espanhol', flag: '🇪🇸' },
-  { id: 'it', name: 'Italiano', flag: '🇮🇹' },
-  { id: 'fr', name: 'Francês', flag: '🇫🇷' },
-  { id: 'de', name: 'Alemão', flag: '🇩🇪' },
-  { id: 'ja', name: 'Japonês', flag: '🇯🇵' },
-  { id: 'zh', name: 'Chinês', flag: '🇨🇳' },
+  { id: 'pt', nameKey: 'languagesScreen.languageNames.pt', flag: '🇧🇷' },
+  { id: 'en', nameKey: 'languagesScreen.languageNames.en', flag: '🇺🇸' },
+  { id: 'es', nameKey: 'languagesScreen.languageNames.es', flag: '🇪🇸' },
+  { id: 'it', nameKey: 'languagesScreen.languageNames.it', flag: '🇮🇹' },
+  { id: 'fr', nameKey: 'languagesScreen.languageNames.fr', flag: '🇫🇷' },
+  { id: 'de', nameKey: 'languagesScreen.languageNames.de', flag: '🇩🇪' },
+  { id: 'ja', nameKey: 'languagesScreen.languageNames.ja', flag: '🇯🇵' },
+  { id: 'zh', nameKey: 'languagesScreen.languageNames.zh', flag: '🇨🇳' },
 ];
 
 export const levels = [

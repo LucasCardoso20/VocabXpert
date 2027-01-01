@@ -30,15 +30,15 @@ import { interests as ONBOARDING_INTERESTS } from '@/src/data/onboardingData';
 import { useTranslation } from 'react-i18next';
 
 const NATIVE_LANGUAGE_OPTIONS = [
-  { code: 'pt', name: 'Português', flag: '🇧🇷' },
-  { code: 'en', name: 'Inglês', flag: '🇺🇸' },
-  { code: 'es', name: 'Espanhol', flag: '🇪🇸' },
-  { code: 'fr', name: 'Francês', flag: '🇫🇷' },
-  { code: 'it', name: 'Italiano', flag: '🇮🇹' },
-  { code: 'de', name: 'Alemão', flag: '🇩🇪' },
-  { code: 'ja', name: 'Japonês', flag: '🇯🇵' },
-  { code: 'ko', name: 'Coreano', flag: '🇰🇷' },
-  { code: 'zh', name: 'Chinês', flag: '🇨🇳' },
+  { code: 'pt', nameKey: 'languagesScreen.languageNames.pt', flag: '🇧🇷' },
+  { code: 'en', nameKey: 'languagesScreen.languageNames.en', flag: '🇺🇸' },
+  { code: 'es', nameKey: 'languagesScreen.languageNames.es', flag: '🇪🇸' },
+  { code: 'fr', nameKey: 'languagesScreen.languageNames.fr', flag: '🇫🇷' },
+  { code: 'it', nameKey: 'languagesScreen.languageNames.it', flag: '🇮🇹' },
+  { code: 'de', nameKey: 'languagesScreen.languageNames.de', flag: '🇩🇪' },
+  { code: 'ja', nameKey: 'languagesScreen.languageNames.ja', flag: '🇯🇵' },
+  { code: 'ko', nameKey: 'languagesScreen.languageNames.ko', flag: '🇰🇷' },
+  { code: 'zh', nameKey: 'languagesScreen.languageNames.zh', flag: '🇨🇳' },
 ];
 
 const INTEREST_OPTIONS = ONBOARDING_INTERESTS;
@@ -46,7 +46,7 @@ function getNativeLanguageData(code: string) {
   return (
     NATIVE_LANGUAGE_OPTIONS.find((lang) => lang.code === code) ?? {
       code,
-      name: code.toUpperCase(),
+      nameKey: code.toUpperCase(),
       flag: '🌐',
     }
   );
@@ -81,24 +81,17 @@ export default function ProfileScreen() {
       const newSelectedInterests: string[] = [];
       const newCustomInterestNamesMap: Record<string, string> = {};
 
+      // O servidor identifica o interesse pelo nome: 'tv_series' ou o texto digitado.
       profile.interests.forEach((interest) => {
         const onboardingOption = ONBOARDING_INTERESTS.find(
-          (opt) => opt.id === interest.id
+          (opt) => opt.id === interest.name
         );
 
         if (onboardingOption) {
-          // É um interesse padrão, adiciona o ID (ex: 'tv_series')
-          newSelectedInterests.push(interest.id);
+          newSelectedInterests.push(onboardingOption.id);
         } else {
-          // É um interesse personalizado.
-          // O backend retorna interest.id (UUID) e interest.name (UUID).
-          // Precisamos do nome legível. Se ele foi adicionado nesta sessão,
-          // o customInterestNamesMap já o terá. Caso contrário, não temos o nome.
-          // Por enquanto, vamos assumir que o 'name' do backend é o nome legível,
-          // mas se continuar vindo UUID, teremos que aceitar o UUID ou
-          // pedir uma mudança no backend.
-          newSelectedInterests.push(interest.id); // Adiciona o ID (UUID)
-          newCustomInterestNamesMap[interest.id] = interest.name; // Mapeia ID -> Nome (que é UUID, por enquanto)
+          newSelectedInterests.push(interest.name);
+          newCustomInterestNamesMap[interest.name] = interest.name;
         }
       });
 
@@ -284,7 +277,7 @@ export default function ProfileScreen() {
               {nativeLanguageData.flag}
             </Text>
             <Text style={styles.nativeLanguageName}>
-              {nativeLanguageData.name}
+              {t(nativeLanguageData.nameKey)}
             </Text>
           </View>
         </View>
@@ -310,7 +303,7 @@ export default function ProfileScreen() {
             <View style={styles.interestsGrid}>
               {profile.interests.map((interest) => {
                 const onboardingOption = ONBOARDING_INTERESTS.find(
-                  (opt) => opt.id === interest.id
+                  (opt) => opt.id === interest.name
                 );
                 const isCustom = !onboardingOption;
 
@@ -328,7 +321,7 @@ export default function ProfileScreen() {
                       </Text>
                     )}
                     <Text style={styles.interestChipText}>
-                      {onboardingOption ? t(onboardingOption.label) : customInterestNamesMap[interest.id] ?? interest.name}
+                      {onboardingOption ? t(onboardingOption.label) : interest.name}
                     </Text>
                   </View>
                 );
@@ -503,7 +496,7 @@ export default function ProfileScreen() {
                         selected && styles.languageOptionTextSelected,
                       ]}
                     >
-                      {lang.name}
+                      {t(lang.nameKey)}
                     </Text>
                     {selected && (
                       <Ionicons
@@ -689,14 +682,14 @@ export default function ProfileScreen() {
               style={[
                 styles.primaryButton,
                 (JSON.stringify(selectedInterests.sort()) ===
-                  JSON.stringify(profile.interests.map((i) => i.id).sort()) ||
+                  JSON.stringify(profile.interests.map((i) => i.name).sort()) ||
                   isSaving) &&
                   styles.disabledButton,
               ]}
               activeOpacity={0.8}
               disabled={
                 JSON.stringify(selectedInterests.sort()) ===
-                  JSON.stringify(profile.interests.map((i) => i.id).sort()) ||
+                  JSON.stringify(profile.interests.map((i) => i.name).sort()) ||
                 isSaving
               }
               onPress={() => void handleSaveInterests()}

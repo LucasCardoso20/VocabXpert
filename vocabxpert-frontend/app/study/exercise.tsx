@@ -34,6 +34,7 @@ import {
   type Issue,
 } from '../../src/screens/study/services/studyService';
 import { useTranslation } from 'react-i18next';
+import { getDateLocale } from '@/src/i18n/i18n';
 
 type ChoicePayload = {
   prompt?: string;
@@ -214,7 +215,7 @@ function formatNextReviewDate(dateValue: string | null, t: TranslateFn) {
     return t('study.exercise.nextReview.invalid');
   }
 
-  return date.toLocaleDateString('pt-BR', {
+  return date.toLocaleDateString(getDateLocale(), {
     day: '2-digit',
     month: 'long',
     year: 'numeric',

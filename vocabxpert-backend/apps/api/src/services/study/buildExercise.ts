@@ -19,6 +19,8 @@ export type StudyVocab = {
   word: string;
   translation: string | null;
   examples: string[];
+  /** Frases que contêm a palavra, mas com o uso errado. */
+  misuses?: string[];
 };
 
 export type BuildExerciseInput = {
@@ -35,7 +37,7 @@ type Payload = Record<string, unknown>;
 type Builder = (input: BuildExerciseInput) => Payload | null;
 
 const MAX_OPTIONS = 4;
-const WRONG_EXAMPLES = 2;
+export const WRONG_EXAMPLES = 2;
 const MIN_WORD_ORDER_TOKENS = 3;
 
 function shuffle<T>(items: readonly T[]): T[] {
@@ -127,16 +129,14 @@ const builders: Record<ConcreteExerciseType, Builder> = {
     };
   },
 
-  CHOOSE_CORRECT_EXAMPLE: ({ vocab, others, language }) => {
-    const correct = vocab.examples.find((e) => findWord(e, vocab.word, language));
+  CHOOSE_CORRECT_EXAMPLE: ({ vocab, language }) => {
+    const hasWord = (sentence: string) => findWord(sentence, vocab.word, language) !== null;
+
+    const [correct] = shuffle(vocab.examples.filter(hasWord));
     if (!correct) return null;
 
-    // Só exemplos de outras palavras: um exemplo desta com a palavra flexionada
-    // ("eu corro" para "correr") também estaria certo.
-    const pool = others
-      .flatMap((o) => o.examples)
-      .filter((e) => !findWord(e, vocab.word, language));
-    const wrong = pickDistinct(pool, correct, WRONG_EXAMPLES);
+    // Todas as opções contêm a palavra; senão, bastaria procurar a única que a tem.
+    const wrong = pickDistinct((vocab.misuses ?? []).filter(hasWord), correct, WRONG_EXAMPLES);
     if (wrong.length < WRONG_EXAMPLES) return null;
 
     return { word: vocab.word, ...withOptions(correct, wrong) };

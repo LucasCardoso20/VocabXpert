@@ -25,10 +25,11 @@ import {
   type VocabListItem,
 } from '../../src/screens/lists/services/vocabListDetailService';
 import { deleteVocab } from '../../src/screens/vocab/services/vocabDetailService';
-import RenameListModal from '../../src/screens/lists/RenameListModal';
+import ListNameModal from '../../src/screens/lists/ListNameModal';
 import ActionMenu, { type ActionMenuItem } from '../../src/components/common/ActionMenu';
 import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
 import { useTranslation } from 'react-i18next';
+import { getListName } from '@/src/i18n/listName';
 
 type OpenModal = 'listMenu' | 'renameList' | 'deleteList' | 'vocabMenu' | 'deleteVocab' | null;
 
@@ -207,7 +208,7 @@ export default function VocabListDetailScreen() {
 
         <View style={styles.headerCenter}>
           <Text style={styles.headerTitle} numberOfLines={1}>
-            {data.name}
+            {getListName(data)}
           </Text>
           <Text style={styles.headerSubtitle}>
             {t('vocabListDetail.subtitle', { count: data.items.length })}
@@ -293,17 +294,23 @@ export default function VocabListDetailScreen() {
 
       <ActionMenu
         visible={openModal === 'listMenu'}
-        title={data.name}
+        title={getListName(data)}
         items={listActions}
         onClose={closeModal}
       />
-      <RenameListModal
+      <ListNameModal
         visible={openModal === 'renameList'}
-        currentName={data.name}
+        title={t('manageList.rename')}
+        confirmLabel={t('common.save')}
+        errorMessage={t('manageList.renameFailed')}
+        initialName={getListName(data)}
         onClose={closeModal}
         onSave={async (name) => {
-          await renameList(data.id, name);
-          setData({ ...data, name });
+          // Sem mudança, a lista padrão continua com o nome traduzível.
+          if (name !== getListName(data)) {
+            await renameList(data.id, name);
+            setData({ ...data, name });
+          }
           closeModal();
         }}
       />

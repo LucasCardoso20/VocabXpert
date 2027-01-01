@@ -86,6 +86,18 @@
     "wordPlaceholder": "Digite a palavra",
     "translationLabel": "Tradução",
     "translationPlaceholder": "Digite a tradução",
+    "translationFirstPlaceholder": "Digite no seu idioma",
+    "swap": {
+      "toTranslation": "Não sabe a palavra? Comece pela tradução",
+      "toWord": "Começar pela palavra"
+    },
+    "lookup": {
+      "loading": "Preenchendo...",
+      "meanings": "Qual significado você quer?",
+      "notFound": "Não encontramos uma palavra para isso. Confira o que você digitou.",
+      "failed": "Não foi possível preencher agora.",
+      "retry": "Tentar de novo"
+    },
     "listLabel": "Lista",
     "newListLink": "Criar nova lista",
     "examplesLabel": "Exemplos",
@@ -402,6 +414,13 @@
     "title": "Informações"
   },
   "home": {
+    "header": {
+      "defaultUserName": "Usuário",
+      "languageTitle": "Idioma de estudo",
+      "languageSubtitle": "Escolha o contexto atual",
+      "myProfile": "Meu perfil",
+      "manageLanguages": "Gerenciar idiomas"
+    },
     "loading": "Carregando dados da página inicial...",
     "greeting": "Olá,",
     "title": "Bem-vindo(a) de volta, {{displayName}}!",
@@ -519,6 +538,7 @@
     }
   },
   "common": {
+    "defaultListName": "Lista Geral",
     "save": "Salvar",
     "cancel": "Cancelar",
     "edit": "Editar",
@@ -603,7 +623,7 @@
       "intervalValue_one": "{{count}} dia",
       "intervalValue_other": "{{count}} dias",
       "notStudiedYet": "Não estudado ainda",
-      "nextReview": "Próxima Revisão"
+      "nextReview": "Próxima Revisão: {{date}}"
     },
     "errors": {
       "loadFailed": "Não foi possível carregar as revisões.",
@@ -628,7 +648,7 @@
     "lists": {
       "title": "Listas de Revisão",
       "empty": "Nenhuma lista com revisões ainda.",
-      "showingProgressOf": "Mostrando progresso de:"
+      "showingProgressOf": "Mostrando progresso de: {{name}}"
     },
     "summary": {
       "due": "Vencidas",
@@ -673,7 +693,7 @@
     "listSection": {
       "title": "Selecionar Lista",
       "emptyState": "Nenhuma lista disponível. Crie uma primeiro!",
-      "selectedList": "Lista Selecionada:"
+      "selectedList": "Lista Selecionada: {{listName}}"
     },
     "reviewSection": {
       "title": "Quantidade de Revisão",
