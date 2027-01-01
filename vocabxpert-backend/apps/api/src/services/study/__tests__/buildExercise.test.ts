@@ -1,6 +1,7 @@
 import { buildExercise, type BuildExerciseInput, type StudyVocab } from '../buildExercise.ts';
 import { blankWord, findWord, splitSentence } from '../sentences.ts';
 import { evaluateExerciseDeterministic } from '../evaluateExercise.deterministic.ts';
+import { parseMisuses } from '../../ai/misuses.gemini.ts';
 import { canonicalLanguageCode, languageCodeVariants } from '../../../lib/languages.ts';
 
 const vocab = (word: string, translation: string | null, ...examples: string[]): StudyVocab => ({
@@ -10,7 +11,10 @@ const vocab = (word: string, translation: string | null, ...examples: string[]):
 });
 
 const spanish = {
-  vocab: vocab('perro', 'cachorro', 'Mi perro duerme en casa.'),
+  vocab: {
+    ...vocab('perro', 'cachorro', 'Mi perro duerme en casa.'),
+    misuses: ['Abre la perro, por favor.', 'Ayer perro muy tarde.', 'Hoy hace mucho perro.'],
+  },
   others: [
     vocab('gato', 'gato', 'El gato bebe leche.'),
     vocab('casa', 'casa', 'Vivo cerca del parque.'),
@@ -73,7 +77,7 @@ describe('buildExercise', () => {
       if (type === 'WORD_ORDER') expect(known).toContain(payload.targetSentence);
       if (type === 'CHOOSE_CORRECT_EXAMPLE') {
         expect(payload.options).toHaveLength(3);
-        for (const option of payload.options) expect(known).toContain(option);
+        for (const option of payload.options) expect(findWord(option, 'perro', 'es')).not.toBeNull();
         expect(payload.options[payload.correctIndex]).toBe('Mi perro duerme en casa.');
       }
     }
@@ -87,13 +91,12 @@ describe('buildExercise', () => {
     }
   );
 
-  it('não usa como errada uma frase da palavra em outra forma', () => {
-    const { type } = build({
-      exerciseType: 'CHOOSE_CORRECT_EXAMPLE',
-      vocab: vocab('correr', 'correr', 'Yo corro.', 'Me gusta correr.', 'Ella corre.'),
-      others: [spanish.others[0]],
-    });
-    expect(type).not.toBe('CHOOSE_CORRECT_EXAMPLE');
+  it('CHOOSE_CORRECT_EXAMPLE nunca mostra uma opção sem a palavra', () => {
+    const only = (misuses: string[]) =>
+      build({ exerciseType: 'CHOOSE_CORRECT_EXAMPLE', vocab: { ...spanish.vocab, misuses } }).type;
+
+    expect(only([])).toBe('MULTIPLE_CHOICE_TRANSLATION');
+    expect(only(['Hoy hace mucho perro.', 'El gato bebe leche.'])).toBe('MULTIPLE_CHOICE_TRANSLATION');
   });
 
   it('termina com listas pequenas ou traduções repetidas', () => {
@@ -121,6 +124,24 @@ describe('buildExercise', () => {
   it('define a voz do ditado para os códigos antigos', () => {
     expect(build({ exerciseType: 'DICTATION', language: 'jp' }).payload.locale).toBe('ja-JP');
     expect(build({ exerciseType: 'DICTATION', language: 'cn' }).payload.locale).toBe('zh-CN');
+  });
+});
+
+describe('frases com uso errado', () => {
+  it('descarta as que não têm a palavra, as repetidas e as iguais ao exemplo certo', () => {
+    const answer = [
+      {
+        id: 1,
+        sentences: ['Hoy hace mucho perro.', 'hoy hace mucho perro.', 'Los perros ladran.', 'Mi perro duerme en casa.']
+          .map((sentence) => ({ reason: '', sentence })),
+      },
+    ];
+    const words = [spanish.others[0], spanish.vocab];
+
+    expect(parseMisuses('```json\n' + JSON.stringify(answer) + '\n```', words, 'es')).toEqual([
+      [],
+      ['Hoy hace mucho perro.'],
+    ]);
   });
 });
 

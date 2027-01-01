@@ -13,17 +13,20 @@ export type GeneratedExercise = {
 const vocabSelect = {
   word: true,
   translation: true,
+  misuses: true,
   examples: { select: { text: true } },
 } as const;
 
 function toStudyVocab(vocab: {
   word: string;
   translation: string | null;
+  misuses: string[];
   examples: Array<{ text: string }>;
 }) {
   return {
     word: vocab.word,
     translation: vocab.translation,
+    misuses: vocab.misuses,
     examples: vocab.examples.map((e) => e.text).filter((text) => text.trim()),
   };
 }

@@ -39,6 +39,7 @@ export type VocabCountAggregateOutputType = {
     createdAt: number;
     updatedAt: number;
     wordNormalized: number;
+    misuses: number;
     _all: number;
 };
 export type VocabMinAggregateInputType = {
@@ -70,6 +71,7 @@ export type VocabCountAggregateInputType = {
     createdAt?: true;
     updatedAt?: true;
     wordNormalized?: true;
+    misuses?: true;
     _all?: true;
 };
 export type VocabAggregateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -143,6 +145,7 @@ export type VocabGroupByOutputType = {
     createdAt: Date;
     updatedAt: Date;
     wordNormalized: string;
+    misuses: string[];
     _count: VocabCountAggregateOutputType | null;
     _min: VocabMinAggregateOutputType | null;
     _max: VocabMaxAggregateOutputType | null;
@@ -162,6 +165,7 @@ export type VocabWhereInput = {
     createdAt?: Prisma.DateTimeFilter<"Vocab"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Vocab"> | Date | string;
     wordNormalized?: Prisma.StringFilter<"Vocab"> | string;
+    misuses?: Prisma.StringNullableListFilter<"Vocab">;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
     list?: Prisma.XOR<Prisma.VocabListScalarRelationFilter, Prisma.VocabListWhereInput>;
     examples?: Prisma.VocabExampleListRelationFilter;
@@ -179,6 +183,7 @@ export type VocabOrderByWithRelationInput = {
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
     wordNormalized?: Prisma.SortOrder;
+    misuses?: Prisma.SortOrder;
     user?: Prisma.UserOrderByWithRelationInput;
     list?: Prisma.VocabListOrderByWithRelationInput;
     examples?: Prisma.VocabExampleOrderByRelationAggregateInput;
@@ -200,6 +205,7 @@ export type VocabWhereUniqueInput = Prisma.AtLeast<{
     createdAt?: Prisma.DateTimeFilter<"Vocab"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Vocab"> | Date | string;
     wordNormalized?: Prisma.StringFilter<"Vocab"> | string;
+    misuses?: Prisma.StringNullableListFilter<"Vocab">;
     user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
     list?: Prisma.XOR<Prisma.VocabListScalarRelationFilter, Prisma.VocabListWhereInput>;
     examples?: Prisma.VocabExampleListRelationFilter;
@@ -217,6 +223,7 @@ export type VocabOrderByWithAggregationInput = {
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
     wordNormalized?: Prisma.SortOrder;
+    misuses?: Prisma.SortOrder;
     _count?: Prisma.VocabCountOrderByAggregateInput;
     _max?: Prisma.VocabMaxOrderByAggregateInput;
     _min?: Prisma.VocabMinOrderByAggregateInput;
@@ -233,6 +240,7 @@ export type VocabScalarWhereWithAggregatesInput = {
     createdAt?: Prisma.DateTimeWithAggregatesFilter<"Vocab"> | Date | string;
     updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Vocab"> | Date | string;
     wordNormalized?: Prisma.StringWithAggregatesFilter<"Vocab"> | string;
+    misuses?: Prisma.StringNullableListFilter<"Vocab">;
 };
 export type VocabCreateInput = {
     id?: string;
@@ -241,6 +249,7 @@ export type VocabCreateInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     user: Prisma.UserCreateNestedOneWithoutVocabsInput;
     list: Prisma.VocabListCreateNestedOneWithoutVocabsInput;
     examples?: Prisma.VocabExampleCreateNestedManyWithoutVocabInput;
@@ -258,6 +267,7 @@ export type VocabUncheckedCreateInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteUncheckedCreateNestedManyWithoutVocabInput;
     reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutVocabInput;
@@ -271,6 +281,7 @@ export type VocabUpdateInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     user?: Prisma.UserUpdateOneRequiredWithoutVocabsNestedInput;
     list?: Prisma.VocabListUpdateOneRequiredWithoutVocabsNestedInput;
     examples?: Prisma.VocabExampleUpdateManyWithoutVocabNestedInput;
@@ -288,6 +299,7 @@ export type VocabUncheckedUpdateInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUncheckedUpdateManyWithoutVocabNestedInput;
     reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutVocabNestedInput;
@@ -303,6 +315,7 @@ export type VocabCreateManyInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
 };
 export type VocabUpdateManyMutationInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -311,6 +324,7 @@ export type VocabUpdateManyMutationInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
 };
 export type VocabUncheckedUpdateManyInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -321,6 +335,7 @@ export type VocabUncheckedUpdateManyInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
 };
 export type VocabListRelationFilter = {
     every?: Prisma.VocabWhereInput;
@@ -329,6 +344,13 @@ export type VocabListRelationFilter = {
 };
 export type VocabOrderByRelationAggregateInput = {
     _count?: Prisma.SortOrder;
+};
+export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null;
+    has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null;
+    hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>;
+    hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>;
+    isEmpty?: boolean;
 };
 export type VocabListIdWordNormalizedCompoundUniqueInput = {
     listId: string;
@@ -343,6 +365,7 @@ export type VocabCountOrderByAggregateInput = {
     createdAt?: Prisma.SortOrder;
     updatedAt?: Prisma.SortOrder;
     wordNormalized?: Prisma.SortOrder;
+    misuses?: Prisma.SortOrder;
 };
 export type VocabMaxOrderByAggregateInput = {
     id?: Prisma.SortOrder;
@@ -444,6 +467,13 @@ export type VocabUncheckedUpdateManyWithoutListNestedInput = {
     updateMany?: Prisma.VocabUpdateManyWithWhereWithoutListInput | Prisma.VocabUpdateManyWithWhereWithoutListInput[];
     deleteMany?: Prisma.VocabScalarWhereInput | Prisma.VocabScalarWhereInput[];
 };
+export type VocabCreatemisusesInput = {
+    set: string[];
+};
+export type VocabUpdatemisusesInput = {
+    set?: string[];
+    push?: string | string[];
+};
 export type VocabCreateNestedOneWithoutExamplesInput = {
     create?: Prisma.XOR<Prisma.VocabCreateWithoutExamplesInput, Prisma.VocabUncheckedCreateWithoutExamplesInput>;
     connectOrCreate?: Prisma.VocabCreateOrConnectWithoutExamplesInput;
@@ -511,6 +541,7 @@ export type VocabCreateWithoutUserInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     list: Prisma.VocabListCreateNestedOneWithoutVocabsInput;
     examples?: Prisma.VocabExampleCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteCreateNestedManyWithoutVocabInput;
@@ -526,6 +557,7 @@ export type VocabUncheckedCreateWithoutUserInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteUncheckedCreateNestedManyWithoutVocabInput;
     reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutVocabInput;
@@ -565,6 +597,7 @@ export type VocabScalarWhereInput = {
     createdAt?: Prisma.DateTimeFilter<"Vocab"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Vocab"> | Date | string;
     wordNormalized?: Prisma.StringFilter<"Vocab"> | string;
+    misuses?: Prisma.StringNullableListFilter<"Vocab">;
 };
 export type VocabCreateWithoutListInput = {
     id?: string;
@@ -573,6 +606,7 @@ export type VocabCreateWithoutListInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     user: Prisma.UserCreateNestedOneWithoutVocabsInput;
     examples?: Prisma.VocabExampleCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteCreateNestedManyWithoutVocabInput;
@@ -588,6 +622,7 @@ export type VocabUncheckedCreateWithoutListInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteUncheckedCreateNestedManyWithoutVocabInput;
     reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutVocabInput;
@@ -622,6 +657,7 @@ export type VocabCreateWithoutExamplesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     user: Prisma.UserCreateNestedOneWithoutVocabsInput;
     list: Prisma.VocabListCreateNestedOneWithoutVocabsInput;
     notes?: Prisma.VocabNoteCreateNestedManyWithoutVocabInput;
@@ -638,6 +674,7 @@ export type VocabUncheckedCreateWithoutExamplesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     notes?: Prisma.VocabNoteUncheckedCreateNestedManyWithoutVocabInput;
     reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutVocabInput;
     progresses?: Prisma.VocabProgressUncheckedCreateNestedManyWithoutVocabInput;
@@ -663,6 +700,7 @@ export type VocabUpdateWithoutExamplesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     user?: Prisma.UserUpdateOneRequiredWithoutVocabsNestedInput;
     list?: Prisma.VocabListUpdateOneRequiredWithoutVocabsNestedInput;
     notes?: Prisma.VocabNoteUpdateManyWithoutVocabNestedInput;
@@ -679,6 +717,7 @@ export type VocabUncheckedUpdateWithoutExamplesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     notes?: Prisma.VocabNoteUncheckedUpdateManyWithoutVocabNestedInput;
     reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutVocabNestedInput;
     progresses?: Prisma.VocabProgressUncheckedUpdateManyWithoutVocabNestedInput;
@@ -691,6 +730,7 @@ export type VocabCreateWithoutNotesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     user: Prisma.UserCreateNestedOneWithoutVocabsInput;
     list: Prisma.VocabListCreateNestedOneWithoutVocabsInput;
     examples?: Prisma.VocabExampleCreateNestedManyWithoutVocabInput;
@@ -707,6 +747,7 @@ export type VocabUncheckedCreateWithoutNotesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedCreateNestedManyWithoutVocabInput;
     reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutVocabInput;
     progresses?: Prisma.VocabProgressUncheckedCreateNestedManyWithoutVocabInput;
@@ -732,6 +773,7 @@ export type VocabUpdateWithoutNotesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     user?: Prisma.UserUpdateOneRequiredWithoutVocabsNestedInput;
     list?: Prisma.VocabListUpdateOneRequiredWithoutVocabsNestedInput;
     examples?: Prisma.VocabExampleUpdateManyWithoutVocabNestedInput;
@@ -748,6 +790,7 @@ export type VocabUncheckedUpdateWithoutNotesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedUpdateManyWithoutVocabNestedInput;
     reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutVocabNestedInput;
     progresses?: Prisma.VocabProgressUncheckedUpdateManyWithoutVocabNestedInput;
@@ -760,6 +803,7 @@ export type VocabCreateWithoutReviewsInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     user: Prisma.UserCreateNestedOneWithoutVocabsInput;
     list: Prisma.VocabListCreateNestedOneWithoutVocabsInput;
     examples?: Prisma.VocabExampleCreateNestedManyWithoutVocabInput;
@@ -776,6 +820,7 @@ export type VocabUncheckedCreateWithoutReviewsInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteUncheckedCreateNestedManyWithoutVocabInput;
     progresses?: Prisma.VocabProgressUncheckedCreateNestedManyWithoutVocabInput;
@@ -801,6 +846,7 @@ export type VocabUpdateWithoutReviewsInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     user?: Prisma.UserUpdateOneRequiredWithoutVocabsNestedInput;
     list?: Prisma.VocabListUpdateOneRequiredWithoutVocabsNestedInput;
     examples?: Prisma.VocabExampleUpdateManyWithoutVocabNestedInput;
@@ -817,6 +863,7 @@ export type VocabUncheckedUpdateWithoutReviewsInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUncheckedUpdateManyWithoutVocabNestedInput;
     progresses?: Prisma.VocabProgressUncheckedUpdateManyWithoutVocabNestedInput;
@@ -829,6 +876,7 @@ export type VocabCreateWithoutProgressesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     user: Prisma.UserCreateNestedOneWithoutVocabsInput;
     list: Prisma.VocabListCreateNestedOneWithoutVocabsInput;
     examples?: Prisma.VocabExampleCreateNestedManyWithoutVocabInput;
@@ -845,6 +893,7 @@ export type VocabUncheckedCreateWithoutProgressesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteUncheckedCreateNestedManyWithoutVocabInput;
     reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutVocabInput;
@@ -870,6 +919,7 @@ export type VocabUpdateWithoutProgressesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     user?: Prisma.UserUpdateOneRequiredWithoutVocabsNestedInput;
     list?: Prisma.VocabListUpdateOneRequiredWithoutVocabsNestedInput;
     examples?: Prisma.VocabExampleUpdateManyWithoutVocabNestedInput;
@@ -886,6 +936,7 @@ export type VocabUncheckedUpdateWithoutProgressesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUncheckedUpdateManyWithoutVocabNestedInput;
     reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutVocabNestedInput;
@@ -898,6 +949,7 @@ export type VocabCreateWithoutStudyExercisesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     user: Prisma.UserCreateNestedOneWithoutVocabsInput;
     list: Prisma.VocabListCreateNestedOneWithoutVocabsInput;
     examples?: Prisma.VocabExampleCreateNestedManyWithoutVocabInput;
@@ -914,6 +966,7 @@ export type VocabUncheckedCreateWithoutStudyExercisesInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedCreateNestedManyWithoutVocabInput;
     notes?: Prisma.VocabNoteUncheckedCreateNestedManyWithoutVocabInput;
     reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutVocabInput;
@@ -939,6 +992,7 @@ export type VocabUpdateWithoutStudyExercisesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     user?: Prisma.UserUpdateOneRequiredWithoutVocabsNestedInput;
     list?: Prisma.VocabListUpdateOneRequiredWithoutVocabsNestedInput;
     examples?: Prisma.VocabExampleUpdateManyWithoutVocabNestedInput;
@@ -955,6 +1009,7 @@ export type VocabUncheckedUpdateWithoutStudyExercisesInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUncheckedUpdateManyWithoutVocabNestedInput;
     reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutVocabNestedInput;
@@ -968,6 +1023,7 @@ export type VocabCreateManyUserInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
 };
 export type VocabUpdateWithoutUserInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -976,6 +1032,7 @@ export type VocabUpdateWithoutUserInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     list?: Prisma.VocabListUpdateOneRequiredWithoutVocabsNestedInput;
     examples?: Prisma.VocabExampleUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUpdateManyWithoutVocabNestedInput;
@@ -991,6 +1048,7 @@ export type VocabUncheckedUpdateWithoutUserInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUncheckedUpdateManyWithoutVocabNestedInput;
     reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutVocabNestedInput;
@@ -1005,6 +1063,7 @@ export type VocabUncheckedUpdateManyWithoutUserInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
 };
 export type VocabCreateManyListInput = {
     id?: string;
@@ -1014,6 +1073,7 @@ export type VocabCreateManyListInput = {
     createdAt?: Date | string;
     updatedAt?: Date | string;
     wordNormalized: string;
+    misuses?: Prisma.VocabCreatemisusesInput | string[];
 };
 export type VocabUpdateWithoutListInput = {
     id?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1022,6 +1082,7 @@ export type VocabUpdateWithoutListInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     user?: Prisma.UserUpdateOneRequiredWithoutVocabsNestedInput;
     examples?: Prisma.VocabExampleUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUpdateManyWithoutVocabNestedInput;
@@ -1037,6 +1098,7 @@ export type VocabUncheckedUpdateWithoutListInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
     examples?: Prisma.VocabExampleUncheckedUpdateManyWithoutVocabNestedInput;
     notes?: Prisma.VocabNoteUncheckedUpdateManyWithoutVocabNestedInput;
     reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutVocabNestedInput;
@@ -1051,6 +1113,7 @@ export type VocabUncheckedUpdateManyWithoutListInput = {
     createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
     wordNormalized?: Prisma.StringFieldUpdateOperationsInput | string;
+    misuses?: Prisma.VocabUpdatemisusesInput | string[];
 };
 /**
  * Count Type VocabCountOutputType
@@ -1117,6 +1180,7 @@ export type VocabSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     createdAt?: boolean;
     updatedAt?: boolean;
     wordNormalized?: boolean;
+    misuses?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     list?: boolean | Prisma.VocabListDefaultArgs<ExtArgs>;
     examples?: boolean | Prisma.Vocab$examplesArgs<ExtArgs>;
@@ -1135,6 +1199,7 @@ export type VocabSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
     createdAt?: boolean;
     updatedAt?: boolean;
     wordNormalized?: boolean;
+    misuses?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     list?: boolean | Prisma.VocabListDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["vocab"]>;
@@ -1147,6 +1212,7 @@ export type VocabSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
     createdAt?: boolean;
     updatedAt?: boolean;
     wordNormalized?: boolean;
+    misuses?: boolean;
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     list?: boolean | Prisma.VocabListDefaultArgs<ExtArgs>;
 }, ExtArgs["result"]["vocab"]>;
@@ -1159,8 +1225,9 @@ export type VocabSelectScalar = {
     createdAt?: boolean;
     updatedAt?: boolean;
     wordNormalized?: boolean;
+    misuses?: boolean;
 };
-export type VocabOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "listId" | "word" | "translation" | "createdAt" | "updatedAt" | "wordNormalized", ExtArgs["result"]["vocab"]>;
+export type VocabOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "listId" | "word" | "translation" | "createdAt" | "updatedAt" | "wordNormalized" | "misuses", ExtArgs["result"]["vocab"]>;
 export type VocabInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
     user?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
     list?: boolean | Prisma.VocabListDefaultArgs<ExtArgs>;
@@ -1199,6 +1266,7 @@ export type $VocabPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
         createdAt: Date;
         updatedAt: Date;
         wordNormalized: string;
+        misuses: string[];
     }, ExtArgs["result"]["vocab"]>;
     composites: {};
 };
@@ -1568,6 +1636,7 @@ export interface VocabFieldRefs {
     readonly createdAt: Prisma.FieldRef<"Vocab", 'DateTime'>;
     readonly updatedAt: Prisma.FieldRef<"Vocab", 'DateTime'>;
     readonly wordNormalized: Prisma.FieldRef<"Vocab", 'String'>;
+    readonly misuses: Prisma.FieldRef<"Vocab", 'String[]'>;
 }
 /**
  * Vocab findUnique
