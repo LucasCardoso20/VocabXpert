@@ -45,7 +45,7 @@ function Field({ label, ...input }: TextInputProps & { label: string }) {
 export default function AuthScreen() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { signIn, signUp } = useAuth();
+  const { signIn, signUp, sessionEndCode } = useAuth();
 
   const [mode, setMode] = useState<Mode>('signIn');
   const [name, setName] = useState('');
@@ -53,7 +53,10 @@ export default function AuthScreen() {
   const [password, setPassword] = useState('');
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  // Explica por que o app voltou sozinho para o login.
+  const [error, setError] = useState<string | null>(() =>
+    sessionEndCode ? t(`auth.errors.${sessionEndCode}`) : null
+  );
   const [notice, setNotice] = useState<string | null>(null);
 
   const changeMode = (next: Mode) => {
