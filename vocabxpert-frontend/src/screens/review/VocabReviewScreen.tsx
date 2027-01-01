@@ -12,6 +12,8 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { getDateLocale } from '@/src/i18n/i18n';
+import { getListName } from '@/src/i18n/listName';
 
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
@@ -93,7 +95,7 @@ function formatReviewDate(
     return t('reviewScreen.date.invalid');
   }
 
-  return date.toLocaleDateString('pt-BR', {
+  return date.toLocaleDateString(getDateLocale(), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -464,7 +466,7 @@ export default function VocabReviewScreen() {
                         active && styles.chipTextActive,
                       ]}
                     >
-                      {list.name}
+                      {getListName(list)}
                     </Text>
                   </Pressable>
                 );
@@ -474,7 +476,7 @@ export default function VocabReviewScreen() {
             {!!selectedList && (
               <Text style={styles.helperText}>
                 {t('reviewScreen.lists.showingProgressOf', {
-                  name: selectedList.name,
+                  name: getListName(selectedList),
                 })}
               </Text>
             )}

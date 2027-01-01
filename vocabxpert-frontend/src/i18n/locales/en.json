@@ -202,6 +202,13 @@
     "title": "Information"
   },
   "home": {
+    "header": {
+      "defaultUserName": "User",
+      "languageTitle": "Study language",
+      "languageSubtitle": "Choose what you are studying now",
+      "myProfile": "My profile",
+      "manageLanguages": "Manage languages"
+    },
     "loading": "Loading home data...",
     "greeting": "Hello,",
     "title": "Welcome back, {{displayName}}!",
@@ -319,6 +326,7 @@
     }
   },
   "common": {
+    "defaultListName": "General List",
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
@@ -403,7 +411,7 @@
       "intervalValue_one": "{{count}} day",
       "intervalValue_other": "{{count}} days",
       "notStudiedYet": "Not studied yet",
-      "nextReview": "Next Review"
+      "nextReview": "Next Review: {{date}}"
     },
     "errors": {
       "loadFailed": "Could not load reviews.",
@@ -428,7 +436,7 @@
     "lists": {
       "title": "Review Lists",
       "empty": "No lists with reviews yet.",
-      "showingProgressOf": "Showing progress of:"
+      "showingProgressOf": "Showing progress of: {{name}}"
     },
     "summary": {
       "due": "Due",
@@ -473,7 +481,7 @@
     "listSection": {
       "title": "Select List",
       "emptyState": "No lists available. Create one first!",
-      "selectedList": "Selected List:"
+      "selectedList": "Selected List: {{listName}}"
     },
     "reviewSection": {
       "title": "Review Quantity",

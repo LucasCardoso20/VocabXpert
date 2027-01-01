@@ -26,6 +26,7 @@ import {
   setSessionExpiredHandler,
   startSession,
 } from '../services/auth/session';
+import { restoreAppLanguage } from '../i18n/i18n';
 import { appStorage } from '../storage/appStorage';
 import { restoreDevUser } from '../storage/restoreDevUser';
 
@@ -126,6 +127,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     async function restore() {
+      await restoreAppLanguage();
+
       try {
         if (!(await hasSavedSession())) {
           await keepLegacyUser();

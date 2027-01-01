@@ -40,7 +40,7 @@ const OnboardingStep1: React.FC<Step1Props> = ({
   const progress = (currentStep / totalSteps) * 100;
 
   const filteredLanguages = languages.filter(lang =>
-    lang.name.toLowerCase().includes(searchQuery.toLowerCase()) && lang.id !== nativeLanguage
+    t(lang.nameKey).toLowerCase().includes(searchQuery.toLowerCase()) && lang.id !== nativeLanguage
   );
 
   const isNextDisabled = !nativeLanguage || !targetLanguage;
@@ -72,7 +72,7 @@ const OnboardingStep1: React.FC<Step1Props> = ({
           {filteredLanguages.map((lang) => (
             <SelectionBox
               key={lang.id}
-              label={lang.name}
+              label={t(lang.nameKey)}
               icon={<Text style={styles.flagIcon}>{lang.flag}</Text>}
               isSelected={targetLanguage === lang.id}
               onPress={() => onTargetLanguageChange(lang.id)}

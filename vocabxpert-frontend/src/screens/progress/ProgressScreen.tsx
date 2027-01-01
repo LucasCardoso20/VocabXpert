@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { getDateLocale } from '@/src/i18n/i18n';
 
 import { colors } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
@@ -46,7 +47,7 @@ function getPerformanceMessage(
 function getDayLabel(dateString: string) {
   const date = new Date(`${dateString}T12:00:00`);
 
-  return date.toLocaleDateString('pt-BR', {
+  return date.toLocaleDateString(getDateLocale(), {
     weekday: 'short',
   })
     .replace('.', '')

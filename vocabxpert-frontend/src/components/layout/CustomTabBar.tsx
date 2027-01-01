@@ -2,6 +2,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '../../theme/colors';
@@ -10,32 +11,32 @@ import { spacing } from '../../theme/spacing';
 import { getShadow } from '../../theme/shadows';
 
 type TabConfig = {
-  label: string;
+  labelKey: string;
   icon: keyof typeof Ionicons.glyphMap;
   activeIcon: keyof typeof Ionicons.glyphMap;
 };
 
 const routeConfig: Record<string, TabConfig> = {
   index: {
-    label: 'Início',
+    labelKey: 'tabs.home',
     icon: 'home-outline',
     activeIcon: 'home',
   },
 
   study: {
-    label: 'Estudar',
+    labelKey: 'tabs.study',
     icon: 'play-circle-outline',
     activeIcon: 'play-circle',
   },
 
   reviews: {
-    label: 'Revisões',
+    labelKey: 'tabs.reviews',
     icon: 'calendar-outline',
     activeIcon: 'calendar',
   },
 
   progress: {
-    label: 'Progresso',
+    labelKey: 'tabs.progress',
     icon: 'stats-chart-outline',
     activeIcon: 'stats-chart',
   },
@@ -46,6 +47,7 @@ export default function CustomTabBar({
   navigation,
 }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
 
   return (
     <View style={[styles.wrapper, { paddingBottom: insets.bottom + 10 }]}>
@@ -82,7 +84,7 @@ export default function CustomTabBar({
               onPress={handlePress}
               accessibilityRole="button"
               accessibilityState={{ selected: isFocused }}
-              accessibilityLabel={config.label}
+              accessibilityLabel={t(config.labelKey)}
             >
               <View
                 style={[
@@ -104,7 +106,7 @@ export default function CustomTabBar({
                 ]}
                 numberOfLines={1}
               >
-                {config.label}
+                {t(config.labelKey)}
               </Text>
             </Pressable>
           );

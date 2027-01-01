@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { getListName } from '@/src/i18n/listName';
 
 import { colors } from '../../theme/colors';
 import { radio } from '../../theme/radio';
@@ -145,7 +146,7 @@ export default function EditVocabScreen() {
                 accessibilityState={{ checked: selected }}
               >
                 <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                  {list.name}
+                  {getListName(list)}
                 </Text>
               </Pressable>
             );

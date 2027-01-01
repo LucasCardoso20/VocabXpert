@@ -30,6 +30,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useProfile } from '@/src/contexts/ProfileContext';
 import { useTranslation } from 'react-i18next';
+import { getListName } from '@/src/i18n/listName';
 const INITIAL_SUPPORTED_TYPES: ConcreteExerciseType[] = [
   'FLASHCARD',
   'MULTIPLE_CHOICE_TRANSLATION',
@@ -334,7 +335,7 @@ export default function StudyConfigScreen() {
                     style={[styles.chipText, active && styles.chipTextActive]}
                     numberOfLines={1}
                   >
-                    {list.name}
+                    {getListName(list)}
                   </Text>
                 </Pressable>
               );
@@ -344,7 +345,7 @@ export default function StudyConfigScreen() {
 
         {!!selectedList && (
           <Text style={styles.helperText}>
-            {t('studyConfig.listSection.selectedList', { listName: selectedList.name })} {/* 'Selecionada: {listName}' */}
+            {t('studyConfig.listSection.selectedList', { listName: getListName(selectedList) })} {/* 'Selecionada: {listName}' */}
           </Text>
         )}
       </View>
@@ -448,13 +449,13 @@ export default function StudyConfigScreen() {
 <Text style={styles.helperText}>
   {exerciseType === 'RANDOM'
     ? t('studyConfig.exerciseFormatSection.randomModeDescription') // 'No modo aleatório, a sessão alterna entre os formatos implementados.'
-    : t('studyConfig.exerciseFormatSection.selectedModeDescription')} // 'A sessão usará somente o formato selecionado.'
+    : t('studyConfig.exerciseFormatSection.selectedModeDescription')}
 </Text>
 
   <Text style={styles.helperText}>
     {exerciseType === 'RANDOM'
       ? t('studyConfig.exerciseFormatSection.randomModeDescriptionAlt') // 'No modo aleatório, o sistema alterna entre os formatos disponíveis.'
-      : t('studyConfig.exerciseFormatSection.selectedModeDescriptionAlt')} // 'A sessão usará somente o formato selecionado.'
+      : t('studyConfig.exerciseFormatSection.selectedModeDescriptionAlt')}
   </Text>
 </View>
 

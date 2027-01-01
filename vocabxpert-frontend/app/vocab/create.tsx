@@ -31,6 +31,7 @@ import { getFlag } from '../../src/components/layout/HomeHeader';
 import { useProfile } from '../../src/contexts/ProfileContext';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { getListName } from '@/src/i18n/listName';
 
 type CreateVocabPayload = {
   listId: string;
@@ -108,7 +109,9 @@ export default function CreateVocabScreen() {
   const sourceInput = useRef<TextInput>(null);
 
   const selectedListName = useMemo(() => {
-    return lists.find((l) => l.id === selectedListId)?.name ?? t('addVocab.selectListPlaceholder');
+    const selected = lists.find((l) => l.id === selectedListId);
+
+    return selected ? getListName(selected) : t('addVocab.selectListPlaceholder');
   }, [lists, selectedListId, t]);
 
   const loadLists = useCallback(async () => {
@@ -507,7 +510,7 @@ export default function CreateVocabScreen() {
                     }}
                   >
                     <Text style={[styles.listItemText, active && styles.listItemTextActive]}>
-                      {list.name}
+                      {getListName(list)}
                       {list.isDefault ? t('addVocab.modals.defaultSuffix') : ''}
                     </Text>
                     {active ? <Ionicons name="checkmark" size={16} color={colors.primary} /> : null}

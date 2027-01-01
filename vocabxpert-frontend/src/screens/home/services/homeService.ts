@@ -1,5 +1,6 @@
 import { appStorage } from '../../../storage/appStorage';
 import apiClient from '../../../api/client';
+import { getListName } from '../../../i18n/listName';
 import { HomeData, SearchableVocab, VocabCard, VocabList } from '../types';
 
 type ApiList = {
@@ -83,7 +84,7 @@ export async function fetchHomeData(): Promise<HomeData> {
           id: vocab.id,
           word: vocab.word,
           translation: vocab.translation,
-          listTitle: list.name,
+          listTitle: getListName(list),
         })
       );
       return;
@@ -101,7 +102,7 @@ export async function fetchHomeData(): Promise<HomeData> {
 
   const lists: VocabList[] = rawLists.map((list) => ({
     id: list.id,
-    title: list.name,
+    title: getListName(list),
     count: countsByListId.get(list.id) ?? 0,
   }));
 
