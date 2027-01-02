@@ -135,6 +135,7 @@
       "create": "Criar um texto novo",
       "createAbout": "Criar um texto sobre {{interest}}",
       "creating": "Escrevendo um texto para você…",
+      "createQuota": "O limite grátis da IA acabou por enquanto. Tente de novo mais tarde.",
       "createFailed": "Não foi possível criar um texto agora. Tente de novo em um minuto."
     },
     "wordMenu": {
@@ -849,6 +850,7 @@
       "customInterestPlaceholder": "Digite um interesse",
       "addButton": "Adicionar",
       "startButton": "Começar",
+      "preparing": "Preparando suas palavras e seus textos. Isso pode levar até um minuto.",
       "alerts": {
         "attentionTitle": "Atenção",
         "duplicateInterest": "Você já adicionou esse interesse."

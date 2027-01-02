@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { languageNameForPrompt } from "../../lib/languages.js";
 import { wordFields } from "../../utils/wordFields.js";
-import { askGeminiForJson } from "./enrichVocab.gemini.js";
+import { askGeminiForJson } from "./askGemini.js";
 
 const MAX_OPTIONS = 3;
 
@@ -67,5 +67,5 @@ export function parseWordOptions(value: unknown): WordOption[] {
 }
 
 export async function suggestWordsViaGemini(input: SuggestInput) {
-  return parseWordOptions(await askGeminiForJson(buildPrompt(input)));
+  return askGeminiForJson(buildPrompt(input), parseWordOptions);
 }

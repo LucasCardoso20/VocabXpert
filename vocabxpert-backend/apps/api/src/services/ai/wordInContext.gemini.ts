@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { languageNameForPrompt } from "../../lib/languages.js";
-import { askGeminiForJson } from "./enrichVocab.gemini.js";
+import { askGeminiForJson } from "./askGemini.js";
 
 const WordInContextSchema = z.object({
   word: z.string().trim().min(1).max(80),
@@ -39,6 +39,8 @@ function buildPrompt(input: WordInContextInput) {
 
 /** Significado da palavra na frase em que ela aparece, já no formato para salvar numa lista. */
 export async function explainWordViaGemini(input: WordInContextInput) {
-  const result = WordInContextSchema.parse(await askGeminiForJson(buildPrompt(input)));
+  const result = await askGeminiForJson(buildPrompt(input), (value) =>
+    WordInContextSchema.parse(value)
+  );
   return { ...result, examples: result.examples.slice(0, 3) };
 }
