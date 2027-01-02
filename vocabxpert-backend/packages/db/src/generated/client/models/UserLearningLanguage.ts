@@ -29,6 +29,8 @@ export type UserLearningLanguageMinAggregateOutputType = {
   userId: string | null
   language: string | null
   level: $Enums.TargetLevel | null
+  goal: string | null
+  focus: $Enums.StudyFocus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +40,8 @@ export type UserLearningLanguageMaxAggregateOutputType = {
   userId: string | null
   language: string | null
   level: $Enums.TargetLevel | null
+  goal: string | null
+  focus: $Enums.StudyFocus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +51,9 @@ export type UserLearningLanguageCountAggregateOutputType = {
   userId: number
   language: number
   level: number
+  goal: number
+  goalTopics: number
+  focus: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +65,8 @@ export type UserLearningLanguageMinAggregateInputType = {
   userId?: true
   language?: true
   level?: true
+  goal?: true
+  focus?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +76,8 @@ export type UserLearningLanguageMaxAggregateInputType = {
   userId?: true
   language?: true
   level?: true
+  goal?: true
+  focus?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +87,9 @@ export type UserLearningLanguageCountAggregateInputType = {
   userId?: true
   language?: true
   level?: true
+  goal?: true
+  goalTopics?: true
+  focus?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +172,9 @@ export type UserLearningLanguageGroupByOutputType = {
   userId: string
   language: string
   level: $Enums.TargetLevel
+  goal: string | null
+  goalTopics: string[]
+  focus: $Enums.StudyFocus
   createdAt: Date
   updatedAt: Date
   _count: UserLearningLanguageCountAggregateOutputType | null
@@ -188,6 +205,9 @@ export type UserLearningLanguageWhereInput = {
   userId?: Prisma.StringFilter<"UserLearningLanguage"> | string
   language?: Prisma.StringFilter<"UserLearningLanguage"> | string
   level?: Prisma.EnumTargetLevelFilter<"UserLearningLanguage"> | $Enums.TargetLevel
+  goal?: Prisma.StringNullableFilter<"UserLearningLanguage"> | string | null
+  goalTopics?: Prisma.StringNullableListFilter<"UserLearningLanguage">
+  focus?: Prisma.EnumStudyFocusFilter<"UserLearningLanguage"> | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFilter<"UserLearningLanguage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserLearningLanguage"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -200,6 +220,9 @@ export type UserLearningLanguageOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  goal?: Prisma.SortOrderInput | Prisma.SortOrder
+  goalTopics?: Prisma.SortOrder
+  focus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -216,6 +239,9 @@ export type UserLearningLanguageWhereUniqueInput = Prisma.AtLeast<{
   userId?: Prisma.StringFilter<"UserLearningLanguage"> | string
   language?: Prisma.StringFilter<"UserLearningLanguage"> | string
   level?: Prisma.EnumTargetLevelFilter<"UserLearningLanguage"> | $Enums.TargetLevel
+  goal?: Prisma.StringNullableFilter<"UserLearningLanguage"> | string | null
+  goalTopics?: Prisma.StringNullableListFilter<"UserLearningLanguage">
+  focus?: Prisma.EnumStudyFocusFilter<"UserLearningLanguage"> | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFilter<"UserLearningLanguage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserLearningLanguage"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -228,6 +254,9 @@ export type UserLearningLanguageOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  goal?: Prisma.SortOrderInput | Prisma.SortOrder
+  goalTopics?: Prisma.SortOrder
+  focus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserLearningLanguageCountOrderByAggregateInput
@@ -243,6 +272,9 @@ export type UserLearningLanguageScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"UserLearningLanguage"> | string
   language?: Prisma.StringWithAggregatesFilter<"UserLearningLanguage"> | string
   level?: Prisma.EnumTargetLevelWithAggregatesFilter<"UserLearningLanguage"> | $Enums.TargetLevel
+  goal?: Prisma.StringNullableWithAggregatesFilter<"UserLearningLanguage"> | string | null
+  goalTopics?: Prisma.StringNullableListFilter<"UserLearningLanguage">
+  focus?: Prisma.EnumStudyFocusWithAggregatesFilter<"UserLearningLanguage"> | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserLearningLanguage"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserLearningLanguage"> | Date | string
 }
@@ -251,6 +283,9 @@ export type UserLearningLanguageCreateInput = {
   id?: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLearningLanguagesInput
@@ -263,6 +298,9 @@ export type UserLearningLanguageUncheckedCreateInput = {
   userId: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   activeForUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveLearningLanguageInput
@@ -273,6 +311,9 @@ export type UserLearningLanguageUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLearningLanguagesNestedInput
@@ -285,6 +326,9 @@ export type UserLearningLanguageUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activeForUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveLearningLanguageNestedInput
@@ -296,6 +340,9 @@ export type UserLearningLanguageCreateManyInput = {
   userId: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -304,6 +351,9 @@ export type UserLearningLanguageUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -313,6 +363,9 @@ export type UserLearningLanguageUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -332,6 +385,14 @@ export type UserLearningLanguageOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type UserLearningLanguageUserIdLanguageCompoundUniqueInput = {
   userId: string
   language: string
@@ -342,6 +403,9 @@ export type UserLearningLanguageCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  goal?: Prisma.SortOrder
+  goalTopics?: Prisma.SortOrder
+  focus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -351,6 +415,8 @@ export type UserLearningLanguageMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  goal?: Prisma.SortOrder
+  focus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -360,6 +426,8 @@ export type UserLearningLanguageMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   language?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  goal?: Prisma.SortOrder
+  focus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -422,6 +490,19 @@ export type UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.UserLearningLanguageScalarWhereInput | Prisma.UserLearningLanguageScalarWhereInput[]
 }
 
+export type UserLearningLanguageCreategoalTopicsInput = {
+  set: string[]
+}
+
+export type UserLearningLanguageUpdategoalTopicsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type EnumStudyFocusFieldUpdateOperationsInput = {
+  set?: $Enums.StudyFocus
+}
+
 export type UserLearningLanguageCreateNestedOneWithoutListsInput = {
   create?: Prisma.XOR<Prisma.UserLearningLanguageCreateWithoutListsInput, Prisma.UserLearningLanguageUncheckedCreateWithoutListsInput>
   connectOrCreate?: Prisma.UserLearningLanguageCreateOrConnectWithoutListsInput
@@ -442,6 +523,9 @@ export type UserLearningLanguageCreateWithoutUserInput = {
   id?: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   activeForUsers?: Prisma.UserCreateNestedManyWithoutActiveLearningLanguageInput
@@ -452,6 +536,9 @@ export type UserLearningLanguageUncheckedCreateWithoutUserInput = {
   id?: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   activeForUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveLearningLanguageInput
@@ -472,6 +559,9 @@ export type UserLearningLanguageCreateWithoutActiveForUsersInput = {
   id?: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLearningLanguagesInput
@@ -483,6 +573,9 @@ export type UserLearningLanguageUncheckedCreateWithoutActiveForUsersInput = {
   userId: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   lists?: Prisma.VocabListUncheckedCreateNestedManyWithoutLearningLanguageInput
@@ -517,6 +610,9 @@ export type UserLearningLanguageScalarWhereInput = {
   userId?: Prisma.StringFilter<"UserLearningLanguage"> | string
   language?: Prisma.StringFilter<"UserLearningLanguage"> | string
   level?: Prisma.EnumTargetLevelFilter<"UserLearningLanguage"> | $Enums.TargetLevel
+  goal?: Prisma.StringNullableFilter<"UserLearningLanguage"> | string | null
+  goalTopics?: Prisma.StringNullableListFilter<"UserLearningLanguage">
+  focus?: Prisma.EnumStudyFocusFilter<"UserLearningLanguage"> | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFilter<"UserLearningLanguage"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserLearningLanguage"> | Date | string
 }
@@ -536,6 +632,9 @@ export type UserLearningLanguageUpdateWithoutActiveForUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLearningLanguagesNestedInput
@@ -547,6 +646,9 @@ export type UserLearningLanguageUncheckedUpdateWithoutActiveForUsersInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lists?: Prisma.VocabListUncheckedUpdateManyWithoutLearningLanguageNestedInput
@@ -556,6 +658,9 @@ export type UserLearningLanguageCreateWithoutListsInput = {
   id?: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutLearningLanguagesInput
@@ -567,6 +672,9 @@ export type UserLearningLanguageUncheckedCreateWithoutListsInput = {
   userId: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
   activeForUsers?: Prisma.UserUncheckedCreateNestedManyWithoutActiveLearningLanguageInput
@@ -592,6 +700,9 @@ export type UserLearningLanguageUpdateWithoutListsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutLearningLanguagesNestedInput
@@ -603,6 +714,9 @@ export type UserLearningLanguageUncheckedUpdateWithoutListsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activeForUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveLearningLanguageNestedInput
@@ -612,6 +726,9 @@ export type UserLearningLanguageCreateManyUserInput = {
   id?: string
   language: string
   level?: $Enums.TargetLevel
+  goal?: string | null
+  goalTopics?: Prisma.UserLearningLanguageCreategoalTopicsInput | string[]
+  focus?: $Enums.StudyFocus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -620,6 +737,9 @@ export type UserLearningLanguageUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activeForUsers?: Prisma.UserUpdateManyWithoutActiveLearningLanguageNestedInput
@@ -630,6 +750,9 @@ export type UserLearningLanguageUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   activeForUsers?: Prisma.UserUncheckedUpdateManyWithoutActiveLearningLanguageNestedInput
@@ -640,6 +763,9 @@ export type UserLearningLanguageUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   language?: Prisma.StringFieldUpdateOperationsInput | string
   level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  goal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  goalTopics?: Prisma.UserLearningLanguageUpdategoalTopicsInput | string[]
+  focus?: Prisma.EnumStudyFocusFieldUpdateOperationsInput | $Enums.StudyFocus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -689,6 +815,9 @@ export type UserLearningLanguageSelect<ExtArgs extends runtime.Types.Extensions.
   userId?: boolean
   language?: boolean
   level?: boolean
+  goal?: boolean
+  goalTopics?: boolean
+  focus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -702,6 +831,9 @@ export type UserLearningLanguageSelectCreateManyAndReturn<ExtArgs extends runtim
   userId?: boolean
   language?: boolean
   level?: boolean
+  goal?: boolean
+  goalTopics?: boolean
+  focus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -712,6 +844,9 @@ export type UserLearningLanguageSelectUpdateManyAndReturn<ExtArgs extends runtim
   userId?: boolean
   language?: boolean
   level?: boolean
+  goal?: boolean
+  goalTopics?: boolean
+  focus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -722,11 +857,14 @@ export type UserLearningLanguageSelectScalar = {
   userId?: boolean
   language?: boolean
   level?: boolean
+  goal?: boolean
+  goalTopics?: boolean
+  focus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserLearningLanguageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "language" | "level" | "createdAt" | "updatedAt", ExtArgs["result"]["userLearningLanguage"]>
+export type UserLearningLanguageOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "language" | "level" | "goal" | "goalTopics" | "focus" | "createdAt" | "updatedAt", ExtArgs["result"]["userLearningLanguage"]>
 export type UserLearningLanguageInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   activeForUsers?: boolean | Prisma.UserLearningLanguage$activeForUsersArgs<ExtArgs>
@@ -752,6 +890,9 @@ export type $UserLearningLanguagePayload<ExtArgs extends runtime.Types.Extension
     userId: string
     language: string
     level: $Enums.TargetLevel
+    goal: string | null
+    goalTopics: string[]
+    focus: $Enums.StudyFocus
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["userLearningLanguage"]>
@@ -1184,6 +1325,9 @@ export interface UserLearningLanguageFieldRefs {
   readonly userId: Prisma.FieldRef<"UserLearningLanguage", 'String'>
   readonly language: Prisma.FieldRef<"UserLearningLanguage", 'String'>
   readonly level: Prisma.FieldRef<"UserLearningLanguage", 'TargetLevel'>
+  readonly goal: Prisma.FieldRef<"UserLearningLanguage", 'String'>
+  readonly goalTopics: Prisma.FieldRef<"UserLearningLanguage", 'String[]'>
+  readonly focus: Prisma.FieldRef<"UserLearningLanguage", 'StudyFocus'>
   readonly createdAt: Prisma.FieldRef<"UserLearningLanguage", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"UserLearningLanguage", 'DateTime'>
 }

@@ -105,6 +105,21 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     _min?: Prisma.NestedDateTimeFilter<$PrismaModel>;
     _max?: Prisma.NestedDateTimeFilter<$PrismaModel>;
 };
+export type EnumStudyFocusFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudyFocus | Prisma.EnumStudyFocusFieldRefInput<$PrismaModel>;
+    in?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumStudyFocusFilter<$PrismaModel> | $Enums.StudyFocus;
+};
+export type EnumStudyFocusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudyFocus | Prisma.EnumStudyFocusFieldRefInput<$PrismaModel>;
+    in?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumStudyFocusWithAggregatesFilter<$PrismaModel> | $Enums.StudyFocus;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumStudyFocusFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumStudyFocusFilter<$PrismaModel>;
+};
 export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>;
     not?: Prisma.NestedBoolFilter<$PrismaModel> | boolean;
@@ -488,6 +503,21 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     _count?: Prisma.NestedIntFilter<$PrismaModel>;
     _min?: Prisma.NestedDateTimeFilter<$PrismaModel>;
     _max?: Prisma.NestedDateTimeFilter<$PrismaModel>;
+};
+export type NestedEnumStudyFocusFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudyFocus | Prisma.EnumStudyFocusFieldRefInput<$PrismaModel>;
+    in?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumStudyFocusFilter<$PrismaModel> | $Enums.StudyFocus;
+};
+export type NestedEnumStudyFocusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StudyFocus | Prisma.EnumStudyFocusFieldRefInput<$PrismaModel>;
+    in?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    notIn?: $Enums.StudyFocus[] | Prisma.ListEnumStudyFocusFieldRefInput<$PrismaModel>;
+    not?: Prisma.NestedEnumStudyFocusWithAggregatesFilter<$PrismaModel> | $Enums.StudyFocus;
+    _count?: Prisma.NestedIntFilter<$PrismaModel>;
+    _min?: Prisma.NestedEnumStudyFocusFilter<$PrismaModel>;
+    _max?: Prisma.NestedEnumStudyFocusFilter<$PrismaModel>;
 };
 export type NestedBoolFilter<$PrismaModel = never> = {
     equals?: boolean | Prisma.BooleanFieldRefInput<$PrismaModel>;

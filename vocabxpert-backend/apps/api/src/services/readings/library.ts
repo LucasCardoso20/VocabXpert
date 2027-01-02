@@ -4,7 +4,6 @@ import { keepTrying } from "../ai/keepTrying.js";
 import { generateReadingViaGemini } from "../ai/readingText.gemini.js";
 import { ENGLISH_TEXTS } from "./englishTexts.js";
 import { prepareGlossary } from "./glossary.js";
-import { readingInterests } from "./interests.js";
 import type { ReadingText } from "./types.js";
 
 const MAX_TEXTS = 100;
@@ -88,15 +87,15 @@ export async function createText(job: Job, nativeLanguage: string, existingTitle
 }
 
 /**
- * Textos do cadastro: um para cada um dos primeiros interesses, ao mesmo tempo.
+ * Textos do cadastro: um para cada um dos primeiros assuntos, ao mesmo tempo.
  * Pula os que a IA já escreveu para outra pessoa. Nunca lança erro.
  */
 export async function createStarterTexts(
   { userId, nativeLanguage, ...shelf }: Shelf & { userId: string; nativeLanguage: string },
-  interestNames: string[]
+  subjects: string[]
 ) {
   try {
-    const interests = readingInterests(interestNames).slice(0, STARTER_TEXTS);
+    const interests = subjects.slice(0, STARTER_TEXTS);
     const ready = await findGeneratedTexts(shelf, interests);
     const missing = interests.filter((name) => !ready.some(({ interest }) => interest === name));
 

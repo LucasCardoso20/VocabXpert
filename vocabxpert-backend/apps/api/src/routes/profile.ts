@@ -60,6 +60,7 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
             id: true,
             language: true,
             level: true,
+            goal: true,
             createdAt: true,
             updatedAt: true,
             _count: {
@@ -97,6 +98,7 @@ export const profileRoutes: FastifyPluginAsync = async (app) => {
           id: language.id,
           language: canonicalLanguageCode(language.language),
           level: language.level,
+          goal: language.goal,
           isActive: language.id === user.activeLearningLanguageId,
           listCount: language._count.lists,
           createdAt: language.createdAt,

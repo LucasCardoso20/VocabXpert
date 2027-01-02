@@ -1,5 +1,5 @@
 import { ENGLISH_TEXTS } from "../englishTexts.js";
-import { leastCoveredInterest, readingInterests } from "../interests.js";
+import { leastCoveredInterest, readingInterests, readingSubjects } from "../interests.js";
 import { segmentText } from "../segmentText.js";
 import { shuffleOptions } from "../shuffleOptions.js";
 
@@ -55,4 +55,14 @@ it("leastCoveredInterest escolhe o interesse com menos textos", () => {
   const texts = [{ interest: "music" }, { interest: "music" }, { interest: "books" }];
   expect(leastCoveredInterest(["music", "books"], texts)).toBe("books");
   expect(leastCoveredInterest(["music", "xadrez", "books"], texts)).toBe("xadrez");
+});
+
+describe("assuntos do objetivo", () => {
+  it("vêm antes dos interesses, sem repetir", () => {
+    expect(readingSubjects(["Entrevistas de emprego", "work"], ["music", "work"])).toEqual([
+      "entrevistas de emprego",
+      "work",
+      "music",
+    ]);
+  });
 });

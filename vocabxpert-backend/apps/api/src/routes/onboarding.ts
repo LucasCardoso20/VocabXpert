@@ -1,14 +1,13 @@
 import type { FastifyPluginAsync } from "fastify";
 import { prisma } from "@vocabxpert/db";
 import { OnboardingBodySchema, OnboardingResponseSchema } from "../http/onboarding.js";
-import { generateInitialVocabsViaGemini } from "../services/ai/initialVocabs.gemini.js";
-import { MAIN_MODEL } from "../services/ai/models.js";
 import { availableEmail, findRegisteredUser } from "../services/auth/registeredUser.ts";
 import { createStarterTexts } from "../services/readings/library.js";
-import { wordFields } from "../utils/wordFields.js";
+import { readingSubjects } from "../services/readings/interests.js";
+import { createStarterWords } from "../services/vocab/createStarterWords.js";
 
 const INITIAL_VOCABS_COUNT = 10;
-const STARTER_TEXTS_WAIT_MS = 20_000;
+const STARTERS_WAIT_MS = 20_000;
 
 export const onboardingRoutes: FastifyPluginAsync = async (app) => {
   app.post("/onboarding", { config: { auth: "account" } }, async (req, reply) => {
@@ -23,6 +22,7 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
 
     const email = await availableEmail(req.account.email);
 
+    const { goal } = body;
     const interestNames = [...body.interests, ...body.customInterests]
       .map((s) => s.trim())
       .filter(Boolean);
@@ -34,6 +34,7 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
         targetLanguage: body.targetLanguage,
         level: body.level,
         interestCount: interestNames.length,
+        hasGoal: Boolean(goal),
       },
       "onboarding"
     );
@@ -64,6 +65,7 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
       userId: user.id,
       language: body.targetLanguage,
       level: body.level,
+      ...(goal && { goal: goal.summary, goalTopics: goal.topics, focus: goal.focus }),
     },
     select: {
       id: true,
@@ -117,15 +119,6 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
   };
 });
 
-    const seedInitialVocabs = body.seedInitialVocabs ?? true;
-
-    if (seedInitialVocabs) {
-      // comportamento atual: chama Gemini, salva 10 vocabs etc
-      // ✅ mas trate 429 sem explodir a rota (você já faz log)
-    } else {
-      req.log.info({ step: "SKIP_INITIAL_VOCABS" }, "onboarding");
-    }
-
     req.log.info(
       {
         step: "DB_CREATED",
@@ -136,87 +129,35 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
       "onboarding"
     );
 
-    // Os textos da aba Ler são criados enquanto a IA escolhe as palavras.
-    const starterTexts = createStarterTexts(
-      { userId, nativeLanguage: body.nativeLanguage, language: body.targetLanguage, level: body.level },
-      interestNames
-    );
-
-    // 2) Gemini + persist (best-effort)
-    const geminiStartedAt = Date.now();
-    try {
-      req.log.info(
-        {
-          step: "GEMINI_CALL_START",
-          count: INITIAL_VOCABS_COUNT,
-          hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
-          model: MAIN_MODEL,
-        },
-        "onboarding"
-      );
-
-      const aiVocabs = await generateInitialVocabsViaGemini({
-        nativeLanguage: body.nativeLanguage,
-        targetLanguage: body.targetLanguage,
-        level: body.level,
-        interests: interestNames,
-        count: INITIAL_VOCABS_COUNT,
-      });
-
-      req.log.info(
-        {
-          step: "GEMINI_CALL_OK",
-          items: aiVocabs.length,
-          geminiMs: Date.now() - geminiStartedAt,
-        },
-        "onboarding"
-      );
-
-      const saveStartedAt = Date.now();
-      await prisma.$transaction(async (tx: any) => {
-        for (const item of aiVocabs) {
-          const { word, wordNormalized } = wordFields(item.word);
-
-          await tx.vocab.create({
-            data: {
+    // Os textos e as palavras são criados ao mesmo tempo. Se a IA demorar ou estiver
+    // sobrecarregada, o cadastro termina e eles chegam depois.
+    const subjects = readingSubjects(goal?.topics ?? [], interestNames);
+    const starters = Promise.all([
+      createStarterTexts(
+        { userId, nativeLanguage: body.nativeLanguage, language: body.targetLanguage, level: body.level },
+        subjects
+      ),
+      ...(body.seedInitialVocabs === false
+        ? []
+        : [
+            createStarterWords({
               userId,
               listId: defaultListId,
-              word,
-              wordNormalized,
-              translation: item.translation,
-              examples: {
-                create: item.examples.map((text) => ({ text })),
-              },
-            },
-          });
-        }
-      });
+              nativeLanguage: body.nativeLanguage,
+              targetLanguage: body.targetLanguage,
+              level: body.level,
+              interests: [...new Set([...(goal?.topics ?? []), ...interestNames])],
+              goal: goal?.summary ?? null,
+              count: INITIAL_VOCABS_COUNT,
+            }),
+          ]),
+    ]);
 
-      req.log.info(
-        {
-          step: "VOCABS_SAVED",
-          items: aiVocabs.length,
-          saveMs: Date.now() - saveStartedAt,
-        },
-        "onboarding"
-      );
-    } catch (err) {
-      req.log.error(
-        {
-          step: "GEMINI_FAILED_TO_GENERATE_INITIAL_VOCABS",
-          err,
-          geminiMs: Date.now() - geminiStartedAt,
-        },
-        "onboarding"
-      );
-    }
-
-    // Se a IA demorar, o cadastro termina e os textos chegam depois na aba Ler.
     let timer: ReturnType<typeof setTimeout> | undefined;
     await Promise.race([
-      starterTexts,
+      starters,
       new Promise((resolve) => {
-        timer = setTimeout(resolve, STARTER_TEXTS_WAIT_MS);
+        timer = setTimeout(resolve, STARTERS_WAIT_MS);
       }),
     ]);
     clearTimeout(timer);

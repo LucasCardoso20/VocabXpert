@@ -77,6 +77,7 @@ app.post("/vocabs", async (req, reply) => {
           nativeLanguage: user.nativeLanguage,
           targetLanguage: activeLanguage.language,
           level: activeLanguage.level,
+          goal: activeLanguage.goal,
           word,
         });
         aiTranslation = enriched.translation ?? null;
@@ -385,6 +386,7 @@ app.post("/vocabs", async (req, reply) => {
       nativeLanguage: user.nativeLanguage,
       targetLanguage: activeLanguage.language,
       level: activeLanguage.level,
+      goal: activeLanguage.goal,
       word,
     });
 
@@ -421,6 +423,7 @@ app.post("/vocabs", async (req, reply) => {
       nativeLanguage: user.nativeLanguage,
       targetLanguage: activeLanguage.language,
       level: activeLanguage.level,
+      goal: activeLanguage.goal,
       translation: parsed.data.translation,
     });
 

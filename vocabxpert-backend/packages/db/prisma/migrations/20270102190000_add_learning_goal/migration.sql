@@ -1,0 +1,7 @@
+-- CreateEnum
+CREATE TYPE "StudyFocus" AS ENUM ('SPEAKING', 'LISTENING', 'READING', 'WRITING', 'BALANCED');
+
+-- AlterTable
+ALTER TABLE "UserLearningLanguage" ADD COLUMN "focus" "StudyFocus" NOT NULL DEFAULT 'BALANCED',
+ADD COLUMN "goal" TEXT,
+ADD COLUMN "goalTopics" TEXT[] DEFAULT ARRAY[]::TEXT[];

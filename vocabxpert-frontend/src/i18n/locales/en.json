@@ -880,5 +880,50 @@
       "custom": "Custom practice",
       "customText": "Your way"
     }
+  },
+  "goalChat": {
+    "opening": "Hi, I'm Vox! Why do you want to learn this language? I want to make the app fit you.",
+    "reasons": {
+      "work": "For work",
+      "travel": "To travel",
+      "study": "To study or take an exam",
+      "living": "To live abroad",
+      "culture": "For shows, music and books",
+      "people": "To talk to people I care about"
+    },
+    "focusQuestion": "Got it! And what do you most want to be able to do?",
+    "focusOptions": {
+      "SPEAKING": "Speak",
+      "LISTENING": "Understand what I hear",
+      "READING": "Read",
+      "WRITING": "Write",
+      "BALANCED": "A bit of everything"
+    },
+    "closing": "Deal! I'll use this to choose what you study.",
+    "placeholder": "Write it your way",
+    "send": "Send",
+    "thinking": "Vox is thinking",
+    "privacy": "Your answers go to Google's AI. Don't write names, contacts or personal data.",
+    "skip": "Skip the chat",
+    "finish": "That's all",
+    "restart": "Chat again",
+    "save": "Save goal",
+    "saveError": "Could not save your goal. Try again.",
+    "plan": {
+      "title": "Your plan",
+      "topics": "Texts to read",
+      "words": "Words and examples",
+      "wordsText": "Related to your goal",
+      "exercises": "Exercises",
+      "focus": {
+        "SPEAKING": "More sentences of your own and dictations",
+        "LISTENING": "More dictations to train your ear",
+        "READING": "More sentences to read and complete",
+        "WRITING": "More sentences to write and order",
+        "BALANCED": "A bit of each type"
+      }
+    },
+    "profileRow": "My goal",
+    "profileRowEmpty": "Tell Vox why you want to learn"
   }
 }

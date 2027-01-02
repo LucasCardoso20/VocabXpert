@@ -108,6 +108,9 @@ export const UserLearningLanguageScalarFieldEnum = {
   userId: 'userId',
   language: 'language',
   level: 'level',
+  goal: 'goal',
+  goalTopics: 'goalTopics',
+  focus: 'focus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

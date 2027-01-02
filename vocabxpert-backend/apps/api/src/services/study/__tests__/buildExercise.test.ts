@@ -206,3 +206,13 @@ describe('frases longas salvas da leitura', () => {
     expect(build({ vocab: short, exerciseType: 'CLOZE' }).type).not.toBe('CLOZE');
   });
 });
+
+describe('foco da pessoa', () => {
+  it('faz aparecer mais o exercício ligado a ele, sem excluir os outros', () => {
+    const types = Array.from({ length: 400 }, () => build({ focus: 'LISTENING' }).type);
+    const dictations = types.filter((type) => type === 'DICTATION').length;
+    // Sem foco, seriam cerca de 1 em 8; com foco, pouco mais da metade.
+    expect(dictations).toBeGreaterThan(160);
+    expect(new Set(types).size).toBeGreaterThan(4);
+  });
+});

@@ -13,6 +13,15 @@ enum TargetLevel {
   ADVANCED
 }
 
+/// O que a pessoa mais quer conseguir fazer no idioma.
+enum StudyFocus {
+  SPEAKING
+  LISTENING
+  READING
+  WRITING
+  BALANCED
+}
+
 model User {
   id             String  @id @default(uuid())
   // Conta do Firebase Authentication. Nulo: usuário criado antes do login.
@@ -49,6 +58,11 @@ model UserLearningLanguage {
   userId   String
   language String
   level    TargetLevel @default(BEGINNER)
+
+  // O que a pessoa contou ao Vox sobre por que quer aprender. Nulo: ainda não conversou.
+  goal       String?
+  goalTopics String[]   @default([]) // assuntos dos textos, antes dos interesses
+  focus      StudyFocus @default(BALANCED)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

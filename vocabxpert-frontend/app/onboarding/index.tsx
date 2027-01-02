@@ -11,6 +11,10 @@ import OnboardingHeader from '../../src/components/onboarding/OnboardingHeader';
 import OnboardingStep1 from './step1';
 import OnboardingStep2 from './step2';
 import OnboardingStep3 from './step3';
+import { APP_INTERESTS } from '../../src/data/appData';
+import GoalChat from '../../src/screens/goal/components/GoalChat';
+import type { GoalPlan } from '../../src/screens/goal/services/goalService';
+import { useGoalChat } from '../../src/screens/goal/useGoalChat';
 
 import { colors } from '../../src/theme/colors';
 import { spacing } from '../../src/theme/spacing';
@@ -22,9 +26,10 @@ interface OnboardingData {
   targetLanguage: string | null;
   level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED' | null;
   interests: string[];
+  goal: GoalPlan | null;
 }
 
-const TOTAL_STEPS = 3;
+const TOTAL_STEPS = 4;
 
 const OnboardingFlow: React.FC = () => {
   const { completeOnboarding } = useAuth();
@@ -35,7 +40,14 @@ const OnboardingFlow: React.FC = () => {
     targetLanguage: null,
     level: null,
     interests: [],
+    goal: null,
   });
+  const { nativeLanguage, targetLanguage, level } = onboardingData;
+  const chat = useGoalChat(
+    nativeLanguage && targetLanguage && level
+      ? { nativeLanguage, targetLanguage, level }
+      : null
+  );
   const [loading, setLoading] = useState(false);
 
 const [navDirection, setNavDirection] = useState<'forward' | 'back'>('forward');
@@ -79,7 +91,7 @@ useEffect(() => {
         Alert.alert(t('onboarding.flow.alerts.attentionTitle'), t('onboarding.flow.alerts.selectLevel')); // Usando a chave de tradução
         return;
       }
-    } else if (currentStep === 3) {
+    } else if (currentStep === TOTAL_STEPS) {
       if (onboardingData.interests.length === 0) {
         Alert.alert(t('onboarding.flow.alerts.attentionTitle'), t('onboarding.flow.alerts.selectInterest')); // Usando a chave de tradução
         return;
@@ -96,6 +108,7 @@ useEffect(() => {
             level: onboardingData.level,
             interests: onboardingData.interests,
             customInterests: [],
+            goal: onboardingData.goal ?? undefined,
           },
           {
             timeout: 90000,
@@ -117,6 +130,20 @@ useEffect(() => {
     setNavDirection('forward');
     setCurrentStep(prev => prev + 1);
   }, [currentStep, onboardingData, completeOnboarding, t]);
+
+  /** Os interesses que a conversa revelou já chegam marcados na próxima etapa. */
+  const leaveChat = (goal: GoalPlan | null) => {
+    const suggested = (goal?.topics ?? []).filter((topic) =>
+      APP_INTERESTS.some(({ id }) => id === topic)
+    );
+    setOnboardingData((prev) => ({
+      ...prev,
+      goal,
+      interests: [...new Set([...prev.interests, ...suggested])],
+    }));
+    setNavDirection('forward');
+    setCurrentStep((prev) => prev + 1);
+  };
 
   const handleBack = useCallback(() => {
     if (currentStep > 1) {
@@ -155,6 +182,15 @@ useEffect(() => {
           />
         );
       case 3:
+        return (
+          <GoalChat
+            chat={chat}
+            confirmLabel={t('onboarding.common.continueButton')}
+            onConfirm={leaveChat}
+            onSkip={() => leaveChat(null)}
+          />
+        );
+      case 4:
         return (
           <OnboardingStep3
             selectedInterests={onboardingData.interests}

@@ -3,6 +3,7 @@ import {
   buildExercise,
   type ConcreteExerciseType,
   type StudyDirection,
+  type StudyFocus,
 } from "./buildExercise.js";
 
 export type GeneratedExercise = {
@@ -39,6 +40,7 @@ export async function generateExercise(input: {
   enabledExerciseTypes?: ConcreteExerciseType[] | null;
   direction: StudyDirection;
   language: string;
+  focus?: StudyFocus;
 }): Promise<GeneratedExercise> {
   const vocab = await prisma.vocab.findFirst({
     where: { id: input.vocabId, userId: input.userId, listId: input.listId },
@@ -64,6 +66,7 @@ export async function generateExercise(input: {
     enabledExerciseTypes: input.enabledExerciseTypes,
     direction: input.direction,
     language: input.language,
+    focus: input.focus,
   });
 
   return { type: exercise.type, payload: exercise.payload as Prisma.JsonObject };

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { languageNameForPrompt } from "../../lib/languages.js";
 import { wordFields } from "../../utils/wordFields.js";
 import { askGeminiForJson } from "./askGemini.js";
+import { goalLines } from "./goalLines.js";
 
 const MAX_OPTIONS = 3;
 
@@ -18,6 +19,7 @@ type SuggestInput = {
   targetLanguage: string;
   translation: string;
   level: string;
+  goal?: string | null;
 };
 
 function buildPrompt(input: SuggestInput) {
@@ -30,6 +32,7 @@ function buildPrompt(input: SuggestInput) {
     `The learner speaks ${native} and wants to know how to say something in ${target}.`,
     `Level: ${input.level}`,
     `Term in ${native}: ${JSON.stringify(input.translation)}`,
+    ...goalLines(input.goal),
     "",
     "Rules:",
     `- word: the most natural ${target} equivalent, in dictionary form, without article or infinitive marker, unless the term itself is a phrase`,

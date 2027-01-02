@@ -6,6 +6,8 @@ export type LearningLanguage = {
   id: string;
   language: string;
   level: TargetLevel;
+  /** Por que a pessoa aprende este idioma; null se ainda não contou. */
+  goal: string | null;
   isActive: boolean;
   listCount: number;
   createdAt: string;

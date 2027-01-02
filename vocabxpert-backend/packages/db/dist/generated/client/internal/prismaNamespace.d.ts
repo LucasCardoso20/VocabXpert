@@ -1575,6 +1575,9 @@ export declare const UserLearningLanguageScalarFieldEnum: {
     readonly userId: "userId";
     readonly language: "language";
     readonly level: "level";
+    readonly goal: "goal";
+    readonly goalTopics: "goalTopics";
+    readonly focus: "focus";
     readonly createdAt: "createdAt";
     readonly updatedAt: "updatedAt";
 };
@@ -1779,6 +1782,14 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>;
+/**
+ * Reference to a field of type 'StudyFocus'
+ */
+export type EnumStudyFocusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyFocus'>;
+/**
+ * Reference to a field of type 'StudyFocus[]'
+ */
+export type ListEnumStudyFocusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyFocus[]'>;
 /**
  * Reference to a field of type 'Boolean'
  */

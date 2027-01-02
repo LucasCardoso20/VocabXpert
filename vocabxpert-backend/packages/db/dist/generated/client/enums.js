@@ -12,6 +12,13 @@ export const TargetLevel = {
     INTERMEDIATE: 'INTERMEDIATE',
     ADVANCED: 'ADVANCED'
 };
+export const StudyFocus = {
+    SPEAKING: 'SPEAKING',
+    LISTENING: 'LISTENING',
+    READING: 'READING',
+    WRITING: 'WRITING',
+    BALANCED: 'BALANCED'
+};
 export const ReviewOutcome = {
     KNOWN: 'KNOWN',
     UNKNOWN: 'UNKNOWN'
