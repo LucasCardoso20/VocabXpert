@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as WebBrowser from 'expo-web-browser';
 import React, { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -16,6 +17,7 @@ import { useTranslation } from 'react-i18next';
 
 import Scenery from '@/src/components/brand/Scenery';
 import Vox from '@/src/components/brand/Vox';
+import GoogleButton from '@/src/components/auth/GoogleButton';
 import Button from '@/src/components/ui/Button';
 import Highlight from '@/src/components/ui/Highlight';
 import { useAuth } from '@/src/contexts/AuthContext';
@@ -24,6 +26,9 @@ import { colors } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
 import { spacing } from '@/src/theme/spacing';
 import { fonts } from '@/src/theme/typography';
+
+// No navegador, a janela do Google volta para esta tela, que avisa a original e fecha.
+WebBrowser.maybeCompleteAuthSession();
 
 type Mode = 'signIn' | 'signUp' | 'reset';
 
@@ -46,7 +51,7 @@ function Field({ label, ...input }: TextInputProps & { label: string }) {
 export default function AuthScreen() {
   const { t, i18n } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { signIn, signUp, sessionEndCode } = useAuth();
+  const { signIn, signInWithGoogle, signUp, sessionEndCode } = useAuth();
 
   const [mode, setMode] = useState<Mode>('signIn');
   const [name, setName] = useState('');
@@ -54,6 +59,7 @@ export default function AuthScreen() {
   const [password, setPassword] = useState('');
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isAskingGoogle, setIsAskingGoogle] = useState(false);
   // Explica por que o app voltou sozinho para o login.
   const [error, setError] = useState<string | null>(() =>
     sessionEndCode ? t(`auth.errors.${sessionEndCode}`) : null
@@ -79,7 +85,7 @@ export default function AuthScreen() {
   };
 
   const submit = async () => {
-    if (isSubmitting) return;
+    if (isSubmitting || isAskingGoogle) return;
 
     const problem = validate();
     setError(problem);
@@ -102,6 +108,31 @@ export default function AuthScreen() {
       setError(t(`auth.errors.${code}`));
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const submitGoogle = async () => {
+    if (isSubmitting || isAskingGoogle) return;
+
+    setError(null);
+    setNotice(null);
+    setIsAskingGoogle(true);
+
+    try {
+      const passwordNeededFor = await signInWithGoogle(i18n.language);
+
+      if (passwordNeededFor) {
+        changeMode('signIn');
+        setEmail(passwordNeededFor);
+        setNotice(t('auth.google.passwordNeeded'));
+      }
+    } catch (caught) {
+      const code = caught instanceof AuthError ? caught.code : 'unknown';
+      setError(
+        t(code === 'notConfigured' ? 'auth.google.notConfigured' : `auth.errors.${code}`)
+      );
+    } finally {
+      setIsAskingGoogle(false);
     }
   };
 
@@ -194,11 +225,28 @@ export default function AuthScreen() {
             label={t(`auth.${mode}.submit`)}
             onPress={() => void submit()}
             loading={isSubmitting}
+            disabled={isAskingGoogle}
           />
+
+          {mode === 'reset' ? null : (
+            <>
+              <View style={styles.divider}>
+                <View style={styles.dividerLine} />
+                <Text style={styles.dividerText}>{t('auth.google.or')}</Text>
+                <View style={styles.dividerLine} />
+              </View>
+              <GoogleButton
+                label={t('auth.google.continue')}
+                onPress={() => void submitGoogle()}
+                loading={isAskingGoogle}
+                disabled={isSubmitting}
+              />
+            </>
+          )}
 
           <TouchableOpacity
             style={styles.switch}
-            disabled={isSubmitting}
+            disabled={isSubmitting || isAskingGoogle}
             onPress={() => changeMode(mode === 'signIn' ? 'signUp' : 'signIn')}
           >
             <Text style={styles.link}>{t(`auth.${mode}.switch`)}</Text>
@@ -228,6 +276,14 @@ const styles = StyleSheet.create({
     paddingTop: spacing.s6,
   },
   submit: { marginTop: spacing.s4, marginBottom: spacing.s2 },
+  divider: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.s3,
+    marginVertical: spacing.s3,
+  },
+  dividerLine: { flex: 1, height: 1, backgroundColor: colors.border },
+  dividerText: { fontSize: 14, fontFamily: 'DM Sans', color: colors.muted },
   title: {
     fontSize: 32,
     lineHeight: 38,

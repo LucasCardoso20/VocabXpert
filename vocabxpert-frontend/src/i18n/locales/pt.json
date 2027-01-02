@@ -1,5 +1,11 @@
 {
   "auth": {
+    "google": {
+      "or": "ou",
+      "continue": "Continuar com Google",
+      "passwordNeeded": "Este e-mail já tem uma conta com senha. Entre com ela uma vez para ligar o Google à mesma conta.",
+      "notConfigured": "Entrar com Google ainda não foi ativado. Use e-mail e senha."
+    },
     "signIn": {
       "title": "Entrar",
       "subtitle": "Entre para ver suas palavras em qualquer aparelho.",
@@ -41,7 +47,7 @@
       "invalidEmail": "Digite um e-mail válido.",
       "weakPassword": "Use uma senha mais forte, com pelo menos 6 caracteres.",
       "emailInUse": "Já existe uma conta com esse e-mail. Tente entrar.",
-      "wrongCredentials": "E-mail ou senha incorretos.",
+      "wrongCredentials": "E-mail ou senha incorretos. Se você já entrou com o Google, use o botão do Google.",
       "tooManyAttempts": "Muitas tentativas. Espere alguns minutos e tente de novo.",
       "disabled": "Esta conta foi desativada.",
       "sessionExpired": "Sua sessão expirou. Entre de novo.",
@@ -157,6 +163,11 @@
       "check": "Conferir respostas",
       "restart": "Refazer",
       "score": "Você acertou {{score}} de {{total}}."
+    },
+    "results": {
+      "completed": "Leitura concluída!",
+      "mistakes": "Erros",
+      "review": "Ver correção"
     }
   },
   "vocab": {
