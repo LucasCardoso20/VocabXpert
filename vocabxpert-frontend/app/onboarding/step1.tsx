@@ -2,17 +2,18 @@
 
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TextInput, ScrollView, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import SelectionBox from '../../src/components/onboarding/SelectionBox';
 import LanguageDropdown from '../../src/components/onboarding/LanguageDropdown';
 import SearchIcon from '../../src/components/icons/SearchIcon';
-import OnboardingButton from '../../src/components/onboarding/OnboardingButton';
-import ArrowLeftIcon from '../../src/components/icons/ArrowLeftIcon'; // Import ArrowLeftIcon
+import Vox from '../../src/components/brand/Vox';
+import Button from '../../src/components/ui/Button';
 import { languages } from '../../src/data/onboardingData';
 import { colors } from '../../src/theme/colors';
+import { fonts } from '../../src/theme/typography';
 import { spacing } from '../../src/theme/spacing';
 import { radio } from '../../src/theme/radio';
-import { getShadow } from '../../src/theme/shadows';
 
 interface Step1Props {
   nativeLanguage: string | null;
@@ -35,9 +36,9 @@ const OnboardingStep1: React.FC<Step1Props> = ({
   currentStep,
   totalSteps,
 }) => {
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation(); // Inicialize o hook de tradução
   const [searchQuery, setSearchQuery] = useState('');
-  const progress = (currentStep / totalSteps) * 100;
 
   const filteredLanguages = languages.filter(lang =>
     t(lang.nameKey).toLowerCase().includes(searchQuery.toLowerCase()) && lang.id !== nativeLanguage
@@ -49,6 +50,9 @@ const OnboardingStep1: React.FC<Step1Props> = ({
     <View style={styles.fullScreen}>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <View style={styles.vox}>
+          <Vox mood="wave" size={112} animated />
+        </View>
         <Text style={styles.title}>{t('onboarding.step1.nativeLanguageTitle')}</Text>
         <LanguageDropdown
           label={t('onboarding.step1.nativeLanguageLabel')}
@@ -57,7 +61,7 @@ const OnboardingStep1: React.FC<Step1Props> = ({
         />
 
         <Text style={styles.title}>{t('onboarding.step1.targetLanguageTitle')}</Text>
-        <View style={[styles.searchInputContainer, getShadow('sh1')]}>
+        <View style={[styles.searchInputContainer]}>
           <SearchIcon color={colors.light} size={18} />
           <TextInput
             style={styles.searchInput}
@@ -80,7 +84,9 @@ const OnboardingStep1: React.FC<Step1Props> = ({
           ))}
         </View>
       </ScrollView>
-      <OnboardingButton label={t('onboarding.step1.continueButton')} onPress={onNext} isDisabled={isNextDisabled} />
+      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.s3 }]}>
+        <Button label={t('onboarding.step1.continueButton')} onPress={onNext} disabled={isNextDisabled} />
+      </View>
     </View>
   );
 };
@@ -90,46 +96,19 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.s4,
-    paddingTop: spacing.s5, // Ajuste para SafeArea
-    paddingBottom: spacing.s3,
-    backgroundColor: colors.background,
-    width: '100%',
-  },
-  backButton: {
-    padding: spacing.s2,
-  },
-  progressBarContainer: {
-    flex: 1,
-    height: 12, // ✅ Increased thickness
-    backgroundColor: colors.border,
-    borderRadius: radio.full,
-    marginHorizontal: spacing.s4,
-    overflow: 'hidden',
-  },
-  progressBarFill: {
-    height: '100%',
-    backgroundColor: colors.primary,
-    borderRadius: radio.full,
-  },
-  progressText: {
-    fontSize: 13,
-    fontFamily: 'DM Sans SemiBold',
-    color: colors.muted,
-  },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: spacing.s5, // Added horizontal padding
     paddingTop: spacing.s5,
     paddingBottom: spacing.s8, // Espaço para o botão
   },
+  vox: { alignItems: 'center', marginBottom: spacing.s3 },
+  footer: { paddingHorizontal: spacing.s5, paddingTop: spacing.s3 },
   title: {
-    fontSize: 16.8, // ✅ Ajustado font size
-    fontFamily: 'DM Sans Bold',
+    fontFamily: fonts.display,
+    fontSize: 28,
+    lineHeight: 34,
+    letterSpacing: -0.4,
     color: colors.text,
     marginBottom: spacing.s4,
   },

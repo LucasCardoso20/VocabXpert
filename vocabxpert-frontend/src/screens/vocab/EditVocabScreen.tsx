@@ -1,9 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -14,8 +12,12 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { getListName } from '@/src/i18n/listName';
 
+import Button from '../../components/ui/Button';
+import Chip from '../../components/ui/Chip';
+import StatusView from '../../components/ui/StatusView';
 import { colors } from '../../theme/colors';
 import { radio } from '../../theme/radio';
+import { fonts } from '../../theme/typography';
 import { spacing } from '../../theme/spacing';
 import { fetchUserLists, type ListItem } from './services/createVocabService';
 import { fetchVocabDetail, updateVocab } from './services/vocabDetailService';
@@ -90,20 +92,15 @@ export default function EditVocabScreen() {
 
   if (loading) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-      </View>
+      <StatusView mood="think" message={t('common.loading')} />
     );
   }
 
   if (loadFailed) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.message}>{t('editVocab.loadFailed')}</Text>
-        <Pressable style={[styles.saveBtn, styles.retryBtn]} onPress={load}>
-          <Text style={styles.saveBtnText}>{t('common.retry')}</Text>
-        </Pressable>
-      </View>
+      <StatusView mood="rest" message={t('editVocab.loadFailed')}>
+        <Button label={t('common.retry')} onPress={load} />
+      </StatusView>
     );
   }
 
@@ -113,6 +110,8 @@ export default function EditVocabScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <Text style={styles.title}>{t('editVocab.title')}</Text>
+
         <Text style={styles.label}>{t('addVocab.wordLabel')}</Text>
         <TextInput
           style={styles.input}
@@ -135,22 +134,14 @@ export default function EditVocabScreen() {
 
         <Text style={styles.label}>{t('addVocab.listLabel')}</Text>
         <View style={styles.chips}>
-          {lists.map((list) => {
-            const selected = list.id === listId;
-            return (
-              <Pressable
-                key={list.id}
-                style={[styles.chip, selected && styles.chipSelected]}
-                onPress={() => setListId(list.id)}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: selected }}
-              >
-                <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                  {getListName(list)}
-                </Text>
-              </Pressable>
-            );
-          })}
+          {lists.map((list) => (
+            <Chip
+              key={list.id}
+              label={getListName(list)}
+              selected={list.id === listId}
+              onPress={() => setListId(list.id)}
+            />
+          ))}
         </View>
 
         <Text style={styles.label}>{t('addVocab.examplesLabel')}</Text>
@@ -170,18 +161,13 @@ export default function EditVocabScreen() {
 
         {saveError ? <Text style={styles.error}>{saveError}</Text> : null}
 
-        <Pressable
-          style={[styles.saveBtn, !canSave && styles.disabled]}
+        <Button
+          style={styles.saveBtn}
+          label={t('common.save')}
           onPress={handleSave}
+          loading={saving}
           disabled={!canSave}
-          accessibilityRole="button"
-        >
-          {saving ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.saveBtnText}>{t('common.save')}</Text>
-          )}
-        </Pressable>
+        />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -190,16 +176,18 @@ export default function EditVocabScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.s5, gap: spacing.s3 },
-  center: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: spacing.s5,
-  },
-  message: { color: colors.text, fontFamily: 'DM Sans Medium', fontSize: 14, textAlign: 'center' },
 
-  label: { fontSize: 13, color: colors.muted, fontFamily: 'DM Sans Medium' },
+  saveBtn: { marginTop: spacing.s3 },
+  title: {
+    marginBottom: spacing.s2,
+    fontFamily: fonts.display,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+    color: colors.text,
+  },
+
+  label: { fontSize: 14, color: colors.muted, fontFamily: 'DM Sans Medium' },
   input: {
     minHeight: 50,
     borderRadius: radio.md,
@@ -209,34 +197,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.s4,
     paddingVertical: 12,
     color: colors.text,
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: 'DM Sans',
   },
 
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.s2 },
-  chip: {
-    minHeight: 40,
-    justifyContent: 'center',
-    borderRadius: radio.full,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    paddingHorizontal: spacing.s4,
-  },
-  chipSelected: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-  chipText: { color: colors.text, fontFamily: 'DM Sans', fontSize: 14 },
-  chipTextSelected: { color: colors.primary, fontFamily: 'DM Sans SemiBold' },
 
-  error: { color: colors.danger, fontFamily: 'DM Sans Medium', fontSize: 13 },
-  saveBtn: {
-    marginTop: spacing.s2,
-    height: 52,
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  retryBtn: { marginTop: spacing.s4, paddingHorizontal: spacing.s6 },
-  disabled: { opacity: 0.5 },
-  saveBtnText: { color: '#fff', fontSize: 15, fontFamily: 'DM Sans SemiBold' },
+  error: { color: colors.danger, fontFamily: 'DM Sans Medium', fontSize: 14 },
 });

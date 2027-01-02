@@ -8,14 +8,16 @@ import {
   Alert,
   TouchableOpacity,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import SearchIcon from '../../src/components/icons/SearchIcon';
-import OnboardingButton from '../../src/components/onboarding/OnboardingButton';
+import Vox from '../../src/components/brand/Vox';
+import Button from '../../src/components/ui/Button';
 import { interests } from '../../src/data/onboardingData';
 import { colors } from '../../src/theme/colors';
+import { fonts } from '../../src/theme/typography';
 import { spacing } from '../../src/theme/spacing';
 import { radio } from '../../src/theme/radio';
-import { getShadow } from '../../src/theme/shadows';
 
 type InterestItem = {
   id: string;
@@ -39,6 +41,7 @@ const OnboardingStep3: React.FC<Step3Props> = ({
   onNext,
   isLoading,
 }) => {
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation(); // Inicialize o hook de tradução
   const [searchQuery, setSearchQuery] = useState('');
   const [customInterestText, setCustomInterestText] = useState('');
@@ -83,9 +86,12 @@ const OnboardingStep3: React.FC<Step3Props> = ({
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
+        <View style={styles.vox}>
+          <Vox mood="celebrate" size={112} animated />
+        </View>
         <Text style={styles.title}>{t('onboarding.step3.title')}</Text>
 
-        <View style={[styles.searchInputContainer, getShadow('sh1')]}>
+        <View style={[styles.searchInputContainer]}>
           <SearchIcon color={colors.light} size={18} />
           <TextInput
             style={styles.searchInput}
@@ -97,7 +103,7 @@ const OnboardingStep3: React.FC<Step3Props> = ({
         </View>
 
         <Text style={styles.label}>{t('onboarding.step3.customInterestLabel')}</Text>
-        <View style={[styles.customInterestInputContainer, getShadow('sh1')]}>
+        <View style={[styles.customInterestInputContainer]}>
           <TextInput
             style={styles.customInterestInput}
             placeholder={t('onboarding.step3.customInterestPlaceholder')}
@@ -139,7 +145,6 @@ const OnboardingStep3: React.FC<Step3Props> = ({
                 style={[
                   styles.interestCard,
                   isSelected && styles.interestCardSelected,
-                  getShadow('sh1'),
                 ]}
                 onPress={() => onInterestToggle(interest.id)}
                 activeOpacity={0.9}
@@ -164,12 +169,14 @@ const OnboardingStep3: React.FC<Step3Props> = ({
         <Text style={styles.preparing}>{t('onboarding.step3.preparing')}</Text>
       ) : null}
 
-      <OnboardingButton
+      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.s3 }]}>
+        <Button
         label={t('onboarding.step3.startButton')}
         onPress={onNext}
-        isLoading={isLoading}
-        isDisabled={isNextDisabled}
+        loading={isLoading}
+        disabled={isNextDisabled}
       />
+      </View>
     </View>
   );
 };
@@ -188,7 +195,7 @@ const styles = StyleSheet.create({
   },
 
   preparing: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans Medium',
     color: colors.muted,
     textAlign: 'center',
@@ -196,9 +203,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.s2,
   },
 
+  vox: { alignItems: 'center', marginBottom: spacing.s3 },
+  footer: { paddingHorizontal: spacing.s5, paddingTop: spacing.s3 },
   title: {
-    fontSize: 16.8,
-    fontFamily: 'DM Sans Bold',
+    fontFamily: fonts.display,
+    fontSize: 28,
+    lineHeight: 34,
+    letterSpacing: -0.4,
     color: colors.text,
     marginBottom: spacing.s4,
   },
@@ -223,7 +234,7 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans SemiBold',
     color: colors.muted,
     marginTop: spacing.s2,
@@ -259,7 +270,7 @@ const styles = StyleSheet.create({
   },
   addInterestButtonText: {
     color: colors.primaryDark,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans SemiBold',
   },
 
@@ -282,13 +293,13 @@ const styles = StyleSheet.create({
   customChipText: {
     color: colors.text,
     fontFamily: 'DM Sans Medium',
-    fontSize: 13,
+    fontSize: 14,
     marginRight: spacing.s2,
   },
   customChipRemove: {
     color: colors.primary,
     fontFamily: 'DM Sans Bold',
-    fontSize: 12,
+    fontSize: 13,
   },
 
   // GRID 2 por linha
@@ -321,7 +332,7 @@ const styles = StyleSheet.create({
   },
   interestLabel: {
     textAlign: 'center',
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 17,
     fontFamily: 'DM Sans Medium',
     color: colors.text,

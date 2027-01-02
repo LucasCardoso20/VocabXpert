@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, TextInput, Pressable, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
+import { useTranslation } from 'react-i18next';
 import { colors } from '../../../theme/colors';
 import { spacing } from '../../../theme/spacing';
 import { radio } from '../../../theme/radio';
@@ -11,13 +11,13 @@ interface Props {
   onChangeText: (text: string) => void;
 }
 
-export default function HomeSearchBar({ value, onChangeText }: Props) {
-  const { t } = useTranslation(); // Inicialize o hook de tradução
+export default function SearchBar({ value, onChangeText }: Props) {
+  const { t } = useTranslation();
 
   return (
     <View style={styles.wrap}>
       <View style={styles.searchBar}>
-        <Ionicons name="search-outline" size={18} color={colors.light} />
+        <Ionicons name="search-outline" size={20} color={colors.muted} />
         <TextInput
           style={styles.input}
           placeholder={t('home.searchBar.placeholder')}
@@ -47,15 +47,12 @@ export default function HomeSearchBar({ value, onChangeText }: Props) {
 const styles = StyleSheet.create({
   wrap: {
     paddingHorizontal: spacing.s5,
-    paddingTop: spacing.s2,
     paddingBottom: spacing.s4,
   },
   searchBar: {
-    height: 50,
-    borderRadius: radio.md,
+    height: 54,
+    borderRadius: radio.full,
     backgroundColor: colors.surface,
-    borderWidth: 1.5,
-    borderColor: colors.border,
     paddingHorizontal: spacing.s4,
     flexDirection: 'row',
     alignItems: 'center',
@@ -63,7 +60,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: 14,
+    fontSize: 15,
     color: colors.text,
     fontFamily: 'DM Sans',
   },

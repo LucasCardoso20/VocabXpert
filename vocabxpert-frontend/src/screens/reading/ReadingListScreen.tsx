@@ -1,22 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { TAB_BAR_SPACE } from '../../components/layout/CustomTabBar';
+import Button from '../../components/ui/Button';
+import Chip from '../../components/ui/Chip';
+import StatusView from '../../components/ui/StatusView';
 import { useProfile } from '../../contexts/ProfileContext';
-import { colors } from '../../theme/colors';
+import { colors, getTint } from '../../theme/colors';
 import { radio } from '../../theme/radio';
 import { spacing } from '../../theme/spacing';
+import { fonts } from '../../theme/typography';
 import { getInterestLabel } from './interestLabel';
 import {
   fetchReadings,
@@ -94,7 +91,9 @@ export default function ReadingListScreen() {
     setItems(data.items);
     setStatus({ creating: data.creating, failure: data.failure });
     // O interesse escolhido pode ter saído do perfil.
-    setSelectedInterest((current) => (current && data.interests.includes(current) ? current : null));
+    setSelectedInterest((current) =>
+      current && data.interests.includes(current) ? current : null
+    );
 
     if (isFirst && data.items.length === 0 && data.creating.length === 0) {
       void create(STARTER_TEXTS);
@@ -199,39 +198,32 @@ export default function ReadingListScreen() {
           contentContainerStyle={styles.chips}
         >
           {[null, ...interests].map((interest) => {
-            const selected = interest === selectedInterest;
             const label = interest && getInterestLabel(interest, t);
 
             return (
-              <Pressable
+              <Chip
                 key={interest ?? 'all'}
-                style={[styles.chip, selected && styles.chipSelected]}
+                label={label ? `${label.icon} ${label.name}` : t('reading.list.all')}
+                selected={interest === selectedInterest}
                 onPress={() => setSelectedInterest(interest)}
-                accessibilityRole="button"
-                accessibilityState={{ selected }}
-              >
-                <Text style={[styles.chipText, selected && styles.chipTextSelected]}>
-                  {label ? `${label.icon} ${label.name}` : t('reading.list.all')}
-                </Text>
-              </Pressable>
+              />
             );
           })}
         </ScrollView>
       ) : null}
 
-      {loading ? <ActivityIndicator style={styles.loading} color={colors.primary} /> : null}
+      {loading ? <StatusView fill={false} mood="read" message={t('common.loading')} /> : null}
 
       {loadFailed ? (
-        <View style={styles.notice}>
-          <Text style={styles.noticeText}>{t('reading.list.loadFailed')}</Text>
-          <Pressable onPress={() => load()} accessibilityRole="button" hitSlop={10}>
-            <Text style={styles.link}>{t('common.retry')}</Text>
-          </Pressable>
-        </View>
+        <StatusView fill={false} mood="rest" message={t('reading.list.loadFailed')}>
+          <Button label={t('common.retry')} onPress={() => load()} />
+        </StatusView>
       ) : null}
 
       {visibleItems.map((item) => {
         const interest = getInterestLabel(item.interest, t);
+        // Cada assunto tem sempre a mesma cor.
+        const tint = getTint(Math.max(interests.indexOf(item.interest), 0));
 
         return (
           <Pressable
@@ -245,7 +237,7 @@ export default function ReadingListScreen() {
               item.isRead ? `${item.title}, ${t('reading.list.read')}` : item.title
             }
           >
-            <View style={styles.cardIcon}>
+            <View style={[styles.cardIcon, { backgroundColor: tint.background }]}>
               <Text style={styles.cardEmoji}>{interest.icon}</Text>
             </View>
             <View style={styles.cardBody}>
@@ -270,30 +262,23 @@ export default function ReadingListScreen() {
       {shelf && !loading && !loadFailed ? (
         <>
           {visibleItems.length === 0 && !creating && !createError ? (
-            <Text style={styles.noticeText}>{t('reading.list.empty')}</Text>
+            <StatusView fill={false} mood="read" message={t('reading.list.empty')} />
           ) : null}
-          {createError ? (
-            <Text style={styles.noticeText}>{createError}</Text>
+          {visibleItems.length === 0 && creating ? (
+            <StatusView fill={false} mood="think" message={t('reading.list.creating')} />
           ) : null}
+          {createError ? <Text style={styles.noticeText}>{createError}</Text> : null}
           {creating && isSlow ? (
             <Text style={styles.noticeText}>{t('reading.list.slow')}</Text>
           ) : null}
 
-          <Pressable
-            style={[styles.createButton, creating && styles.createButtonBusy]}
+          <Button
+            variant="soft"
+            icon="sparkles"
+            label={creating ? t('reading.list.creating') : createLabel}
             onPress={() => create(1, selectedInterest ?? undefined)}
             disabled={creating}
-            accessibilityRole="button"
-          >
-            {creating ? (
-              <ActivityIndicator size="small" color={colors.primary} />
-            ) : (
-              <Ionicons name="sparkles-outline" size={18} color={colors.primary} />
-            )}
-            <Text style={styles.createText}>
-              {creating ? t('reading.list.creating') : createLabel}
-            </Text>
-          </Pressable>
+          />
         </>
       ) : null}
     </ScrollView>
@@ -302,35 +287,26 @@ export default function ReadingListScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  // O espaço de baixo deixa o último item acima do menu.
-  content: { padding: spacing.s5, paddingBottom: 130, gap: spacing.s3 },
+  content: { padding: spacing.s5, paddingBottom: TAB_BAR_SPACE, gap: spacing.s3 },
 
-  title: { fontFamily: 'DM Sans Bold', fontSize: 24, color: colors.text },
+  title: {
+    fontFamily: fonts.display,
+    fontSize: 36,
+    lineHeight: 42,
+    letterSpacing: -0.5,
+    color: colors.text,
+  },
   subtitle: {
     marginTop: spacing.s1,
     fontFamily: 'DM Sans',
-    fontSize: 13,
-    lineHeight: 19,
+    fontSize: 15,
+    lineHeight: 21,
     color: colors.muted,
   },
 
   chipsRow: { flexGrow: 0, marginHorizontal: -spacing.s5 },
-  chips: { gap: spacing.s2, paddingHorizontal: spacing.s5 },
-  chip: {
-    minHeight: 38,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s3,
-    borderRadius: radio.full,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-  },
-  chipSelected: { borderColor: colors.primary, backgroundColor: colors.primary },
-  chipText: { fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.text },
-  chipTextSelected: { color: '#fff' },
+  chips: { gap: spacing.s2, paddingHorizontal: spacing.s5, paddingVertical: spacing.s1 },
 
-  loading: { marginTop: spacing.s8 },
-  notice: { alignItems: 'center', gap: spacing.s2, paddingVertical: spacing.s4 },
   noticeText: {
     fontFamily: 'DM Sans Medium',
     fontSize: 14,
@@ -338,65 +314,39 @@ const styles = StyleSheet.create({
     color: colors.muted,
     textAlign: 'center',
   },
-  link: { fontFamily: 'DM Sans SemiBold', fontSize: 14, color: colors.primary },
 
   card: {
     flexDirection: 'row',
-    gap: spacing.s3,
+    gap: spacing.s4,
     padding: spacing.s4,
     borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
   cardIcon: {
-    width: 44,
-    height: 44,
+    width: 64,
+    height: 64,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radio.sm,
-    backgroundColor: colors.primaryLight,
+    borderRadius: radio.md,
   },
-  cardEmoji: { fontSize: 22 },
+  cardEmoji: { fontSize: 32 },
   cardBody: { flex: 1 },
   cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   readBadge: { flexDirection: 'row', alignItems: 'center', gap: spacing.s1 },
-  readText: { fontFamily: 'DM Sans Medium', fontSize: 12, color: colors.muted },
-  cardInterest: { fontFamily: 'DM Sans Medium', fontSize: 12, color: colors.primary },
+  readText: { fontFamily: 'DM Sans SemiBold', fontSize: 13, color: colors.successText },
+  cardInterest: { fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.muted },
   cardTitle: {
     marginTop: 2,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 16,
-    lineHeight: 21,
+    fontFamily: fonts.title,
+    fontSize: 19,
+    lineHeight: 24,
     color: colors.text,
   },
   cardPreview: {
     marginTop: spacing.s1,
     fontFamily: 'DM Sans',
-    fontSize: 13,
-    lineHeight: 19,
-    color: colors.muted,
-  },
-
-  createButton: {
-    minHeight: 50,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.s2,
-    paddingHorizontal: spacing.s4,
-    paddingVertical: spacing.s2,
-    borderRadius: radio.full,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    backgroundColor: colors.surface,
-  },
-  createButtonBusy: { borderColor: colors.border },
-  createText: {
-    flexShrink: 1,
-    fontFamily: 'DM Sans SemiBold',
     fontSize: 14,
-    color: colors.primary,
-    textAlign: 'center',
+    lineHeight: 20,
+    color: colors.muted,
   },
 });

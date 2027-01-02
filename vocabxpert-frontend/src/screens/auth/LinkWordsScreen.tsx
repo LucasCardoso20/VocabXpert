@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import OnboardingButton from '@/src/components/onboarding/OnboardingButton';
+import Vox from '@/src/components/brand/Vox';
+import Button from '@/src/components/ui/Button';
 import { useAuth } from '@/src/contexts/AuthContext';
 import { colors } from '@/src/theme/colors';
 import { spacing } from '@/src/theme/spacing';
+import { fonts } from '@/src/theme/typography';
 
 /** Aparece uma vez, para quem já usava o app antes de existir login. */
 export default function LinkWordsScreen() {
@@ -37,6 +39,7 @@ export default function LinkWordsScreen() {
         { paddingTop: insets.top, paddingBottom: insets.bottom + spacing.s6 },
       ]}
     >
+      <Vox mood="read" size={150} animated />
       <Text style={styles.title}>{t('auth.linkWords.title')}</Text>
       <Text style={styles.text}>{t('auth.linkWords.message')}</Text>
 
@@ -46,17 +49,15 @@ export default function LinkWordsScreen() {
         </Text>
       ) : null}
 
-      <OnboardingButton
-        label={t('auth.linkWords.keep')}
-        onPress={() => void link()}
-        isLoading={isLinking}
-      />
-      <OnboardingButton
-        label={t('auth.linkWords.startFresh')}
-        onPress={startFresh}
-        isPrimary={false}
-        isDisabled={isLinking}
-      />
+      <View style={styles.actions}>
+        <Button label={t('auth.linkWords.keep')} onPress={() => void link()} loading={isLinking} />
+        <Button
+          variant="ghost"
+          label={t('auth.linkWords.startFresh')}
+          onPress={startFresh}
+          disabled={isLinking}
+        />
+      </View>
     </ScrollView>
   );
 }
@@ -71,7 +72,8 @@ const styles = StyleSheet.create({
     maxWidth: 480,
     alignSelf: 'center',
   },
-  title: { fontSize: 24, fontFamily: 'DM Sans Bold', color: colors.text },
+  actions: { marginTop: spacing.s6, gap: spacing.s2 },
+  title: { marginTop: spacing.s5, fontSize: 32, lineHeight: 38, letterSpacing: -0.5, fontFamily: fonts.display, color: colors.text },
   text: {
     fontSize: 15,
     lineHeight: 22,

@@ -1,22 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  BackHandler,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import Button from '../../components/ui/Button';
+import { IconButton } from '../../components/ui/ScreenHeader';
+import StatusView from '../../components/ui/StatusView';
 import { colors } from '../../theme/colors';
 import { radio } from '../../theme/radio';
 import { spacing } from '../../theme/spacing';
+import { fonts } from '../../theme/typography';
 import type { ListItem } from '../vocab/services/createVocabService';
 import ReadingQuestions from './components/ReadingQuestions';
 import SelectionBar from './components/SelectionBar';
@@ -182,14 +178,7 @@ export default function ReadingScreen() {
   return (
     <View style={styles.screen}>
       <View style={[styles.header, { paddingTop: insets.top + spacing.s2 }]}>
-        <Pressable
-          style={styles.backButton}
-          onPress={goBack}
-          accessibilityRole="button"
-          accessibilityLabel={t('reading.back')}
-        >
-          <Ionicons name="arrow-back" size={22} color={colors.text} />
-        </Pressable>
+        <IconButton icon="arrow-back" label={t('reading.back')} onPress={goBack} />
         {reading && interest ? (
           <Text style={styles.headerText} numberOfLines={1}>
             {interest.icon} {interest.name} · {t(`levels.${reading.level.toLowerCase()}.label`)}
@@ -248,18 +237,12 @@ export default function ReadingScreen() {
           <ReadingQuestions questions={reading.questions} onChecked={saveResult} />
         </ScrollView>
       ) : (
-        <View style={styles.center}>
-          {failed ? (
-            <>
-              <Text style={styles.errorText}>{t('reading.loadFailed')}</Text>
-              <Pressable onPress={load} accessibilityRole="button" hitSlop={10}>
-                <Text style={styles.link}>{t('common.retry')}</Text>
-              </Pressable>
-            </>
-          ) : (
-            <ActivityIndicator size="large" color={colors.primary} />
-          )}
-        </View>
+        <StatusView
+          mood={failed ? 'rest' : 'read'}
+          message={t(failed ? 'reading.loadFailed' : 'common.loading')}
+        >
+          {failed ? <Button label={t('common.retry')} onPress={load} /> : null}
+        </StatusView>
       )}
 
       {selection && selecting ? (
@@ -332,26 +315,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.s4,
     paddingBottom: spacing.s2,
   },
-  backButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  headerText: { flex: 1, fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.muted },
+  headerText: { flex: 1, fontFamily: 'DM Sans Medium', fontSize: 14, color: colors.muted },
 
   content: { paddingHorizontal: spacing.s5, gap: spacing.s4 },
-  title: { fontFamily: 'DM Sans Bold', fontSize: 26, lineHeight: 33, color: colors.text },
+  title: {
+    fontFamily: fonts.display,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+    color: colors.text,
+  },
   hint: { flexDirection: 'row', alignItems: 'center', gap: spacing.s2 },
-  hintText: { flex: 1, fontFamily: 'DM Sans', fontSize: 13, color: colors.muted },
+  hintText: { flex: 1, fontFamily: 'DM Sans', fontSize: 14, color: colors.muted },
 
   text: {
     gap: spacing.s4,
     padding: spacing.s5,
     borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
   paragraph: { fontFamily: 'DM Sans', fontSize: 18, lineHeight: 31, color: colors.text },
   selected: { backgroundColor: colors.primaryMid, color: colors.primaryDark },
-
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.s3 },
-  errorText: { fontFamily: 'DM Sans Medium', fontSize: 14, color: colors.text },
-  link: { fontFamily: 'DM Sans SemiBold', fontSize: 14, color: colors.primary },
 });

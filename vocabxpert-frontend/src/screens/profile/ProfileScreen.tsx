@@ -23,9 +23,13 @@ import {
   updateProfile,
   type Interest,
 } from '@/src/services/profileService';
-import { colors } from '@/src/theme/colors';
+import Button from '@/src/components/ui/Button';
+import { IconButton } from '@/src/components/ui/ScreenHeader';
+import StatusView from '@/src/components/ui/StatusView';
+import { colors, tints } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
 import { spacing } from '@/src/theme/spacing';
+import { fonts } from '@/src/theme/typography';
 import { interests as ONBOARDING_INTERESTS } from '@/src/data/onboardingData';
 import { useTranslation } from 'react-i18next';
 
@@ -49,6 +53,29 @@ function getNativeLanguageData(code: string) {
       nameKey: code.toUpperCase(),
       flag: '🌐',
     }
+  );
+}
+
+interface ProfileRowProps {
+  icon: keyof typeof Ionicons.glyphMap;
+  tint: (typeof tints)[number];
+  label: string;
+  value?: string;
+  onPress: () => void;
+}
+
+function ProfileRow({ icon, tint, label, value, onPress }: ProfileRowProps) {
+  return (
+    <Pressable style={styles.row} onPress={onPress} accessibilityRole="button">
+      <View style={[styles.rowIcon, { backgroundColor: tint.background }]}>
+        <Ionicons name={icon} size={20} color={tint.text} />
+      </View>
+      <View style={styles.rowText}>
+        <Text style={styles.rowLabel}>{label}</Text>
+        {value ? <Text style={styles.rowValue}>{value}</Text> : null}
+      </View>
+      <Ionicons name="chevron-forward" size={18} color={colors.light} />
+    </Pressable>
   );
 }
 
@@ -218,10 +245,7 @@ export default function ProfileScreen() {
 
   if (isLoadingProfile || !profile) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>{t('profile.loadingProfile')}</Text>{/* 'Carregando perfil...' */}
-      </View>
+      <StatusView mood="think" message={t('profile.loadingProfile')} />
     );
   }
 
@@ -235,51 +259,49 @@ export default function ProfileScreen() {
         ]}
         showsVerticalScrollIndicator={false}
       >
-        <View>
-          <Text style={styles.title}>{t('profile.title')}</Text>{/* 'Meu perfil' */}
-
-          <Text style={styles.subtitle}>
-            {t('profile.subtitle')} {/* 'Gerencie suas informações pessoais e preferências.' */}
-          </Text>
-        </View>
-
-        {/* Nome exibido */}
-        <View style={styles.card}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{t('profile.displayNameSection.title')}</Text>{/* 'Nome exibido' */}
-
-            <TouchableOpacity
-              onPress={() => setIsEditingName(true)}
-              disabled={isSaving}
-            >
-              <Ionicons name="pencil-outline" size={18} color={colors.muted} />
-            </TouchableOpacity>
-          </View>
-
-          <Text style={styles.cardValue}>{profile.displayName}</Text>
-        </View>
-
-        {/* Idioma nativo */}
-        <View style={styles.card}>
-          <View style={styles.cardHeader}>
-            <Text style={styles.cardTitle}>{t('profile.nativeLanguageSection.title')}</Text>{/* 'Idioma nativo' */}
-
-            <TouchableOpacity
-              onPress={() => setIsEditingNativeLanguage(true)}
-              disabled={isSaving}
-            >
-              <Ionicons name="pencil-outline" size={18} color={colors.muted} />
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.nativeLanguageDisplay}>
-            <Text style={styles.nativeLanguageFlag}>
-              {nativeLanguageData.flag}
-            </Text>
-            <Text style={styles.nativeLanguageName}>
-              {t(nativeLanguageData.nameKey)}
+        <View style={styles.identity}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>
+              {profile.displayName.trim().charAt(0).toUpperCase() || '?'}
             </Text>
           </View>
+          <View style={styles.identityText}>
+            <Text style={styles.title} numberOfLines={2} accessibilityRole="header">
+              {profile.displayName}
+            </Text>
+            {profile.email ? (
+              <Text style={styles.email} numberOfLines={1}>
+                {profile.email}
+              </Text>
+            ) : null}
+          </View>
+          <IconButton
+            icon="pencil"
+            label={t('profile.editNameModal.title')}
+            onPress={() => setIsEditingName(true)}
+          />
+        </View>
+
+        <View style={styles.rows}>
+          <ProfileRow
+            icon="stats-chart"
+            tint={tints[1]}
+            label={t('progressScreen.title')}
+            onPress={() => router.push('/progress')}
+          />
+          <ProfileRow
+            icon="language"
+            tint={tints[0]}
+            label={t('profile.manageLanguagesButton')}
+            onPress={() => router.push('/languages')}
+          />
+          <ProfileRow
+            icon="home"
+            tint={tints[2]}
+            label={t('profile.nativeLanguageSection.title')}
+            value={`${nativeLanguageData.flag} ${t(nativeLanguageData.nameKey)}`}
+            onPress={() => setIsEditingNativeLanguage(true)}
+          />
         </View>
 
         <WordRemindersCard />
@@ -332,41 +354,12 @@ export default function ProfileScreen() {
           )}
         </View>
 
-        {/* Botão para gerenciar idiomas */}
-        <TouchableOpacity
-          style={styles.manageLanguagesButton}
-          activeOpacity={0.8}
-          onPress={() => router.push('/languages')}
-        >
-          <Ionicons name="language-outline" size={19} color={colors.muted} />
-
-          <Text style={styles.manageLanguagesButtonText}>
-            {t('profile.manageLanguagesButton')} {/* 'Gerenciar idiomas de estudo' */}
-          </Text>
-
-          <Ionicons
-            name="chevron-forward"
-            size={18}
-            color={colors.muted}
-          />
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={styles.manageLanguagesButton}
-          activeOpacity={0.8}
+        <Button
+          variant="ghost"
+          icon="log-out-outline"
+          label={t('auth.signOut')}
           onPress={() => void signOut()}
-        >
-          <Ionicons name="log-out-outline" size={19} color={colors.muted} />
-
-          <View style={{ flex: 1 }}>
-            <Text style={styles.manageLanguagesButtonText}>
-              {t('auth.signOut')}
-            </Text>
-            {profile.email ? (
-              <Text style={styles.emptyText}>{profile.email}</Text>
-            ) : null}
-          </View>
-        </TouchableOpacity>
+        />
       </ScrollView>
 
             {/* Modal: Editar nome */}
@@ -717,38 +710,53 @@ const styles = StyleSheet.create({
     padding: spacing.s5,
   },
 
-  center: {
-    flex: 1,
+  identity: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.s4,
+    marginBottom: spacing.s3,
+  },
+  avatar: {
+    width: 76,
+    height: 76,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing.s3,
-    backgroundColor: colors.background,
+    borderRadius: radio.full,
+    backgroundColor: colors.sun,
   },
-
-  loadingText: {
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 14,
-  },
-
+  avatarText: { fontFamily: fonts.display, fontSize: 34, color: colors.ink },
+  identityText: { flex: 1 },
   title: {
+    fontFamily: fonts.display,
+    fontSize: 28,
+    lineHeight: 33,
+    letterSpacing: -0.4,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 25,
   },
+  email: { marginTop: 2, fontFamily: 'DM Sans', fontSize: 14, color: colors.muted },
 
-  subtitle: {
-    marginTop: spacing.s1,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 13,
-    lineHeight: 19,
+  rows: { borderRadius: radio.lg, backgroundColor: colors.surface, paddingVertical: spacing.s2 },
+  row: {
+    minHeight: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.s3,
+    paddingHorizontal: spacing.s4,
+    paddingVertical: spacing.s2,
   },
+  rowIcon: {
+    width: 42,
+    height: 42,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radio.sm,
+  },
+  rowText: { flex: 1 },
+  rowLabel: { fontFamily: 'DM Sans SemiBold', fontSize: 16, color: colors.text },
+  rowValue: { marginTop: 1, fontFamily: 'DM Sans', fontSize: 14, color: colors.muted },
 
   card: {
     padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.lg,
     backgroundColor: colors.surface,
   },
@@ -766,34 +774,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
 
-  cardValue: {
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 15,
-  },
-
-  nativeLanguageDisplay: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s2,
-    marginTop: spacing.s1,
-  },
-
-  nativeLanguageFlag: {
-    fontSize: 24,
-  },
-
-  nativeLanguageName: {
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 15,
-  },
-
   emptyText: {
     marginTop: spacing.s2,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 13,
+    fontSize: 14,
   },
 
   interestsGrid: {
@@ -810,7 +795,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.s3,
     paddingVertical: 8,
     borderRadius: radio.full,
-    backgroundColor: 'rgba(79, 70, 229, 0.10)',
+    backgroundColor: colors.primaryLight,
   },
 
     customInterestSection: {
@@ -821,8 +806,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.surface,
     borderRadius: radio.md,
-    borderWidth: 1,
-    borderColor: colors.border,
     paddingHorizontal: spacing.s3,
     height: 54,
   },
@@ -841,7 +824,7 @@ const styles = StyleSheet.create({
   },
   addCustomInterestButtonText: {
     color: '#fff',
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans SemiBold',
   },
   addCustomInterestToggle: {
@@ -864,35 +847,16 @@ const styles = StyleSheet.create({
   interestChipText: {
     color: colors.primary,
     fontFamily: 'DM Sans SemiBold',
-    fontSize: 12,
+    fontSize: 13,
   },
     interestChipEmoji: {
     fontSize: 16,
   },
 
-  manageLanguagesButton: {
-    minHeight: 54,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s2,
-    paddingHorizontal: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radio.md,
-    backgroundColor: colors.surface,
-  },
-
-  manageLanguagesButtonText: {
-    flex: 1,
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 14,
-  },
-
   overlay: {
     flex: 1,
     justifyContent: 'flex-end',
-    backgroundColor: 'rgba(15, 23, 42, 0.40)',
+    backgroundColor: colors.overlay,
   },
 
 modalCard: {
@@ -925,7 +889,7 @@ modalScroll: {
   modalTitle: {
     maxWidth: 280,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
+    fontFamily: fonts.display,
     fontSize: 20,
   },
 
@@ -934,7 +898,7 @@ modalScroll: {
     marginTop: 3,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 17,
   },
 
@@ -951,8 +915,6 @@ modalScroll: {
     minHeight: 54,
     paddingHorizontal: spacing.s4,
     paddingVertical: spacing.s3,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.md,
     backgroundColor: colors.surface,
     color: colors.text,
@@ -987,8 +949,6 @@ modalScroll: {
     gap: 6,
     paddingHorizontal: spacing.s3,
     paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.md,
     backgroundColor: colors.surface,
     marginBottom: spacing.s2,
@@ -996,7 +956,7 @@ modalScroll: {
 
   languageOptionSelected: {
     borderColor: colors.primary,
-    backgroundColor: 'rgba(79, 70, 229, 0.10)',
+    backgroundColor: colors.primaryLight,
   },
 
   optionFlag: {
@@ -1028,20 +988,18 @@ modalScroll: {
     paddingHorizontal: spacing.s3,
     paddingVertical: 8,
     borderRadius: radio.full,
-    borderWidth: 1,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
 
   interestChipModalSelected: {
     borderColor: colors.primary,
-    backgroundColor: 'rgba(79, 70, 229, 0.10)',
+    backgroundColor: colors.primaryLight,
   },
 
   interestChipModalText: {
     color: colors.text,
     fontFamily: 'DM Sans Medium',
-    fontSize: 12,
+    fontSize: 13,
   },
 
     interestChipModalEmoji: {

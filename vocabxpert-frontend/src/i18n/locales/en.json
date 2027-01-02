@@ -61,14 +61,8 @@
     "noExample": "Tap to see the word.",
     "phraseTitle": "A sentence to remember"
   },
-  "rootLayout": {
-    "titles": {
-      "profile": "Profile",
-      "languages": "Languages"
-    }
-  },
   "addVocab": {
-    "title": "Add Vocabulary",
+    "title": "New word",
     "selectListPlaceholder": "Select list",
     "alerts": {
       "errorTitle": "Error",
@@ -78,7 +72,7 @@
       "createListFailed": "Could not create list. Please try again.",
       "successTitle": "Success!",
       "successMessage": "Vocabulary saved successfully!",
-      "duplicateTitle": "Duplicate Entry",
+      "duplicateTitle": "Duplicate entry",
       "duplicateMessage": "This word already exists in this list.",
       "listNotFound": "List not found.",
       "saveFailed": "Could not save vocabulary. Please try again."
@@ -104,23 +98,20 @@
     "examplesLabel": "Examples",
     "examplePlaceholder": "Add an example sentence",
     "saveButton": "Save",
-    "cancelButton": "Cancel",
     "modals": {
-      "selectListTitle": "Select a List",
+      "selectListTitle": "Select a list",
       "defaultSuffix": " (Default)",
       "close": "Close",
-      "createListTitle": "Create New List",
+      "createListTitle": "Create new list",
       "listNamePlaceholder": "Enter list name",
       "cancel": "Cancel",
       "create": "Create"
     }
   },
   "tabs": {
-    "home": "Home",
-    "study": "Study",
     "read": "Read",
-    "reviews": "Reviews",
-    "progress": "Progress"
+    "today": "Today",
+    "words": "Words"
   },
   "reading": {
     "back": "Back",
@@ -174,77 +165,50 @@
       "loadFailed": "Could not load this list.",
       "noData": "No data available for this list."
     },
-    "subtitle_one": "{{count}} vocabulary",
-    "subtitle_other": "{{count}} vocabularies",
+    "subtitle_one": "{{count}} word",
+    "subtitle_other": "{{count}} words",
     "searchPlaceholder": "Search word or translation...",
     "empty": {
       "noResultsTitle": "No results found",
-      "noResultsText": "No vocabulary matches your search.",
+      "noResultsText": "No words match your search.",
       "title": "Nothing here yet",
-      "text": "Add your first vocabulary to this list!",
-      "addVocabButton": "Add Vocabulary",
-      "addFirstVocab": "Add your first word to this list!"
+      "addVocabButton": "Add word",
+      "addFirstVocab": "Add the first word to this list."
     },
-    "deleteAlert": {
-      "title": "Delete Vocabulary",
-      "message": "Are you sure you want to delete this vocabulary?",
-      "confirm": "Delete",
-      "cancel": "Cancel"
-    },
-    "editButton": "Edit",
-    "deleteButton": "Delete",
-    "addButton": "Add New"
+    "subtitle_zero": "0 words"
   },
   "profile": {
     "loadingProfile": "Loading profile...",
     "errors": {
-      "loadFailed": "Could not load profile data.",
-      "updateFailed": "Could not update profile. Please try again.",
       "saveProfileTitle": "Could not save",
       "saveProfileMessage": "Your profile could not be updated. Please try again.",
       "saveInterestsTitle": "Could not save",
       "saveInterestsMessage": "Your interests could not be updated. Please try again."
     },
-    "title": "My Profile",
-    "subtitle": "Manage your personal information and preferences.",
-    "displayNameSection": {
-      "title": "Display Name",
-      "editButton": "Edit Name"
-    },
     "nativeLanguageSection": {
-      "title": "Native Language",
-      "editButton": "Edit Language"
+      "title": "My language"
     },
     "interestsSection": {
       "title": "Interests",
-      "editButton": "Edit Interests",
       "emptyState": "No interests selected."
     },
-    "manageLanguagesButton": "Manage Languages",
-    "saveButton": "Save",
-    "cancelButton": "Cancel",
+    "manageLanguagesButton": "Languages I study",
     "editNameModal": {
-      "title": "Edit Display Name",
+      "title": "Edit display name",
       "subtitle": "Update the name that appears on your profile.",
       "placeholder": "Enter your display name"
     },
     "editNativeLanguageModal": {
-      "title": "Edit Native Language",
+      "title": "Edit native language",
       "subtitle": "Select the language you are fluent in."
     },
     "editInterestsModal": {
-      "title": "Edit Interests",
+      "title": "Edit interests",
       "subtitle": "Choose topics you like to personalize your learning."
     },
     "customInterest": {
-      "addCustomInterestButton": "Add Custom Interest",
+      "addCustomInterestButton": "Add custom interest",
       "placeholder": "Enter new interest",
-      "addButton": "Add",
-      "errors": {
-        "addFailed": "Could not add custom interest.",
-        "alreadyExists": "This interest already exists.",
-        "emptyName": "Interest name cannot be empty."
-      },
       "emptyAlertTitle": "Attention",
       "emptyAlertMessage": "The interest cannot be empty.",
       "existsAlertTitle": "Attention",
@@ -258,30 +222,11 @@
     "header": {
       "defaultUserName": "User",
       "languageTitle": "Study language",
-      "languageSubtitle": "Choose what you are studying now",
       "myProfile": "My profile",
       "manageLanguages": "Manage languages"
     },
-    "loading": "Loading home data...",
-    "greeting": "Hello,",
-    "title": "Welcome back, {{displayName}}!",
-    "subtitle": "Ready to learn something new today?",
-    "studyButton": "Start Study",
-    "reviewsButton": "Start Reviews",
-    "addVocabButton": "Add Vocabulary",
-    "listsSection": {
-      "title": "My Lists",
-      "empty": "No lists yet. Create one to start learning!",
-      "viewAll": "View All Lists"
-    },
-    "progressSection": {
-      "title": "Your Progress",
-      "totalVocab": "Total Vocabulary",
-      "wordsToReview": "Words to Review",
-      "wordsLearning": "Words Learning",
-      "wordsMastered": "Words Mastered",
-      "viewProgress": "View Full Progress"
-    },
+    "loading": "Getting your day ready...",
+    "addVocabButton": "Add word",
     "searchBar": {
       "placeholder": "Search words or lists...",
       "clear": "Clear search",
@@ -291,21 +236,38 @@
       "noResultsText": "No word, translation or list matches \"{{query}}\".",
       "incomplete": "Some lists did not load, so results may be missing. Pull down to try again."
     },
-    "myVocabs": {
-      "title": "My Vocabularies",
-      "empty": "You haven't added any vocabulary yet.",
-      "testKnowledge": "Test Knowledge",
-      "allLearned": "You have learned every word in your main list. Add new ones to keep going."
-    },
-    "vocabLists": {
-      "title": "Vocabulary Lists",
-      "flashcardsCount_one": "{{count}} flashcard",
-      "flashcardsCount_other": "{{count}} flashcards",
-      "empty": "No lists yet."
-    },
     "errors": {
       "loadFailed": "Could not load the home page. Check that the server is running."
-    }
+    },
+    "hello": "Hi, {{name}}!",
+    "headline": {
+      "studied": "Nice work today!",
+      "ready": "Ready to learn?",
+      "first": "Ready to start?"
+    },
+    "noLanguage": "Choose a language to get started",
+    "session": {
+      "title": "Today's session",
+      "againTitle": "Up for a little more?",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words",
+      "minutes_one": "about {{count}} minute",
+      "minutes_other": "about {{count}} minutes",
+      "start": "Start",
+      "again": "Do one more",
+      "doneTitle": "All caught up",
+      "doneText": "No words to review right now. See you tomorrow!",
+      "practice": "Practice anyway",
+      "emptyTitle": "Let's collect your first words",
+      "emptyText": "Add a word you want to learn. I'll handle the rest.",
+      "addFirst": "Add word"
+    },
+    "week": {
+      "start": "Start a streak today",
+      "progress": "Opens your progress"
+    },
+    "wordOfTheDay": "Word of the day",
+    "nextReading": "Your next read"
   },
   "studyList": {
     "button": "Study list",
@@ -319,25 +281,25 @@
   },
   "languagesScreen": {
     "alerts": {
-      "activateErrorTitle": "Activation Error",
+      "activateErrorTitle": "Activation error",
       "activateErrorMessage": "Could not activate language. Please try again.",
-      "selectLanguageTitle": "Select Language",
+      "selectLanguageTitle": "Select language",
       "selectLanguageMessage": "Please select a language to add.",
-      "alreadyAddedTitle": "Language Already Added",
+      "alreadyAddedTitle": "Language already added",
       "alreadyAddedMessage": "This language has already been added to your profile.",
-      "addErrorTitle": "Error Adding Language",
+      "addErrorTitle": "Error adding language",
       "addErrorMessage": "Could not add language. Please try again.",
-      "updateErrorTitle": "Error Updating Language",
+      "updateErrorTitle": "Error updating language",
       "updateErrorMessage": "Could not update language. Please try again.",
       "lastLanguageTitle": "This is your only language",
       "lastLanguageMessage": "Add another language before deleting this one.",
       "deleteTitle": "Delete {{name}}?",
       "deleteMessage": "All {{name}} lists, words and reviews will be erased. This can't be undone.",
-      "deleteErrorTitle": "Error Deleting Language",
+      "deleteErrorTitle": "Error deleting language",
       "deleteErrorMessage": "Could not delete the language. Please try again."
     },
     "loading": "Loading languages...",
-    "title": "My Languages",
+    "title": "My languages",
     "subtitle": "Manage the languages you are learning.",
     "infoText": "Tap a language to activate it for study.",
     "listsCount_one": "{{count}} list",
@@ -346,17 +308,17 @@
     "activeBadge": "Active",
     "activateButton": "Activate",
     "levelButton": "Level",
-    "addLanguage": "Add Language",
-    "goToProfile": "Go to Profile",
+    "addLanguage": "Add language",
+    "goToProfile": "Go to profile",
     "addModal": {
       "subtitle": "Add a new language to learn.",
       "languageLabel": "Language",
-      "levelLabel": "Your Level",
+      "levelLabel": "Your level",
       "useNowTitle": "Use as active language?",
       "useNowDescription": "This language will be set as your active study language."
     },
     "editModal": {
-      "title": "Edit Language",
+      "title": "Edit language",
       "subtitle": "Update your language settings."
     },
     "languageNames": {
@@ -404,39 +366,21 @@
     "tryAgain": "Try again"
   },
   "progressScreen": {
-    "alerts": {
-      "loadFailed": "Could not load progress data.",
-      "noData": "No progress data available yet. Start studying to see your progress!",
-      "noReviews": "No reviews yet. Keep studying to generate reviews!",
-      "noActivity": "No recent activity. Nothing needs your attention."
-    },
     "loading": "Loading progress...",
     "retryButton": "Retry",
-    "title": "My Progress",
-    "subtitle": "Track your learning journey.",
+    "title": "My progress",
     "score": {
-      "label": "Score",
-      "title": "Overall Score"
-    },
-    "summary": {
-      "total": "Total Vocabulary",
-      "reviews": "Reviews Completed",
-      "pending": "Pending Reviews",
-      "learning": "Learning"
+      "title": "Accuracy"
     },
     "activity": {
-      "title": "Activity",
-      "subtitle": "Your recent learning activity."
+      "title": "Recent days"
     },
-    "reviewsButton": "Go to Reviews",
-    "studyButton": "Start Study",
+    "reviewsButton": "Go to reviews",
     "streak": {
-      "startNow": "Start now",
-      "zero": "0 days",
-      "days_one": "{{count}} day",
-      "days_other": "{{count}} days",
       "label_one": "{{count}} day of study in a row",
-      "label_other": "{{count}} days of study in a row"
+      "label_other": "{{count}} days of study in a row",
+      "caption_one": "day of study in a row",
+      "caption_other": "days of study in a row"
     },
     "performance": {
       "empty": "No performance data yet.",
@@ -445,24 +389,27 @@
       "practicing": "Keep practicing to improve your score."
     },
     "attention": {
-      "title": "Your Attention",
-      "subtitle": "Items that need your attention.",
-      "empty": "No items need your attention.",
       "dueNow_one": "{{count}} word to review now",
-      "dueNow_other": "{{count}} words to review now",
-      "newVocabs_one": "{{count}} new word to study",
-      "newVocabs_other": "{{count}} new words to study",
-      "scheduled_one": "{{count}} word scheduled for review",
-      "scheduled_other": "{{count}} words scheduled for review"
+      "dueNow_other": "{{count}} words to review now"
     },
     "errors": {
       "loadFailed": "Could not load your progress."
-    }
+    },
+    "words": {
+      "title": "Your words",
+      "new": "New",
+      "due": "Due for review",
+      "learning": "Learning",
+      "scheduled": "Scheduled",
+      "learned": "Learned"
+    },
+    "reviewsDone_one": "{{count}} review done",
+    "reviewsDone_other": "{{count}} reviews done"
   },
   "reviewScreen": {
     "date": {
       "never": "Never",
-      "invalid": "Invalid Date"
+      "invalid": "Invalid date"
     },
     "item": {
       "repetitionsLabel": "Repetitions",
@@ -471,32 +418,18 @@
       "intervalValue_one": "{{count}} day",
       "intervalValue_other": "{{count}} days",
       "notStudiedYet": "Not studied yet",
-      "nextReview": "Next Review: {{date}}"
+      "nextReview": "Next review: {{date}}"
     },
     "errors": {
       "loadFailed": "Could not load reviews.",
       "listChangeFailed": "Could not change review list."
     },
-    "alerts": {
-      "selectListTitle": "Select List",
-      "selectListMessage": "Please select a list to review.",
-      "noWordsTitle": "No Words to Review",
-      "noWordsMessage": "No words available for review in this list.",
-      "startErrorTitle": "Error Starting Review",
-      "startErrorMessage": "Could not start review session. Please try again."
-    },
     "loading": "Loading reviews...",
     "retry": "Retry",
     "title": "Reviews",
-    "subtitle": "Manage your vocabulary reviews.",
-    "progressButton": {
-      "accessibilityLabel": "View Progress",
-      "label": "Progress"
-    },
+    "subtitle": "See when each word comes back.",
     "lists": {
-      "title": "Review Lists",
-      "empty": "No lists with reviews yet.",
-      "showingProgressOf": "Showing progress of: {{name}}"
+      "empty": "No lists with reviews yet."
     },
     "summary": {
       "due": "Due",
@@ -505,11 +438,11 @@
       "scheduled": "Scheduled"
     },
     "buttons": {
-      "reviewPendingAndNew": "Review Pending and New"
+      "reviewPendingAndNew": "Review now"
     },
-    "allDone": "All done for now!",
+    "allDone": "All caught up for now!",
     "wordsList": {
-      "title": "Words in Review",
+      "title": "Words",
       "count_one": "{{count}} word",
       "count_other": "{{count}} words",
       "empty": "No words in this review list."
@@ -523,65 +456,56 @@
   },
   "studyConfig": {
     "errors": {
-      "loadConfig": "Could not load study configuration."
+      "loadConfig": "Could not load your lists."
     },
     "startSession": {
-      "selectListTitle": "Select List",
-      "selectListMessage": "Please select a list to start studying.",
-      "noVocabTitle": "No Vocabulary",
-      "noVocabMessage": "No vocabulary in the selected list.",
-      "listNotFoundTitle": "List Not Found",
+      "noVocabTitle": "Nothing to practice",
+      "noVocabMessage": "There are no words of this kind in this list right now.",
+      "listNotFoundTitle": "List not found",
       "listNotFoundMessage": "The selected list could not be found.",
-      "genericErrorTitle": "Error Starting Session",
-      "genericErrorMessage": "An error occurred while trying to start the session."
+      "genericErrorTitle": "Could not start",
+      "genericErrorMessage": "Something failed while opening your practice. Please try again."
     },
-    "loadingText": "Loading configuration...",
-    "title": "Study Configuration",
-    "subtitle": "Configure your next study session.",
+    "loadingText": "Loading your lists...",
+    "title": "Build your practice",
+    "subtitle": "Choose what to practice. It only takes a few minutes.",
     "listSection": {
-      "title": "Select List",
-      "emptyState": "No lists available. Create one first!",
-      "selectedList": "Selected List: {{listName}}"
+      "title": "Which list?",
+      "emptyState": "You have no lists yet."
     },
     "reviewSection": {
-      "title": "Review Quantity",
-      "quantityTitle": "Number of words to review",
-      "quantityWords_one": "{{count}} word",
-      "quantityWords_other": "{{count}} words",
+      "title": "Which words?",
+      "quantityTitle": "How many?",
       "scope": {
-        "LAST_10": "Last 10 words",
-        "ALL": "All words",
-        "DUE": "Only due words",
-        "NEW": "Only new words"
+        "LAST_10": "Last 10",
+        "ALL": "All",
+        "DUE": "Due for review",
+        "NEW": "New"
       }
     },
     "directionSection": {
-      "title": "Study Direction",
+      "title": "Direction",
       "option": {
-        "WORD_TO_TRANSLATION": "Word to Translation",
-        "TRANSLATION_TO_WORD": "Translation to Word"
+        "WORD_TO_TRANSLATION": "Word to translation",
+        "TRANSLATION_TO_WORD": "Translation to word"
       }
     },
     "exerciseFormatSection": {
-      "title": "Exercise Format",
-      "randomModeDescription": "Mix all exercise types for a varied session.",
-      "selectedModeDescription": "Focus on specific exercise types.",
-      "randomModeDescriptionAlt": "Random",
-      "selectedModeDescriptionAlt": "Selected",
+      "title": "Exercise",
       "option": {
-        "RANDOM": "Random",
+        "RANDOM": "Mixed",
         "FLASHCARD": "Flashcard",
-        "MULTIPLE_CHOICE_TRANSLATION": "Multiple Choice (Translation)",
-        "CLOZE": "Fill in the Blanks",
-        "CHOOSE_CORRECT_EXAMPLE": "Choose Correct Example",
-        "WORD_ORDER": "Word Order",
+        "MULTIPLE_CHOICE_TRANSLATION": "Multiple choice",
+        "CLOZE": "Fill in the blank",
+        "CHOOSE_CORRECT_EXAMPLE": "Pick the right sentence",
+        "WORD_ORDER": "Order the sentence",
         "DICTATION": "Dictation",
-        "MATCH": "Match",
-        "CREATE_SENTENCE": "Create Sentence"
+        "MATCH": "Match pairs",
+        "CREATE_SENTENCE": "Write a sentence"
       }
     },
-    "viewReviewsButton": "View Reviews",
-    "startButton": "Start Study"
+    "startButton": "Start practice",
+    "more": "Exercise type"
   },
   "createVocab": {
     "selectListPlaceholder": "Select a list",
@@ -620,39 +544,28 @@
   },
   "vocab": {
     "detail": {
-      "badge": "Vocabulary Detail",
-      "title": "Vocabulary Details",
-      "listenPronunciation": "Listen Pronunciation",
+      "listenPronunciation": "Listen pronunciation",
       "tabs": {
         "examples": "Examples",
         "notes": "Notes"
       },
-      "practiceWord": "Practice Word",
+      "practiceWord": "Practice word",
       "errors": {
         "loadFailed": "Could not load this word.",
         "notFound": "Word not found."
       },
       "retry": "Try again",
-      "back": "Back",
       "noExamples": "No examples yet.",
       "noNotes": "No notes yet."
-    },
-    "myVocabs": {
-      "alerts": {
-        "noWordToSpeak": "There is no word to pronounce.",
-        "noLanguageSelected": "Select an active language to hear the pronunciation."
-      }
     }
   },
   "study": {
     "exercise": {
       "loadingText": "Loading exercise...",
-      "backToStudy": "Back to Study",
       "finishTitle": "Session complete!",
       "finishText": "You finished all the exercises in this session.",
       "noExerciseAvailable": "No exercise available.",
       "endSessionButton": "End session",
-      "evaluating": "Checking...",
       "checkAnswer": "Check answer",
       "nextExercise": "Next exercise",
       "score": "Score: {{score}}%",
@@ -803,15 +716,12 @@
         "goodProgress": "Good progress!",
         "keepPracticing": "Keep practicing!"
       },
-      "sessionSummary": "Session summary",
       "metrics": {
         "answered": "Answered",
         "duration": "Duration",
         "known": "Known",
-        "review": "To review",
-        "skipped": "Skipped"
+        "review": "To review"
       },
-      "results": "Results",
       "correct": "Correct",
       "partial": "Partial",
       "incorrect": "Incorrect",
@@ -822,7 +732,10 @@
       "timesCount_other": "{{count}} times",
       "viewReviews": "View reviews",
       "studyAgain": "Study again",
-      "backToHome": "Back to home"
+      "backToHome": "Back to home",
+      "details": "See details",
+      "finish": "Done",
+      "goodbye": "That's plenty for today. See you tomorrow!"
     }
   },
   "onboarding": {
@@ -940,5 +853,32 @@
     "section": "Learned ({{count}})",
     "allLearned": "You have learned every word in this list.",
     "failed": "Could not save. Please try again."
+  },
+  "words": {
+    "title": "Words",
+    "loadFailed": "Could not load your words.",
+    "recent": "Recently added",
+    "allLearnedTitle": "You learned them all!",
+    "allLearnedText": "Add new words to keep growing.",
+    "emptyTitle": "No words yet",
+    "emptyText": "Heard or read something new? Save it here.",
+    "lists": {
+      "count_one": "{{count}} word",
+      "count_other": "{{count}} words",
+      "unit_one": "word",
+      "unit_other": "words",
+      "learned_one": "{{count}} learned",
+      "learned_other": "{{count}} learned",
+      "new": "New list",
+      "count_zero": "0 words",
+      "unit_zero": "words"
+    },
+    "practice": {
+      "title": "Practice",
+      "reviews": "Reviews",
+      "reviewsText": "All caught up",
+      "custom": "Custom practice",
+      "customText": "Your way"
+    }
   }
 }

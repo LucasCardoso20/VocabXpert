@@ -61,14 +61,8 @@
     "noExample": "Toque para ver a palavra.",
     "phraseTitle": "Frase para lembrar"
   },
-  "rootLayout": {
-    "titles": {
-      "profile": "Perfil",
-      "languages": "Idiomas"
-    }
-  },
   "addVocab": {
-    "title": "Adicionar Vocabulário",
+    "title": "Nova palavra",
     "selectListPlaceholder": "Selecione a lista",
     "alerts": {
       "errorTitle": "Erro",
@@ -78,7 +72,7 @@
       "createListFailed": "Não foi possível criar a lista. Por favor, tente novamente.",
       "successTitle": "Sucesso!",
       "successMessage": "Vocabulário salvo com sucesso!",
-      "duplicateTitle": "Entrada Duplicada",
+      "duplicateTitle": "Entrada duplicada",
       "duplicateMessage": "Esta palavra já existe nesta lista.",
       "listNotFound": "Lista não encontrada.",
       "saveFailed": "Não foi possível salvar o vocabulário. Por favor, tente novamente."
@@ -104,23 +98,20 @@
     "examplesLabel": "Exemplos",
     "examplePlaceholder": "Adicione uma frase de exemplo",
     "saveButton": "Salvar",
-    "cancelButton": "Cancelar",
     "modals": {
-      "selectListTitle": "Selecionar uma Lista",
+      "selectListTitle": "Selecionar uma lista",
       "defaultSuffix": " (Padrão)",
       "close": "Fechar",
-      "createListTitle": "Criar Nova Lista",
+      "createListTitle": "Criar nova lista",
       "listNamePlaceholder": "Digite o nome da lista",
       "cancel": "Cancelar",
       "create": "Criar"
     }
   },
   "tabs": {
-    "home": "Início",
-    "study": "Estudar",
     "read": "Ler",
-    "reviews": "Revisões",
-    "progress": "Progresso"
+    "today": "Hoje",
+    "words": "Palavras"
   },
   "reading": {
     "back": "Voltar",
@@ -170,39 +161,28 @@
   },
   "vocab": {
     "detail": {
-      "badge": "Vocabulário",
-      "title": "Detalhes da Palavra",
-      "listenPronunciation": "Ouvir Pronúncia",
+      "listenPronunciation": "Ouvir pronúncia",
       "tabs": {
         "examples": "Exemplos",
         "notes": "Notas"
       },
-      "practiceWord": "Praticar Palavra",
+      "practiceWord": "Praticar palavra",
       "errors": {
         "loadFailed": "Não foi possível carregar esta palavra.",
         "notFound": "Palavra não encontrada."
       },
       "retry": "Tentar novamente",
-      "back": "Voltar",
       "noExamples": "Nenhum exemplo ainda.",
       "noNotes": "Nenhuma nota ainda."
-    },
-    "myVocabs": {
-      "alerts": {
-        "noWordToSpeak": "Não há palavra para pronunciar.",
-        "noLanguageSelected": "Selecione um idioma ativo para ouvir a pronúncia."
-      }
     }
   },
   "study": {
     "exercise": {
       "loadingText": "Carregando exercício...",
-      "backToStudy": "Voltar para Estudar",
       "finishTitle": "Sessão concluída!",
       "finishText": "Você terminou todos os exercícios desta sessão.",
       "noExerciseAvailable": "Nenhum exercício disponível.",
       "endSessionButton": "Encerrar sessão",
-      "evaluating": "Avaliando...",
       "checkAnswer": "Verificar resposta",
       "nextExercise": "Próximo exercício",
       "score": "Pontuação: {{score}}%",
@@ -353,15 +333,12 @@
         "goodProgress": "Bom progresso!",
         "keepPracticing": "Continue praticando!"
       },
-      "sessionSummary": "Resumo da sessão",
       "metrics": {
         "answered": "Respondidos",
         "duration": "Duração",
         "known": "Acertos",
-        "review": "Para revisar",
-        "skipped": "Pulados"
+        "review": "Para revisar"
       },
-      "results": "Resultados",
       "correct": "Corretos",
       "partial": "Parciais",
       "incorrect": "Incorretos",
@@ -372,7 +349,10 @@
       "timesCount_other": "{{count}} vezes",
       "viewReviews": "Ver revisões",
       "studyAgain": "Estudar novamente",
-      "backToHome": "Voltar ao início"
+      "backToHome": "Voltar ao início",
+      "details": "Ver detalhes",
+      "finish": "Concluir",
+      "goodbye": "Por hoje está ótimo. Até amanhã!"
     }
   },
   "vocabListDetail": {
@@ -381,77 +361,50 @@
       "loadFailed": "Não foi possível carregar esta lista.",
       "noData": "Nenhum dado disponível para esta lista."
     },
-    "subtitle_one": "{{count}} vocabulário",
-    "subtitle_other": "{{count}} vocabulários",
+    "subtitle_one": "{{count}} palavra",
+    "subtitle_other": "{{count}} palavras",
     "searchPlaceholder": "Buscar palavra ou tradução...",
     "empty": {
       "noResultsTitle": "Nenhum resultado encontrado",
-      "noResultsText": "Nenhum vocabulário corresponde à sua busca.",
+      "noResultsText": "Nenhuma palavra corresponde à sua busca.",
       "title": "Nada aqui ainda",
-      "text": "Adicione seu primeiro vocabulário a esta lista!",
-      "addVocabButton": "Adicionar Vocabulário",
-      "addFirstVocab": "Adicione seu primeiro vocabulário a esta lista!"
+      "addVocabButton": "Adicionar palavra",
+      "addFirstVocab": "Adicione a primeira palavra desta lista."
     },
-    "deleteAlert": {
-      "title": "Excluir Vocabulário",
-      "message": "Tem certeza que deseja excluir este vocabulário?",
-      "confirm": "Excluir",
-      "cancel": "Cancelar"
-    },
-    "editButton": "Editar",
-    "deleteButton": "Excluir",
-    "addButton": "Adicionar Novo"
+    "subtitle_zero": "0 palavras"
   },
   "profile": {
     "loadingProfile": "Carregando perfil...",
     "errors": {
-      "loadFailed": "Não foi possível carregar os dados do perfil.",
-      "updateFailed": "Não foi possível atualizar o perfil. Por favor, tente novamente.",
       "saveProfileTitle": "Erro ao salvar",
       "saveProfileMessage": "Não foi possível atualizar seu perfil. Tente novamente.",
       "saveInterestsTitle": "Erro ao salvar",
       "saveInterestsMessage": "Não foi possível atualizar seus interesses. Tente novamente."
     },
-    "title": "Meu Perfil",
-    "subtitle": "Gerencie suas informações pessoais e preferências.",
-    "displayNameSection": {
-      "title": "Nome de Exibição",
-      "editButton": "Editar Nome"
-    },
     "nativeLanguageSection": {
-      "title": "Idioma Nativo",
-      "editButton": "Editar Idioma"
+      "title": "Meu idioma"
     },
     "interestsSection": {
       "title": "Interesses",
-      "editButton": "Editar Interesses",
       "emptyState": "Nenhum interesse selecionado."
     },
-    "manageLanguagesButton": "Gerenciar Idiomas",
-    "saveButton": "Salvar",
-    "cancelButton": "Cancelar",
+    "manageLanguagesButton": "Idiomas que estudo",
     "editNameModal": {
-      "title": "Editar Nome de Exibição",
+      "title": "Editar nome de exibição",
       "subtitle": "Atualize o nome que aparece no seu perfil.",
       "placeholder": "Digite seu nome de exibição"
     },
     "editNativeLanguageModal": {
-      "title": "Editar Idioma Nativo",
+      "title": "Editar idioma nativo",
       "subtitle": "Selecione o idioma que você já domina."
     },
     "editInterestsModal": {
-      "title": "Editar Interesses",
+      "title": "Editar interesses",
       "subtitle": "Escolha os temas que você mais gosta para personalizar seu aprendizado."
     },
     "customInterest": {
-      "addCustomInterestButton": "Adicionar Interesse Personalizado",
+      "addCustomInterestButton": "Adicionar interesse personalizado",
       "placeholder": "Digite o novo interesse",
-      "addButton": "Adicionar",
-      "errors": {
-        "addFailed": "Não foi possível adicionar o interesse personalizado.",
-        "alreadyExists": "Este interesse já existe.",
-        "emptyName": "O nome do interesse não pode ser vazio."
-      },
       "emptyAlertTitle": "Atenção",
       "emptyAlertMessage": "O interesse não pode ser vazio.",
       "existsAlertTitle": "Atenção",
@@ -465,30 +418,11 @@
     "header": {
       "defaultUserName": "Usuário",
       "languageTitle": "Idioma de estudo",
-      "languageSubtitle": "Escolha o contexto atual",
       "myProfile": "Meu perfil",
       "manageLanguages": "Gerenciar idiomas"
     },
-    "loading": "Carregando dados da página inicial...",
-    "greeting": "Olá,",
-    "title": "Bem-vindo(a) de volta, {{displayName}}!",
-    "subtitle": "Pronto para aprender algo novo hoje?",
-    "studyButton": "Iniciar Estudo",
-    "reviewsButton": "Iniciar Revisões",
-    "addVocabButton": "Adicionar Vocabulário",
-    "listsSection": {
-      "title": "Minhas Listas",
-      "empty": "Nenhuma lista ainda. Crie uma para começar a aprender!",
-      "viewAll": "Ver Todas as Listas"
-    },
-    "progressSection": {
-      "title": "Seu Progresso",
-      "totalVocab": "Vocabulário Total",
-      "wordsToReview": "Palavras para Revisar",
-      "wordsLearning": "Palavras Aprendendo",
-      "wordsMastered": "Palavras Dominadas",
-      "viewProgress": "Ver Progresso Completo"
-    },
+    "loading": "Preparando o seu dia...",
+    "addVocabButton": "Adicionar palavra",
     "searchBar": {
       "placeholder": "Buscar palavra ou lista...",
       "clear": "Limpar busca",
@@ -498,21 +432,40 @@
       "noResultsText": "Nenhuma palavra, tradução ou lista corresponde a \"{{query}}\".",
       "incomplete": "Algumas listas não carregaram, então podem faltar resultados. Puxe para baixo para tentar de novo."
     },
-    "myVocabs": {
-      "title": "Meus Vocabulários",
-      "empty": "Você ainda não adicionou nenhum vocabulário.",
-      "testKnowledge": "Testar Conhecimento",
-      "allLearned": "Você já aprendeu todas as palavras da sua lista principal. Adicione novas para continuar."
-    },
-    "vocabLists": {
-      "title": "Listas de Vocabulário",
-      "flashcardsCount_one": "{{count}} flashcard",
-      "flashcardsCount_other": "{{count}} flashcards",
-      "empty": "Nenhuma lista ainda."
-    },
     "errors": {
       "loadFailed": "Não foi possível carregar a página inicial. Verifique se o servidor está ligado."
-    }
+    },
+    "hello": "Oi, {{name}}!",
+    "headline": {
+      "studied": "Mandou bem hoje!",
+      "ready": "Bora aprender?",
+      "first": "Bora começar?"
+    },
+    "noLanguage": "Escolha um idioma para começar",
+    "session": {
+      "title": "Sua sessão de hoje",
+      "againTitle": "Quer mais um pouquinho?",
+      "words_one": "{{count}} palavra",
+      "words_many": "{{count}} palavras",
+      "words_other": "{{count}} palavras",
+      "minutes_one": "cerca de {{count}} minuto",
+      "minutes_many": "cerca de {{count}} minutos",
+      "minutes_other": "cerca de {{count}} minutos",
+      "start": "Começar",
+      "again": "Fazer mais uma",
+      "doneTitle": "Tudo em dia por aqui",
+      "doneText": "Nenhuma palavra para revisar agora. Até amanhã!",
+      "practice": "Praticar mesmo assim",
+      "emptyTitle": "Vamos juntar suas primeiras palavras",
+      "emptyText": "Adicione uma palavra que você quer aprender. O resto é comigo.",
+      "addFirst": "Adicionar palavra"
+    },
+    "week": {
+      "start": "Comece uma sequência hoje",
+      "progress": "Abre o seu progresso"
+    },
+    "wordOfTheDay": "Palavra do dia",
+    "nextReading": "Sua próxima leitura"
   },
   "studyList": {
     "button": "Estudar lista",
@@ -526,25 +479,25 @@
   },
   "languagesScreen": {
     "alerts": {
-      "activateErrorTitle": "Erro de Ativação",
+      "activateErrorTitle": "Erro de ativação",
       "activateErrorMessage": "Não foi possível ativar o idioma. Por favor, tente novamente.",
-      "selectLanguageTitle": "Selecionar Idioma",
+      "selectLanguageTitle": "Selecionar idioma",
       "selectLanguageMessage": "Por favor, selecione um idioma para adicionar.",
-      "alreadyAddedTitle": "Idioma Já Adicionado",
+      "alreadyAddedTitle": "Idioma já adicionado",
       "alreadyAddedMessage": "Este idioma já foi adicionado ao seu perfil.",
-      "addErrorTitle": "Erro ao Adicionar Idioma",
+      "addErrorTitle": "Erro ao adicionar idioma",
       "addErrorMessage": "Não foi possível adicionar o idioma. Por favor, tente novamente.",
-      "updateErrorTitle": "Erro ao Atualizar Idioma",
+      "updateErrorTitle": "Erro ao atualizar idioma",
       "updateErrorMessage": "Não foi possível atualizar o idioma. Por favor, tente novamente.",
       "lastLanguageTitle": "Este é seu único idioma",
       "lastLanguageMessage": "Adicione outro idioma antes de excluir este.",
       "deleteTitle": "Excluir {{name}}?",
       "deleteMessage": "Todas as listas, palavras e revisões de {{name}} serão apagadas. Não dá para desfazer.",
-      "deleteErrorTitle": "Erro ao Excluir Idioma",
+      "deleteErrorTitle": "Erro ao excluir idioma",
       "deleteErrorMessage": "Não foi possível excluir o idioma. Por favor, tente novamente."
     },
     "loading": "Carregando idiomas...",
-    "title": "Meus Idiomas",
+    "title": "Meus idiomas",
     "subtitle": "Gerencie os idiomas que você está aprendendo.",
     "infoText": "Toque em um idioma para ativá-lo para estudo.",
     "listsCount_one": "{{count}} lista",
@@ -553,17 +506,17 @@
     "activeBadge": "Ativo",
     "activateButton": "Ativar",
     "levelButton": "Nível",
-    "addLanguage": "Adicionar Idioma",
-    "goToProfile": "Ir para Perfil",
+    "addLanguage": "Adicionar idioma",
+    "goToProfile": "Ir para perfil",
     "addModal": {
       "subtitle": "Adicione um novo idioma para aprender.",
       "languageLabel": "Idioma",
-      "levelLabel": "Seu Nível",
+      "levelLabel": "Seu nível",
       "useNowTitle": "Usar como idioma ativo?",
       "useNowDescription": "Este idioma será definido como seu idioma de estudo ativo."
     },
     "editModal": {
-      "title": "Editar Idioma",
+      "title": "Editar idioma",
       "subtitle": "Atualize suas configurações de idioma."
     },
     "languageNames": {
@@ -605,45 +558,28 @@
     "error": "Erro",
     "success": "Sucesso",
     "loading": "Carregando...",
-    "retry": "Tentar Novamente",
+    "retry": "Tentar novamente",
     "back": "Voltar",
     "create": "Criar",
     "tryAgain": "Tentar novamente"
   },
   "progressScreen": {
-    "alerts": {
-      "loadFailed": "Não foi possível carregar os dados de progresso.",
-      "noData": "Nenhum dado de progresso disponível ainda. Comece a estudar para ver seu progresso!",
-      "noReviews": "Nenhuma revisão ainda. Continue estudando para gerar revisões!",
-      "noActivity": "Nenhuma atividade recente. Nada precisa da sua atenção."
-    },
     "loading": "Carregando progresso...",
-    "retryButton": "Tentar Novamente",
-    "title": "Meu Progresso",
-    "subtitle": "Acompanhe sua jornada de aprendizado.",
+    "retryButton": "Tentar novamente",
+    "title": "Meu progresso",
     "score": {
-      "label": "Pontuação",
-      "title": "Pontuação Geral"
-    },
-    "summary": {
-      "total": "Vocabulário Total",
-      "reviews": "Revisões Concluídas",
-      "pending": "Revisões Pendentes",
-      "learning": "Aprendendo"
+      "title": "Aproveitamento"
     },
     "activity": {
-      "title": "Atividade",
-      "subtitle": "Sua atividade de aprendizado recente."
+      "title": "Últimos dias"
     },
-    "reviewsButton": "Ir para Revisões",
-    "studyButton": "Iniciar Estudo",
+    "reviewsButton": "Ir para revisões",
     "streak": {
-      "startNow": "Começar agora",
-      "zero": "0 dias",
-      "days_one": "{{count}} dia",
-      "days_other": "{{count}} dias",
       "label_one": "{{count}} dia seguido de estudo",
-      "label_other": "{{count}} dias seguidos de estudo"
+      "label_other": "{{count}} dias seguidos de estudo",
+      "caption_one": "dia seguido de estudo",
+      "caption_many": "dias seguidos de estudo",
+      "caption_other": "dias seguidos de estudo"
     },
     "performance": {
       "empty": "Nenhum dado de desempenho ainda.",
@@ -652,24 +588,28 @@
       "practicing": "Continue praticando para melhorar sua pontuação."
     },
     "attention": {
-      "title": "Sua Atenção",
-      "subtitle": "Itens que precisam da sua atenção.",
-      "empty": "Nenhum item precisa da sua atenção.",
       "dueNow_one": "{{count}} palavra para revisar agora",
-      "dueNow_other": "{{count}} palavras para revisar agora",
-      "newVocabs_one": "{{count}} palavra nova para estudar",
-      "newVocabs_other": "{{count}} palavras novas para estudar",
-      "scheduled_one": "{{count}} palavra com revisão agendada",
-      "scheduled_other": "{{count}} palavras com revisão agendada"
+      "dueNow_other": "{{count}} palavras para revisar agora"
     },
     "errors": {
       "loadFailed": "Não foi possível carregar seu progresso."
-    }
+    },
+    "words": {
+      "title": "Suas palavras",
+      "new": "Novas",
+      "due": "Para revisar",
+      "learning": "Aprendendo",
+      "scheduled": "Revisão agendada",
+      "learned": "Aprendidas"
+    },
+    "reviewsDone_one": "{{count}} revisão feita",
+    "reviewsDone_many": "{{count}} revisões feitas",
+    "reviewsDone_other": "{{count}} revisões feitas"
   },
   "reviewScreen": {
     "date": {
       "never": "Nunca",
-      "invalid": "Data Inválida"
+      "invalid": "Data inválida"
     },
     "item": {
       "repetitionsLabel": "Repetições",
@@ -677,52 +617,38 @@
       "intervalLabel": "Intervalo",
       "intervalValue_one": "{{count}} dia",
       "intervalValue_other": "{{count}} dias",
-      "notStudiedYet": "Não estudado ainda",
-      "nextReview": "Próxima Revisão: {{date}}"
+      "notStudiedYet": "Ainda não estudada",
+      "nextReview": "Próxima revisão: {{date}}"
     },
     "errors": {
       "loadFailed": "Não foi possível carregar as revisões.",
       "listChangeFailed": "Não foi possível mudar a lista de revisão."
     },
-    "alerts": {
-      "selectListTitle": "Selecionar Lista",
-      "selectListMessage": "Por favor, selecione uma lista para revisar.",
-      "noWordsTitle": "Nenhuma Palavra para Revisar",
-      "noWordsMessage": "Nenhuma palavra disponível para revisão nesta lista.",
-      "startErrorTitle": "Erro ao Iniciar Revisão",
-      "startErrorMessage": "Não foi possível iniciar a sessão de revisão. Por favor, tente novamente."
-    },
     "loading": "Carregando revisões...",
-    "retry": "Tentar Novamente",
+    "retry": "Tentar novamente",
     "title": "Revisões",
-    "subtitle": "Gerencie suas revisões de vocabulário.",
-    "progressButton": {
-      "accessibilityLabel": "Ver Progresso",
-      "label": "Progresso"
-    },
+    "subtitle": "Veja quando cada palavra volta a aparecer.",
     "lists": {
-      "title": "Listas de Revisão",
-      "empty": "Nenhuma lista com revisões ainda.",
-      "showingProgressOf": "Mostrando progresso de: {{name}}"
+      "empty": "Nenhuma lista com revisões ainda."
     },
     "summary": {
-      "due": "Vencidas",
+      "due": "Para revisar",
       "new": "Novas",
       "learning": "Aprendendo",
       "scheduled": "Agendadas"
     },
     "buttons": {
-      "reviewPendingAndNew": "Revisar Pendentes e Novas"
+      "reviewPendingAndNew": "Revisar agora"
     },
-    "allDone": "Tudo pronto por enquanto!",
+    "allDone": "Tudo em dia por enquanto!",
     "wordsList": {
-      "title": "Palavras em Revisão",
+      "title": "Palavras",
       "count_one": "{{count}} palavra",
       "count_other": "{{count}} palavras",
       "empty": "Nenhuma palavra nesta lista de revisão."
     },
     "status": {
-      "due": "Vencida",
+      "due": "Para revisar",
       "new": "Nova",
       "learning": "Aprendendo",
       "scheduled": "Agendada"
@@ -730,65 +656,56 @@
   },
   "studyConfig": {
     "errors": {
-      "loadConfig": "Não foi possível carregar a configuração de estudo."
+      "loadConfig": "Não foi possível carregar suas listas."
     },
     "startSession": {
-      "selectListTitle": "Selecionar Lista",
-      "selectListMessage": "Por favor, selecione uma lista para iniciar o estudo.",
-      "noVocabTitle": "Nenhum Vocabulário",
-      "noVocabMessage": "Nenhum vocabulário na lista selecionada.",
-      "listNotFoundTitle": "Lista Não Encontrada",
+      "noVocabTitle": "Nada para praticar",
+      "noVocabMessage": "Não há palavras desse tipo nesta lista agora.",
+      "listNotFoundTitle": "Lista não encontrada",
       "listNotFoundMessage": "A lista selecionada não pôde ser encontrada.",
-      "genericErrorTitle": "Erro ao Iniciar Sessão",
-      "genericErrorMessage": "Ocorreu um erro ao tentar iniciar a sessão."
+      "genericErrorTitle": "Não deu para começar",
+      "genericErrorMessage": "Algo falhou ao abrir o treino. Tente de novo."
     },
-    "loadingText": "Carregando configuração...",
-    "title": "Configuração de Estudo",
-    "subtitle": "Configure sua próxima sessão de estudo.",
+    "loadingText": "Carregando suas listas...",
+    "title": "Monte seu treino",
+    "subtitle": "Escolha o que praticar. Leva só alguns minutos.",
     "listSection": {
-      "title": "Selecionar Lista",
-      "emptyState": "Nenhuma lista disponível. Crie uma primeiro!",
-      "selectedList": "Lista Selecionada: {{listName}}"
+      "title": "Qual lista?",
+      "emptyState": "Você ainda não tem listas."
     },
     "reviewSection": {
-      "title": "Quantidade de Revisão",
-      "quantityTitle": "Número de palavras para revisar",
-      "quantityWords_one": "{{count}} palavra",
-      "quantityWords_other": "{{count}} palavras",
+      "title": "Quais palavras?",
+      "quantityTitle": "Quantas?",
       "scope": {
-        "LAST_10": "Últimas 10 palavras",
-        "ALL": "Todas as palavras",
-        "DUE": "Apenas palavras vencidas",
-        "NEW": "Apenas palavras novas"
+        "LAST_10": "Últimas 10",
+        "ALL": "Todas",
+        "DUE": "Para revisar",
+        "NEW": "Novas"
       }
     },
     "directionSection": {
-      "title": "Direção do Estudo",
+      "title": "Direção",
       "option": {
-        "WORD_TO_TRANSLATION": "Palavra para Tradução",
-        "TRANSLATION_TO_WORD": "Tradução para Palavra"
+        "WORD_TO_TRANSLATION": "Palavra para tradução",
+        "TRANSLATION_TO_WORD": "Tradução para palavra"
       }
     },
     "exerciseFormatSection": {
-      "title": "Formato do Exercício",
-      "randomModeDescription": "Misture todos os tipos de exercício para uma sessão variada.",
-      "selectedModeDescription": "Foque em tipos de exercício específicos.",
-      "randomModeDescriptionAlt": "Aleatório",
-      "selectedModeDescriptionAlt": "Selecionado",
+      "title": "Exercício",
       "option": {
-        "RANDOM": "Aleatório",
+        "RANDOM": "Misturado",
         "FLASHCARD": "Flashcard",
-        "MULTIPLE_CHOICE_TRANSLATION": "Múltipla Escolha (Tradução)",
-        "CLOZE": "Completar Lacunas",
-        "CHOOSE_CORRECT_EXAMPLE": "Escolher Exemplo Correto",
-        "WORD_ORDER": "Ordem das Palavras",
+        "MULTIPLE_CHOICE_TRANSLATION": "Múltipla escolha",
+        "CLOZE": "Completar a frase",
+        "CHOOSE_CORRECT_EXAMPLE": "Escolher a frase certa",
+        "WORD_ORDER": "Ordenar a frase",
         "DICTATION": "Ditado",
-        "MATCH": "Combinar",
-        "CREATE_SENTENCE": "Criar Frase"
+        "MATCH": "Combinar pares",
+        "CREATE_SENTENCE": "Criar uma frase"
       }
     },
-    "viewReviewsButton": "Ver Revisões",
-    "startButton": "Iniciar Estudo"
+    "startButton": "Começar treino",
+    "more": "Tipo de exercício"
   },
   "createVocab": {
     "selectListPlaceholder": "Selecione uma lista",
@@ -941,5 +858,35 @@
     "section": "Aprendidas ({{count}})",
     "allLearned": "Você já aprendeu todas as palavras desta lista.",
     "failed": "Não foi possível salvar. Tente novamente."
+  },
+  "words": {
+    "title": "Palavras",
+    "loadFailed": "Não foi possível carregar suas palavras.",
+    "recent": "Adicionadas por último",
+    "allLearnedTitle": "Você aprendeu todas!",
+    "allLearnedText": "Adicione palavras novas para continuar crescendo.",
+    "emptyTitle": "Nenhuma palavra ainda",
+    "emptyText": "Ouviu ou leu algo que não conhecia? Guarde aqui.",
+    "lists": {
+      "count_one": "{{count}} palavra",
+      "count_many": "{{count}} palavras",
+      "count_other": "{{count}} palavras",
+      "unit_one": "palavra",
+      "unit_many": "palavras",
+      "unit_other": "palavras",
+      "learned_one": "{{count}} aprendida",
+      "learned_many": "{{count}} aprendidas",
+      "learned_other": "{{count}} aprendidas",
+      "new": "Nova lista",
+      "count_zero": "0 palavras",
+      "unit_zero": "palavras"
+    },
+    "practice": {
+      "title": "Praticar",
+      "reviews": "Revisões",
+      "reviewsText": "Tudo em dia",
+      "custom": "Treino livre",
+      "customText": "Do seu jeito"
+    }
   }
 }

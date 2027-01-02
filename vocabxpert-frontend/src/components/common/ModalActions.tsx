@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.s3,
     color: colors.danger,
     fontFamily: 'DM Sans Medium',
-    fontSize: 13,
+    fontSize: 14,
   },
   row: { flexDirection: 'row', gap: spacing.s2, marginTop: spacing.s4 },
   button: {
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cancel: { backgroundColor: '#F1F5F9' },
+  cancel: { backgroundColor: colors.primaryLight },
   disabled: { opacity: 0.5 },
   label: { fontFamily: 'DM Sans SemiBold', fontSize: 14 },
 });

@@ -52,7 +52,7 @@ const styles = StyleSheet.create({
   texts: { flexShrink: 1 },
   title: { fontSize: 15, fontFamily: 'DM Sans Bold', color: colors.surface },
   message: {
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 18,
     fontFamily: 'DM Sans',
     color: colors.border,

@@ -55,11 +55,9 @@ const styles = StyleSheet.create({
     padding: spacing.s4,
     borderTopLeftRadius: radio.lg,
     borderTopRightRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
-  hint: { fontFamily: 'DM Sans', fontSize: 13, color: colors.muted },
+  hint: { fontFamily: 'DM Sans', fontSize: 14, color: colors.muted },
   text: { fontFamily: 'DM Sans SemiBold', fontSize: 16, lineHeight: 22, color: colors.text },
 
   links: {

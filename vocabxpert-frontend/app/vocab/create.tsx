@@ -14,8 +14,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { appStorage } from '../../src/storage/appStorage';
 import apiClient from '../../src/api/client';
+import Button from '../../src/components/ui/Button';
+import StatusView from '../../src/components/ui/StatusView';
 import { colors } from '../../src/theme/colors';
 import { spacing } from '../../src/theme/spacing';
+import { fonts } from '../../src/theme/typography';
 import { radio } from '../../src/theme/radio';
 
 import {
@@ -27,7 +30,7 @@ import {
   type WordOption,
 } from '../../src/screens/vocab/services/createVocabService';
 
-import { getFlag } from '../../src/components/layout/HomeHeader';
+import { getFlag } from '../../src/data/languageFlags';
 import { useProfile } from '../../src/contexts/ProfileContext';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -312,9 +315,7 @@ export default function CreateVocabScreen() {
 
   if (loadingLists) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-      </View>
+      <StatusView mood="think" message={t('common.loading')} />
     );
   }
 
@@ -470,21 +471,13 @@ export default function CreateVocabScreen() {
         />
       ))}
 
-      <Pressable
-        style={[styles.saveBtn, !canSubmit && styles.saveBtnDisabled]}
+      <Button
+        style={styles.saveBtn}
+        label={t('addVocab.saveButton')}
         onPress={handleSave}
+        loading={saving}
         disabled={!canSubmit}
-      >
-        {saving ? (
-          <ActivityIndicator color="#fff" />
-        ) : (
-          <Text style={styles.saveBtnText}>{t('addVocab.saveButton')}</Text>
-        )}
-      </Pressable>
-
-      <Pressable style={styles.cancelBtnInline} onPress={() => router.back()}>
-        <Text style={styles.cancelBtnInlineText}>{t('addVocab.cancelButton')}</Text>
-      </Pressable>
+      />
 
       {/* Modal: selecionar lista */}
       <Modal
@@ -578,23 +571,19 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.s5, gap: spacing.s3 },
 
-  center: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
+  saveBtn: { marginTop: spacing.s3 },
   title: {
-    fontSize: 22,
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
     marginBottom: spacing.s2,
+    fontFamily: fonts.display,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+    color: colors.text,
   },
 
-  label: { fontSize: 13, color: colors.muted, fontFamily: 'DM Sans Medium' },
+  label: { fontSize: 14, color: colors.muted, fontFamily: 'DM Sans Medium' },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  linkText: { color: colors.primary, fontFamily: 'DM Sans SemiBold', fontSize: 13 },
+  linkText: { color: colors.primary, fontFamily: 'DM Sans SemiBold', fontSize: 14 },
 
   input: {
     minHeight: 50,
@@ -605,7 +594,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.s4,
     paddingVertical: 12,
     color: colors.text,
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: 'DM Sans',
   },
   exampleInput: { minHeight: 56 },
@@ -649,7 +638,7 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: spacing.s3,
     color: colors.muted,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans Medium',
   },
 
@@ -668,7 +657,7 @@ const styles = StyleSheet.create({
   meaningSelected: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
   meaningWord: { color: colors.text, fontFamily: 'DM Sans SemiBold', fontSize: 14 },
   meaningWordSelected: { color: colors.primary },
-  meaningHint: { color: colors.muted, fontFamily: 'DM Sans', fontSize: 12 },
+  meaningHint: { color: colors.muted, fontFamily: 'DM Sans', fontSize: 13 },
 
   selectBtn: {
     height: 50,
@@ -683,48 +672,18 @@ const styles = StyleSheet.create({
   },
   selectText: { flex: 1, marginRight: spacing.s2, color: colors.text, fontSize: 14, fontFamily: 'DM Sans' },
 
-  saveBtn: {
-    marginTop: spacing.s2,
-    height: 52,
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: colors.primary,
-    shadowOpacity: 0.3,
-    shadowOffset: { width: 0, height: 6 },
-    shadowRadius: 20,
-    elevation: 3,
-  },
-  saveBtnDisabled: { opacity: 0.5 },
-  saveBtnText: { color: '#fff', fontSize: 15, fontFamily: 'DM Sans SemiBold' },
-
-  cancelBtnInline: {
-    height: 44,
-    borderRadius: radio.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cancelBtnInlineText: {
-    color: colors.primary,
-    fontSize: 15,
-    fontFamily: 'DM Sans SemiBold',
-  },
-
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(13,27,42,0.35)',
+    backgroundColor: colors.overlay,
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.s5,
   },
   modal: {
     width: '100%',
-    borderRadius: 20,
+    borderRadius: radio.xl,
     backgroundColor: colors.surface,
     padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
   },
   modalTitle: { fontSize: 16, color: colors.text, fontFamily: 'DM Sans Bold', marginBottom: spacing.s3 },
 
@@ -736,7 +695,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  listItemActive: { backgroundColor: 'rgba(79,70,229,0.10)' },
+  listItemActive: { backgroundColor: colors.primaryLight },
   listItemText: { color: colors.text, fontFamily: 'DM Sans', fontSize: 14 },
   listItemTextActive: { fontFamily: 'DM Sans SemiBold' },
 
@@ -744,7 +703,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.s3,
     height: 44,
     borderRadius: radio.full,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -754,7 +713,7 @@ const styles = StyleSheet.create({
   modalSecondaryBtn: {
     height: 44,
     borderRadius: radio.full,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
