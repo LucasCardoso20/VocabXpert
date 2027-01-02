@@ -97,8 +97,10 @@ const styles = StyleSheet.create({
     borderRadius: radio.full,
     backgroundColor: colors.ink,
   },
+  // A largura acompanha o texto: em alguns idiomas um nome é bem maior que os outros.
   tab: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
     minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',

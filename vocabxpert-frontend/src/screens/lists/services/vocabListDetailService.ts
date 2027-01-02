@@ -1,3 +1,4 @@
+import i18n from '../../../i18n/i18n';
 import { appStorage } from '../../../storage/appStorage';
 import apiClient from '../../../api/client';
 
@@ -42,7 +43,7 @@ export async function fetchVocabListDetail(listId: string): Promise<VocabListDet
 
   return {
     id: listId,
-    name: list?.name ?? 'Lista',
+    name: list?.name ?? i18n.t('addVocab.listLabel'),
     isDefault: list?.isDefault ?? false,
     items: vocabsRes.data?.items ?? [],
   };

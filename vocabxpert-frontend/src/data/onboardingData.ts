@@ -8,6 +8,7 @@ export const languages = [
   { id: 'fr', nameKey: 'languagesScreen.languageNames.fr', flag: '🇫🇷' },
   { id: 'de', nameKey: 'languagesScreen.languageNames.de', flag: '🇩🇪' },
   { id: 'ja', nameKey: 'languagesScreen.languageNames.ja', flag: '🇯🇵' },
+  { id: 'ko', nameKey: 'languagesScreen.languageNames.ko', flag: '🇰🇷' },
   { id: 'zh', nameKey: 'languagesScreen.languageNames.zh', flag: '🇨🇳' },
 ];
 

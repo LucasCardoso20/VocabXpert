@@ -10,6 +10,8 @@ const { spawn } = require('node:child_process');
 const dgram = require('node:dgram');
 const os = require('node:os');
 
+const { warnAboutTranslations } = require('./checkTranslations');
+
 const VIRTUAL_ADAPTER = /vEthernet|WSL|Hyper-V|VirtualBox|VMware|Docker|^(docker|br-|veth)/i;
 
 function getLanAddresses() {
@@ -61,6 +63,13 @@ async function main() {
 
   if (env.REACT_NATIVE_PACKAGER_HOSTNAME) {
     console.log(`Endereço para o celular: ${env.REACT_NATIVE_PACKAGER_HOSTNAME}`);
+  }
+
+  try {
+    warnAboutTranslations();
+  } catch (error) {
+    // Um arquivo de tradução quebrado não impede de abrir o app; o Expo mostra o erro.
+    console.warn(`Não foi possível conferir as traduções: ${error.message}`);
   }
 
   const child = spawn(

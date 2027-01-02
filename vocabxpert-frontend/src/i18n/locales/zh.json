@@ -1,0 +1,907 @@
+{
+  "auth": {
+    "google": {
+      "or": "或",
+      "continue": "使用 Google 继续",
+      "passwordNeeded": "该邮箱已有使用密码的账号。请先用密码登录一次，即可将 Google 关联到同一账号。",
+      "notConfigured": "Google 登录暂不可用，请使用邮箱和密码。"
+    },
+    "signIn": {
+      "title": "登录",
+      "subtitle": "登录后可在任何设备上查看你的单词。",
+      "submit": "登录",
+      "forgot": "忘记密码",
+      "switch": "我还没有账号"
+    },
+    "signUp": {
+      "title": "创建账号",
+      "subtitle": "你的单词会保存在账号中。",
+      "submit": "创建账号",
+      "switch": "我已有账号"
+    },
+    "reset": {
+      "title": "重置密码",
+      "subtitle": "我们会给你发送一个用来设置新密码的链接。",
+      "submit": "发送链接",
+      "sent": "如果该邮箱已有账号，链接会在几分钟内送达。也请检查垃圾邮件。",
+      "switch": "返回登录"
+    },
+    "fields": {
+      "name": "姓名",
+      "email": "邮箱",
+      "password": "密码",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码"
+    },
+    "linkWords": {
+      "title": "我们找到了你的单词",
+      "message": "这台设备上有账号功能推出之前保存的单词。要把它们保留到这个账号吗？",
+      "keep": "保留到这个账号",
+      "startFresh": "从头开始",
+      "failed": "暂时无法保留这些单词。请检查网络后重试。"
+    },
+    "signOut": "退出登录",
+    "errors": {
+      "nameRequired": "请输入姓名。",
+      "passwordRequired": "请输入密码。",
+      "invalidEmail": "请输入有效的邮箱。",
+      "weakPassword": "请使用至少 6 个字符的更强密码。",
+      "emailInUse": "该邮箱已有账号，请尝试登录。",
+      "wrongCredentials": "邮箱或密码错误。如果你以前用 Google 登录过，请使用 Google 按钮。",
+      "tooManyAttempts": "尝试次数过多。请等几分钟再试。",
+      "disabled": "该账号已被停用。",
+      "sessionExpired": "登录已过期，请重新登录。",
+      "network": "没有网络连接，请重试。",
+      "server": "你的账号没有问题，但 VocabXpert 服务器没有响应。请稍后再次登录。",
+      "notConfigured": "Firebase 中尚未配置登录。",
+      "unknown": "出了点问题，请重试。"
+    }
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "goHome": "前往主页"
+  },
+  "serverWake": {
+    "title": "正在唤醒服务器…",
+    "message": "一段时间未使用后，大约需要一分钟。"
+  },
+  "wordReminders": {
+    "title": "每日单词",
+    "description": "每天两条通知，大约在 {{morning}} 和 {{evening}}，包含一个你正在学的单词、翻译和例句。",
+    "noExample": "点按查看单词。",
+    "phraseTitle": "值得记住的句子"
+  },
+  "addVocab": {
+    "title": "新单词",
+    "selectListPlaceholder": "选择列表",
+    "alerts": {
+      "errorTitle": "错误",
+      "loadListsFailed": "无法加载列表，请重试。",
+      "attentionTitle": "注意",
+      "listNameRequired": "请填写列表名称。",
+      "createListFailed": "无法创建列表，请重试。",
+      "successTitle": "成功！",
+      "successMessage": "单词已保存！",
+      "duplicateTitle": "重复的单词",
+      "duplicateMessage": "这个单词已在此列表中。",
+      "listNotFound": "找不到列表。",
+      "saveFailed": "无法保存单词，请重试。"
+    },
+    "wordLabel": "单词",
+    "wordPlaceholder": "输入单词",
+    "translationLabel": "翻译",
+    "translationPlaceholder": "输入翻译",
+    "translationFirstPlaceholder": "用你的语言输入",
+    "swap": {
+      "toTranslation": "不知道这个单词？从翻译开始",
+      "toWord": "从单词开始"
+    },
+    "lookup": {
+      "loading": "正在填写...",
+      "meanings": "你想要哪个意思？",
+      "notFound": "没有找到对应的单词。请检查你输入的内容。",
+      "failed": "暂时无法自动填写。",
+      "retry": "重试"
+    },
+    "listLabel": "列表",
+    "newListLink": "创建新列表",
+    "examplesLabel": "例句",
+    "examplePlaceholder": "添加一个例句",
+    "saveButton": "保存",
+    "modals": {
+      "selectListTitle": "选择一个列表",
+      "defaultSuffix": "（默认）",
+      "close": "关闭",
+      "createListTitle": "创建新列表",
+      "listNamePlaceholder": "输入列表名称",
+      "cancel": "取消",
+      "create": "创建"
+    }
+  },
+  "tabs": {
+    "read": "阅读",
+    "today": "今天",
+    "words": "单词"
+  },
+  "reading": {
+    "back": "返回",
+    "hint": "点按单词查看意思，长按可选择一段文字。",
+    "loadFailed": "无法打开文章。",
+    "list": {
+      "title": "阅读",
+      "subtitle": "{{language}} · {{level}} · 与你的兴趣相关",
+      "noLanguage": "选择一种语言来查看文章。",
+      "all": "全部",
+      "empty": "还没有关于这个兴趣的文章。",
+      "loadFailed": "无法加载文章。",
+      "create": "生成新文章",
+      "createAbout": "生成一篇关于“{{interest}}”的文章",
+      "creating": "正在为你写文章…",
+      "slow": "AI 目前过于繁忙，我们会继续尝试。你可以离开此页面，文章准备好后会显示在这里。",
+      "read": "已读",
+      "createQuota": "AI 的免费额度暂时用完了，请稍后再试。",
+      "createFailed": "暂时无法生成文章，请一分钟后再试。"
+    },
+    "wordMenu": {
+      "listen": "听发音",
+      "preparing": "AI 正忙。意思准备好后会立即显示在这里。",
+      "explainFailed": "无法获取意思。",
+      "add": "添加到列表",
+      "addToAnother": "添加到其他列表",
+      "chooseList": "添加到哪个列表？",
+      "newList": "创建新列表",
+      "savedIn": "已保存到：{{lists}}",
+      "listsFailed": "无法加载你的列表。",
+      "addFailed": "无法添加到列表。",
+      "selectExcerpt": "选择片段",
+      "wholeSentence": "整个句子",
+      "wholeSentenceMeans": "整句的意思：{{translation}}"
+    },
+    "selection": {
+      "hint": "点按片段的最后一个单词。",
+      "confirm": "查看意思"
+    },
+    "questions": {
+      "title": "练习",
+      "subtitle": "根据文章内容作答。",
+      "check": "核对答案",
+      "restart": "重做",
+      "score": "共 {{total}} 题，你答对了 {{score}} 题。"
+    },
+    "results": {
+      "completed": "阅读完成！",
+      "mistakes": "错题",
+      "review": "查看订正"
+    }
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "听发音",
+      "tabs": {
+        "examples": "例句",
+        "notes": "笔记"
+      },
+      "practiceWord": "练习这个单词",
+      "errors": {
+        "loadFailed": "无法加载这个单词。",
+        "notFound": "找不到单词。"
+      },
+      "retry": "重试",
+      "noExamples": "还没有例句。",
+      "noNotes": "还没有笔记。"
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "正在加载练习...",
+      "finishTitle": "学习完成！",
+      "finishText": "你已完成本次学习的所有练习。",
+      "noExerciseAvailable": "没有可用的练习。",
+      "endSessionButton": "结束学习",
+      "checkAnswer": "检查答案",
+      "nextExercise": "下一题",
+      "score": "得分：{{score}}%",
+      "nextReviewDate": "下次复习：{{date}}",
+      "reviewSoon": "你很快会再次见到这个单词。",
+      "choiceInstruction": {
+        "multipleChoice": "选择正确的翻译",
+        "cloze": "补全句子",
+        "chooseExample": "选择正确的例句"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "单词不可用",
+        "sentenceUnavailable": "句子不可用",
+        "chooseExampleWithWord": "哪个句子正确使用了“{{word}}”？",
+        "chooseExampleDefault": "哪个句子正确使用了这个单词？"
+      },
+      "choice": {
+        "optionsUnavailable": "此练习的选项不可用。"
+      },
+      "label": {
+        "flashcard": "抽认卡",
+        "multipleChoice": "选择题",
+        "cloze": "填空",
+        "chooseExample": "选择例句",
+        "wordOrder": "单词排序",
+        "match": "配对",
+        "dictation": "听写",
+        "createSentence": "造句",
+        "default": "练习"
+      },
+      "verdict": {
+        "correct": "正确！",
+        "partial": "就差一点！",
+        "incorrect": "不正确",
+        "unavailable": "结果不可用"
+      },
+      "nextReview": {
+        "pending": "待定",
+        "invalid": "无效日期"
+      },
+      "direction": {
+        "wordToTranslation": "单词 → 翻译",
+        "translationToWord": "翻译 → 单词"
+      },
+      "unsupported": {
+        "title": "练习不可用",
+        "description1": "本应用尚不支持此类练习：",
+        "description2": "请结束本次学习，换一种形式重新开始。"
+      },
+      "flashcard": {
+        "eyebrow": "翻译是什么？",
+        "defaultWord": "单词",
+        "placeholder": "输入你的答案"
+      },
+      "dictation": {
+        "eyebrow": "听写练习",
+        "audioTitle": "仔细听",
+        "audioDescription": "点按收听，并写下你听到的内容。",
+        "speedLabel": "速度",
+        "speedNormal": "正常",
+        "speedSlow": "慢速",
+        "replay": "播放",
+        "skip": "我现在不方便听",
+        "skipping": "正在跳过...",
+        "hint": "提示：{{hint}}",
+        "placeholder": "写下你听到的内容",
+        "correctAnswerTitle": "正确答案"
+      },
+      "createSentence": {
+        "eyebrow": "用这个单词造句",
+        "defaultWord": "单词",
+        "requirementUseWord": "在句子中使用这个单词",
+        "requirementMinWords_one": "至少写 {{count}} 个单词",
+        "requirementMinWords_other": "至少写 {{count}} 个单词",
+        "requirementLanguage": "用你正在学的语言书写",
+        "placeholder": "写下你的句子",
+        "wordCount": "个单词",
+        "correctionTitle": "修改后的句子",
+        "issuesTitle": "可改进之处"
+      },
+      "wordOrder": {
+        "eyebrow": "组成句子",
+        "instruction": "点按单词，按正确顺序排列。",
+        "emptyText": "你的句子会显示在这里",
+        "availableLabel": "可用的单词",
+        "correctionTitle": "订正",
+        "correctionDescription": "绿色表示位置正确的单词，红色表示位置错误的单词。",
+        "correctAnswerTitle": "正确的句子"
+      },
+      "match": {
+        "eyebrow": "完成配对",
+        "instruction": "先点按一个单词，再点按它的翻译。",
+        "pairsUnavailable": "此练习的配对不可用。",
+        "wordsColumn": "单词",
+        "translationsColumn": "翻译",
+        "progress": "已完成 {{matched}}/{{total}} 组配对",
+        "correctionTitle": "配对订正",
+        "correctionDescription": "查看每个单词的正确翻译。",
+        "yourAnswer": "你的答案：",
+        "notMatched": "未配对",
+        "correctAnswer": "正确：{{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "找不到学习记录。",
+        "initialExerciseNotFound": "找不到第一个练习。",
+        "loadExerciseFailed": "无法加载练习。",
+        "dictationTextMissing": "听写文本不可用。",
+        "dictationLocaleMissing": "听写语言不可用。",
+        "dictationPlaybackFailed": "无法播放音频。",
+        "matchPairsNotLoaded": "配对未能加载。",
+        "typeNotAvailable": "{{type}} 类型的练习尚不可用。",
+        "invalidResponseShape": "答案格式不符合要求。",
+        "exerciseNotFound": "找不到练习。",
+        "evaluateFailed": "无法检查你的答案，请重试。",
+        "nextExerciseFailed": "无法加载下一题。",
+        "skipFailed": "无法跳过练习。"
+      },
+      "alerts": {
+        "chooseAnswerTitle": "选择一个答案",
+        "chooseAnswerMessage": "检查前请先选择一个选项。",
+        "typeAnswerTitle": "输入答案",
+        "typeAnswerMessage": "检查前请先写下答案。",
+        "buildSentenceTitle": "组成句子",
+        "buildSentenceMessage": "检查前请点按单词组成句子。",
+        "incompleteSentenceTitle": "句子不完整",
+        "incompleteSentenceMessage": "请使用所有可用的单词。",
+        "completeAllPairsTitle": "还有未配对的",
+        "completeAllPairsMessage": "检查前请完成所有配对。",
+        "typeWhatYouHeardTitle": "写下你听到的内容",
+        "typeWhatYouHeardMessage": "检查前请输入音频中的句子。",
+        "writeSentenceTitle": "写一个句子",
+        "writeSentenceMessage": "检查前请用这个单词造句。",
+        "endSessionTitle": "结束学习？",
+        "endSessionMessage": "你可以随时开始新的学习。",
+        "continueStudying": "继续学习",
+        "endSessionConfirm": "结束"
+      }
+    },
+    "results": {
+      "preparing": "正在准备结果...",
+      "unavailableTitle": "结果不可用",
+      "unavailableText": "无法加载本次学习的结果。",
+      "sessionCompleted": "学习完成！",
+      "performanceLabel": "表现",
+      "performance": {
+        "excellent": "太棒了！",
+        "veryGood": "非常好！",
+        "goodProgress": "进步不错！",
+        "keepPracticing": "继续练习！"
+      },
+      "metrics": {
+        "answered": "已答",
+        "duration": "用时",
+        "known": "答对",
+        "review": "待复习"
+      },
+      "correct": "正确",
+      "partial": "部分正确",
+      "incorrect": "错误",
+      "skipped": "已跳过",
+      "exercisesPracticed": "已做的练习",
+      "exercisesSkipped": "已跳过的练习",
+      "timesCount_one": "{{count}} 次",
+      "timesCount_other": "{{count}} 次",
+      "viewReviews": "查看复习",
+      "studyAgain": "再学一次",
+      "backToHome": "返回主页",
+      "details": "查看详情",
+      "finish": "完成",
+      "goodbye": "今天已经很棒了。明天见！"
+    }
+  },
+  "vocabListDetail": {
+    "errors": {
+      "notFound": "找不到列表（或它不属于你）。",
+      "loadFailed": "无法加载此列表。",
+      "noData": "此列表没有可用的数据。"
+    },
+    "subtitle_one": "{{count}} 个单词",
+    "subtitle_other": "{{count}} 个单词",
+    "searchPlaceholder": "搜索单词或翻译...",
+    "empty": {
+      "noResultsTitle": "没有找到结果",
+      "noResultsText": "没有符合搜索的单词。",
+      "title": "这里还什么都没有",
+      "addVocabButton": "添加单词",
+      "addFirstVocab": "为这个列表添加第一个单词。"
+    },
+    "subtitle_zero": "0 个单词"
+  },
+  "profile": {
+    "loadingProfile": "正在加载个人资料...",
+    "errors": {
+      "saveProfileTitle": "无法保存",
+      "saveProfileMessage": "无法更新你的个人资料，请重试。",
+      "saveInterestsTitle": "无法保存",
+      "saveInterestsMessage": "无法更新你的兴趣，请重试。"
+    },
+    "nativeLanguageSection": {
+      "title": "我的语言"
+    },
+    "interestsSection": {
+      "title": "兴趣",
+      "emptyState": "尚未选择兴趣。"
+    },
+    "manageLanguagesButton": "我在学的语言",
+    "editNameModal": {
+      "title": "编辑显示名称",
+      "subtitle": "更新个人资料中显示的名称。",
+      "placeholder": "输入显示名称"
+    },
+    "editNativeLanguageModal": {
+      "title": "编辑母语",
+      "subtitle": "选择你熟练掌握的语言。"
+    },
+    "editInterestsModal": {
+      "title": "编辑兴趣",
+      "subtitle": "选择你喜欢的主题，让学习更适合你。"
+    },
+    "customInterest": {
+      "addCustomInterestButton": "添加自定义兴趣",
+      "placeholder": "输入新的兴趣",
+      "emptyAlertTitle": "注意",
+      "emptyAlertMessage": "兴趣不能为空。",
+      "existsAlertTitle": "注意",
+      "existsAlertMessage": "这个兴趣已添加或已在列表中。"
+    }
+  },
+  "modalScreen": {
+    "title": "信息"
+  },
+  "home": {
+    "header": {
+      "defaultUserName": "用户",
+      "languageTitle": "学习语言",
+      "myProfile": "我的资料",
+      "manageLanguages": "管理语言"
+    },
+    "loading": "正在准备你的一天...",
+    "addVocabButton": "添加单词",
+    "searchBar": {
+      "placeholder": "搜索单词或列表...",
+      "clear": "清除搜索",
+      "words": "单词",
+      "lists": "列表",
+      "noResultsTitle": "没有找到结果",
+      "noResultsText": "没有与“{{query}}”匹配的单词、翻译或列表。",
+      "incomplete": "部分列表未加载，结果可能不完整。下拉即可重试。"
+    },
+    "errors": {
+      "loadFailed": "无法加载主页。请检查服务器是否正在运行。"
+    },
+    "hello": "你好，{{name}}！",
+    "headline": {
+      "studied": "今天学得真棒！",
+      "ready": "准备好学习了吗？",
+      "first": "准备好开始了吗？"
+    },
+    "noLanguage": "选择一种语言来开始",
+    "session": {
+      "title": "今天的学习",
+      "againTitle": "再来一点？",
+      "words_one": "{{count}} 个单词",
+      "words_other": "{{count}} 个单词",
+      "minutes_one": "约 {{count}} 分钟",
+      "minutes_other": "约 {{count}} 分钟",
+      "start": "开始",
+      "again": "再来一次",
+      "doneTitle": "全部完成",
+      "doneText": "现在没有需要复习的单词。明天见！",
+      "practice": "仍要练习",
+      "emptyTitle": "来收集你的第一批单词吧",
+      "emptyText": "添加一个你想学的单词，其余的交给我。",
+      "addFirst": "添加单词"
+    },
+    "week": {
+      "start": "从今天开始连续学习",
+      "progress": "打开你的学习进度"
+    },
+    "wordOfTheDay": "今日一词",
+    "nextReading": "你的下一篇阅读"
+  },
+  "studyList": {
+    "button": "学习列表",
+    "backToList": "返回列表",
+    "emptyTitle": "没有要学习的内容",
+    "emptyMessage": "此列表目前没有要学习的单词。"
+  },
+  "practiceWord": {
+    "errorTitle": "练习出错",
+    "errorMessage": "无法打开练习，请重试。"
+  },
+  "languagesScreen": {
+    "alerts": {
+      "activateErrorTitle": "启用出错",
+      "activateErrorMessage": "无法启用语言，请重试。",
+      "selectLanguageTitle": "选择语言",
+      "selectLanguageMessage": "请选择要添加的语言。",
+      "alreadyAddedTitle": "语言已添加",
+      "alreadyAddedMessage": "这种语言已在你的个人资料中。",
+      "addErrorTitle": "添加语言出错",
+      "addErrorMessage": "无法添加语言，请重试。",
+      "updateErrorTitle": "更新语言出错",
+      "updateErrorMessage": "无法更新语言，请重试。",
+      "lastLanguageTitle": "这是你唯一的语言",
+      "lastLanguageMessage": "请先添加另一种语言，再删除这一种。",
+      "deleteTitle": "删除{{name}}？",
+      "deleteMessage": "{{name}}的所有列表、单词和复习都会被删除，且无法恢复。",
+      "deleteErrorTitle": "删除语言出错",
+      "deleteErrorMessage": "无法删除语言，请重试。"
+    },
+    "loading": "正在加载语言...",
+    "title": "我的语言",
+    "subtitle": "管理你正在学习的语言。",
+    "infoText": "点按一种语言，将其设为当前学习语言。",
+    "listsCount_one": "{{count}} 个列表",
+    "listsCount_many": "{{count}} 个列表",
+    "listsCount_other": "{{count}} 个列表",
+    "activeBadge": "使用中",
+    "activateButton": "启用",
+    "levelButton": "水平",
+    "addLanguage": "添加语言",
+    "goToProfile": "前往个人资料",
+    "addModal": {
+      "subtitle": "添加一种想学的新语言。",
+      "languageLabel": "语言",
+      "levelLabel": "你的水平",
+      "useNowTitle": "设为当前语言？",
+      "useNowDescription": "这种语言将成为你当前的学习语言。"
+    },
+    "editModal": {
+      "title": "编辑语言",
+      "subtitle": "更新你的语言设置。"
+    },
+    "languageNames": {
+      "en": "英语",
+      "es": "西班牙语",
+      "fr": "法语",
+      "it": "意大利语",
+      "de": "德语",
+      "ja": "日语",
+      "ko": "韩语",
+      "zh": "中文",
+      "pt": "葡萄牙语"
+    },
+    "levels": {
+      "beginner": {
+        "label": "初级",
+        "description": "刚刚起步，正在学习基本句子和语法。"
+      },
+      "intermediate": {
+        "label": "中级",
+        "description": "可以交谈，能看懂大多数常见文章。"
+      },
+      "advanced": {
+        "label": "高级",
+        "description": "在大多数场合都很流利，能阅读复杂的文章。"
+      }
+    }
+  },
+  "common": {
+    "defaultListName": "默认列表",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "add": "添加",
+    "close": "关闭",
+    "attention": "注意",
+    "error": "错误",
+    "success": "成功",
+    "loading": "正在加载...",
+    "retry": "重试",
+    "back": "返回",
+    "create": "创建",
+    "tryAgain": "重试"
+  },
+  "progressScreen": {
+    "loading": "正在加载进度...",
+    "retryButton": "重试",
+    "title": "我的进度",
+    "score": {
+      "title": "正确率"
+    },
+    "activity": {
+      "title": "最近几天"
+    },
+    "reviewsButton": "前往复习",
+    "streak": {
+      "label_one": "连续学习 {{count}} 天",
+      "label_other": "连续学习 {{count}} 天",
+      "caption_one": "天连续学习",
+      "caption_other": "天连续学习"
+    },
+    "performance": {
+      "empty": "还没有成绩数据。",
+      "excellent": "太棒了！你对词汇掌握得很好。",
+      "good": "做得好！继续保持。",
+      "practicing": "继续练习，提高你的分数。"
+    },
+    "attention": {
+      "dueNow_one": "现在有 {{count}} 个单词要复习",
+      "dueNow_other": "现在有 {{count}} 个单词要复习"
+    },
+    "errors": {
+      "loadFailed": "无法加载你的进度。"
+    },
+    "words": {
+      "title": "你的单词",
+      "new": "新单词",
+      "due": "待复习",
+      "learning": "学习中",
+      "scheduled": "已安排复习",
+      "learned": "已掌握"
+    },
+    "reviewsDone_one": "已完成 {{count}} 次复习",
+    "reviewsDone_other": "已完成 {{count}} 次复习"
+  },
+  "reviewScreen": {
+    "date": {
+      "never": "从未",
+      "invalid": "无效日期"
+    },
+    "item": {
+      "repetitionsLabel": "复习次数",
+      "streakLabel": "连续答对",
+      "intervalLabel": "间隔",
+      "intervalValue_one": "{{count}} 天",
+      "intervalValue_other": "{{count}} 天",
+      "notStudiedYet": "尚未学习",
+      "nextReview": "下次复习：{{date}}"
+    },
+    "errors": {
+      "loadFailed": "无法加载复习内容。",
+      "listChangeFailed": "无法切换复习列表。"
+    },
+    "loading": "正在加载复习...",
+    "retry": "重试",
+    "title": "复习",
+    "subtitle": "查看每个单词何时再次出现。",
+    "lists": {
+      "empty": "还没有包含复习的列表。"
+    },
+    "summary": {
+      "due": "待复习",
+      "new": "新单词",
+      "learning": "学习中",
+      "scheduled": "已安排"
+    },
+    "buttons": {
+      "reviewPendingAndNew": "立即复习"
+    },
+    "allDone": "目前全部完成！",
+    "wordsList": {
+      "title": "单词",
+      "count_one": "{{count}} 个单词",
+      "count_other": "{{count}} 个单词",
+      "empty": "此复习列表中没有单词。"
+    },
+    "status": {
+      "due": "待复习",
+      "new": "新单词",
+      "learning": "学习中",
+      "scheduled": "已安排"
+    }
+  },
+  "studyConfig": {
+    "errors": {
+      "loadConfig": "无法加载你的列表。"
+    },
+    "startSession": {
+      "noVocabTitle": "没有可练习的内容",
+      "noVocabMessage": "此列表目前没有这类单词。",
+      "listNotFoundTitle": "找不到列表",
+      "listNotFoundMessage": "找不到所选的列表。",
+      "genericErrorTitle": "无法开始",
+      "genericErrorMessage": "打开练习时出了问题，请重试。"
+    },
+    "loadingText": "正在加载你的列表...",
+    "title": "定制你的练习",
+    "subtitle": "选择要练习的内容，只需几分钟。",
+    "listSection": {
+      "title": "哪个列表？",
+      "emptyState": "你还没有列表。"
+    },
+    "reviewSection": {
+      "title": "哪些单词？",
+      "quantityTitle": "多少个？",
+      "scope": {
+        "LAST_10": "最近 10 个",
+        "ALL": "全部",
+        "DUE": "待复习",
+        "NEW": "新单词"
+      }
+    },
+    "directionSection": {
+      "title": "方向",
+      "option": {
+        "WORD_TO_TRANSLATION": "从单词到翻译",
+        "TRANSLATION_TO_WORD": "从翻译到单词"
+      }
+    },
+    "exerciseFormatSection": {
+      "title": "练习",
+      "option": {
+        "RANDOM": "混合",
+        "FLASHCARD": "抽认卡",
+        "MULTIPLE_CHOICE_TRANSLATION": "选择题",
+        "CLOZE": "补全句子",
+        "CHOOSE_CORRECT_EXAMPLE": "选出正确的句子",
+        "WORD_ORDER": "排列句子",
+        "DICTATION": "听写",
+        "MATCH": "配对",
+        "CREATE_SENTENCE": "写一个句子"
+      }
+    },
+    "startButton": "开始练习",
+    "more": "练习类型"
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "继续"
+    },
+    "languageDropdown": {
+      "placeholder": "选择一种语言"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "注意",
+        "selectLanguages": "请选择你的母语和想学的语言。",
+        "selectLevel": "请选择你的水平。",
+        "selectInterest": "请至少选择一个兴趣。",
+        "successTitle": "一切就绪！",
+        "successMessage": "你的个人资料已创建。",
+        "errorTitle": "错误",
+        "errorMessage": "无法创建你的个人资料。请检查服务器是否正在运行，然后重试。"
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "你的母语是什么？",
+      "nativeLanguageLabel": "母语",
+      "targetLanguageTitle": "你想学哪种语言？",
+      "searchPlaceholder": "搜索语言",
+      "continueButton": "继续"
+    },
+    "step2": {
+      "title": "你的水平如何？"
+    },
+    "step3": {
+      "title": "你有哪些兴趣？",
+      "searchPlaceholder": "搜索兴趣",
+      "customInterestLabel": "其他兴趣",
+      "customInterestPlaceholder": "输入一个兴趣",
+      "addButton": "添加",
+      "startButton": "开始",
+      "preparing": "正在准备你的单词和文章，最多可能需要一分钟。",
+      "alerts": {
+        "attentionTitle": "注意",
+        "duplicateInterest": "你已经添加过这个兴趣。"
+      }
+    },
+    "interests": {
+      "tv_series": "电视剧",
+      "football": "足球",
+      "volleyball": "排球",
+      "basketball": "篮球",
+      "books": "书籍",
+      "nature": "自然",
+      "meditation": "冥想",
+      "history": "历史",
+      "philosophy": "哲学",
+      "psychology": "心理学",
+      "technology": "科技",
+      "music": "音乐",
+      "travel": "旅行",
+      "cooking": "烹饪",
+      "work": "工作"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "初级",
+      "description": "刚刚起步，正在学习基本句子和语法。"
+    },
+    "intermediate": {
+      "label": "中级",
+      "description": "可以交谈，能看懂大多数常见文章。"
+    },
+    "advanced": {
+      "label": "高级",
+      "description": "在大多数场合都很流利，能阅读复杂的文章。"
+    }
+  },
+  "editVocab": {
+    "title": "编辑单词",
+    "delete": "删除单词",
+    "deleteTitle": "删除“{{word}}”？",
+    "deleteMessage": "它的例句、笔记和学习进度也会被删除，且无法恢复。",
+    "deleteFailed": "无法删除单词，请重试。",
+    "duplicate": "这个单词已在此列表中。",
+    "loadFailed": "无法加载单词。",
+    "saveFailed": "无法保存更改，请重试。"
+  },
+  "manageList": {
+    "options": "列表选项",
+    "vocabOptions": "“{{word}}”的选项",
+    "rename": "重命名列表",
+    "renameFailed": "无法重命名列表，请重试。",
+    "delete": "删除列表",
+    "deleteTitle": "删除“{{name}}”？",
+    "deleteMessage_one": "此列表中的单词及其学习进度也会被删除，且无法恢复。",
+    "deleteMessage_other": "此列表中的 {{count}} 个单词及其学习进度也会被删除，且无法恢复。",
+    "deleteEmptyMessage": "此列表是空的。删除后无法恢复。",
+    "deleteFailed": "无法删除列表，请重试。"
+  },
+  "vocabNotes": {
+    "add": "添加笔记",
+    "edit": "编辑笔记",
+    "delete": "删除笔记",
+    "placeholder": "例如：记忆技巧、近义词、在哪里见过这个单词",
+    "saveFailed": "无法保存笔记，请重试。",
+    "deleteTitle": "删除这条笔记？",
+    "deleteMessage": "此操作无法撤销。",
+    "deleteFailed": "无法删除笔记，请重试。"
+  },
+  "learnedVocab": {
+    "badge": "已掌握",
+    "mark": "标记为已掌握",
+    "unmark": "重新学习",
+    "markHint": "它将不再出现在复习、练习和提醒中。你可以撤销。",
+    "unmarkHint": "这个单词不会出现在复习、练习和提醒中。",
+    "section": "已掌握（{{count}}）",
+    "allLearned": "你已掌握此列表中的所有单词。",
+    "failed": "无法保存，请重试。"
+  },
+  "words": {
+    "title": "单词",
+    "loadFailed": "无法加载你的单词。",
+    "recent": "最近添加",
+    "allLearnedTitle": "你全部掌握了！",
+    "allLearnedText": "添加新单词，继续进步。",
+    "emptyTitle": "还没有单词",
+    "emptyText": "听到或读到新东西了吗？保存在这里。",
+    "lists": {
+      "count_one": "{{count}} 个单词",
+      "count_other": "{{count}} 个单词",
+      "unit_one": "个单词",
+      "unit_other": "个单词",
+      "learned_one": "已掌握 {{count}} 个",
+      "learned_other": "已掌握 {{count}} 个",
+      "new": "新列表",
+      "count_zero": "0 个单词",
+      "unit_zero": "个单词"
+    },
+    "practice": {
+      "title": "练习",
+      "reviews": "复习",
+      "reviewsText": "全部完成",
+      "custom": "自由练习",
+      "customText": "按你的方式"
+    }
+  },
+  "goalChat": {
+    "opening": "你好，我是 Vox！你为什么想学这门语言？我想让应用更适合你。",
+    "reasons": {
+      "work": "为了工作",
+      "travel": "为了旅行",
+      "study": "为了学习或考试",
+      "living": "为了在国外生活",
+      "culture": "为了看剧、听音乐和读书",
+      "people": "为了和在乎的人交流"
+    },
+    "focusQuestion": "明白了！你最想做到什么？",
+    "focusOptions": {
+      "SPEAKING": "开口说",
+      "LISTENING": "听懂内容",
+      "READING": "阅读",
+      "WRITING": "写作",
+      "BALANCED": "各方面都学一点"
+    },
+    "closing": "好的！我会据此选择你的学习内容。",
+    "placeholder": "用自己的话写",
+    "send": "发送",
+    "thinking": "Vox 正在思考",
+    "privacy": "你的回答会发送给 Google 的 AI。请勿填写姓名、联系方式或个人信息。",
+    "skip": "跳过对话",
+    "finish": "我说完了",
+    "restart": "重新对话",
+    "save": "保存目标",
+    "saveError": "无法保存你的目标，请重试。",
+    "plan": {
+      "title": "你的计划",
+      "topics": "阅读文章",
+      "words": "单词和例句",
+      "wordsText": "与你的目标相关",
+      "exercises": "练习",
+      "focus": {
+        "SPEAKING": "更多自己造句和听写",
+        "LISTENING": "更多听写，锻炼听力",
+        "READING": "更多阅读和填空句子",
+        "WRITING": "更多写句子和排序",
+        "BALANCED": "每种类型都来一点"
+      }
+    },
+    "profileRow": "我的目标",
+    "profileRowEmpty": "告诉 Vox 你为什么想学"
+  }
+}

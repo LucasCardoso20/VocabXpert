@@ -1,0 +1,907 @@
+{
+  "auth": {
+    "google": {
+      "or": "ou",
+      "continue": "Continuer avec Google",
+      "passwordNeeded": "Cet e-mail a déjà un compte avec mot de passe. Connecte-toi une fois avec lui pour relier Google au même compte.",
+      "notConfigured": "La connexion avec Google n'est pas encore disponible. Utilise ton e-mail et ton mot de passe."
+    },
+    "signIn": {
+      "title": "Se connecter",
+      "subtitle": "Connecte-toi pour voir tes mots sur n'importe quel appareil.",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié",
+      "switch": "Je n'ai pas encore de compte"
+    },
+    "signUp": {
+      "title": "Créer un compte",
+      "subtitle": "Tes mots sont conservés dans ton compte.",
+      "submit": "Créer un compte",
+      "switch": "J'ai déjà un compte"
+    },
+    "reset": {
+      "title": "Réinitialiser le mot de passe",
+      "subtitle": "Nous t'enverrons un lien pour créer un nouveau mot de passe.",
+      "submit": "Envoyer le lien",
+      "sent": "Si un compte existe avec cet e-mail, le lien arrivera dans quelques minutes. Vérifie aussi les spams.",
+      "switch": "Retour à la connexion"
+    },
+    "fields": {
+      "name": "Nom",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe"
+    },
+    "linkWords": {
+      "title": "Nous avons retrouvé tes mots",
+      "message": "Cet appareil contient des mots enregistrés avant l'arrivée des comptes. Veux-tu les garder dans ce compte ?",
+      "keep": "Garder dans ce compte",
+      "startFresh": "Repartir de zéro",
+      "failed": "Impossible de garder tes mots pour le moment. Vérifie ta connexion et réessaie."
+    },
+    "signOut": "Se déconnecter",
+    "errors": {
+      "nameRequired": "Saisis ton nom.",
+      "passwordRequired": "Saisis ton mot de passe.",
+      "invalidEmail": "Saisis un e-mail valide.",
+      "weakPassword": "Choisis un mot de passe plus sûr, d'au moins 6 caractères.",
+      "emailInUse": "Un compte existe déjà avec cet e-mail. Essaie de te connecter.",
+      "wrongCredentials": "E-mail ou mot de passe incorrect. Si tu t'es déjà connecté avec Google, utilise le bouton Google.",
+      "tooManyAttempts": "Trop de tentatives. Attends quelques minutes et réessaie.",
+      "disabled": "Ce compte a été désactivé.",
+      "sessionExpired": "Ta session a expiré. Reconnecte-toi.",
+      "network": "Pas de connexion internet. Réessaie.",
+      "server": "Ton compte est bon, mais le serveur de VocabXpert n'a pas répondu. Réessaie de te connecter dans un instant.",
+      "notConfigured": "La connexion n'est pas encore configurée dans Firebase.",
+      "unknown": "Une erreur s'est produite. Réessaie."
+    }
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "goHome": "Aller à l'accueil"
+  },
+  "serverWake": {
+    "title": "Réveil du serveur…",
+    "message": "Après une période sans activité, cela prend environ une minute."
+  },
+  "wordReminders": {
+    "title": "Mots du jour",
+    "description": "Deux notifications par jour, vers {{morning}} et {{evening}}, avec un mot que tu apprends, sa traduction et un exemple.",
+    "noExample": "Touche pour voir le mot.",
+    "phraseTitle": "Une phrase à retenir"
+  },
+  "addVocab": {
+    "title": "Nouveau mot",
+    "selectListPlaceholder": "Choisir la liste",
+    "alerts": {
+      "errorTitle": "Erreur",
+      "loadListsFailed": "Impossible de charger les listes. Réessaie.",
+      "attentionTitle": "Attention",
+      "listNameRequired": "Le nom de la liste est obligatoire.",
+      "createListFailed": "Impossible de créer la liste. Réessaie.",
+      "successTitle": "C'est fait !",
+      "successMessage": "Vocabulaire enregistré !",
+      "duplicateTitle": "Entrée en double",
+      "duplicateMessage": "Ce mot existe déjà dans cette liste.",
+      "listNotFound": "Liste introuvable.",
+      "saveFailed": "Impossible d'enregistrer le vocabulaire. Réessaie."
+    },
+    "wordLabel": "Mot",
+    "wordPlaceholder": "Saisis le mot",
+    "translationLabel": "Traduction",
+    "translationPlaceholder": "Saisis la traduction",
+    "translationFirstPlaceholder": "Écris dans ta langue",
+    "swap": {
+      "toTranslation": "Tu ne connais pas le mot ? Commence par la traduction",
+      "toWord": "Commencer par le mot"
+    },
+    "lookup": {
+      "loading": "Remplissage...",
+      "meanings": "Quel sens veux-tu ?",
+      "notFound": "Aucun mot trouvé pour cela. Vérifie ce que tu as écrit.",
+      "failed": "Impossible de remplir pour le moment.",
+      "retry": "Réessayer"
+    },
+    "listLabel": "Liste",
+    "newListLink": "Créer une liste",
+    "examplesLabel": "Exemples",
+    "examplePlaceholder": "Ajoute une phrase d'exemple",
+    "saveButton": "Enregistrer",
+    "modals": {
+      "selectListTitle": "Choisir une liste",
+      "defaultSuffix": " (Par défaut)",
+      "close": "Fermer",
+      "createListTitle": "Créer une liste",
+      "listNamePlaceholder": "Saisis le nom de la liste",
+      "cancel": "Annuler",
+      "create": "Créer"
+    }
+  },
+  "tabs": {
+    "read": "Lire",
+    "today": "Aujourd'hui",
+    "words": "Mots"
+  },
+  "reading": {
+    "back": "Retour",
+    "hint": "Touche un mot pour voir son sens. Maintiens-le pour choisir un passage.",
+    "loadFailed": "Impossible d'ouvrir le texte.",
+    "list": {
+      "title": "Lecture",
+      "subtitle": "{{language}} · {{level}} · Sur tes centres d'intérêt",
+      "noLanguage": "Choisis une langue pour voir les textes.",
+      "all": "Tous",
+      "empty": "Il n'y a pas encore de texte sur ce sujet.",
+      "loadFailed": "Impossible de charger les textes.",
+      "create": "Créer un nouveau texte",
+      "createAbout": "Créer un texte sur : {{interest}}",
+      "creating": "Nous écrivons un texte pour toi…",
+      "slow": "L'IA est surchargée en ce moment et nous continuons d'essayer. Tu peux quitter cet écran : le texte apparaîtra ici une fois prêt.",
+      "read": "Lu",
+      "createQuota": "La limite gratuite de l'IA est atteinte pour l'instant. Réessaie plus tard.",
+      "createFailed": "Impossible de créer un texte pour le moment. Réessaie dans une minute."
+    },
+    "wordMenu": {
+      "listen": "Écouter la prononciation",
+      "preparing": "L'IA est occupée. Le sens apparaîtra ici dès qu'il sera prêt.",
+      "explainFailed": "Impossible d'obtenir le sens.",
+      "add": "Ajouter à une liste",
+      "addToAnother": "Ajouter à une autre liste",
+      "chooseList": "Dans quelle liste ?",
+      "newList": "Créer une liste",
+      "savedIn": "Enregistré dans {{lists}}",
+      "listsFailed": "Impossible de charger tes listes.",
+      "addFailed": "Impossible d'ajouter à la liste.",
+      "selectExcerpt": "Choisir un passage",
+      "wholeSentence": "Phrase entière",
+      "wholeSentenceMeans": "La phrase entière signifie : {{translation}}"
+    },
+    "selection": {
+      "hint": "Touche le dernier mot du passage.",
+      "confirm": "Voir le sens"
+    },
+    "questions": {
+      "title": "Exercices",
+      "subtitle": "Réponds d'après le texte.",
+      "check": "Vérifier les réponses",
+      "restart": "Recommencer",
+      "score": "Résultat : {{score}} sur {{total}}."
+    },
+    "results": {
+      "completed": "Lecture terminée !",
+      "mistakes": "Erreurs",
+      "review": "Voir la correction"
+    }
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "Écouter la prononciation",
+      "tabs": {
+        "examples": "Exemples",
+        "notes": "Notes"
+      },
+      "practiceWord": "Pratiquer ce mot",
+      "errors": {
+        "loadFailed": "Impossible de charger ce mot.",
+        "notFound": "Mot introuvable."
+      },
+      "retry": "Réessayer",
+      "noExamples": "Pas encore d'exemple.",
+      "noNotes": "Pas encore de note."
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "Chargement de l'exercice...",
+      "finishTitle": "Séance terminée !",
+      "finishText": "Tu as terminé tous les exercices de cette séance.",
+      "noExerciseAvailable": "Aucun exercice disponible.",
+      "endSessionButton": "Terminer la séance",
+      "checkAnswer": "Vérifier la réponse",
+      "nextExercise": "Exercice suivant",
+      "score": "Score : {{score}} %",
+      "nextReviewDate": "Prochaine révision : {{date}}",
+      "reviewSoon": "Tu reverras bientôt ce mot.",
+      "choiceInstruction": {
+        "multipleChoice": "Choisis la bonne traduction",
+        "cloze": "Complète la phrase",
+        "chooseExample": "Choisis le bon exemple"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "Mot indisponible",
+        "sentenceUnavailable": "Phrase indisponible",
+        "chooseExampleWithWord": "Quelle phrase utilise correctement « {{word}} » ?",
+        "chooseExampleDefault": "Quelle phrase utilise correctement le mot ?"
+      },
+      "choice": {
+        "optionsUnavailable": "Les options de cet exercice ne sont pas disponibles."
+      },
+      "label": {
+        "flashcard": "Carte mémoire",
+        "multipleChoice": "Choix multiple",
+        "cloze": "Texte à trous",
+        "chooseExample": "Choisir l'exemple",
+        "wordOrder": "Ordre des mots",
+        "match": "Associer",
+        "dictation": "Dictée",
+        "createSentence": "Créer une phrase",
+        "default": "Exercice"
+      },
+      "verdict": {
+        "correct": "Correct !",
+        "partial": "Presque !",
+        "incorrect": "Incorrect",
+        "unavailable": "Résultat indisponible"
+      },
+      "nextReview": {
+        "pending": "à définir",
+        "invalid": "date non valide"
+      },
+      "direction": {
+        "wordToTranslation": "Mot → Traduction",
+        "translationToWord": "Traduction → Mot"
+      },
+      "unsupported": {
+        "title": "Exercice indisponible",
+        "description1": "L'application ne prend pas encore en charge ce type d'exercice :",
+        "description2": "Termine cette séance et lances-en une autre avec un format différent."
+      },
+      "flashcard": {
+        "eyebrow": "Quelle est la traduction ?",
+        "defaultWord": "Mot",
+        "placeholder": "Saisis ta réponse"
+      },
+      "dictation": {
+        "eyebrow": "Écoute et écris",
+        "audioTitle": "Écoute attentivement",
+        "audioDescription": "Touche pour écouter, puis écris ce que tu entends.",
+        "speedLabel": "Vitesse",
+        "speedNormal": "Normale",
+        "speedSlow": "Lente",
+        "replay": "Écouter",
+        "skip": "Je ne peux pas écouter maintenant",
+        "skipping": "Passage en cours...",
+        "hint": "Indice : {{hint}}",
+        "placeholder": "Écris ce que tu as entendu",
+        "correctAnswerTitle": "Bonne réponse"
+      },
+      "createSentence": {
+        "eyebrow": "Crée une phrase avec le mot",
+        "defaultWord": "Mot",
+        "requirementUseWord": "Utilise le mot dans la phrase",
+        "requirementMinWords_one": "Écris au moins {{count}} mot",
+        "requirementMinWords_other": "Écris au moins {{count}} mots",
+        "requirementLanguage": "Écris dans la langue que tu apprends",
+        "placeholder": "Écris ta phrase",
+        "wordCount": "mot(s)",
+        "correctionTitle": "Phrase corrigée",
+        "issuesTitle": "À améliorer"
+      },
+      "wordOrder": {
+        "eyebrow": "Construis la phrase",
+        "instruction": "Touche les mots pour les mettre dans le bon ordre.",
+        "emptyText": "Ta phrase apparaîtra ici",
+        "availableLabel": "Mots disponibles",
+        "correctionTitle": "Correction",
+        "correctionDescription": "En vert, les mots à la bonne place. En rouge, ceux qui sont mal placés.",
+        "correctAnswerTitle": "Phrase correcte"
+      },
+      "match": {
+        "eyebrow": "Associe les paires",
+        "instruction": "Touche un mot, puis sa traduction.",
+        "pairsUnavailable": "Les paires de cet exercice ne sont pas disponibles.",
+        "wordsColumn": "Mots",
+        "translationsColumn": "Traductions",
+        "progress": "{{matched}} paires formées sur {{total}}",
+        "correctionTitle": "Correction des paires",
+        "correctionDescription": "Vois la bonne traduction de chaque mot.",
+        "yourAnswer": "Ta réponse :",
+        "notMatched": "non associé",
+        "correctAnswer": "Correct : {{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "Séance d'étude introuvable.",
+        "initialExerciseNotFound": "Le premier exercice est introuvable.",
+        "loadExerciseFailed": "Impossible de charger l'exercice.",
+        "dictationTextMissing": "Le texte de la dictée n'est pas disponible.",
+        "dictationLocaleMissing": "La langue de la dictée n'est pas disponible.",
+        "dictationPlaybackFailed": "Impossible de lire l'audio.",
+        "matchPairsNotLoaded": "Les paires n'ont pas été chargées.",
+        "typeNotAvailable": "L'exercice de type {{type}} n'est pas encore disponible.",
+        "invalidResponseShape": "La réponse n'est pas au format attendu.",
+        "exerciseNotFound": "Exercice introuvable.",
+        "evaluateFailed": "Impossible de vérifier ta réponse. Réessaie.",
+        "nextExerciseFailed": "Impossible de charger l'exercice suivant.",
+        "skipFailed": "Impossible de passer l'exercice."
+      },
+      "alerts": {
+        "chooseAnswerTitle": "Choisis une réponse",
+        "chooseAnswerMessage": "Sélectionne une option avant de vérifier.",
+        "typeAnswerTitle": "Saisis une réponse",
+        "typeAnswerMessage": "Écris ta réponse avant de vérifier.",
+        "buildSentenceTitle": "Construis la phrase",
+        "buildSentenceMessage": "Touche les mots pour construire la phrase avant de vérifier.",
+        "incompleteSentenceTitle": "Phrase incomplète",
+        "incompleteSentenceMessage": "Utilise tous les mots disponibles.",
+        "completeAllPairsTitle": "Il manque des paires",
+        "completeAllPairsMessage": "Associe toutes les paires avant de vérifier.",
+        "typeWhatYouHeardTitle": "Écris ce que tu as entendu",
+        "typeWhatYouHeardMessage": "Écris la phrase de l'audio avant de vérifier.",
+        "writeSentenceTitle": "Écris une phrase",
+        "writeSentenceMessage": "Crée une phrase avec le mot avant de vérifier.",
+        "endSessionTitle": "Terminer la séance ?",
+        "endSessionMessage": "Tu peux en commencer une autre quand tu veux.",
+        "continueStudying": "Continuer à étudier",
+        "endSessionConfirm": "Terminer"
+      }
+    },
+    "results": {
+      "preparing": "Préparation de tes résultats...",
+      "unavailableTitle": "Résultats indisponibles",
+      "unavailableText": "Impossible de charger les résultats de cette séance.",
+      "sessionCompleted": "Séance terminée !",
+      "performanceLabel": "Performance",
+      "performance": {
+        "excellent": "Excellent !",
+        "veryGood": "Très bien !",
+        "goodProgress": "Beau progrès !",
+        "keepPracticing": "Continue à t'entraîner !"
+      },
+      "metrics": {
+        "answered": "Répondus",
+        "duration": "Durée",
+        "known": "Réussis",
+        "review": "À réviser"
+      },
+      "correct": "Corrects",
+      "partial": "Partiels",
+      "incorrect": "Incorrects",
+      "skipped": "Passés",
+      "exercisesPracticed": "Exercices pratiqués",
+      "exercisesSkipped": "Exercices passés",
+      "timesCount_one": "{{count}} fois",
+      "timesCount_other": "{{count}} fois",
+      "viewReviews": "Voir les révisions",
+      "studyAgain": "Étudier à nouveau",
+      "backToHome": "Retour à l'accueil",
+      "details": "Voir les détails",
+      "finish": "Terminer",
+      "goodbye": "C'est parfait pour aujourd'hui. À demain !"
+    }
+  },
+  "vocabListDetail": {
+    "errors": {
+      "notFound": "Liste introuvable (ou n'appartenant pas à l'utilisateur).",
+      "loadFailed": "Impossible de charger cette liste.",
+      "noData": "Aucune donnée disponible pour cette liste."
+    },
+    "subtitle_one": "{{count}} mot",
+    "subtitle_other": "{{count}} mots",
+    "searchPlaceholder": "Chercher un mot ou une traduction...",
+    "empty": {
+      "noResultsTitle": "Aucun résultat",
+      "noResultsText": "Aucun mot ne correspond à ta recherche.",
+      "title": "Rien ici pour l'instant",
+      "addVocabButton": "Ajouter un mot",
+      "addFirstVocab": "Ajoute le premier mot de cette liste."
+    },
+    "subtitle_zero": "0 mot"
+  },
+  "profile": {
+    "loadingProfile": "Chargement du profil...",
+    "errors": {
+      "saveProfileTitle": "Échec de l'enregistrement",
+      "saveProfileMessage": "Impossible de mettre à jour ton profil. Réessaie.",
+      "saveInterestsTitle": "Échec de l'enregistrement",
+      "saveInterestsMessage": "Impossible de mettre à jour tes centres d'intérêt. Réessaie."
+    },
+    "nativeLanguageSection": {
+      "title": "Ma langue"
+    },
+    "interestsSection": {
+      "title": "Centres d'intérêt",
+      "emptyState": "Aucun centre d'intérêt choisi."
+    },
+    "manageLanguagesButton": "Langues que j'étudie",
+    "editNameModal": {
+      "title": "Modifier le nom affiché",
+      "subtitle": "Modifie le nom qui apparaît sur ton profil.",
+      "placeholder": "Saisis ton nom affiché"
+    },
+    "editNativeLanguageModal": {
+      "title": "Modifier la langue maternelle",
+      "subtitle": "Choisis la langue que tu maîtrises."
+    },
+    "editInterestsModal": {
+      "title": "Modifier les centres d'intérêt",
+      "subtitle": "Choisis les sujets que tu aimes pour personnaliser ton apprentissage."
+    },
+    "customInterest": {
+      "addCustomInterestButton": "Ajouter un autre centre d'intérêt",
+      "placeholder": "Saisis un centre d'intérêt",
+      "emptyAlertTitle": "Attention",
+      "emptyAlertMessage": "Le centre d'intérêt ne peut pas être vide.",
+      "existsAlertTitle": "Attention",
+      "existsAlertMessage": "Ce centre d'intérêt est déjà ajouté ou figure déjà dans la liste."
+    }
+  },
+  "modalScreen": {
+    "title": "Informations"
+  },
+  "home": {
+    "header": {
+      "defaultUserName": "Utilisateur",
+      "languageTitle": "Langue étudiée",
+      "myProfile": "Mon profil",
+      "manageLanguages": "Gérer les langues"
+    },
+    "loading": "Préparation de ta journée...",
+    "addVocabButton": "Ajouter un mot",
+    "searchBar": {
+      "placeholder": "Chercher un mot ou une liste...",
+      "clear": "Effacer la recherche",
+      "words": "Mots",
+      "lists": "Listes",
+      "noResultsTitle": "Aucun résultat",
+      "noResultsText": "Aucun mot, traduction ou liste ne correspond à « {{query}} ».",
+      "incomplete": "Certaines listes n'ont pas chargé, il peut manquer des résultats. Tire vers le bas pour réessayer."
+    },
+    "errors": {
+      "loadFailed": "Impossible de charger la page d'accueil. Vérifie que le serveur est en marche."
+    },
+    "hello": "Salut, {{name}} !",
+    "headline": {
+      "studied": "Bien joué aujourd'hui !",
+      "ready": "On apprend ?",
+      "first": "On commence ?"
+    },
+    "noLanguage": "Choisis une langue pour commencer",
+    "session": {
+      "title": "Ta séance du jour",
+      "againTitle": "Encore un petit peu ?",
+      "words_one": "{{count}} mot",
+      "words_other": "{{count}} mots",
+      "minutes_one": "environ {{count}} minute",
+      "minutes_other": "environ {{count}} minutes",
+      "start": "Commencer",
+      "again": "En faire une autre",
+      "doneTitle": "Tout est à jour",
+      "doneText": "Aucun mot à réviser pour l'instant. À demain !",
+      "practice": "S'entraîner quand même",
+      "emptyTitle": "Réunissons tes premiers mots",
+      "emptyText": "Ajoute un mot que tu veux apprendre. Je m'occupe du reste.",
+      "addFirst": "Ajouter un mot"
+    },
+    "week": {
+      "start": "Commence une série aujourd'hui",
+      "progress": "Ouvre ta progression"
+    },
+    "wordOfTheDay": "Mot du jour",
+    "nextReading": "Ta prochaine lecture"
+  },
+  "studyList": {
+    "button": "Étudier la liste",
+    "backToList": "Retour à la liste",
+    "emptyTitle": "Rien à étudier",
+    "emptyMessage": "Il n'y a aucun mot à étudier dans cette liste pour le moment."
+  },
+  "practiceWord": {
+    "errorTitle": "Erreur d'entraînement",
+    "errorMessage": "Impossible d'ouvrir l'exercice. Réessaie."
+  },
+  "languagesScreen": {
+    "alerts": {
+      "activateErrorTitle": "Erreur d'activation",
+      "activateErrorMessage": "Impossible d'activer la langue. Réessaie.",
+      "selectLanguageTitle": "Choisir une langue",
+      "selectLanguageMessage": "Choisis une langue à ajouter.",
+      "alreadyAddedTitle": "Langue déjà ajoutée",
+      "alreadyAddedMessage": "Cette langue est déjà dans ton profil.",
+      "addErrorTitle": "Erreur lors de l'ajout",
+      "addErrorMessage": "Impossible d'ajouter la langue. Réessaie.",
+      "updateErrorTitle": "Erreur de mise à jour",
+      "updateErrorMessage": "Impossible de mettre à jour la langue. Réessaie.",
+      "lastLanguageTitle": "C'est ta seule langue",
+      "lastLanguageMessage": "Ajoute une autre langue avant de supprimer celle-ci.",
+      "deleteTitle": "Supprimer {{name}} ?",
+      "deleteMessage": "Toutes les listes, tous les mots et toutes les révisions ({{name}}) seront effacés. Cette action est irréversible.",
+      "deleteErrorTitle": "Erreur de suppression",
+      "deleteErrorMessage": "Impossible de supprimer la langue. Réessaie."
+    },
+    "loading": "Chargement des langues...",
+    "title": "Mes langues",
+    "subtitle": "Gère les langues que tu apprends.",
+    "infoText": "Touche une langue pour l'activer.",
+    "listsCount_one": "{{count}} liste",
+    "listsCount_many": "{{count}} listes",
+    "listsCount_other": "{{count}} listes",
+    "activeBadge": "Active",
+    "activateButton": "Activer",
+    "levelButton": "Niveau",
+    "addLanguage": "Ajouter une langue",
+    "goToProfile": "Aller au profil",
+    "addModal": {
+      "subtitle": "Ajoute une nouvelle langue à apprendre.",
+      "languageLabel": "Langue",
+      "levelLabel": "Ton niveau",
+      "useNowTitle": "En faire la langue active ?",
+      "useNowDescription": "Cette langue deviendra ta langue d'étude active."
+    },
+    "editModal": {
+      "title": "Modifier la langue",
+      "subtitle": "Mets à jour les réglages de la langue."
+    },
+    "languageNames": {
+      "en": "Anglais",
+      "es": "Espagnol",
+      "fr": "Français",
+      "it": "Italien",
+      "de": "Allemand",
+      "ja": "Japonais",
+      "ko": "Coréen",
+      "zh": "Chinois",
+      "pt": "Portugais"
+    },
+    "levels": {
+      "beginner": {
+        "label": "Débutant",
+        "description": "Tu débutes et apprends des phrases de base et la grammaire."
+      },
+      "intermediate": {
+        "label": "Intermédiaire",
+        "description": "Tu peux converser et comprends la plupart des textes courants."
+      },
+      "advanced": {
+        "label": "Avancé",
+        "description": "Tu es à l'aise dans la plupart des situations et lis des textes complexes."
+      }
+    }
+  },
+  "common": {
+    "defaultListName": "Liste générale",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "add": "Ajouter",
+    "close": "Fermer",
+    "attention": "Attention",
+    "error": "Erreur",
+    "success": "Succès",
+    "loading": "Chargement...",
+    "retry": "Réessayer",
+    "back": "Retour",
+    "create": "Créer",
+    "tryAgain": "Réessayer"
+  },
+  "progressScreen": {
+    "loading": "Chargement de la progression...",
+    "retryButton": "Réessayer",
+    "title": "Ma progression",
+    "score": {
+      "title": "Réussite"
+    },
+    "activity": {
+      "title": "Derniers jours"
+    },
+    "reviewsButton": "Aller aux révisions",
+    "streak": {
+      "label_one": "{{count}} jour d'étude d'affilée",
+      "label_other": "{{count}} jours d'étude d'affilée",
+      "caption_one": "jour d'étude d'affilée",
+      "caption_other": "jours d'étude d'affilée"
+    },
+    "performance": {
+      "empty": "Pas encore de données de performance.",
+      "excellent": "Excellent ! Tu maîtrises ton vocabulaire.",
+      "good": "Bon travail ! Continue comme ça.",
+      "practicing": "Continue à t'entraîner pour améliorer ton score."
+    },
+    "attention": {
+      "dueNow_one": "{{count}} mot à réviser maintenant",
+      "dueNow_other": "{{count}} mots à réviser maintenant"
+    },
+    "errors": {
+      "loadFailed": "Impossible de charger ta progression."
+    },
+    "words": {
+      "title": "Tes mots",
+      "new": "Nouveaux",
+      "due": "À réviser",
+      "learning": "En cours",
+      "scheduled": "Révision prévue",
+      "learned": "Appris"
+    },
+    "reviewsDone_one": "{{count}} révision faite",
+    "reviewsDone_other": "{{count}} révisions faites"
+  },
+  "reviewScreen": {
+    "date": {
+      "never": "Jamais",
+      "invalid": "Date non valide"
+    },
+    "item": {
+      "repetitionsLabel": "Répétitions",
+      "streakLabel": "Série",
+      "intervalLabel": "Intervalle",
+      "intervalValue_one": "{{count}} jour",
+      "intervalValue_other": "{{count}} jours",
+      "notStudiedYet": "Pas encore étudié",
+      "nextReview": "Prochaine révision : {{date}}"
+    },
+    "errors": {
+      "loadFailed": "Impossible de charger les révisions.",
+      "listChangeFailed": "Impossible de changer de liste de révision."
+    },
+    "loading": "Chargement des révisions...",
+    "retry": "Réessayer",
+    "title": "Révisions",
+    "subtitle": "Vois quand chaque mot revient.",
+    "lists": {
+      "empty": "Aucune liste avec des révisions pour l'instant."
+    },
+    "summary": {
+      "due": "À réviser",
+      "new": "Nouveaux",
+      "learning": "En cours",
+      "scheduled": "Prévus"
+    },
+    "buttons": {
+      "reviewPendingAndNew": "Réviser maintenant"
+    },
+    "allDone": "Tout est à jour pour l'instant !",
+    "wordsList": {
+      "title": "Mots",
+      "count_one": "{{count}} mot",
+      "count_other": "{{count}} mots",
+      "empty": "Aucun mot dans cette liste de révision."
+    },
+    "status": {
+      "due": "À réviser",
+      "new": "Nouveau",
+      "learning": "En cours",
+      "scheduled": "Prévu"
+    }
+  },
+  "studyConfig": {
+    "errors": {
+      "loadConfig": "Impossible de charger tes listes."
+    },
+    "startSession": {
+      "noVocabTitle": "Rien à pratiquer",
+      "noVocabMessage": "Il n'y a aucun mot de ce type dans cette liste pour le moment.",
+      "listNotFoundTitle": "Liste introuvable",
+      "listNotFoundMessage": "La liste choisie est introuvable.",
+      "genericErrorTitle": "Impossible de commencer",
+      "genericErrorMessage": "L'entraînement n'a pas pu s'ouvrir. Réessaie."
+    },
+    "loadingText": "Chargement de tes listes...",
+    "title": "Crée ton entraînement",
+    "subtitle": "Choisis quoi pratiquer. Quelques minutes suffisent.",
+    "listSection": {
+      "title": "Quelle liste ?",
+      "emptyState": "Tu n'as pas encore de liste."
+    },
+    "reviewSection": {
+      "title": "Quels mots ?",
+      "quantityTitle": "Combien ?",
+      "scope": {
+        "LAST_10": "10 derniers",
+        "ALL": "Tous",
+        "DUE": "À réviser",
+        "NEW": "Nouveaux"
+      }
+    },
+    "directionSection": {
+      "title": "Sens",
+      "option": {
+        "WORD_TO_TRANSLATION": "Du mot à la traduction",
+        "TRANSLATION_TO_WORD": "De la traduction au mot"
+      }
+    },
+    "exerciseFormatSection": {
+      "title": "Exercice",
+      "option": {
+        "RANDOM": "Varié",
+        "FLASHCARD": "Carte mémoire",
+        "MULTIPLE_CHOICE_TRANSLATION": "Choix multiple",
+        "CLOZE": "Compléter la phrase",
+        "CHOOSE_CORRECT_EXAMPLE": "Choisir la bonne phrase",
+        "WORD_ORDER": "Remettre en ordre",
+        "DICTATION": "Dictée",
+        "MATCH": "Associer les paires",
+        "CREATE_SENTENCE": "Écrire une phrase"
+      }
+    },
+    "startButton": "Commencer l'entraînement",
+    "more": "Type d'exercice"
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "Continuer"
+    },
+    "languageDropdown": {
+      "placeholder": "Choisir une langue"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "Attention",
+        "selectLanguages": "Choisis ta langue maternelle et la langue que tu veux apprendre.",
+        "selectLevel": "Choisis ton niveau.",
+        "selectInterest": "Choisis au moins un centre d'intérêt.",
+        "successTitle": "Tout est prêt !",
+        "successMessage": "Ton profil est créé.",
+        "errorTitle": "Erreur",
+        "errorMessage": "Impossible de créer ton profil. Vérifie que le serveur est en marche et réessaie."
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "Quelle est ta langue maternelle ?",
+      "nativeLanguageLabel": "Langue maternelle",
+      "targetLanguageTitle": "Quelle langue veux-tu apprendre ?",
+      "searchPlaceholder": "Chercher une langue",
+      "continueButton": "Continuer"
+    },
+    "step2": {
+      "title": "Quel est ton niveau ?"
+    },
+    "step3": {
+      "title": "Quels sont tes centres d'intérêt ?",
+      "searchPlaceholder": "Chercher un centre d'intérêt",
+      "customInterestLabel": "Autre centre d'intérêt",
+      "customInterestPlaceholder": "Saisis un centre d'intérêt",
+      "addButton": "Ajouter",
+      "startButton": "Commencer",
+      "preparing": "Nous préparons tes mots et tes textes. Cela peut prendre jusqu'à une minute.",
+      "alerts": {
+        "attentionTitle": "Attention",
+        "duplicateInterest": "Tu as déjà ajouté ce centre d'intérêt."
+      }
+    },
+    "interests": {
+      "tv_series": "Séries",
+      "football": "Football",
+      "volleyball": "Volley",
+      "basketball": "Basket",
+      "books": "Livres",
+      "nature": "Nature",
+      "meditation": "Méditation",
+      "history": "Histoire",
+      "philosophy": "Philosophie",
+      "psychology": "Psychologie",
+      "technology": "Technologie",
+      "music": "Musique",
+      "travel": "Voyages",
+      "cooking": "Cuisine",
+      "work": "Travail"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "Débutant",
+      "description": "Tu débutes et apprends des phrases de base et la grammaire."
+    },
+    "intermediate": {
+      "label": "Intermédiaire",
+      "description": "Tu peux converser et comprends la plupart des textes courants."
+    },
+    "advanced": {
+      "label": "Avancé",
+      "description": "Tu es à l'aise dans la plupart des situations et lis des textes complexes."
+    }
+  },
+  "editVocab": {
+    "title": "Modifier le mot",
+    "delete": "Supprimer le mot",
+    "deleteTitle": "Supprimer « {{word}} » ?",
+    "deleteMessage": "Ses exemples, ses notes et sa progression seront aussi supprimés. Cette action est irréversible.",
+    "deleteFailed": "Impossible de supprimer le mot. Réessaie.",
+    "duplicate": "Ce mot existe déjà dans cette liste.",
+    "loadFailed": "Impossible de charger le mot.",
+    "saveFailed": "Impossible d'enregistrer les modifications. Réessaie."
+  },
+  "manageList": {
+    "options": "Options de la liste",
+    "vocabOptions": "Options pour {{word}}",
+    "rename": "Renommer la liste",
+    "renameFailed": "Impossible de renommer la liste. Réessaie.",
+    "delete": "Supprimer la liste",
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteMessage_one": "Le mot de cette liste et sa progression seront aussi supprimés. Cette action est irréversible.",
+    "deleteMessage_other": "Les {{count}} mots de cette liste et leur progression seront aussi supprimés. Cette action est irréversible.",
+    "deleteEmptyMessage": "Cette liste est vide. Cette action est irréversible.",
+    "deleteFailed": "Impossible de supprimer la liste. Réessaie."
+  },
+  "vocabNotes": {
+    "add": "Ajouter une note",
+    "edit": "Modifier la note",
+    "delete": "Supprimer la note",
+    "placeholder": "Ex. : une astuce pour mémoriser, un synonyme, où tu as vu le mot",
+    "saveFailed": "Impossible d'enregistrer la note. Réessaie.",
+    "deleteTitle": "Supprimer cette note ?",
+    "deleteMessage": "Cette action est irréversible.",
+    "deleteFailed": "Impossible de supprimer la note. Réessaie."
+  },
+  "learnedVocab": {
+    "badge": "Appris",
+    "mark": "Marquer comme appris",
+    "unmark": "Étudier à nouveau",
+    "markHint": "Il sort de tes révisions, exercices et rappels. Tu peux annuler.",
+    "unmarkHint": "Ce mot est hors de tes révisions, exercices et rappels.",
+    "section": "Appris ({{count}})",
+    "allLearned": "Tu as appris tous les mots de cette liste.",
+    "failed": "Impossible d'enregistrer. Réessaie."
+  },
+  "words": {
+    "title": "Mots",
+    "loadFailed": "Impossible de charger tes mots.",
+    "recent": "Ajoutés récemment",
+    "allLearnedTitle": "Tu les as tous appris !",
+    "allLearnedText": "Ajoute de nouveaux mots pour continuer à progresser.",
+    "emptyTitle": "Pas encore de mots",
+    "emptyText": "Tu as entendu ou lu quelque chose de nouveau ? Garde-le ici.",
+    "lists": {
+      "count_one": "{{count}} mot",
+      "count_other": "{{count}} mots",
+      "unit_one": "mot",
+      "unit_other": "mots",
+      "learned_one": "{{count}} appris",
+      "learned_other": "{{count}} appris",
+      "new": "Nouvelle liste",
+      "count_zero": "0 mot",
+      "unit_zero": "mots"
+    },
+    "practice": {
+      "title": "S'entraîner",
+      "reviews": "Révisions",
+      "reviewsText": "Tout est à jour",
+      "custom": "Entraînement libre",
+      "customText": "À ta façon"
+    }
+  },
+  "goalChat": {
+    "opening": "Salut, moi c'est Vox ! Pourquoi veux-tu apprendre cette langue ? Je veux adapter l'appli à toi.",
+    "reasons": {
+      "work": "Pour le travail",
+      "travel": "Pour voyager",
+      "study": "Pour les études ou un examen",
+      "living": "Pour vivre à l'étranger",
+      "culture": "Pour les séries, la musique et les livres",
+      "people": "Pour parler avec mes proches"
+    },
+    "focusQuestion": "Compris ! Et qu'aimerais-tu surtout savoir faire ?",
+    "focusOptions": {
+      "SPEAKING": "Parler",
+      "LISTENING": "Comprendre ce que j'entends",
+      "READING": "Lire",
+      "WRITING": "Écrire",
+      "BALANCED": "Un peu de tout"
+    },
+    "closing": "C'est noté ! Je m'en servirai pour choisir ce que tu vas étudier.",
+    "placeholder": "Écris à ta façon",
+    "send": "Envoyer",
+    "thinking": "Vox réfléchit",
+    "privacy": "Tes réponses sont envoyées à l'IA de Google. N'écris ni noms, ni contacts, ni données personnelles.",
+    "skip": "Passer la discussion",
+    "finish": "J'ai tout dit",
+    "restart": "Discuter à nouveau",
+    "save": "Enregistrer l'objectif",
+    "saveError": "Impossible d'enregistrer ton objectif. Réessaie.",
+    "plan": {
+      "title": "Ton plan",
+      "topics": "Textes à lire",
+      "words": "Mots et exemples",
+      "wordsText": "Liés à ton objectif",
+      "exercises": "Exercices",
+      "focus": {
+        "SPEAKING": "Plus de phrases à inventer et de dictées",
+        "LISTENING": "Plus de dictées pour entraîner ton oreille",
+        "READING": "Plus de phrases à lire et à compléter",
+        "WRITING": "Plus de phrases à écrire et à remettre en ordre",
+        "BALANCED": "Un peu de chaque type"
+      }
+    },
+    "profileRow": "Mon objectif",
+    "profileRowEmpty": "Dis à Vox pourquoi tu veux apprendre"
+  }
+}

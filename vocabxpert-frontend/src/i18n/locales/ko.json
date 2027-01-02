@@ -1,0 +1,907 @@
+{
+  "auth": {
+    "google": {
+      "or": "또는",
+      "continue": "Google로 계속하기",
+      "passwordNeeded": "이 이메일로 만든 비밀번호 계정이 이미 있어요. 비밀번호로 한 번 로그인하면 같은 계정에 Google을 연결할 수 있어요.",
+      "notConfigured": "Google 로그인은 아직 사용할 수 없어요. 이메일과 비밀번호를 사용하세요."
+    },
+    "signIn": {
+      "title": "로그인",
+      "subtitle": "로그인하면 어떤 기기에서든 단어를 볼 수 있어요.",
+      "submit": "로그인",
+      "forgot": "비밀번호를 잊었어요",
+      "switch": "아직 계정이 없어요"
+    },
+    "signUp": {
+      "title": "계정 만들기",
+      "subtitle": "단어는 내 계정에 보관돼요.",
+      "submit": "계정 만들기",
+      "switch": "이미 계정이 있어요"
+    },
+    "reset": {
+      "title": "비밀번호 재설정",
+      "subtitle": "새 비밀번호를 만들 수 있는 링크를 보내 드려요.",
+      "submit": "링크 보내기",
+      "sent": "이 이메일로 된 계정이 있으면 몇 분 안에 링크가 도착해요. 스팸함도 확인해 주세요.",
+      "switch": "로그인으로 돌아가기"
+    },
+    "fields": {
+      "name": "이름",
+      "email": "이메일",
+      "password": "비밀번호",
+      "showPassword": "비밀번호 보기",
+      "hidePassword": "비밀번호 숨기기"
+    },
+    "linkWords": {
+      "title": "내 단어를 찾았어요",
+      "message": "이 기기에 계정 기능이 생기기 전에 저장한 단어가 있어요. 이 계정에 보관할까요?",
+      "keep": "이 계정에 보관",
+      "startFresh": "처음부터 시작",
+      "failed": "지금은 단어를 보관할 수 없어요. 연결을 확인하고 다시 시도해 주세요."
+    },
+    "signOut": "로그아웃",
+    "errors": {
+      "nameRequired": "이름을 입력하세요.",
+      "passwordRequired": "비밀번호를 입력하세요.",
+      "invalidEmail": "올바른 이메일을 입력하세요.",
+      "weakPassword": "6자 이상의 더 안전한 비밀번호를 사용하세요.",
+      "emailInUse": "이 이메일로 된 계정이 이미 있어요. 로그인해 보세요.",
+      "wrongCredentials": "이메일 또는 비밀번호가 틀렸어요. 전에 Google로 로그인했다면 Google 버튼을 사용하세요.",
+      "tooManyAttempts": "시도 횟수가 너무 많아요. 몇 분 뒤에 다시 시도해 주세요.",
+      "disabled": "비활성화된 계정이에요.",
+      "sessionExpired": "세션이 만료됐어요. 다시 로그인해 주세요.",
+      "network": "인터넷에 연결되어 있지 않아요. 다시 시도해 주세요.",
+      "server": "계정에는 문제가 없지만 VocabXpert 서버가 응답하지 않았어요. 잠시 후 다시 로그인해 주세요.",
+      "notConfigured": "Firebase에 로그인이 아직 설정되지 않았어요.",
+      "unknown": "문제가 생겼어요. 다시 시도해 주세요."
+    }
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없어요",
+    "goHome": "홈으로 가기"
+  },
+  "serverWake": {
+    "title": "서버를 깨우는 중…",
+    "message": "한동안 사용하지 않으면 1분 정도 걸려요."
+  },
+  "wordReminders": {
+    "title": "오늘의 단어",
+    "description": "하루 두 번, {{morning}}쯤과 {{evening}}쯤에 배우고 있는 단어를 뜻과 예문과 함께 알려 드려요.",
+    "noExample": "탭해서 단어를 확인하세요.",
+    "phraseTitle": "기억할 문장"
+  },
+  "addVocab": {
+    "title": "새 단어",
+    "selectListPlaceholder": "목록 선택",
+    "alerts": {
+      "errorTitle": "오류",
+      "loadListsFailed": "목록을 불러오지 못했어요. 다시 시도해 주세요.",
+      "attentionTitle": "알림",
+      "listNameRequired": "목록 이름을 입력해야 해요.",
+      "createListFailed": "목록을 만들지 못했어요. 다시 시도해 주세요.",
+      "successTitle": "완료!",
+      "successMessage": "단어를 저장했어요!",
+      "duplicateTitle": "중복된 단어",
+      "duplicateMessage": "이 목록에 이미 있는 단어예요.",
+      "listNotFound": "목록을 찾을 수 없어요.",
+      "saveFailed": "단어를 저장하지 못했어요. 다시 시도해 주세요."
+    },
+    "wordLabel": "단어",
+    "wordPlaceholder": "단어를 입력하세요",
+    "translationLabel": "뜻",
+    "translationPlaceholder": "뜻을 입력하세요",
+    "translationFirstPlaceholder": "내 언어로 입력하세요",
+    "swap": {
+      "toTranslation": "단어를 모르나요? 뜻부터 시작하세요",
+      "toWord": "단어부터 시작하기"
+    },
+    "lookup": {
+      "loading": "채우는 중...",
+      "meanings": "어떤 뜻인가요?",
+      "notFound": "알맞은 단어를 찾지 못했어요. 입력한 내용을 확인해 주세요.",
+      "failed": "지금은 자동으로 채울 수 없어요.",
+      "retry": "다시 시도"
+    },
+    "listLabel": "목록",
+    "newListLink": "새 목록 만들기",
+    "examplesLabel": "예문",
+    "examplePlaceholder": "예문을 추가하세요",
+    "saveButton": "저장",
+    "modals": {
+      "selectListTitle": "목록 선택",
+      "defaultSuffix": " (기본)",
+      "close": "닫기",
+      "createListTitle": "새 목록 만들기",
+      "listNamePlaceholder": "목록 이름을 입력하세요",
+      "cancel": "취소",
+      "create": "만들기"
+    }
+  },
+  "tabs": {
+    "read": "읽기",
+    "today": "오늘",
+    "words": "단어"
+  },
+  "reading": {
+    "back": "뒤로",
+    "hint": "단어를 탭하면 뜻을 볼 수 있어요. 길게 누르면 구절을 선택할 수 있어요.",
+    "loadFailed": "글을 열지 못했어요.",
+    "list": {
+      "title": "읽기",
+      "subtitle": "{{language}} · {{level}} · 내 관심사에 맞춘 글",
+      "noLanguage": "언어를 선택하면 글을 볼 수 있어요.",
+      "all": "전체",
+      "empty": "이 관심사에 대한 글이 아직 없어요.",
+      "loadFailed": "글을 불러오지 못했어요.",
+      "create": "새 글 만들기",
+      "createAbout": "{{interest}}에 대한 글 만들기",
+      "creating": "글을 쓰고 있어요…",
+      "slow": "지금 AI가 붐벼서 계속 시도하고 있어요. 이 화면을 나가도 괜찮아요. 글이 준비되면 여기에 나타나요.",
+      "read": "읽음",
+      "createQuota": "AI 무료 한도를 다 썼어요. 나중에 다시 시도해 주세요.",
+      "createFailed": "지금은 글을 만들지 못했어요. 1분 뒤에 다시 시도해 주세요."
+    },
+    "wordMenu": {
+      "listen": "발음 듣기",
+      "preparing": "AI가 바빠요. 준비되는 대로 여기에 뜻이 나타나요.",
+      "explainFailed": "뜻을 가져오지 못했어요.",
+      "add": "목록에 추가",
+      "addToAnother": "다른 목록에 추가",
+      "chooseList": "어느 목록에 추가할까요?",
+      "newList": "새 목록 만들기",
+      "savedIn": "저장된 목록: {{lists}}",
+      "listsFailed": "내 목록을 불러오지 못했어요.",
+      "addFailed": "목록에 추가하지 못했어요.",
+      "selectExcerpt": "구절 선택",
+      "wholeSentence": "문장 전체",
+      "wholeSentenceMeans": "문장 전체의 뜻: {{translation}}"
+    },
+    "selection": {
+      "hint": "구절의 마지막 단어를 탭하세요.",
+      "confirm": "뜻 보기"
+    },
+    "questions": {
+      "title": "연습 문제",
+      "subtitle": "글의 내용에 맞게 답하세요.",
+      "check": "정답 확인",
+      "restart": "다시 풀기",
+      "score": "{{total}}문제 중 {{score}}문제를 맞혔어요."
+    },
+    "results": {
+      "completed": "읽기 완료!",
+      "mistakes": "틀린 문제",
+      "review": "정답 확인하기"
+    }
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "발음 듣기",
+      "tabs": {
+        "examples": "예문",
+        "notes": "메모"
+      },
+      "practiceWord": "이 단어 연습하기",
+      "errors": {
+        "loadFailed": "이 단어를 불러오지 못했어요.",
+        "notFound": "단어를 찾을 수 없어요."
+      },
+      "retry": "다시 시도",
+      "noExamples": "아직 예문이 없어요.",
+      "noNotes": "아직 메모가 없어요."
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "문제 불러오는 중...",
+      "finishTitle": "학습 완료!",
+      "finishText": "이번 학습의 문제를 모두 끝냈어요.",
+      "noExerciseAvailable": "풀 수 있는 문제가 없어요.",
+      "endSessionButton": "학습 끝내기",
+      "checkAnswer": "정답 확인",
+      "nextExercise": "다음 문제",
+      "score": "점수: {{score}}%",
+      "nextReviewDate": "다음 복습: {{date}}",
+      "reviewSoon": "이 단어는 곧 다시 나와요.",
+      "choiceInstruction": {
+        "multipleChoice": "알맞은 뜻을 고르세요",
+        "cloze": "문장을 완성하세요",
+        "chooseExample": "알맞은 예문을 고르세요"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "단어를 표시할 수 없음",
+        "sentenceUnavailable": "문장을 표시할 수 없음",
+        "chooseExampleWithWord": "\"{{word}}\"을(를) 바르게 쓴 문장은 무엇인가요?",
+        "chooseExampleDefault": "단어를 바르게 쓴 문장은 무엇인가요?"
+      },
+      "choice": {
+        "optionsUnavailable": "이 문제의 선택지를 표시할 수 없어요."
+      },
+      "label": {
+        "flashcard": "플래시카드",
+        "multipleChoice": "객관식",
+        "cloze": "빈칸 채우기",
+        "chooseExample": "예문 고르기",
+        "wordOrder": "단어 순서",
+        "match": "짝짓기",
+        "dictation": "받아쓰기",
+        "createSentence": "문장 만들기",
+        "default": "문제"
+      },
+      "verdict": {
+        "correct": "정답이에요!",
+        "partial": "거의 맞았어요!",
+        "incorrect": "틀렸어요",
+        "unavailable": "결과를 표시할 수 없음"
+      },
+      "nextReview": {
+        "pending": "미정",
+        "invalid": "잘못된 날짜"
+      },
+      "direction": {
+        "wordToTranslation": "단어 → 뜻",
+        "translationToWord": "뜻 → 단어"
+      },
+      "unsupported": {
+        "title": "사용할 수 없는 문제",
+        "description1": "이 앱은 아직 다음 유형의 문제를 지원하지 않아요:",
+        "description2": "학습을 끝내고 다른 형식으로 다시 시작하세요."
+      },
+      "flashcard": {
+        "eyebrow": "뜻이 무엇인가요?",
+        "defaultWord": "단어",
+        "placeholder": "답을 입력하세요"
+      },
+      "dictation": {
+        "eyebrow": "듣고 쓰세요",
+        "audioTitle": "잘 들어 보세요",
+        "audioDescription": "탭해서 듣고 들은 대로 쓰세요.",
+        "speedLabel": "속도",
+        "speedNormal": "보통",
+        "speedSlow": "느리게",
+        "replay": "듣기",
+        "skip": "지금은 들을 수 없어요",
+        "skipping": "건너뛰는 중...",
+        "hint": "힌트: {{hint}}",
+        "placeholder": "들은 내용을 쓰세요",
+        "correctAnswerTitle": "정답"
+      },
+      "createSentence": {
+        "eyebrow": "단어로 문장을 만드세요",
+        "defaultWord": "단어",
+        "requirementUseWord": "문장에 단어 사용하기",
+        "requirementMinWords_one": "단어 {{count}}개 이상 쓰기",
+        "requirementMinWords_other": "단어 {{count}}개 이상 쓰기",
+        "requirementLanguage": "배우고 있는 언어로 쓰기",
+        "placeholder": "문장을 쓰세요",
+        "wordCount": "단어",
+        "correctionTitle": "고친 문장",
+        "issuesTitle": "개선할 점"
+      },
+      "wordOrder": {
+        "eyebrow": "문장을 만드세요",
+        "instruction": "단어를 탭해서 올바른 순서로 놓으세요.",
+        "emptyText": "여기에 문장이 나타나요",
+        "availableLabel": "사용할 수 있는 단어",
+        "correctionTitle": "정답 비교",
+        "correctionDescription": "초록색은 자리가 맞는 단어, 빨간색은 자리가 틀린 단어예요.",
+        "correctAnswerTitle": "올바른 문장"
+      },
+      "match": {
+        "eyebrow": "짝을 맞추세요",
+        "instruction": "단어를 탭한 다음 그 뜻을 탭하세요.",
+        "pairsUnavailable": "이 문제의 짝을 표시할 수 없어요.",
+        "wordsColumn": "단어",
+        "translationsColumn": "뜻",
+        "progress": "{{total}}쌍 중 {{matched}}쌍 완성",
+        "correctionTitle": "짝 정답 비교",
+        "correctionDescription": "각 단어의 올바른 뜻을 확인하세요.",
+        "yourAnswer": "내 답:",
+        "notMatched": "짝 없음",
+        "correctAnswer": "정답: {{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "학습 세션을 찾을 수 없어요.",
+        "initialExerciseNotFound": "첫 문제를 찾을 수 없어요.",
+        "loadExerciseFailed": "문제를 불러오지 못했어요.",
+        "dictationTextMissing": "받아쓰기 문장을 사용할 수 없어요.",
+        "dictationLocaleMissing": "받아쓰기 언어를 사용할 수 없어요.",
+        "dictationPlaybackFailed": "소리를 재생하지 못했어요.",
+        "matchPairsNotLoaded": "짝을 불러오지 못했어요.",
+        "typeNotAvailable": "{{type}} 유형의 문제는 아직 사용할 수 없어요.",
+        "invalidResponseShape": "답의 형식이 올바르지 않아요.",
+        "exerciseNotFound": "문제를 찾을 수 없어요.",
+        "evaluateFailed": "답을 확인하지 못했어요. 다시 시도해 주세요.",
+        "nextExerciseFailed": "다음 문제를 불러오지 못했어요.",
+        "skipFailed": "문제를 건너뛰지 못했어요."
+      },
+      "alerts": {
+        "chooseAnswerTitle": "답을 고르세요",
+        "chooseAnswerMessage": "확인하기 전에 선택지를 고르세요.",
+        "typeAnswerTitle": "답을 입력하세요",
+        "typeAnswerMessage": "확인하기 전에 답을 쓰세요.",
+        "buildSentenceTitle": "문장을 만드세요",
+        "buildSentenceMessage": "확인하기 전에 단어를 탭해서 문장을 만드세요.",
+        "incompleteSentenceTitle": "문장이 완성되지 않았어요",
+        "incompleteSentenceMessage": "모든 단어를 사용하세요.",
+        "completeAllPairsTitle": "짝이 모자라요",
+        "completeAllPairsMessage": "확인하기 전에 모든 짝을 맞추세요.",
+        "typeWhatYouHeardTitle": "들은 내용을 쓰세요",
+        "typeWhatYouHeardMessage": "확인하기 전에 들은 문장을 입력하세요.",
+        "writeSentenceTitle": "문장을 쓰세요",
+        "writeSentenceMessage": "확인하기 전에 단어로 문장을 만드세요.",
+        "endSessionTitle": "학습을 끝낼까요?",
+        "endSessionMessage": "언제든지 새로 시작할 수 있어요.",
+        "continueStudying": "계속 공부하기",
+        "endSessionConfirm": "끝내기"
+      }
+    },
+    "results": {
+      "preparing": "결과를 준비하고 있어요...",
+      "unavailableTitle": "결과를 볼 수 없어요",
+      "unavailableText": "이번 학습의 결과를 불러오지 못했어요.",
+      "sessionCompleted": "학습 완료!",
+      "performanceLabel": "성적",
+      "performance": {
+        "excellent": "훌륭해요!",
+        "veryGood": "아주 잘했어요!",
+        "goodProgress": "잘하고 있어요!",
+        "keepPracticing": "계속 연습해요!"
+      },
+      "metrics": {
+        "answered": "푼 문제",
+        "duration": "시간",
+        "known": "맞힘",
+        "review": "복습 필요"
+      },
+      "correct": "정답",
+      "partial": "부분 정답",
+      "incorrect": "오답",
+      "skipped": "건너뜀",
+      "exercisesPracticed": "연습한 문제",
+      "exercisesSkipped": "건너뛴 문제",
+      "timesCount_one": "{{count}}회",
+      "timesCount_other": "{{count}}회",
+      "viewReviews": "복습 보기",
+      "studyAgain": "다시 공부하기",
+      "backToHome": "홈으로 돌아가기",
+      "details": "자세히 보기",
+      "finish": "완료",
+      "goodbye": "오늘은 이만하면 충분해요. 내일 만나요!"
+    }
+  },
+  "vocabListDetail": {
+    "errors": {
+      "notFound": "목록을 찾을 수 없어요(또는 내 목록이 아니에요).",
+      "loadFailed": "이 목록을 불러오지 못했어요.",
+      "noData": "이 목록에는 데이터가 없어요."
+    },
+    "subtitle_one": "단어 {{count}}개",
+    "subtitle_other": "단어 {{count}}개",
+    "searchPlaceholder": "단어나 뜻 검색...",
+    "empty": {
+      "noResultsTitle": "검색 결과가 없어요",
+      "noResultsText": "검색어와 일치하는 단어가 없어요.",
+      "title": "아직 아무것도 없어요",
+      "addVocabButton": "단어 추가",
+      "addFirstVocab": "이 목록에 첫 단어를 추가하세요."
+    },
+    "subtitle_zero": "단어 0개"
+  },
+  "profile": {
+    "loadingProfile": "프로필 불러오는 중...",
+    "errors": {
+      "saveProfileTitle": "저장하지 못했어요",
+      "saveProfileMessage": "프로필을 수정하지 못했어요. 다시 시도해 주세요.",
+      "saveInterestsTitle": "저장하지 못했어요",
+      "saveInterestsMessage": "관심사를 수정하지 못했어요. 다시 시도해 주세요."
+    },
+    "nativeLanguageSection": {
+      "title": "내 언어"
+    },
+    "interestsSection": {
+      "title": "관심사",
+      "emptyState": "선택한 관심사가 없어요."
+    },
+    "manageLanguagesButton": "공부하는 언어",
+    "editNameModal": {
+      "title": "표시 이름 수정",
+      "subtitle": "프로필에 보이는 이름을 바꿔요.",
+      "placeholder": "표시 이름을 입력하세요"
+    },
+    "editNativeLanguageModal": {
+      "title": "모국어 변경",
+      "subtitle": "가장 능숙한 언어를 선택하세요."
+    },
+    "editInterestsModal": {
+      "title": "관심사 수정",
+      "subtitle": "좋아하는 주제를 고르면 학습이 나에게 맞춰져요."
+    },
+    "customInterest": {
+      "addCustomInterestButton": "관심사 직접 추가",
+      "placeholder": "새 관심사를 입력하세요",
+      "emptyAlertTitle": "알림",
+      "emptyAlertMessage": "관심사를 입력해 주세요.",
+      "existsAlertTitle": "알림",
+      "existsAlertMessage": "이미 추가했거나 목록에 있는 관심사예요."
+    }
+  },
+  "modalScreen": {
+    "title": "정보"
+  },
+  "home": {
+    "header": {
+      "defaultUserName": "사용자",
+      "languageTitle": "학습 언어",
+      "myProfile": "내 프로필",
+      "manageLanguages": "언어 관리"
+    },
+    "loading": "오늘 학습을 준비하고 있어요...",
+    "addVocabButton": "단어 추가",
+    "searchBar": {
+      "placeholder": "단어나 목록 검색...",
+      "clear": "검색 지우기",
+      "words": "단어",
+      "lists": "목록",
+      "noResultsTitle": "검색 결과가 없어요",
+      "noResultsText": "\"{{query}}\"와(과) 일치하는 단어, 뜻, 목록이 없어요.",
+      "incomplete": "일부 목록을 불러오지 못해 결과가 빠졌을 수 있어요. 아래로 당겨 다시 시도하세요."
+    },
+    "errors": {
+      "loadFailed": "홈 화면을 불러오지 못했어요. 서버가 켜져 있는지 확인해 주세요."
+    },
+    "hello": "안녕하세요, {{name}}님!",
+    "headline": {
+      "studied": "오늘 정말 잘했어요!",
+      "ready": "공부해 볼까요?",
+      "first": "시작해 볼까요?"
+    },
+    "noLanguage": "시작하려면 언어를 선택하세요",
+    "session": {
+      "title": "오늘의 학습",
+      "againTitle": "조금 더 해 볼까요?",
+      "words_one": "단어 {{count}}개",
+      "words_other": "단어 {{count}}개",
+      "minutes_one": "약 {{count}}분",
+      "minutes_other": "약 {{count}}분",
+      "start": "시작하기",
+      "again": "한 번 더 하기",
+      "doneTitle": "모두 끝냈어요",
+      "doneText": "지금은 복습할 단어가 없어요. 내일 만나요!",
+      "practice": "그래도 연습하기",
+      "emptyTitle": "첫 단어를 모아 봐요",
+      "emptyText": "배우고 싶은 단어를 추가하세요. 나머지는 제가 할게요.",
+      "addFirst": "단어 추가"
+    },
+    "week": {
+      "start": "오늘부터 연속 학습을 시작하세요",
+      "progress": "학습 현황을 열어요"
+    },
+    "wordOfTheDay": "오늘의 한 단어",
+    "nextReading": "다음에 읽을 글"
+  },
+  "studyList": {
+    "button": "목록 공부하기",
+    "backToList": "목록으로 돌아가기",
+    "emptyTitle": "공부할 단어가 없어요",
+    "emptyMessage": "지금 이 목록에는 공부할 단어가 없어요."
+  },
+  "practiceWord": {
+    "errorTitle": "연습 오류",
+    "errorMessage": "문제를 열지 못했어요. 다시 시도해 주세요."
+  },
+  "languagesScreen": {
+    "alerts": {
+      "activateErrorTitle": "활성화 오류",
+      "activateErrorMessage": "언어를 활성화하지 못했어요. 다시 시도해 주세요.",
+      "selectLanguageTitle": "언어 선택",
+      "selectLanguageMessage": "추가할 언어를 선택하세요.",
+      "alreadyAddedTitle": "이미 추가한 언어",
+      "alreadyAddedMessage": "이미 프로필에 추가된 언어예요.",
+      "addErrorTitle": "언어 추가 오류",
+      "addErrorMessage": "언어를 추가하지 못했어요. 다시 시도해 주세요.",
+      "updateErrorTitle": "언어 수정 오류",
+      "updateErrorMessage": "언어를 수정하지 못했어요. 다시 시도해 주세요.",
+      "lastLanguageTitle": "하나뿐인 언어예요",
+      "lastLanguageMessage": "이 언어를 삭제하기 전에 다른 언어를 추가하세요.",
+      "deleteTitle": "{{name}}을(를) 삭제할까요?",
+      "deleteMessage": "{{name}}의 모든 목록, 단어, 복습이 삭제돼요. 되돌릴 수 없어요.",
+      "deleteErrorTitle": "언어 삭제 오류",
+      "deleteErrorMessage": "언어를 삭제하지 못했어요. 다시 시도해 주세요."
+    },
+    "loading": "언어 불러오는 중...",
+    "title": "내 학습 언어",
+    "subtitle": "배우고 있는 언어를 관리하세요.",
+    "infoText": "언어를 탭하면 학습 언어로 바뀌어요.",
+    "listsCount_one": "목록 {{count}}개",
+    "listsCount_many": "목록 {{count}}개",
+    "listsCount_other": "목록 {{count}}개",
+    "activeBadge": "사용 중",
+    "activateButton": "사용하기",
+    "levelButton": "수준",
+    "addLanguage": "언어 추가",
+    "goToProfile": "프로필로 이동",
+    "addModal": {
+      "subtitle": "배울 언어를 새로 추가하세요.",
+      "languageLabel": "언어",
+      "levelLabel": "내 수준",
+      "useNowTitle": "이 언어로 바로 공부할까요?",
+      "useNowDescription": "이 언어가 현재 학습 언어로 설정돼요."
+    },
+    "editModal": {
+      "title": "언어 수정",
+      "subtitle": "언어 설정을 바꿔요."
+    },
+    "languageNames": {
+      "en": "영어",
+      "es": "스페인어",
+      "fr": "프랑스어",
+      "it": "이탈리아어",
+      "de": "독일어",
+      "ja": "일본어",
+      "ko": "한국어",
+      "zh": "중국어",
+      "pt": "포르투갈어"
+    },
+    "levels": {
+      "beginner": {
+        "label": "초급",
+        "description": "이제 시작해서 기본 표현과 문법을 배우고 있어요."
+      },
+      "intermediate": {
+        "label": "중급",
+        "description": "대화할 수 있고 일반적인 글을 대부분 이해해요."
+      },
+      "advanced": {
+        "label": "고급",
+        "description": "대부분의 상황에서 유창하고 어려운 글도 읽을 수 있어요."
+      }
+    }
+  },
+  "common": {
+    "defaultListName": "기본 목록",
+    "save": "저장",
+    "cancel": "취소",
+    "delete": "삭제",
+    "add": "추가",
+    "close": "닫기",
+    "attention": "알림",
+    "error": "오류",
+    "success": "성공",
+    "loading": "불러오는 중...",
+    "retry": "다시 시도",
+    "back": "뒤로",
+    "create": "만들기",
+    "tryAgain": "다시 시도"
+  },
+  "progressScreen": {
+    "loading": "학습 현황 불러오는 중...",
+    "retryButton": "다시 시도",
+    "title": "학습 현황",
+    "score": {
+      "title": "정답률"
+    },
+    "activity": {
+      "title": "최근 학습"
+    },
+    "reviewsButton": "복습으로 이동",
+    "streak": {
+      "label_one": "{{count}}일 연속 학습",
+      "label_other": "{{count}}일 연속 학습",
+      "caption_one": "일 연속 학습",
+      "caption_other": "일 연속 학습"
+    },
+    "performance": {
+      "empty": "아직 성적 데이터가 없어요.",
+      "excellent": "훌륭해요! 단어를 잘 익히고 있어요.",
+      "good": "잘했어요! 계속 이렇게 해요.",
+      "practicing": "계속 연습해서 점수를 올려 보세요."
+    },
+    "attention": {
+      "dueNow_one": "지금 복습할 단어 {{count}}개",
+      "dueNow_other": "지금 복습할 단어 {{count}}개"
+    },
+    "errors": {
+      "loadFailed": "학습 현황을 불러오지 못했어요."
+    },
+    "words": {
+      "title": "내 단어",
+      "new": "새 단어",
+      "due": "복습할 단어",
+      "learning": "학습 중",
+      "scheduled": "복습 예정",
+      "learned": "익힌 단어"
+    },
+    "reviewsDone_one": "복습 {{count}}회 완료",
+    "reviewsDone_other": "복습 {{count}}회 완료"
+  },
+  "reviewScreen": {
+    "date": {
+      "never": "없음",
+      "invalid": "잘못된 날짜"
+    },
+    "item": {
+      "repetitionsLabel": "반복",
+      "streakLabel": "연속 정답",
+      "intervalLabel": "간격",
+      "intervalValue_one": "{{count}}일",
+      "intervalValue_other": "{{count}}일",
+      "notStudiedYet": "아직 공부하지 않음",
+      "nextReview": "다음 복습: {{date}}"
+    },
+    "errors": {
+      "loadFailed": "복습을 불러오지 못했어요.",
+      "listChangeFailed": "복습 목록을 바꾸지 못했어요."
+    },
+    "loading": "복습 불러오는 중...",
+    "retry": "다시 시도",
+    "title": "복습",
+    "subtitle": "각 단어가 언제 다시 나오는지 확인하세요.",
+    "lists": {
+      "empty": "복습할 목록이 아직 없어요."
+    },
+    "summary": {
+      "due": "복습 필요",
+      "new": "새 단어",
+      "learning": "학습 중",
+      "scheduled": "예정됨"
+    },
+    "buttons": {
+      "reviewPendingAndNew": "지금 복습하기"
+    },
+    "allDone": "지금은 모두 끝냈어요!",
+    "wordsList": {
+      "title": "단어",
+      "count_one": "단어 {{count}}개",
+      "count_other": "단어 {{count}}개",
+      "empty": "이 복습 목록에는 단어가 없어요."
+    },
+    "status": {
+      "due": "복습 필요",
+      "new": "새 단어",
+      "learning": "학습 중",
+      "scheduled": "예정됨"
+    }
+  },
+  "studyConfig": {
+    "errors": {
+      "loadConfig": "내 목록을 불러오지 못했어요."
+    },
+    "startSession": {
+      "noVocabTitle": "연습할 단어가 없어요",
+      "noVocabMessage": "지금 이 목록에는 해당하는 단어가 없어요.",
+      "listNotFoundTitle": "목록을 찾을 수 없음",
+      "listNotFoundMessage": "선택한 목록을 찾을 수 없어요.",
+      "genericErrorTitle": "시작하지 못했어요",
+      "genericErrorMessage": "연습을 여는 중에 문제가 생겼어요. 다시 시도해 주세요."
+    },
+    "loadingText": "내 목록 불러오는 중...",
+    "title": "나만의 연습 만들기",
+    "subtitle": "연습할 내용을 고르세요. 몇 분이면 돼요.",
+    "listSection": {
+      "title": "어느 목록인가요?",
+      "emptyState": "아직 목록이 없어요."
+    },
+    "reviewSection": {
+      "title": "어떤 단어인가요?",
+      "quantityTitle": "몇 개인가요?",
+      "scope": {
+        "LAST_10": "최근 10개",
+        "ALL": "전체",
+        "DUE": "복습할 단어",
+        "NEW": "새 단어"
+      }
+    },
+    "directionSection": {
+      "title": "방향",
+      "option": {
+        "WORD_TO_TRANSLATION": "단어에서 뜻으로",
+        "TRANSLATION_TO_WORD": "뜻에서 단어로"
+      }
+    },
+    "exerciseFormatSection": {
+      "title": "문제",
+      "option": {
+        "RANDOM": "섞어서",
+        "FLASHCARD": "플래시카드",
+        "MULTIPLE_CHOICE_TRANSLATION": "객관식",
+        "CLOZE": "문장 완성하기",
+        "CHOOSE_CORRECT_EXAMPLE": "알맞은 문장 고르기",
+        "WORD_ORDER": "문장 순서 맞추기",
+        "DICTATION": "받아쓰기",
+        "MATCH": "짝 맞추기",
+        "CREATE_SENTENCE": "문장 쓰기"
+      }
+    },
+    "startButton": "연습 시작",
+    "more": "문제 유형"
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "계속"
+    },
+    "languageDropdown": {
+      "placeholder": "언어를 선택하세요"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "알림",
+        "selectLanguages": "모국어와 배우고 싶은 언어를 선택하세요.",
+        "selectLevel": "수준을 선택하세요.",
+        "selectInterest": "관심사를 하나 이상 선택하세요.",
+        "successTitle": "준비 끝!",
+        "successMessage": "프로필을 만들었어요.",
+        "errorTitle": "오류",
+        "errorMessage": "프로필을 만들지 못했어요. 서버가 켜져 있는지 확인하고 다시 시도해 주세요."
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "모국어가 무엇인가요?",
+      "nativeLanguageLabel": "모국어",
+      "targetLanguageTitle": "어떤 언어를 배우고 싶나요?",
+      "searchPlaceholder": "언어 검색",
+      "continueButton": "계속"
+    },
+    "step2": {
+      "title": "내 수준은 어느 정도인가요?"
+    },
+    "step3": {
+      "title": "관심사가 무엇인가요?",
+      "searchPlaceholder": "관심사 검색",
+      "customInterestLabel": "다른 관심사",
+      "customInterestPlaceholder": "관심사를 입력하세요",
+      "addButton": "추가",
+      "startButton": "시작하기",
+      "preparing": "단어와 글을 준비하고 있어요. 최대 1분 정도 걸릴 수 있어요.",
+      "alerts": {
+        "attentionTitle": "알림",
+        "duplicateInterest": "이미 추가한 관심사예요."
+      }
+    },
+    "interests": {
+      "tv_series": "드라마",
+      "football": "축구",
+      "volleyball": "배구",
+      "basketball": "농구",
+      "books": "책",
+      "nature": "자연",
+      "meditation": "명상",
+      "history": "역사",
+      "philosophy": "철학",
+      "psychology": "심리학",
+      "technology": "기술",
+      "music": "음악",
+      "travel": "여행",
+      "cooking": "요리",
+      "work": "일"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "초급",
+      "description": "이제 시작해서 기본 표현과 문법을 배우고 있어요."
+    },
+    "intermediate": {
+      "label": "중급",
+      "description": "대화할 수 있고 일반적인 글을 대부분 이해해요."
+    },
+    "advanced": {
+      "label": "고급",
+      "description": "대부분의 상황에서 유창하고 어려운 글도 읽을 수 있어요."
+    }
+  },
+  "editVocab": {
+    "title": "단어 수정",
+    "delete": "단어 삭제",
+    "deleteTitle": "\"{{word}}\"을(를) 삭제할까요?",
+    "deleteMessage": "예문, 메모, 학습 기록도 함께 삭제돼요. 되돌릴 수 없어요.",
+    "deleteFailed": "단어를 삭제하지 못했어요. 다시 시도해 주세요.",
+    "duplicate": "이 목록에 이미 있는 단어예요.",
+    "loadFailed": "단어를 불러오지 못했어요.",
+    "saveFailed": "변경 내용을 저장하지 못했어요. 다시 시도해 주세요."
+  },
+  "manageList": {
+    "options": "목록 옵션",
+    "vocabOptions": "{{word}} 옵션",
+    "rename": "목록 이름 바꾸기",
+    "renameFailed": "목록 이름을 바꾸지 못했어요. 다시 시도해 주세요.",
+    "delete": "목록 삭제",
+    "deleteTitle": "\"{{name}}\"을(를) 삭제할까요?",
+    "deleteMessage_one": "이 목록의 단어와 학습 기록도 함께 삭제돼요. 되돌릴 수 없어요.",
+    "deleteMessage_other": "이 목록의 단어 {{count}}개와 학습 기록도 함께 삭제돼요. 되돌릴 수 없어요.",
+    "deleteEmptyMessage": "비어 있는 목록이에요. 삭제하면 되돌릴 수 없어요.",
+    "deleteFailed": "목록을 삭제하지 못했어요. 다시 시도해 주세요."
+  },
+  "vocabNotes": {
+    "add": "메모 추가",
+    "edit": "메모 수정",
+    "delete": "메모 삭제",
+    "placeholder": "예: 외우는 요령, 비슷한 말, 단어를 본 곳",
+    "saveFailed": "메모를 저장하지 못했어요. 다시 시도해 주세요.",
+    "deleteTitle": "이 메모를 삭제할까요?",
+    "deleteMessage": "되돌릴 수 없어요.",
+    "deleteFailed": "메모를 삭제하지 못했어요. 다시 시도해 주세요."
+  },
+  "learnedVocab": {
+    "badge": "익힘",
+    "mark": "익힌 단어로 표시",
+    "unmark": "다시 공부하기",
+    "markHint": "복습, 문제, 알림에 더 이상 나오지 않아요. 되돌릴 수 있어요.",
+    "unmarkHint": "이 단어는 복습, 문제, 알림에 나오지 않아요.",
+    "section": "익힌 단어 ({{count}})",
+    "allLearned": "이 목록의 단어를 모두 익혔어요.",
+    "failed": "저장하지 못했어요. 다시 시도해 주세요."
+  },
+  "words": {
+    "title": "단어",
+    "loadFailed": "내 단어를 불러오지 못했어요.",
+    "recent": "최근에 추가한 단어",
+    "allLearnedTitle": "모두 익혔어요!",
+    "allLearnedText": "새 단어를 추가해서 계속 늘려 가세요.",
+    "emptyTitle": "아직 단어가 없어요",
+    "emptyText": "새로운 말을 듣거나 읽었나요? 여기에 저장하세요.",
+    "lists": {
+      "count_one": "단어 {{count}}개",
+      "count_other": "단어 {{count}}개",
+      "unit_one": "단어",
+      "unit_other": "단어",
+      "learned_one": "{{count}}개 익힘",
+      "learned_other": "{{count}}개 익힘",
+      "new": "새 목록",
+      "count_zero": "단어 0개",
+      "unit_zero": "단어"
+    },
+    "practice": {
+      "title": "연습",
+      "reviews": "복습",
+      "reviewsText": "모두 끝냈어요",
+      "custom": "자유 연습",
+      "customText": "내 방식대로"
+    }
+  },
+  "goalChat": {
+    "opening": "안녕하세요, 저는 Vox예요! 왜 이 언어를 배우고 싶나요? 앱을 당신에게 맞추고 싶어요.",
+    "reasons": {
+      "work": "일 때문에",
+      "travel": "여행하려고",
+      "study": "공부나 시험을 위해",
+      "living": "해외에서 살려고",
+      "culture": "드라마, 음악, 책을 즐기려고",
+      "people": "소중한 사람들과 이야기하려고"
+    },
+    "focusQuestion": "알겠어요! 가장 잘하고 싶은 것은 무엇인가요?",
+    "focusOptions": {
+      "SPEAKING": "말하기",
+      "LISTENING": "듣고 이해하기",
+      "READING": "읽기",
+      "WRITING": "쓰기",
+      "BALANCED": "모두 조금씩"
+    },
+    "closing": "좋아요! 이 내용을 바탕으로 학습할 내용을 고를게요.",
+    "placeholder": "자유롭게 써 보세요",
+    "send": "보내기",
+    "thinking": "Vox가 생각하고 있어요",
+    "privacy": "답변은 Google의 AI로 전송돼요. 이름, 연락처, 개인 정보는 쓰지 마세요.",
+    "skip": "대화 건너뛰기",
+    "finish": "다 말했어요",
+    "restart": "다시 대화하기",
+    "save": "목표 저장",
+    "saveError": "목표를 저장하지 못했어요. 다시 시도하세요.",
+    "plan": {
+      "title": "나의 계획",
+      "topics": "읽을 글",
+      "words": "단어와 예문",
+      "wordsText": "목표와 관련된 내용",
+      "exercises": "문제",
+      "focus": {
+        "SPEAKING": "직접 만드는 문장과 받아쓰기를 더 많이",
+        "LISTENING": "듣기 연습을 위한 받아쓰기를 더 많이",
+        "READING": "읽고 완성하는 문장을 더 많이",
+        "WRITING": "쓰고 순서를 맞추는 문장을 더 많이",
+        "BALANCED": "모든 유형을 조금씩"
+      }
+    },
+    "profileRow": "나의 목표",
+    "profileRowEmpty": "배우고 싶은 이유를 Vox에게 알려 주세요"
+  }
+}

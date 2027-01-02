@@ -9,7 +9,8 @@
     "build": "expo build",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "i18n:extract": "i18next-parser --config i18next-parser.config.js"
+    "i18n:extract": "i18next-parser --config i18next-parser.config.js",
+    "i18n:check": "node scripts/checkTranslations.js"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
