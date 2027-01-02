@@ -121,6 +121,41 @@
     "reviews": "Reviews",
     "progress": "Progress"
   },
+  "reading": {
+    "back": "Back",
+    "hint": "Tap a word to see what it means.",
+    "loadFailed": "Could not open the text.",
+    "list": {
+      "title": "Reading",
+      "subtitle": "{{language}} · {{level}} · About your interests",
+      "noLanguage": "Choose a language to see the texts.",
+      "all": "All",
+      "empty": "There are no texts about this interest yet.",
+      "loadFailed": "Could not load the texts.",
+      "create": "Create a new text",
+      "createAbout": "Create a text about {{interest}}",
+      "creating": "Writing a text for you…",
+      "createFailed": "Could not create a text right now. Try again in a minute."
+    },
+    "wordMenu": {
+      "listen": "Listen to the pronunciation",
+      "explainFailed": "Could not get the meaning.",
+      "add": "Add to a list",
+      "addToAnother": "Add to another list",
+      "chooseList": "Which list?",
+      "newList": "Create new list",
+      "savedIn": "Saved in {{lists}}",
+      "listsFailed": "Could not load your lists.",
+      "addFailed": "Could not add the word."
+    },
+    "questions": {
+      "title": "Exercises",
+      "subtitle": "Answer according to the text.",
+      "check": "Check answers",
+      "restart": "Try again",
+      "score": "You got {{score}} out of {{total}}."
+    }
+  },
   "vocabListDetail": {
     "errors": {
       "notFound": "List not found (or does not belong to user).",
@@ -875,40 +910,5 @@
     "deleteTitle": "Delete this note?",
     "deleteMessage": "This can't be undone.",
     "deleteFailed": "Could not delete the note. Try again."
-  },
-  "reading": {
-    "back": "Back",
-    "hint": "Tap a word to see what it means.",
-    "loadFailed": "Could not open the text.",
-    "list": {
-      "title": "Reading",
-      "subtitle": "{{language}} · {{level}} · About your interests",
-      "noLanguage": "Choose a language to see the texts.",
-      "all": "All",
-      "empty": "There are no texts about this interest yet.",
-      "loadFailed": "Could not load the texts.",
-      "create": "Create a new text",
-      "createAbout": "Create a text about {{interest}}",
-      "creating": "Writing a text for you…",
-      "createFailed": "Could not create a text right now. Try again in a minute."
-    },
-    "wordMenu": {
-      "listen": "Listen to the pronunciation",
-      "explainFailed": "Could not get the meaning.",
-      "add": "Add to a list",
-      "addToAnother": "Add to another list",
-      "chooseList": "Which list?",
-      "newList": "Create new list",
-      "savedIn": "Saved in {{lists}}",
-      "listsFailed": "Could not load your lists.",
-      "addFailed": "Could not add the word."
-    },
-    "questions": {
-      "title": "Exercises",
-      "subtitle": "Answer according to the text.",
-      "check": "Check answers",
-      "restart": "Try again",
-      "score": "You got {{score}} out of {{total}}."
-    }
   }
 }

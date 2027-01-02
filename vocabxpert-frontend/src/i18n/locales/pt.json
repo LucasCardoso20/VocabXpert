@@ -121,6 +121,41 @@
     "reviews": "Revisões",
     "progress": "Progresso"
   },
+  "reading": {
+    "back": "Voltar",
+    "hint": "Toque em uma palavra para ver o significado.",
+    "loadFailed": "Não foi possível abrir o texto.",
+    "list": {
+      "title": "Leitura",
+      "subtitle": "{{language}} · {{level}} · Sobre os seus interesses",
+      "noLanguage": "Escolha um idioma para ver os textos.",
+      "all": "Todos",
+      "empty": "Ainda não há textos sobre este interesse.",
+      "loadFailed": "Não foi possível carregar os textos.",
+      "create": "Criar um texto novo",
+      "createAbout": "Criar um texto sobre {{interest}}",
+      "creating": "Escrevendo um texto para você…",
+      "createFailed": "Não foi possível criar um texto agora. Tente de novo em um minuto."
+    },
+    "wordMenu": {
+      "listen": "Ouvir a pronúncia",
+      "explainFailed": "Não foi possível buscar o significado.",
+      "add": "Adicionar a uma lista",
+      "addToAnother": "Adicionar a outra lista",
+      "chooseList": "Em qual lista?",
+      "newList": "Criar nova lista",
+      "savedIn": "Salva em {{lists}}",
+      "listsFailed": "Não foi possível carregar suas listas.",
+      "addFailed": "Não foi possível adicionar a palavra."
+    },
+    "questions": {
+      "title": "Exercícios",
+      "subtitle": "Responda de acordo com o texto.",
+      "check": "Conferir respostas",
+      "restart": "Refazer",
+      "score": "Você acertou {{score}} de {{total}}."
+    }
+  },
   "vocab": {
     "detail": {
       "badge": "Vocabulário",
@@ -876,40 +911,5 @@
     "deleteTitle": "Excluir esta nota?",
     "deleteMessage": "Não dá para desfazer.",
     "deleteFailed": "Não foi possível excluir a nota. Tente novamente."
-  },
-  "reading": {
-    "back": "Voltar",
-    "hint": "Toque em uma palavra para ver o significado.",
-    "loadFailed": "Não foi possível abrir o texto.",
-    "list": {
-      "title": "Leitura",
-      "subtitle": "{{language}} · {{level}} · Sobre os seus interesses",
-      "noLanguage": "Escolha um idioma para ver os textos.",
-      "all": "Todos",
-      "empty": "Ainda não há textos sobre este interesse.",
-      "loadFailed": "Não foi possível carregar os textos.",
-      "create": "Criar um texto novo",
-      "createAbout": "Criar um texto sobre {{interest}}",
-      "creating": "Escrevendo um texto para você…",
-      "createFailed": "Não foi possível criar um texto agora. Tente de novo em um minuto."
-    },
-    "wordMenu": {
-      "listen": "Ouvir a pronúncia",
-      "explainFailed": "Não foi possível buscar o significado.",
-      "add": "Adicionar a uma lista",
-      "addToAnother": "Adicionar a outra lista",
-      "chooseList": "Em qual lista?",
-      "newList": "Criar nova lista",
-      "savedIn": "Salva em {{lists}}",
-      "listsFailed": "Não foi possível carregar suas listas.",
-      "addFailed": "Não foi possível adicionar a palavra."
-    },
-    "questions": {
-      "title": "Exercícios",
-      "subtitle": "Responda de acordo com o texto.",
-      "check": "Conferir respostas",
-      "restart": "Refazer",
-      "score": "Você acertou {{score}} de {{total}}."
-    }
   }
 }
