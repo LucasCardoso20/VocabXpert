@@ -465,6 +465,12 @@
       "loadFailed": "Não foi possível carregar a página inicial. Verifique se o servidor está ligado."
     }
   },
+  "studyList": {
+    "button": "Estudar lista",
+    "backToList": "Voltar para a lista",
+    "emptyTitle": "Nada para estudar",
+    "emptyMessage": "Não há palavras para estudar nesta lista agora."
+  },
   "practiceWord": {
     "errorTitle": "Erro ao praticar",
     "errorMessage": "Não foi possível abrir o exercício. Tente novamente."

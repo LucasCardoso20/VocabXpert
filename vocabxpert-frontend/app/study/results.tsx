@@ -63,7 +63,11 @@ function Metric({ value, label, color }: MetricProps) {
 export default function StudyResultsScreen() {
   const router = useRouter();
   const { t } = useTranslation(); // Inicialize o hook de tradução
-  const params = useLocalSearchParams<{ sessionId?: string | string[] }>();
+  const params = useLocalSearchParams<{
+    sessionId?: string | string[];
+    listId?: string;
+  }>();
+  const { listId } = params;
 
   const sessionId = Array.isArray(params.sessionId)
     ? params.sessionId[0]
@@ -266,9 +270,15 @@ export default function StudyResultsScreen() {
 
         <Pressable
           style={styles.outlineButton}
-          onPress={() => router.replace('/study')}
+          onPress={() =>
+            listId
+              ? router.dismissTo({ pathname: '/lists/[listId]', params: { listId } })
+              : router.replace('/study')
+          }
         >
-          <Text style={styles.outlineButtonText}>{t('study.results.studyAgain')}</Text>
+          <Text style={styles.outlineButtonText}>
+            {t(listId ? 'studyList.backToList' : 'study.results.studyAgain')}
+          </Text>
         </Pressable>
 
         <Pressable
