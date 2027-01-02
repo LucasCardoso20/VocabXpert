@@ -567,9 +567,6 @@ export type IntFieldUpdateOperationsInput = {
 export type NullableEnumReviewOutcomeFieldUpdateOperationsInput = {
     set?: $Enums.ReviewOutcome | null;
 };
-export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null;
-};
 export type VocabProgressCreateWithoutUserInput = {
     id?: string;
     ease?: number;

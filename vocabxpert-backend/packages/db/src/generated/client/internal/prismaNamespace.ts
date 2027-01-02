@@ -1559,7 +1559,8 @@ export const VocabScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   wordNormalized: 'wordNormalized',
-  misuses: 'misuses'
+  misuses: 'misuses',
+  learnedAt: 'learnedAt'
 } as const
 
 export type VocabScalarFieldEnum = (typeof VocabScalarFieldEnum)[keyof typeof VocabScalarFieldEnum]
