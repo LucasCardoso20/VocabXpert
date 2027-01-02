@@ -166,7 +166,7 @@
       "subtitle": "Réponds d'après le texte.",
       "check": "Vérifier les réponses",
       "restart": "Recommencer",
-      "score": "{{score}} bonnes réponses sur {{total}}."
+      "score": "Résultat : {{score}} sur {{total}}."
     },
     "results": {
       "completed": "Lecture terminée !",
