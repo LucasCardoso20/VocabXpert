@@ -15,7 +15,10 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.vocabxpert.app"
+      "bundleIdentifier": "com.vocabxpert.app",
+      "infoPlist": {
+        "CFBundleLocalizations": ["pt-BR", "en", "es", "fr", "it", "de", "ja", "ko", "zh-Hans"]
+      }
     },
     "android": {
       "package": "com.vocabxpert.app",

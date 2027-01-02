@@ -351,11 +351,9 @@
     "defaultListName": "General List",
     "save": "Save",
     "cancel": "Cancel",
-    "edit": "Edit",
     "delete": "Delete",
     "add": "Add",
     "close": "Close",
-    "confirm": "Confirm",
     "attention": "Attention",
     "error": "Error",
     "success": "Success",
@@ -506,41 +504,6 @@
     },
     "startButton": "Start practice",
     "more": "Exercise type"
-  },
-  "createVocab": {
-    "selectListPlaceholder": "Select a list",
-    "errors": {
-      "loadLists": "Could not load lists."
-    },
-    "createList": {
-      "emptyNameMessage": "List name cannot be empty.",
-      "errorMessage": "Could not create list."
-    },
-    "save": {
-      "successMessage": "Vocabulary saved successfully!",
-      "duplicateTitle": "Duplicate Entry",
-      "duplicateMessage": "This word already exists in this list.",
-      "listNotFoundMessage": "List not found.",
-      "genericErrorMessage": "Could not save vocabulary."
-    },
-    "title": "Add Vocabulary",
-    "wordLabel": "Word",
-    "wordPlaceholder": "Enter the word",
-    "translationLabel": "Translation",
-    "translationPlaceholder": "Enter the translation",
-    "listLabel": "List",
-    "newListButton": "Create New List",
-    "examplesLabel": "Examples",
-    "examplePlaceholder": "Add an example sentence",
-    "saveButton": "Save",
-    "selectListModal": {
-      "title": "Select a List",
-      "defaultSuffix": " (Default)"
-    },
-    "createListModal": {
-      "title": "Create New List",
-      "namePlaceholder": "Enter list name"
-    }
   },
   "vocab": {
     "detail": {
@@ -880,5 +843,9 @@
       "custom": "Custom practice",
       "customText": "Your way"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "goHome": "Go to home"
   }
 }

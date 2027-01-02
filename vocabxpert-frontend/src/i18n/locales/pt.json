@@ -549,11 +549,9 @@
     "defaultListName": "Lista Geral",
     "save": "Salvar",
     "cancel": "Cancelar",
-    "edit": "Editar",
     "delete": "Excluir",
     "add": "Adicionar",
     "close": "Fechar",
-    "confirm": "Confirmar",
     "attention": "Atenção",
     "error": "Erro",
     "success": "Sucesso",
@@ -707,41 +705,6 @@
     "startButton": "Começar treino",
     "more": "Tipo de exercício"
   },
-  "createVocab": {
-    "selectListPlaceholder": "Selecione uma lista",
-    "errors": {
-      "loadLists": "Não foi possível carregar as listas."
-    },
-    "createList": {
-      "emptyNameMessage": "O nome da lista não pode ser vazio.",
-      "errorMessage": "Não foi possível criar a lista."
-    },
-    "save": {
-      "successMessage": "Vocabulário salvo com sucesso!",
-      "duplicateTitle": "Entrada Duplicada",
-      "duplicateMessage": "Esta palavra já existe nesta lista.",
-      "listNotFoundMessage": "Lista não encontrada.",
-      "genericErrorMessage": "Não foi possível salvar o vocabulário."
-    },
-    "title": "Adicionar Vocabulário",
-    "wordLabel": "Palavra",
-    "wordPlaceholder": "Digite a palavra",
-    "translationLabel": "Tradução",
-    "translationPlaceholder": "Digite a tradução",
-    "listLabel": "Lista",
-    "newListButton": "Criar Nova Lista",
-    "examplesLabel": "Exemplos",
-    "examplePlaceholder": "Adicione uma frase de exemplo",
-    "saveButton": "Salvar",
-    "selectListModal": {
-      "title": "Selecionar uma Lista",
-      "defaultSuffix": " (Padrão)"
-    },
-    "createListModal": {
-      "title": "Criar Nova Lista",
-      "namePlaceholder": "Digite o nome da lista"
-    }
-  },
   "onboarding": {
     "common": {
       "continueButton": "Continuar"
@@ -888,5 +851,9 @@
       "custom": "Treino livre",
       "customText": "Do seu jeito"
     }
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "goHome": "Ir para o início"
   }
 }

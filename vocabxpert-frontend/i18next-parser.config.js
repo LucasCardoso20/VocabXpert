@@ -2,7 +2,7 @@
 module.exports = {
   createOldCatalogs: false, // Não cria arquivos de catálogo antigos
   keySeparator: '.', // Separador de chaves (ex: "common.title")
-  locales: ['en', 'pt'], // Os idiomas que você suporta
+  locales: ['de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pt', 'zh'], // Os idiomas que você suporta
   namespaceSeparator: ':', // Separador de namespace (se você usar, ex: "ns:key")
   output: 'src/i18n/locales/$LOCALE.json', // Onde os arquivos JSON serão gerados/atualizados
   input: [

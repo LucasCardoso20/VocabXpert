@@ -1,0 +1,851 @@
+{
+  "auth": {
+    "signIn": {
+      "title": "ログイン",
+      "subtitle": "ログインすると、どの端末でも単語を見られます。",
+      "submit": "ログイン",
+      "forgot": "パスワードを忘れた",
+      "switch": "アカウントをまだ持っていません"
+    },
+    "signUp": {
+      "title": "アカウントを作成",
+      "subtitle": "単語はあなたのアカウントに保存されます。",
+      "submit": "アカウントを作成",
+      "switch": "アカウントを持っています"
+    },
+    "reset": {
+      "title": "パスワードの再設定",
+      "subtitle": "新しいパスワードを作るためのリンクを送ります。",
+      "submit": "リンクを送信",
+      "sent": "このメールアドレスのアカウントがあれば、数分でリンクが届きます。迷惑メールも確認してください。",
+      "switch": "ログインに戻る"
+    },
+    "fields": {
+      "name": "名前",
+      "email": "メールアドレス",
+      "password": "パスワード",
+      "showPassword": "パスワードを表示",
+      "hidePassword": "パスワードを隠す"
+    },
+    "linkWords": {
+      "title": "あなたの単語が見つかりました",
+      "message": "この端末には、アカウント機能ができる前に保存した単語があります。このアカウントに残しますか？",
+      "keep": "このアカウントに残す",
+      "startFresh": "最初から始める",
+      "failed": "今は単語を保存できませんでした。接続を確認して、もう一度お試しください。"
+    },
+    "signOut": "ログアウト",
+    "errors": {
+      "nameRequired": "名前を入力してください。",
+      "passwordRequired": "パスワードを入力してください。",
+      "invalidEmail": "正しいメールアドレスを入力してください。",
+      "weakPassword": "6文字以上の、より強いパスワードにしてください。",
+      "emailInUse": "このメールアドレスのアカウントはすでにあります。ログインしてみてください。",
+      "wrongCredentials": "メールアドレスまたはパスワードが違います。",
+      "tooManyAttempts": "試行回数が多すぎます。数分待ってからもう一度お試しください。",
+      "disabled": "このアカウントは無効になっています。",
+      "sessionExpired": "セッションの有効期限が切れました。もう一度ログインしてください。",
+      "network": "インターネットに接続されていません。もう一度お試しください。",
+      "server": "アカウントに問題はありませんが、VocabXpertのサーバーが応答しませんでした。少し待ってからもう一度ログインしてください。",
+      "notConfigured": "Firebaseでログインがまだ設定されていません。",
+      "unknown": "問題が発生しました。もう一度お試しください。"
+    }
+  },
+  "serverWake": {
+    "title": "サーバーを起動しています…",
+    "message": "しばらく使っていないと、1分ほどかかります。"
+  },
+  "wordReminders": {
+    "title": "今日の単語",
+    "description": "1日2回、{{morning}}ごろと{{evening}}ごろに、学習中の単語を訳と例文つきでお知らせします。",
+    "noExample": "タップして単語を見ましょう。",
+    "phraseTitle": "覚えたいフレーズ"
+  },
+  "addVocab": {
+    "title": "新しい単語",
+    "selectListPlaceholder": "リストを選択",
+    "alerts": {
+      "errorTitle": "エラー",
+      "loadListsFailed": "リストを読み込めませんでした。もう一度お試しください。",
+      "attentionTitle": "ご注意",
+      "listNameRequired": "リスト名を入力してください。",
+      "createListFailed": "リストを作成できませんでした。もう一度お試しください。",
+      "successTitle": "完了！",
+      "successMessage": "単語を保存しました！",
+      "duplicateTitle": "重複しています",
+      "duplicateMessage": "この単語はすでにこのリストにあります。",
+      "listNotFound": "リストが見つかりません。",
+      "saveFailed": "単語を保存できませんでした。もう一度お試しください。"
+    },
+    "wordLabel": "単語",
+    "wordPlaceholder": "単語を入力",
+    "translationLabel": "訳",
+    "translationPlaceholder": "訳を入力",
+    "translationFirstPlaceholder": "あなたの言語で入力",
+    "swap": {
+      "toTranslation": "単語がわからない？訳から始めましょう",
+      "toWord": "単語から始める"
+    },
+    "lookup": {
+      "loading": "入力しています...",
+      "meanings": "どの意味ですか？",
+      "notFound": "該当する単語が見つかりませんでした。入力内容を確認してください。",
+      "failed": "今は自動入力できませんでした。",
+      "retry": "再試行"
+    },
+    "listLabel": "リスト",
+    "newListLink": "新しいリストを作成",
+    "examplesLabel": "例文",
+    "examplePlaceholder": "例文を追加",
+    "saveButton": "保存",
+    "modals": {
+      "selectListTitle": "リストを選択",
+      "defaultSuffix": "（デフォルト）",
+      "close": "閉じる",
+      "createListTitle": "新しいリストを作成",
+      "listNamePlaceholder": "リスト名を入力",
+      "cancel": "キャンセル",
+      "create": "作成"
+    }
+  },
+  "tabs": {
+    "read": "読む",
+    "today": "今日",
+    "words": "単語"
+  },
+  "reading": {
+    "back": "戻る",
+    "hint": "単語をタップすると意味が見られます。長押しすると範囲を選べます。",
+    "loadFailed": "文章を開けませんでした。",
+    "list": {
+      "title": "読書",
+      "subtitle": "{{language}} · {{level}} · 興味に合わせた文章",
+      "noLanguage": "言語を選ぶと文章が表示されます。",
+      "all": "すべて",
+      "empty": "このテーマの文章はまだありません。",
+      "loadFailed": "文章を読み込めませんでした。",
+      "create": "新しい文章を作成",
+      "createAbout": "「{{interest}}」の文章を作成",
+      "creating": "あなたのために文章を書いています…",
+      "slow": "AIが混み合っているため、再試行を続けています。この画面を離れても大丈夫です。完成するとここに表示されます。",
+      "read": "読了",
+      "createQuota": "AIの無料枠の上限に達しました。後でもう一度お試しください。",
+      "createFailed": "今は文章を作成できませんでした。1分後にもう一度お試しください。"
+    },
+    "wordMenu": {
+      "listen": "発音を聞く",
+      "preparing": "AIが混み合っています。準備ができしだい、ここに意味が表示されます。",
+      "explainFailed": "意味を取得できませんでした。",
+      "add": "リストに追加",
+      "addToAnother": "別のリストに追加",
+      "chooseList": "どのリストに追加しますか？",
+      "newList": "新しいリストを作成",
+      "savedIn": "保存先：{{lists}}",
+      "listsFailed": "リストを読み込めませんでした。",
+      "addFailed": "リストに追加できませんでした。",
+      "selectExcerpt": "範囲を選択",
+      "wholeSentence": "文全体",
+      "wholeSentenceMeans": "文全体の意味：{{translation}}"
+    },
+    "selection": {
+      "hint": "範囲の最後の単語をタップしてください。",
+      "confirm": "意味を見る"
+    },
+    "questions": {
+      "title": "練習問題",
+      "subtitle": "文章の内容に合わせて答えましょう。",
+      "check": "答え合わせ",
+      "restart": "もう一度解く",
+      "score": "{{total}}問中{{score}}問正解です。"
+    }
+  },
+  "vocabListDetail": {
+    "errors": {
+      "notFound": "リストが見つかりません（または、あなたのリストではありません）。",
+      "loadFailed": "このリストを読み込めませんでした。",
+      "noData": "このリストのデータはありません。"
+    },
+    "subtitle_one": "{{count}}語",
+    "subtitle_other": "{{count}}語",
+    "searchPlaceholder": "単語または訳を検索...",
+    "empty": {
+      "noResultsTitle": "見つかりませんでした",
+      "noResultsText": "検索に一致する単語はありません。",
+      "title": "まだ何もありません",
+      "addVocabButton": "単語を追加",
+      "addFirstVocab": "このリストに最初の単語を追加しましょう。"
+    },
+    "subtitle_zero": "0語"
+  },
+  "profile": {
+    "loadingProfile": "プロフィールを読み込み中...",
+    "errors": {
+      "saveProfileTitle": "保存できませんでした",
+      "saveProfileMessage": "プロフィールを更新できませんでした。もう一度お試しください。",
+      "saveInterestsTitle": "保存できませんでした",
+      "saveInterestsMessage": "興味を更新できませんでした。もう一度お試しください。"
+    },
+    "nativeLanguageSection": {
+      "title": "私の言語"
+    },
+    "interestsSection": {
+      "title": "興味",
+      "emptyState": "興味が選択されていません。"
+    },
+    "manageLanguagesButton": "学習中の言語",
+    "editNameModal": {
+      "title": "表示名を編集",
+      "subtitle": "プロフィールに表示される名前を変更します。",
+      "placeholder": "表示名を入力"
+    },
+    "editNativeLanguageModal": {
+      "title": "母語を変更",
+      "subtitle": "あなたが自由に使える言語を選んでください。"
+    },
+    "editInterestsModal": {
+      "title": "興味を編集",
+      "subtitle": "好きなテーマを選ぶと、学習があなた向けになります。"
+    },
+    "customInterest": {
+      "addCustomInterestButton": "興味を自分で追加",
+      "placeholder": "新しい興味を入力",
+      "emptyAlertTitle": "ご注意",
+      "emptyAlertMessage": "興味を入力してください。",
+      "existsAlertTitle": "ご注意",
+      "existsAlertMessage": "この興味はすでに追加されているか、リストにあります。"
+    }
+  },
+  "modalScreen": {
+    "title": "情報"
+  },
+  "home": {
+    "header": {
+      "defaultUserName": "ユーザー",
+      "languageTitle": "学習言語",
+      "myProfile": "プロフィール",
+      "manageLanguages": "言語を管理"
+    },
+    "loading": "今日の準備をしています...",
+    "addVocabButton": "単語を追加",
+    "searchBar": {
+      "placeholder": "単語やリストを検索...",
+      "clear": "検索を消去",
+      "words": "単語",
+      "lists": "リスト",
+      "noResultsTitle": "見つかりませんでした",
+      "noResultsText": "「{{query}}」に一致する単語、訳、リストはありません。",
+      "incomplete": "一部のリストを読み込めなかったため、結果が足りない可能性があります。下に引いて再試行してください。"
+    },
+    "errors": {
+      "loadFailed": "ホームを読み込めませんでした。サーバーが動いているか確認してください。"
+    },
+    "hello": "こんにちは、{{name}}さん！",
+    "headline": {
+      "studied": "今日もよくできました！",
+      "ready": "始めましょうか？",
+      "first": "始めましょうか？"
+    },
+    "noLanguage": "言語を選んで始めましょう",
+    "session": {
+      "title": "今日のセッション",
+      "againTitle": "もう少しやりますか？",
+      "words_one": "{{count}}語",
+      "words_other": "{{count}}語",
+      "minutes_one": "約{{count}}分",
+      "minutes_other": "約{{count}}分",
+      "start": "始める",
+      "again": "もう1回やる",
+      "doneTitle": "すべて完了しました",
+      "doneText": "今は復習する単語がありません。また明日！",
+      "practice": "それでも練習する",
+      "emptyTitle": "最初の単語を集めましょう",
+      "emptyText": "学びたい単語を追加してください。あとはおまかせください。",
+      "addFirst": "単語を追加"
+    },
+    "week": {
+      "start": "今日から連続学習を始めよう",
+      "progress": "学習の進み具合を開きます"
+    },
+    "wordOfTheDay": "今日の一語",
+    "nextReading": "次に読む文章"
+  },
+  "studyList": {
+    "button": "リストを学習",
+    "backToList": "リストに戻る",
+    "emptyTitle": "学習する単語がありません",
+    "emptyMessage": "今、このリストに学習する単語はありません。"
+  },
+  "practiceWord": {
+    "errorTitle": "練習エラー",
+    "errorMessage": "問題を開けませんでした。もう一度お試しください。"
+  },
+  "languagesScreen": {
+    "alerts": {
+      "activateErrorTitle": "切り替えエラー",
+      "activateErrorMessage": "言語を切り替えられませんでした。もう一度お試しください。",
+      "selectLanguageTitle": "言語を選択",
+      "selectLanguageMessage": "追加する言語を選んでください。",
+      "alreadyAddedTitle": "追加済みの言語です",
+      "alreadyAddedMessage": "この言語はすでにプロフィールに追加されています。",
+      "addErrorTitle": "言語の追加エラー",
+      "addErrorMessage": "言語を追加できませんでした。もう一度お試しください。",
+      "updateErrorTitle": "言語の更新エラー",
+      "updateErrorMessage": "言語を更新できませんでした。もう一度お試しください。",
+      "lastLanguageTitle": "これが唯一の言語です",
+      "lastLanguageMessage": "削除する前に、別の言語を追加してください。",
+      "deleteTitle": "{{name}}を削除しますか？",
+      "deleteMessage": "{{name}}のリスト、単語、復習がすべて削除されます。元に戻せません。",
+      "deleteErrorTitle": "言語の削除エラー",
+      "deleteErrorMessage": "言語を削除できませんでした。もう一度お試しください。"
+    },
+    "loading": "言語を読み込み中...",
+    "title": "学習中の言語",
+    "subtitle": "学習している言語を管理します。",
+    "infoText": "言語をタップすると学習対象になります。",
+    "listsCount_one": "リスト{{count}}件",
+    "listsCount_many": "リスト{{count}}件",
+    "listsCount_other": "リスト{{count}}件",
+    "activeBadge": "使用中",
+    "activateButton": "使用する",
+    "levelButton": "レベル",
+    "addLanguage": "言語を追加",
+    "goToProfile": "プロフィールへ",
+    "addModal": {
+      "subtitle": "学びたい言語を追加しましょう。",
+      "languageLabel": "言語",
+      "levelLabel": "あなたのレベル",
+      "useNowTitle": "この言語に切り替えますか？",
+      "useNowDescription": "この言語が現在の学習言語になります。"
+    },
+    "editModal": {
+      "title": "言語を編集",
+      "subtitle": "言語の設定を変更します。"
+    },
+    "languageNames": {
+      "en": "英語",
+      "es": "スペイン語",
+      "fr": "フランス語",
+      "it": "イタリア語",
+      "de": "ドイツ語",
+      "ja": "日本語",
+      "ko": "韓国語",
+      "zh": "中国語",
+      "pt": "ポルトガル語"
+    },
+    "levels": {
+      "beginner": {
+        "label": "初級",
+        "description": "始めたばかりで、基本的な表現と文法を学んでいます。"
+      },
+      "intermediate": {
+        "label": "中級",
+        "description": "会話ができ、一般的な文章のほとんどを理解できます。"
+      },
+      "advanced": {
+        "label": "上級",
+        "description": "ほとんどの場面で流暢に話せ、難しい文章も読めます。"
+      }
+    }
+  },
+  "common": {
+    "defaultListName": "基本リスト",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "add": "追加",
+    "close": "閉じる",
+    "attention": "ご注意",
+    "error": "エラー",
+    "success": "成功",
+    "loading": "読み込み中...",
+    "retry": "再試行",
+    "back": "戻る",
+    "create": "作成",
+    "tryAgain": "もう一度試す"
+  },
+  "progressScreen": {
+    "loading": "学習状況を読み込み中...",
+    "retryButton": "再試行",
+    "title": "学習状況",
+    "score": {
+      "title": "正答率"
+    },
+    "activity": {
+      "title": "最近の学習"
+    },
+    "reviewsButton": "復習へ",
+    "streak": {
+      "label_one": "{{count}}日連続で学習中",
+      "label_other": "{{count}}日連続で学習中",
+      "caption_one": "日連続で学習中",
+      "caption_other": "日連続で学習中"
+    },
+    "performance": {
+      "empty": "まだ成績データがありません。",
+      "excellent": "すばらしい！単語がしっかり身についています。",
+      "good": "よくできました！この調子です。",
+      "practicing": "練習を続けてスコアを伸ばしましょう。"
+    },
+    "attention": {
+      "dueNow_one": "今復習する単語：{{count}}語",
+      "dueNow_other": "今復習する単語：{{count}}語"
+    },
+    "errors": {
+      "loadFailed": "学習状況を読み込めませんでした。"
+    },
+    "words": {
+      "title": "あなたの単語",
+      "new": "新規",
+      "due": "要復習",
+      "learning": "学習中",
+      "scheduled": "復習予定",
+      "learned": "習得済み"
+    },
+    "reviewsDone_one": "復習{{count}}回",
+    "reviewsDone_other": "復習{{count}}回"
+  },
+  "reviewScreen": {
+    "date": {
+      "never": "なし",
+      "invalid": "無効な日付"
+    },
+    "item": {
+      "repetitionsLabel": "復習回数",
+      "streakLabel": "連続正解",
+      "intervalLabel": "間隔",
+      "intervalValue_one": "{{count}}日",
+      "intervalValue_other": "{{count}}日",
+      "notStudiedYet": "未学習",
+      "nextReview": "次の復習：{{date}}"
+    },
+    "errors": {
+      "loadFailed": "復習を読み込めませんでした。",
+      "listChangeFailed": "復習リストを変更できませんでした。"
+    },
+    "loading": "復習を読み込み中...",
+    "retry": "再試行",
+    "title": "復習",
+    "subtitle": "それぞれの単語が次に出る日を確認できます。",
+    "lists": {
+      "empty": "復習のあるリストはまだありません。"
+    },
+    "summary": {
+      "due": "要復習",
+      "new": "新規",
+      "learning": "学習中",
+      "scheduled": "予定あり"
+    },
+    "buttons": {
+      "reviewPendingAndNew": "今すぐ復習"
+    },
+    "allDone": "今のところすべて完了です！",
+    "wordsList": {
+      "title": "単語",
+      "count_one": "{{count}}語",
+      "count_other": "{{count}}語",
+      "empty": "この復習リストに単語はありません。"
+    },
+    "status": {
+      "due": "要復習",
+      "new": "新規",
+      "learning": "学習中",
+      "scheduled": "予定あり"
+    }
+  },
+  "studyConfig": {
+    "errors": {
+      "loadConfig": "リストを読み込めませんでした。"
+    },
+    "startSession": {
+      "noVocabTitle": "練習する単語がありません",
+      "noVocabMessage": "今、このリストに該当する単語はありません。",
+      "listNotFoundTitle": "リストが見つかりません",
+      "listNotFoundMessage": "選択したリストが見つかりませんでした。",
+      "genericErrorTitle": "開始できませんでした",
+      "genericErrorMessage": "練習を開けませんでした。もう一度お試しください。"
+    },
+    "loadingText": "リストを読み込み中...",
+    "title": "練習を組み立てる",
+    "subtitle": "練習する内容を選びましょう。数分で終わります。",
+    "listSection": {
+      "title": "どのリスト？",
+      "emptyState": "リストはまだありません。"
+    },
+    "reviewSection": {
+      "title": "どの単語？",
+      "quantityTitle": "いくつ？",
+      "scope": {
+        "LAST_10": "最新10語",
+        "ALL": "すべて",
+        "DUE": "要復習",
+        "NEW": "新規"
+      }
+    },
+    "directionSection": {
+      "title": "出題方向",
+      "option": {
+        "WORD_TO_TRANSLATION": "単語から訳へ",
+        "TRANSLATION_TO_WORD": "訳から単語へ"
+      }
+    },
+    "exerciseFormatSection": {
+      "title": "問題",
+      "option": {
+        "RANDOM": "ミックス",
+        "FLASHCARD": "フラッシュカード",
+        "MULTIPLE_CHOICE_TRANSLATION": "選択問題",
+        "CLOZE": "文の穴埋め",
+        "CHOOSE_CORRECT_EXAMPLE": "正しい文を選ぶ",
+        "WORD_ORDER": "文の並べ替え",
+        "DICTATION": "書き取り",
+        "MATCH": "ペア合わせ",
+        "CREATE_SENTENCE": "文を書く"
+      }
+    },
+    "startButton": "練習を始める",
+    "more": "問題の種類"
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "発音を聞く",
+      "tabs": {
+        "examples": "例文",
+        "notes": "メモ"
+      },
+      "practiceWord": "この単語を練習",
+      "errors": {
+        "loadFailed": "この単語を読み込めませんでした。",
+        "notFound": "単語が見つかりません。"
+      },
+      "retry": "もう一度試す",
+      "noExamples": "例文はまだありません。",
+      "noNotes": "メモはまだありません。"
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "問題を読み込み中...",
+      "finishTitle": "セッション完了！",
+      "finishText": "このセッションの問題をすべて終えました。",
+      "noExerciseAvailable": "利用できる問題がありません。",
+      "endSessionButton": "セッションを終了",
+      "checkAnswer": "答えを確認",
+      "nextExercise": "次の問題",
+      "score": "スコア：{{score}}%",
+      "nextReviewDate": "次の復習：{{date}}",
+      "reviewSoon": "この単語はまた近いうちに出てきます。",
+      "choiceInstruction": {
+        "multipleChoice": "正しい訳を選んでください",
+        "cloze": "文を完成させてください",
+        "chooseExample": "正しい例文を選んでください"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "単語を表示できません",
+        "sentenceUnavailable": "文を表示できません",
+        "chooseExampleWithWord": "「{{word}}」を正しく使っている文はどれですか？",
+        "chooseExampleDefault": "単語を正しく使っている文はどれですか？"
+      },
+      "choice": {
+        "optionsUnavailable": "この問題の選択肢を表示できません。"
+      },
+      "label": {
+        "flashcard": "フラッシュカード",
+        "multipleChoice": "選択問題",
+        "cloze": "穴埋め",
+        "chooseExample": "例文を選ぶ",
+        "wordOrder": "語順",
+        "match": "組み合わせ",
+        "dictation": "書き取り",
+        "createSentence": "文を作る",
+        "default": "問題"
+      },
+      "verdict": {
+        "correct": "正解！",
+        "partial": "あと少し！",
+        "incorrect": "不正解",
+        "unavailable": "結果を表示できません"
+      },
+      "nextReview": {
+        "pending": "未定",
+        "invalid": "無効な日付"
+      },
+      "direction": {
+        "wordToTranslation": "単語 → 訳",
+        "translationToWord": "訳 → 単語"
+      },
+      "unsupported": {
+        "title": "利用できない問題です",
+        "description1": "このアプリはまだ次の種類の問題に対応していません：",
+        "description2": "セッションを終了して、別の形式で始めてください。"
+      },
+      "flashcard": {
+        "eyebrow": "訳は何ですか？",
+        "defaultWord": "単語",
+        "placeholder": "答えを入力"
+      },
+      "dictation": {
+        "eyebrow": "聞いて書きましょう",
+        "audioTitle": "よく聞いてください",
+        "audioDescription": "タップして聞き、聞こえたとおりに書いてください。",
+        "speedLabel": "速さ",
+        "speedNormal": "ふつう",
+        "speedSlow": "ゆっくり",
+        "replay": "聞く",
+        "skip": "今は聞けません",
+        "skipping": "スキップしています...",
+        "hint": "ヒント：{{hint}}",
+        "placeholder": "聞こえた文を書いてください",
+        "correctAnswerTitle": "正しい答え"
+      },
+      "createSentence": {
+        "eyebrow": "単語を使って文を作りましょう",
+        "defaultWord": "単語",
+        "requirementUseWord": "文の中で単語を使う",
+        "requirementMinWords_one": "{{count}}語以上で書く",
+        "requirementMinWords_other": "{{count}}語以上で書く",
+        "requirementLanguage": "学習中の言語で書く",
+        "placeholder": "文を書いてください",
+        "wordCount": "語",
+        "correctionTitle": "添削後の文",
+        "issuesTitle": "改善点"
+      },
+      "wordOrder": {
+        "eyebrow": "文を組み立てましょう",
+        "instruction": "単語をタップして正しい順に並べてください。",
+        "emptyText": "ここに文が表示されます",
+        "availableLabel": "使える単語",
+        "correctionTitle": "答え合わせ",
+        "correctionDescription": "緑は正しい位置の単語、赤は位置が違う単語です。",
+        "correctAnswerTitle": "正しい文"
+      },
+      "match": {
+        "eyebrow": "ペアを作りましょう",
+        "instruction": "単語をタップし、次にその訳をタップしてください。",
+        "pairsUnavailable": "この問題のペアを表示できません。",
+        "wordsColumn": "単語",
+        "translationsColumn": "訳",
+        "progress": "{{total}}組中{{matched}}組できました",
+        "correctionTitle": "ペアの答え合わせ",
+        "correctionDescription": "それぞれの単語の正しい訳を見ましょう。",
+        "yourAnswer": "あなたの答え：",
+        "notMatched": "未回答",
+        "correctAnswer": "正解：{{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "学習セッションが見つかりません。",
+        "initialExerciseNotFound": "最初の問題が見つかりませんでした。",
+        "loadExerciseFailed": "問題を読み込めませんでした。",
+        "dictationTextMissing": "書き取りの文を利用できません。",
+        "dictationLocaleMissing": "書き取りの言語を利用できません。",
+        "dictationPlaybackFailed": "音声を再生できませんでした。",
+        "matchPairsNotLoaded": "ペアが読み込まれませんでした。",
+        "typeNotAvailable": "{{type}}の問題はまだ利用できません。",
+        "invalidResponseShape": "答えの形式が正しくありません。",
+        "exerciseNotFound": "問題が見つかりません。",
+        "evaluateFailed": "答えを確認できませんでした。もう一度お試しください。",
+        "nextExerciseFailed": "次の問題を読み込めませんでした。",
+        "skipFailed": "問題をスキップできませんでした。"
+      },
+      "alerts": {
+        "chooseAnswerTitle": "答えを選んでください",
+        "chooseAnswerMessage": "確認する前に選択肢を選んでください。",
+        "typeAnswerTitle": "答えを入力してください",
+        "typeAnswerMessage": "確認する前に答えを書いてください。",
+        "buildSentenceTitle": "文を組み立てましょう",
+        "buildSentenceMessage": "確認する前に、単語をタップして文を組み立ててください。",
+        "incompleteSentenceTitle": "文が完成していません",
+        "incompleteSentenceMessage": "すべての単語を使ってください。",
+        "completeAllPairsTitle": "ペアが足りません",
+        "completeAllPairsMessage": "確認する前にすべてのペアを作ってください。",
+        "typeWhatYouHeardTitle": "聞こえた文を書いてください",
+        "typeWhatYouHeardMessage": "確認する前に、聞こえた文を入力してください。",
+        "writeSentenceTitle": "文を書いてください",
+        "writeSentenceMessage": "確認する前に、単語を使った文を作ってください。",
+        "endSessionTitle": "セッションを終了しますか？",
+        "endSessionMessage": "いつでも新しいセッションを始められます。",
+        "continueStudying": "学習を続ける",
+        "endSessionConfirm": "終了"
+      }
+    },
+    "results": {
+      "preparing": "結果を準備しています...",
+      "unavailableTitle": "結果を表示できません",
+      "unavailableText": "このセッションの結果を読み込めませんでした。",
+      "sessionCompleted": "セッション完了！",
+      "performanceLabel": "成績",
+      "performance": {
+        "excellent": "すばらしい！",
+        "veryGood": "とてもよくできました！",
+        "goodProgress": "順調です！",
+        "keepPracticing": "練習を続けましょう！"
+      },
+      "metrics": {
+        "answered": "回答数",
+        "duration": "時間",
+        "known": "正解",
+        "review": "要復習"
+      },
+      "correct": "正解",
+      "partial": "部分正解",
+      "incorrect": "不正解",
+      "skipped": "スキップ",
+      "exercisesPracticed": "練習した問題",
+      "exercisesSkipped": "スキップした問題",
+      "timesCount_one": "{{count}}回",
+      "timesCount_other": "{{count}}回",
+      "viewReviews": "復習を見る",
+      "studyAgain": "もう一度学習",
+      "backToHome": "ホームに戻る",
+      "details": "詳細を見る",
+      "finish": "完了",
+      "goodbye": "今日はもう十分です。また明日！"
+    }
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "続ける"
+    },
+    "languageDropdown": {
+      "placeholder": "言語を選択"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "ご注意",
+        "selectLanguages": "母語と学びたい言語を選んでください。",
+        "selectLevel": "レベルを選んでください。",
+        "selectInterest": "興味を1つ以上選んでください。",
+        "successTitle": "準備完了！",
+        "successMessage": "プロフィールを作成しました。",
+        "errorTitle": "エラー",
+        "errorMessage": "プロフィールを作成できませんでした。サーバーが動いているか確認して、もう一度お試しください。"
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "母語は何ですか？",
+      "nativeLanguageLabel": "母語",
+      "targetLanguageTitle": "どの言語を学びたいですか？",
+      "searchPlaceholder": "言語を検索",
+      "continueButton": "続ける"
+    },
+    "step2": {
+      "title": "あなたのレベルは？"
+    },
+    "step3": {
+      "title": "興味のあることは何ですか？",
+      "searchPlaceholder": "興味を検索",
+      "customInterestLabel": "その他の興味",
+      "customInterestPlaceholder": "興味を入力",
+      "addButton": "追加",
+      "startButton": "始める",
+      "preparing": "単語と文章を準備しています。1分ほどかかることがあります。",
+      "alerts": {
+        "attentionTitle": "ご注意",
+        "duplicateInterest": "この興味はすでに追加されています。"
+      }
+    },
+    "interests": {
+      "tv_series": "ドラマ",
+      "football": "サッカー",
+      "volleyball": "バレーボール",
+      "basketball": "バスケットボール",
+      "books": "本",
+      "nature": "自然",
+      "meditation": "瞑想",
+      "history": "歴史",
+      "philosophy": "哲学",
+      "psychology": "心理学",
+      "technology": "テクノロジー",
+      "music": "音楽",
+      "travel": "旅行",
+      "cooking": "料理",
+      "work": "仕事"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "初級",
+      "description": "始めたばかりで、基本的な表現と文法を学んでいます。"
+    },
+    "intermediate": {
+      "label": "中級",
+      "description": "会話ができ、一般的な文章のほとんどを理解できます。"
+    },
+    "advanced": {
+      "label": "上級",
+      "description": "ほとんどの場面で流暢に話せ、難しい文章も読めます。"
+    }
+  },
+  "editVocab": {
+    "title": "単語を編集",
+    "delete": "単語を削除",
+    "deleteTitle": "「{{word}}」を削除しますか？",
+    "deleteMessage": "例文、メモ、学習記録も削除されます。元に戻せません。",
+    "deleteFailed": "単語を削除できませんでした。もう一度お試しください。",
+    "duplicate": "この単語はすでにこのリストにあります。",
+    "loadFailed": "単語を読み込めませんでした。",
+    "saveFailed": "変更を保存できませんでした。もう一度お試しください。"
+  },
+  "manageList": {
+    "options": "リストのオプション",
+    "vocabOptions": "「{{word}}」のオプション",
+    "rename": "リスト名を変更",
+    "renameFailed": "リスト名を変更できませんでした。もう一度お試しください。",
+    "delete": "リストを削除",
+    "deleteTitle": "「{{name}}」を削除しますか？",
+    "deleteMessage_one": "このリストの単語と学習記録も削除されます。元に戻せません。",
+    "deleteMessage_other": "このリストの{{count}}語と学習記録も削除されます。元に戻せません。",
+    "deleteEmptyMessage": "このリストは空です。削除すると元に戻せません。",
+    "deleteFailed": "リストを削除できませんでした。もう一度お試しください。"
+  },
+  "vocabNotes": {
+    "add": "メモを追加",
+    "edit": "メモを編集",
+    "delete": "メモを削除",
+    "placeholder": "例：覚えるコツ、類義語、単語を見た場所",
+    "saveFailed": "メモを保存できませんでした。もう一度お試しください。",
+    "deleteTitle": "このメモを削除しますか？",
+    "deleteMessage": "元に戻せません。",
+    "deleteFailed": "メモを削除できませんでした。もう一度お試しください。"
+  },
+  "learnedVocab": {
+    "badge": "習得済み",
+    "mark": "習得済みにする",
+    "unmark": "もう一度学習する",
+    "markHint": "復習、問題、通知に出なくなります。元に戻せます。",
+    "unmarkHint": "この単語は復習、問題、通知に出ません。",
+    "section": "習得済み（{{count}}）",
+    "allLearned": "このリストの単語をすべて習得しました。",
+    "failed": "保存できませんでした。もう一度お試しください。"
+  },
+  "words": {
+    "title": "単語",
+    "loadFailed": "単語を読み込めませんでした。",
+    "recent": "最近追加した単語",
+    "allLearnedTitle": "すべて習得しました！",
+    "allLearnedText": "新しい単語を追加して、さらに伸ばしましょう。",
+    "emptyTitle": "単語はまだありません",
+    "emptyText": "新しい言葉を聞いたり読んだりしましたか？ここに保存しましょう。",
+    "lists": {
+      "count_one": "{{count}}語",
+      "count_other": "{{count}}語",
+      "unit_one": "語",
+      "unit_other": "語",
+      "learned_one": "{{count}}語習得",
+      "learned_other": "{{count}}語習得",
+      "new": "新しいリスト",
+      "count_zero": "0語",
+      "unit_zero": "語"
+    },
+    "practice": {
+      "title": "練習",
+      "reviews": "復習",
+      "reviewsText": "すべて完了",
+      "custom": "自由練習",
+      "customText": "自分のペースで"
+    }
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "goHome": "ホームへ"
+  }
+}

@@ -1,0 +1,851 @@
+{
+  "auth": {
+    "signIn": {
+      "title": "Anmelden",
+      "subtitle": "Melde dich an, um deine Wörter auf jedem Gerät zu sehen.",
+      "submit": "Anmelden",
+      "forgot": "Passwort vergessen",
+      "switch": "Ich habe noch kein Konto"
+    },
+    "signUp": {
+      "title": "Konto erstellen",
+      "subtitle": "Deine Wörter werden in deinem Konto gespeichert.",
+      "submit": "Konto erstellen",
+      "switch": "Ich habe schon ein Konto"
+    },
+    "reset": {
+      "title": "Passwort zurücksetzen",
+      "subtitle": "Wir schicken dir einen Link, um ein neues Passwort zu erstellen.",
+      "submit": "Link senden",
+      "sent": "Falls es ein Konto mit dieser E-Mail gibt, kommt der Link in wenigen Minuten an. Sieh auch im Spam nach.",
+      "switch": "Zurück zur Anmeldung"
+    },
+    "fields": {
+      "name": "Name",
+      "email": "E-Mail",
+      "password": "Passwort",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort verbergen"
+    },
+    "linkWords": {
+      "title": "Wir haben deine Wörter gefunden",
+      "message": "Auf diesem Gerät sind Wörter aus der Zeit vor den Konten gespeichert. Möchtest du sie in diesem Konto behalten?",
+      "keep": "In diesem Konto behalten",
+      "startFresh": "Neu anfangen",
+      "failed": "Die Wörter konnten gerade nicht gespeichert werden. Prüfe die Verbindung und versuche es noch einmal."
+    },
+    "signOut": "Abmelden",
+    "errors": {
+      "nameRequired": "Gib deinen Namen ein.",
+      "passwordRequired": "Gib dein Passwort ein.",
+      "invalidEmail": "Gib eine gültige E-Mail ein.",
+      "weakPassword": "Wähle ein stärkeres Passwort mit mindestens 6 Zeichen.",
+      "emailInUse": "Es gibt schon ein Konto mit dieser E-Mail. Versuche, dich anzumelden.",
+      "wrongCredentials": "E-Mail oder Passwort ist falsch.",
+      "tooManyAttempts": "Zu viele Versuche. Warte ein paar Minuten und versuche es noch einmal.",
+      "disabled": "Dieses Konto wurde deaktiviert.",
+      "sessionExpired": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
+      "network": "Keine Internetverbindung. Versuche es noch einmal.",
+      "server": "Mit deinem Konto ist alles in Ordnung, aber der VocabXpert-Server hat nicht geantwortet. Versuche es gleich noch einmal.",
+      "notConfigured": "Die Anmeldung ist in Firebase noch nicht eingerichtet.",
+      "unknown": "Etwas ist schiefgelaufen. Versuche es noch einmal."
+    }
+  },
+  "serverWake": {
+    "title": "Server wird geweckt …",
+    "message": "Nach einer Pause dauert das etwa eine Minute."
+  },
+  "wordReminders": {
+    "title": "Wörter des Tages",
+    "description": "Zwei Mitteilungen am Tag, gegen {{morning}} und {{evening}}, mit einem Wort, das du lernst, der Übersetzung und einem Beispiel.",
+    "noExample": "Tippe, um das Wort zu sehen.",
+    "phraseTitle": "Ein Satz zum Merken"
+  },
+  "addVocab": {
+    "title": "Neues Wort",
+    "selectListPlaceholder": "Liste wählen",
+    "alerts": {
+      "errorTitle": "Fehler",
+      "loadListsFailed": "Listen konnten nicht geladen werden. Versuche es noch einmal.",
+      "attentionTitle": "Achtung",
+      "listNameRequired": "Der Name der Liste fehlt.",
+      "createListFailed": "Die Liste konnte nicht erstellt werden. Versuche es noch einmal.",
+      "successTitle": "Geschafft!",
+      "successMessage": "Vokabel gespeichert!",
+      "duplicateTitle": "Doppelter Eintrag",
+      "duplicateMessage": "Dieses Wort ist schon in dieser Liste.",
+      "listNotFound": "Liste nicht gefunden.",
+      "saveFailed": "Die Vokabel konnte nicht gespeichert werden. Versuche es noch einmal."
+    },
+    "wordLabel": "Wort",
+    "wordPlaceholder": "Gib das Wort ein",
+    "translationLabel": "Übersetzung",
+    "translationPlaceholder": "Gib die Übersetzung ein",
+    "translationFirstPlaceholder": "Schreib in deiner Sprache",
+    "swap": {
+      "toTranslation": "Du kennst das Wort nicht? Beginne mit der Übersetzung",
+      "toWord": "Mit dem Wort beginnen"
+    },
+    "lookup": {
+      "loading": "Wird ausgefüllt ...",
+      "meanings": "Welche Bedeutung meinst du?",
+      "notFound": "Dazu haben wir kein Wort gefunden. Prüfe deine Eingabe.",
+      "failed": "Das konnte gerade nicht ausgefüllt werden.",
+      "retry": "Noch einmal"
+    },
+    "listLabel": "Liste",
+    "newListLink": "Neue Liste erstellen",
+    "examplesLabel": "Beispiele",
+    "examplePlaceholder": "Füge einen Beispielsatz hinzu",
+    "saveButton": "Speichern",
+    "modals": {
+      "selectListTitle": "Liste auswählen",
+      "defaultSuffix": " (Standard)",
+      "close": "Schließen",
+      "createListTitle": "Neue Liste erstellen",
+      "listNamePlaceholder": "Gib den Namen der Liste ein",
+      "cancel": "Abbrechen",
+      "create": "Erstellen"
+    }
+  },
+  "tabs": {
+    "read": "Lesen",
+    "today": "Heute",
+    "words": "Wörter"
+  },
+  "reading": {
+    "back": "Zurück",
+    "hint": "Tippe auf ein Wort, um die Bedeutung zu sehen. Halte es gedrückt, um eine Textstelle auszuwählen.",
+    "loadFailed": "Der Text konnte nicht geöffnet werden.",
+    "list": {
+      "title": "Lesen",
+      "subtitle": "{{language}} · {{level}} · Zu deinen Interessen",
+      "noLanguage": "Wähle eine Sprache, um die Texte zu sehen.",
+      "all": "Alle",
+      "empty": "Zu diesem Interesse gibt es noch keine Texte.",
+      "loadFailed": "Die Texte konnten nicht geladen werden.",
+      "create": "Neuen Text erstellen",
+      "createAbout": "Text über {{interest}} erstellen",
+      "creating": "Wir schreiben einen Text für dich …",
+      "slow": "Die KI ist gerade überlastet, wir versuchen es weiter. Du kannst diesen Bildschirm verlassen: Der Text erscheint hier, sobald er fertig ist.",
+      "read": "Gelesen",
+      "createQuota": "Das kostenlose KI-Limit ist vorerst erreicht. Versuche es später noch einmal.",
+      "createFailed": "Gerade konnte kein Text erstellt werden. Versuche es in einer Minute noch einmal."
+    },
+    "wordMenu": {
+      "listen": "Aussprache anhören",
+      "preparing": "Die KI ist beschäftigt. Die Bedeutung erscheint hier, sobald sie fertig ist.",
+      "explainFailed": "Die Bedeutung konnte nicht geladen werden.",
+      "add": "Zu einer Liste hinzufügen",
+      "addToAnother": "Zu einer anderen Liste hinzufügen",
+      "chooseList": "In welche Liste?",
+      "newList": "Neue Liste erstellen",
+      "savedIn": "Gespeichert in {{lists}}",
+      "listsFailed": "Deine Listen konnten nicht geladen werden.",
+      "addFailed": "Hinzufügen zur Liste fehlgeschlagen.",
+      "selectExcerpt": "Textstelle wählen",
+      "wholeSentence": "Ganzer Satz",
+      "wholeSentenceMeans": "Der ganze Satz bedeutet: {{translation}}"
+    },
+    "selection": {
+      "hint": "Tippe auf das letzte Wort der Textstelle.",
+      "confirm": "Bedeutung ansehen"
+    },
+    "questions": {
+      "title": "Übungen",
+      "subtitle": "Antworte anhand des Textes.",
+      "check": "Antworten prüfen",
+      "restart": "Wiederholen",
+      "score": "Du hast {{score}} von {{total}} richtig."
+    }
+  },
+  "vocabListDetail": {
+    "errors": {
+      "notFound": "Liste nicht gefunden (oder sie gehört nicht zu diesem Konto).",
+      "loadFailed": "Diese Liste konnte nicht geladen werden.",
+      "noData": "Für diese Liste gibt es keine Daten."
+    },
+    "subtitle_one": "{{count}} Wort",
+    "subtitle_other": "{{count}} Wörter",
+    "searchPlaceholder": "Wort oder Übersetzung suchen ...",
+    "empty": {
+      "noResultsTitle": "Keine Ergebnisse",
+      "noResultsText": "Kein Wort passt zu deiner Suche.",
+      "title": "Hier ist noch nichts",
+      "addVocabButton": "Wort hinzufügen",
+      "addFirstVocab": "Füge das erste Wort zu dieser Liste hinzu."
+    },
+    "subtitle_zero": "0 Wörter"
+  },
+  "profile": {
+    "loadingProfile": "Profil wird geladen ...",
+    "errors": {
+      "saveProfileTitle": "Speichern fehlgeschlagen",
+      "saveProfileMessage": "Dein Profil konnte nicht aktualisiert werden. Versuche es noch einmal.",
+      "saveInterestsTitle": "Speichern fehlgeschlagen",
+      "saveInterestsMessage": "Deine Interessen konnten nicht aktualisiert werden. Versuche es noch einmal."
+    },
+    "nativeLanguageSection": {
+      "title": "Meine Sprache"
+    },
+    "interestsSection": {
+      "title": "Interessen",
+      "emptyState": "Keine Interessen ausgewählt."
+    },
+    "manageLanguagesButton": "Sprachen, die ich lerne",
+    "editNameModal": {
+      "title": "Anzeigenamen bearbeiten",
+      "subtitle": "Ändere den Namen, der in deinem Profil erscheint.",
+      "placeholder": "Gib deinen Anzeigenamen ein"
+    },
+    "editNativeLanguageModal": {
+      "title": "Muttersprache ändern",
+      "subtitle": "Wähle die Sprache, die du sicher beherrschst."
+    },
+    "editInterestsModal": {
+      "title": "Interessen bearbeiten",
+      "subtitle": "Wähle Themen, die du magst, damit das Lernen zu dir passt."
+    },
+    "customInterest": {
+      "addCustomInterestButton": "Eigenes Interesse hinzufügen",
+      "placeholder": "Gib ein neues Interesse ein",
+      "emptyAlertTitle": "Achtung",
+      "emptyAlertMessage": "Das Interesse darf nicht leer sein.",
+      "existsAlertTitle": "Achtung",
+      "existsAlertMessage": "Dieses Interesse hast du schon hinzugefügt, oder es steht schon in der Liste."
+    }
+  },
+  "modalScreen": {
+    "title": "Informationen"
+  },
+  "home": {
+    "header": {
+      "defaultUserName": "Nutzer",
+      "languageTitle": "Lernsprache",
+      "myProfile": "Mein Profil",
+      "manageLanguages": "Sprachen verwalten"
+    },
+    "loading": "Dein Tag wird vorbereitet ...",
+    "addVocabButton": "Wort hinzufügen",
+    "searchBar": {
+      "placeholder": "Wort oder Liste suchen ...",
+      "clear": "Suche löschen",
+      "words": "Wörter",
+      "lists": "Listen",
+      "noResultsTitle": "Keine Ergebnisse",
+      "noResultsText": "Kein Wort, keine Übersetzung und keine Liste passt zu „{{query}}“.",
+      "incomplete": "Einige Listen wurden nicht geladen, daher können Ergebnisse fehlen. Ziehe nach unten, um es noch einmal zu versuchen."
+    },
+    "errors": {
+      "loadFailed": "Die Startseite konnte nicht geladen werden. Prüfe, ob der Server läuft."
+    },
+    "hello": "Hallo, {{name}}!",
+    "headline": {
+      "studied": "Stark gemacht heute!",
+      "ready": "Lust zu lernen?",
+      "first": "Legen wir los?"
+    },
+    "noLanguage": "Wähle eine Sprache, um loszulegen",
+    "session": {
+      "title": "Deine heutige Einheit",
+      "againTitle": "Noch ein bisschen mehr?",
+      "words_one": "{{count}} Wort",
+      "words_other": "{{count}} Wörter",
+      "minutes_one": "etwa {{count}} Minute",
+      "minutes_other": "etwa {{count}} Minuten",
+      "start": "Starten",
+      "again": "Noch eine Runde",
+      "doneTitle": "Alles erledigt",
+      "doneText": "Gerade gibt es nichts zu wiederholen. Bis morgen!",
+      "practice": "Trotzdem üben",
+      "emptyTitle": "Sammeln wir deine ersten Wörter",
+      "emptyText": "Füge ein Wort hinzu, das du lernen willst. Um den Rest kümmere ich mich.",
+      "addFirst": "Wort hinzufügen"
+    },
+    "week": {
+      "start": "Starte heute eine Serie",
+      "progress": "Öffnet deinen Fortschritt"
+    },
+    "wordOfTheDay": "Wort des Tages",
+    "nextReading": "Dein nächster Text"
+  },
+  "studyList": {
+    "button": "Liste lernen",
+    "backToList": "Zurück zur Liste",
+    "emptyTitle": "Nichts zu lernen",
+    "emptyMessage": "In dieser Liste gibt es gerade keine Wörter zu lernen."
+  },
+  "practiceWord": {
+    "errorTitle": "Fehler beim Üben",
+    "errorMessage": "Die Übung konnte nicht geöffnet werden. Versuche es noch einmal."
+  },
+  "languagesScreen": {
+    "alerts": {
+      "activateErrorTitle": "Fehler beim Aktivieren",
+      "activateErrorMessage": "Die Sprache konnte nicht aktiviert werden. Versuche es noch einmal.",
+      "selectLanguageTitle": "Sprache wählen",
+      "selectLanguageMessage": "Wähle eine Sprache zum Hinzufügen.",
+      "alreadyAddedTitle": "Sprache schon vorhanden",
+      "alreadyAddedMessage": "Diese Sprache ist schon in deinem Profil.",
+      "addErrorTitle": "Fehler beim Hinzufügen",
+      "addErrorMessage": "Die Sprache konnte nicht hinzugefügt werden. Versuche es noch einmal.",
+      "updateErrorTitle": "Fehler beim Aktualisieren",
+      "updateErrorMessage": "Die Sprache konnte nicht aktualisiert werden. Versuche es noch einmal.",
+      "lastLanguageTitle": "Das ist deine einzige Sprache",
+      "lastLanguageMessage": "Füge eine andere Sprache hinzu, bevor du diese löschst.",
+      "deleteTitle": "{{name}} löschen?",
+      "deleteMessage": "Alle Listen, Wörter und Wiederholungen für {{name}} werden gelöscht. Das lässt sich nicht rückgängig machen.",
+      "deleteErrorTitle": "Fehler beim Löschen",
+      "deleteErrorMessage": "Die Sprache konnte nicht gelöscht werden. Versuche es noch einmal."
+    },
+    "loading": "Sprachen werden geladen ...",
+    "title": "Meine Sprachen",
+    "subtitle": "Verwalte die Sprachen, die du lernst.",
+    "infoText": "Tippe auf eine Sprache, um sie zu aktivieren.",
+    "listsCount_one": "{{count}} Liste",
+    "listsCount_many": "{{count}} Listen",
+    "listsCount_other": "{{count}} Listen",
+    "activeBadge": "Aktiv",
+    "activateButton": "Aktivieren",
+    "levelButton": "Niveau",
+    "addLanguage": "Sprache hinzufügen",
+    "goToProfile": "Zum Profil",
+    "addModal": {
+      "subtitle": "Füge eine neue Sprache zum Lernen hinzu.",
+      "languageLabel": "Sprache",
+      "levelLabel": "Dein Niveau",
+      "useNowTitle": "Als aktive Sprache verwenden?",
+      "useNowDescription": "Diese Sprache wird deine aktive Lernsprache."
+    },
+    "editModal": {
+      "title": "Sprache bearbeiten",
+      "subtitle": "Ändere deine Spracheinstellungen."
+    },
+    "languageNames": {
+      "en": "Englisch",
+      "es": "Spanisch",
+      "fr": "Französisch",
+      "it": "Italienisch",
+      "de": "Deutsch",
+      "ja": "Japanisch",
+      "ko": "Koreanisch",
+      "zh": "Chinesisch",
+      "pt": "Portugiesisch"
+    },
+    "levels": {
+      "beginner": {
+        "label": "Anfänger",
+        "description": "Du fängst an und lernst einfache Sätze und Grammatik."
+      },
+      "intermediate": {
+        "label": "Mittelstufe",
+        "description": "Du kannst dich unterhalten und verstehst die meisten Alltagstexte."
+      },
+      "advanced": {
+        "label": "Fortgeschritten",
+        "description": "Du sprichst in den meisten Situationen fließend und liest schwierige Texte."
+      }
+    }
+  },
+  "common": {
+    "defaultListName": "Allgemeine Liste",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "add": "Hinzufügen",
+    "close": "Schließen",
+    "attention": "Achtung",
+    "error": "Fehler",
+    "success": "Erfolg",
+    "loading": "Wird geladen ...",
+    "retry": "Noch einmal",
+    "back": "Zurück",
+    "create": "Erstellen",
+    "tryAgain": "Noch einmal versuchen"
+  },
+  "progressScreen": {
+    "loading": "Fortschritt wird geladen ...",
+    "retryButton": "Noch einmal",
+    "title": "Mein Fortschritt",
+    "score": {
+      "title": "Trefferquote"
+    },
+    "activity": {
+      "title": "Letzte Tage"
+    },
+    "reviewsButton": "Zu den Wiederholungen",
+    "streak": {
+      "label_one": "{{count}} Lerntag in Folge",
+      "label_other": "{{count}} Lerntage in Folge",
+      "caption_one": "Lerntag in Folge",
+      "caption_other": "Lerntage in Folge"
+    },
+    "performance": {
+      "empty": "Noch keine Leistungsdaten.",
+      "excellent": "Hervorragend! Du beherrschst deinen Wortschatz.",
+      "good": "Gute Arbeit! Weiter so.",
+      "practicing": "Übe weiter, um dein Ergebnis zu verbessern."
+    },
+    "attention": {
+      "dueNow_one": "{{count}} Wort jetzt zu wiederholen",
+      "dueNow_other": "{{count}} Wörter jetzt zu wiederholen"
+    },
+    "errors": {
+      "loadFailed": "Dein Fortschritt konnte nicht geladen werden."
+    },
+    "words": {
+      "title": "Deine Wörter",
+      "new": "Neu",
+      "due": "Zu wiederholen",
+      "learning": "Im Lernen",
+      "scheduled": "Wiederholung geplant",
+      "learned": "Gelernt"
+    },
+    "reviewsDone_one": "{{count}} Wiederholung gemacht",
+    "reviewsDone_other": "{{count}} Wiederholungen gemacht"
+  },
+  "reviewScreen": {
+    "date": {
+      "never": "Nie",
+      "invalid": "Ungültiges Datum"
+    },
+    "item": {
+      "repetitionsLabel": "Wiederholungen",
+      "streakLabel": "Serie",
+      "intervalLabel": "Intervall",
+      "intervalValue_one": "{{count}} Tag",
+      "intervalValue_other": "{{count}} Tage",
+      "notStudiedYet": "Noch nicht gelernt",
+      "nextReview": "Nächste Wiederholung: {{date}}"
+    },
+    "errors": {
+      "loadFailed": "Die Wiederholungen konnten nicht geladen werden.",
+      "listChangeFailed": "Die Liste konnte nicht gewechselt werden."
+    },
+    "loading": "Wiederholungen werden geladen ...",
+    "retry": "Noch einmal",
+    "title": "Wiederholungen",
+    "subtitle": "Sieh, wann jedes Wort wiederkommt.",
+    "lists": {
+      "empty": "Noch keine Listen mit Wiederholungen."
+    },
+    "summary": {
+      "due": "Zu wiederholen",
+      "new": "Neu",
+      "learning": "Im Lernen",
+      "scheduled": "Geplant"
+    },
+    "buttons": {
+      "reviewPendingAndNew": "Jetzt wiederholen"
+    },
+    "allDone": "Vorerst alles erledigt!",
+    "wordsList": {
+      "title": "Wörter",
+      "count_one": "{{count}} Wort",
+      "count_other": "{{count}} Wörter",
+      "empty": "Keine Wörter in dieser Liste."
+    },
+    "status": {
+      "due": "Zu wiederholen",
+      "new": "Neu",
+      "learning": "Im Lernen",
+      "scheduled": "Geplant"
+    }
+  },
+  "studyConfig": {
+    "errors": {
+      "loadConfig": "Deine Listen konnten nicht geladen werden."
+    },
+    "startSession": {
+      "noVocabTitle": "Nichts zu üben",
+      "noVocabMessage": "In dieser Liste gibt es gerade keine Wörter dieser Art.",
+      "listNotFoundTitle": "Liste nicht gefunden",
+      "listNotFoundMessage": "Die gewählte Liste wurde nicht gefunden.",
+      "genericErrorTitle": "Start nicht möglich",
+      "genericErrorMessage": "Beim Öffnen der Übung ist etwas schiefgelaufen. Versuche es noch einmal."
+    },
+    "loadingText": "Deine Listen werden geladen ...",
+    "title": "Stell dein Training zusammen",
+    "subtitle": "Wähle, was du üben willst. Es dauert nur ein paar Minuten.",
+    "listSection": {
+      "title": "Welche Liste?",
+      "emptyState": "Du hast noch keine Listen."
+    },
+    "reviewSection": {
+      "title": "Welche Wörter?",
+      "quantityTitle": "Wie viele?",
+      "scope": {
+        "LAST_10": "Letzte 10",
+        "ALL": "Alle",
+        "DUE": "Zu wiederholen",
+        "NEW": "Neu"
+      }
+    },
+    "directionSection": {
+      "title": "Richtung",
+      "option": {
+        "WORD_TO_TRANSLATION": "Wort zu Übersetzung",
+        "TRANSLATION_TO_WORD": "Übersetzung zu Wort"
+      }
+    },
+    "exerciseFormatSection": {
+      "title": "Übung",
+      "option": {
+        "RANDOM": "Gemischt",
+        "FLASHCARD": "Karteikarte",
+        "MULTIPLE_CHOICE_TRANSLATION": "Multiple Choice",
+        "CLOZE": "Satz ergänzen",
+        "CHOOSE_CORRECT_EXAMPLE": "Richtigen Satz wählen",
+        "WORD_ORDER": "Satz ordnen",
+        "DICTATION": "Diktat",
+        "MATCH": "Paare bilden",
+        "CREATE_SENTENCE": "Satz schreiben"
+      }
+    },
+    "startButton": "Training starten",
+    "more": "Art der Übung"
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "Aussprache anhören",
+      "tabs": {
+        "examples": "Beispiele",
+        "notes": "Notizen"
+      },
+      "practiceWord": "Wort üben",
+      "errors": {
+        "loadFailed": "Dieses Wort konnte nicht geladen werden.",
+        "notFound": "Wort nicht gefunden."
+      },
+      "retry": "Noch einmal versuchen",
+      "noExamples": "Noch keine Beispiele.",
+      "noNotes": "Noch keine Notizen."
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "Übung wird geladen ...",
+      "finishTitle": "Einheit geschafft!",
+      "finishText": "Du hast alle Übungen dieser Einheit beendet.",
+      "noExerciseAvailable": "Keine Übung verfügbar.",
+      "endSessionButton": "Einheit beenden",
+      "checkAnswer": "Antwort prüfen",
+      "nextExercise": "Nächste Übung",
+      "score": "Ergebnis: {{score}} %",
+      "nextReviewDate": "Nächste Wiederholung: {{date}}",
+      "reviewSoon": "Dieses Wort siehst du bald wieder.",
+      "choiceInstruction": {
+        "multipleChoice": "Wähle die richtige Übersetzung",
+        "cloze": "Ergänze den Satz",
+        "chooseExample": "Wähle das richtige Beispiel"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "Wort nicht verfügbar",
+        "sentenceUnavailable": "Satz nicht verfügbar",
+        "chooseExampleWithWord": "Welcher Satz verwendet „{{word}}“ richtig?",
+        "chooseExampleDefault": "Welcher Satz verwendet das Wort richtig?"
+      },
+      "choice": {
+        "optionsUnavailable": "Die Antworten dieser Übung sind nicht verfügbar."
+      },
+      "label": {
+        "flashcard": "Karteikarte",
+        "multipleChoice": "Multiple Choice",
+        "cloze": "Lückentext",
+        "chooseExample": "Beispiel wählen",
+        "wordOrder": "Wortstellung",
+        "match": "Zuordnen",
+        "dictation": "Diktat",
+        "createSentence": "Satz bilden",
+        "default": "Übung"
+      },
+      "verdict": {
+        "correct": "Richtig!",
+        "partial": "Fast!",
+        "incorrect": "Falsch",
+        "unavailable": "Ergebnis nicht verfügbar"
+      },
+      "nextReview": {
+        "pending": "noch offen",
+        "invalid": "ungültiges Datum"
+      },
+      "direction": {
+        "wordToTranslation": "Wort → Übersetzung",
+        "translationToWord": "Übersetzung → Wort"
+      },
+      "unsupported": {
+        "title": "Übung nicht verfügbar",
+        "description1": "Diese App unterstützt diese Art von Übung noch nicht:",
+        "description2": "Beende die Einheit und starte eine neue mit einem anderen Format."
+      },
+      "flashcard": {
+        "eyebrow": "Wie lautet die Übersetzung?",
+        "defaultWord": "Wort",
+        "placeholder": "Gib deine Antwort ein"
+      },
+      "dictation": {
+        "eyebrow": "Hören und schreiben",
+        "audioTitle": "Hör genau hin",
+        "audioDescription": "Tippe zum Anhören und schreib, was du hörst.",
+        "speedLabel": "Tempo",
+        "speedNormal": "Normal",
+        "speedSlow": "Langsam",
+        "replay": "Anhören",
+        "skip": "Ich kann gerade nicht zuhören",
+        "skipping": "Wird übersprungen ...",
+        "hint": "Tipp: {{hint}}",
+        "placeholder": "Schreib, was du gehört hast",
+        "correctAnswerTitle": "Richtige Antwort"
+      },
+      "createSentence": {
+        "eyebrow": "Bilde einen Satz mit dem Wort",
+        "defaultWord": "Wort",
+        "requirementUseWord": "Verwende das Wort im Satz",
+        "requirementMinWords_one": "Schreib mindestens {{count}} Wort",
+        "requirementMinWords_other": "Schreib mindestens {{count}} Wörter",
+        "requirementLanguage": "Schreib in der Sprache, die du lernst",
+        "placeholder": "Schreib deinen Satz",
+        "wordCount": "Wort/Wörter",
+        "correctionTitle": "Korrigierter Satz",
+        "issuesTitle": "Was du verbessern kannst"
+      },
+      "wordOrder": {
+        "eyebrow": "Bau den Satz",
+        "instruction": "Tippe auf die Wörter, um sie richtig zu ordnen.",
+        "emptyText": "Dein Satz erscheint hier",
+        "availableLabel": "Verfügbare Wörter",
+        "correctionTitle": "Korrektur",
+        "correctionDescription": "Grün: Wörter an der richtigen Stelle. Rot: Wörter am falschen Platz.",
+        "correctAnswerTitle": "Richtiger Satz"
+      },
+      "match": {
+        "eyebrow": "Finde die Paare",
+        "instruction": "Tippe auf ein Wort und dann auf die Übersetzung.",
+        "pairsUnavailable": "Die Paare dieser Übung sind nicht verfügbar.",
+        "wordsColumn": "Wörter",
+        "translationsColumn": "Übersetzungen",
+        "progress": "{{matched}} von {{total}} Paaren gebildet",
+        "correctionTitle": "Korrektur der Paare",
+        "correctionDescription": "Sieh dir die richtige Übersetzung jedes Wortes an.",
+        "yourAnswer": "Deine Antwort:",
+        "notMatched": "nicht zugeordnet",
+        "correctAnswer": "Richtig: {{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "Lerneinheit nicht gefunden.",
+        "initialExerciseNotFound": "Die erste Übung wurde nicht gefunden.",
+        "loadExerciseFailed": "Die Übung konnte nicht geladen werden.",
+        "dictationTextMissing": "Der Diktattext ist nicht verfügbar.",
+        "dictationLocaleMissing": "Die Sprache des Diktats ist nicht verfügbar.",
+        "dictationPlaybackFailed": "Der Ton konnte nicht abgespielt werden.",
+        "matchPairsNotLoaded": "Die Paare wurden nicht geladen.",
+        "typeNotAvailable": "Die Übungsart {{type}} ist noch nicht verfügbar.",
+        "invalidResponseShape": "Die Antwort hat nicht das erwartete Format.",
+        "exerciseNotFound": "Übung nicht gefunden.",
+        "evaluateFailed": "Deine Antwort konnte nicht geprüft werden. Versuche es noch einmal.",
+        "nextExerciseFailed": "Die nächste Übung konnte nicht geladen werden.",
+        "skipFailed": "Die Übung konnte nicht übersprungen werden."
+      },
+      "alerts": {
+        "chooseAnswerTitle": "Wähle eine Antwort",
+        "chooseAnswerMessage": "Wähle vor dem Prüfen eine Möglichkeit aus.",
+        "typeAnswerTitle": "Gib eine Antwort ein",
+        "typeAnswerMessage": "Schreib vor dem Prüfen deine Antwort.",
+        "buildSentenceTitle": "Bau den Satz",
+        "buildSentenceMessage": "Tippe vor dem Prüfen auf die Wörter, um den Satz zu bauen.",
+        "incompleteSentenceTitle": "Unvollständiger Satz",
+        "incompleteSentenceMessage": "Verwende alle verfügbaren Wörter.",
+        "completeAllPairsTitle": "Es fehlen Paare",
+        "completeAllPairsMessage": "Ordne vor dem Prüfen alle Paare zu.",
+        "typeWhatYouHeardTitle": "Schreib, was du gehört hast",
+        "typeWhatYouHeardMessage": "Schreib vor dem Prüfen den gehörten Satz.",
+        "writeSentenceTitle": "Schreib einen Satz",
+        "writeSentenceMessage": "Bilde vor dem Prüfen einen Satz mit dem Wort.",
+        "endSessionTitle": "Einheit beenden?",
+        "endSessionMessage": "Du kannst jederzeit eine neue starten.",
+        "continueStudying": "Weiterlernen",
+        "endSessionConfirm": "Beenden"
+      }
+    },
+    "results": {
+      "preparing": "Deine Ergebnisse werden vorbereitet ...",
+      "unavailableTitle": "Ergebnisse nicht verfügbar",
+      "unavailableText": "Die Ergebnisse dieser Einheit konnten nicht geladen werden.",
+      "sessionCompleted": "Einheit geschafft!",
+      "performanceLabel": "Leistung",
+      "performance": {
+        "excellent": "Hervorragend!",
+        "veryGood": "Sehr gut!",
+        "goodProgress": "Gute Fortschritte!",
+        "keepPracticing": "Übe weiter!"
+      },
+      "metrics": {
+        "answered": "Beantwortet",
+        "duration": "Dauer",
+        "known": "Gewusst",
+        "review": "Zu wiederholen"
+      },
+      "correct": "Richtig",
+      "partial": "Teilweise",
+      "incorrect": "Falsch",
+      "skipped": "Übersprungen",
+      "exercisesPracticed": "Geübte Übungen",
+      "exercisesSkipped": "Übersprungene Übungen",
+      "timesCount_one": "{{count}}-mal",
+      "timesCount_other": "{{count}}-mal",
+      "viewReviews": "Wiederholungen ansehen",
+      "studyAgain": "Noch einmal lernen",
+      "backToHome": "Zur Startseite",
+      "details": "Details ansehen",
+      "finish": "Fertig",
+      "goodbye": "Für heute reicht das. Bis morgen!"
+    }
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "Weiter"
+    },
+    "languageDropdown": {
+      "placeholder": "Sprache wählen"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "Achtung",
+        "selectLanguages": "Wähle deine Muttersprache und die Sprache, die du lernen willst.",
+        "selectLevel": "Wähle dein Niveau.",
+        "selectInterest": "Wähle mindestens ein Interesse.",
+        "successTitle": "Alles bereit!",
+        "successMessage": "Dein Profil wurde erstellt.",
+        "errorTitle": "Fehler",
+        "errorMessage": "Dein Profil konnte nicht erstellt werden. Prüfe, ob der Server läuft, und versuche es noch einmal."
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "Was ist deine Muttersprache?",
+      "nativeLanguageLabel": "Muttersprache",
+      "targetLanguageTitle": "Welche Sprache möchtest du lernen?",
+      "searchPlaceholder": "Sprache suchen",
+      "continueButton": "Weiter"
+    },
+    "step2": {
+      "title": "Wie gut kannst du die Sprache?"
+    },
+    "step3": {
+      "title": "Was interessiert dich?",
+      "searchPlaceholder": "Interesse suchen",
+      "customInterestLabel": "Anderes Interesse",
+      "customInterestPlaceholder": "Gib ein Interesse ein",
+      "addButton": "Hinzufügen",
+      "startButton": "Starten",
+      "preparing": "Deine Wörter und Texte werden vorbereitet. Das kann bis zu einer Minute dauern.",
+      "alerts": {
+        "attentionTitle": "Achtung",
+        "duplicateInterest": "Dieses Interesse hast du schon hinzugefügt."
+      }
+    },
+    "interests": {
+      "tv_series": "Serien",
+      "football": "Fußball",
+      "volleyball": "Volleyball",
+      "basketball": "Basketball",
+      "books": "Bücher",
+      "nature": "Natur",
+      "meditation": "Meditation",
+      "history": "Geschichte",
+      "philosophy": "Philosophie",
+      "psychology": "Psychologie",
+      "technology": "Technik",
+      "music": "Musik",
+      "travel": "Reisen",
+      "cooking": "Kochen",
+      "work": "Arbeit"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "Anfänger",
+      "description": "Du fängst an und lernst einfache Sätze und Grammatik."
+    },
+    "intermediate": {
+      "label": "Mittelstufe",
+      "description": "Du kannst dich unterhalten und verstehst die meisten Alltagstexte."
+    },
+    "advanced": {
+      "label": "Fortgeschritten",
+      "description": "Du sprichst in den meisten Situationen fließend und liest schwierige Texte."
+    }
+  },
+  "editVocab": {
+    "title": "Wort bearbeiten",
+    "delete": "Wort löschen",
+    "deleteTitle": "„{{word}}“ löschen?",
+    "deleteMessage": "Auch Beispiele, Notizen und Fortschritt werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteFailed": "Das Wort konnte nicht gelöscht werden. Versuche es noch einmal.",
+    "duplicate": "Dieses Wort ist schon in dieser Liste.",
+    "loadFailed": "Das Wort konnte nicht geladen werden.",
+    "saveFailed": "Die Änderungen konnten nicht gespeichert werden. Versuche es noch einmal."
+  },
+  "manageList": {
+    "options": "Listenoptionen",
+    "vocabOptions": "Optionen für {{word}}",
+    "rename": "Liste umbenennen",
+    "renameFailed": "Die Liste konnte nicht umbenannt werden. Versuche es noch einmal.",
+    "delete": "Liste löschen",
+    "deleteTitle": "„{{name}}“ löschen?",
+    "deleteMessage_one": "Auch das Wort in dieser Liste und sein Fortschritt werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteMessage_other": "Auch die {{count}} Wörter in dieser Liste und ihr Fortschritt werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteEmptyMessage": "Diese Liste ist leer. Das lässt sich nicht rückgängig machen.",
+    "deleteFailed": "Die Liste konnte nicht gelöscht werden. Versuche es noch einmal."
+  },
+  "vocabNotes": {
+    "add": "Notiz hinzufügen",
+    "edit": "Notiz bearbeiten",
+    "delete": "Notiz löschen",
+    "placeholder": "Z. B. eine Eselsbrücke, ein Synonym oder wo du das Wort gesehen hast",
+    "saveFailed": "Die Notiz konnte nicht gespeichert werden. Versuche es noch einmal.",
+    "deleteTitle": "Diese Notiz löschen?",
+    "deleteMessage": "Das lässt sich nicht rückgängig machen.",
+    "deleteFailed": "Die Notiz konnte nicht gelöscht werden. Versuche es noch einmal."
+  },
+  "learnedVocab": {
+    "badge": "Gelernt",
+    "mark": "Als gelernt markieren",
+    "unmark": "Wieder lernen",
+    "markHint": "Es verschwindet aus Wiederholungen, Übungen und Erinnerungen. Du kannst das rückgängig machen.",
+    "unmarkHint": "Dieses Wort kommt in Wiederholungen, Übungen und Erinnerungen nicht mehr vor.",
+    "section": "Gelernt ({{count}})",
+    "allLearned": "Du hast alle Wörter in dieser Liste gelernt.",
+    "failed": "Speichern fehlgeschlagen. Versuche es noch einmal."
+  },
+  "words": {
+    "title": "Wörter",
+    "loadFailed": "Deine Wörter konnten nicht geladen werden.",
+    "recent": "Zuletzt hinzugefügt",
+    "allLearnedTitle": "Du hast alle gelernt!",
+    "allLearnedText": "Füge neue Wörter hinzu, um weiterzuwachsen.",
+    "emptyTitle": "Noch keine Wörter",
+    "emptyText": "Etwas Neues gehört oder gelesen? Speichere es hier.",
+    "lists": {
+      "count_one": "{{count}} Wort",
+      "count_other": "{{count}} Wörter",
+      "unit_one": "Wort",
+      "unit_other": "Wörter",
+      "learned_one": "{{count}} gelernt",
+      "learned_other": "{{count}} gelernt",
+      "new": "Neue Liste",
+      "count_zero": "0 Wörter",
+      "unit_zero": "Wörter"
+    },
+    "practice": {
+      "title": "Üben",
+      "reviews": "Wiederholungen",
+      "reviewsText": "Alles erledigt",
+      "custom": "Freies Training",
+      "customText": "Ganz wie du willst"
+    }
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "goHome": "Zur Startseite"
+  }
+}

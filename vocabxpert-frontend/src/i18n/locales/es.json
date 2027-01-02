@@ -1,0 +1,851 @@
+{
+  "auth": {
+    "signIn": {
+      "title": "Iniciar sesión",
+      "subtitle": "Inicia sesión para ver tus palabras en cualquier dispositivo.",
+      "submit": "Iniciar sesión",
+      "forgot": "Olvidé mi contraseña",
+      "switch": "Aún no tengo cuenta"
+    },
+    "signUp": {
+      "title": "Crear cuenta",
+      "subtitle": "Tus palabras se guardan en tu cuenta.",
+      "submit": "Crear cuenta",
+      "switch": "Ya tengo cuenta"
+    },
+    "reset": {
+      "title": "Recuperar contraseña",
+      "subtitle": "Te enviaremos un enlace para crear una contraseña nueva.",
+      "submit": "Enviar enlace",
+      "sent": "Si existe una cuenta con ese correo, el enlace llegará en unos minutos. Revisa también el spam.",
+      "switch": "Volver a iniciar sesión"
+    },
+    "fields": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "showPassword": "Mostrar contraseña",
+      "hidePassword": "Ocultar contraseña"
+    },
+    "linkWords": {
+      "title": "Encontramos tus palabras",
+      "message": "Este dispositivo tiene palabras guardadas de antes de que existieran las cuentas. ¿Quieres guardarlas en esta cuenta?",
+      "keep": "Guardar en esta cuenta",
+      "startFresh": "Empezar de cero",
+      "failed": "No se pudieron guardar las palabras ahora. Revisa la conexión e inténtalo de nuevo."
+    },
+    "signOut": "Cerrar sesión",
+    "errors": {
+      "nameRequired": "Escribe tu nombre.",
+      "passwordRequired": "Escribe tu contraseña.",
+      "invalidEmail": "Escribe un correo válido.",
+      "weakPassword": "Usa una contraseña más segura, de al menos 6 caracteres.",
+      "emailInUse": "Ya existe una cuenta con ese correo. Prueba a iniciar sesión.",
+      "wrongCredentials": "Correo o contraseña incorrectos.",
+      "tooManyAttempts": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+      "disabled": "Esta cuenta está desactivada.",
+      "sessionExpired": "Tu sesión ha caducado. Inicia sesión de nuevo.",
+      "network": "Sin conexión a internet. Inténtalo de nuevo.",
+      "server": "Tu cuenta está bien, pero el servidor de VocabXpert no respondió. Intenta entrar de nuevo en unos instantes.",
+      "notConfigured": "El inicio de sesión aún no está configurado en Firebase.",
+      "unknown": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "serverWake": {
+    "title": "Despertando el servidor…",
+    "message": "Tras un tiempo sin uso, esto tarda cerca de un minuto."
+  },
+  "wordReminders": {
+    "title": "Palabras del día",
+    "description": "Dos notificaciones al día, sobre las {{morning}} y las {{evening}}, con una palabra que estás aprendiendo, su traducción y un ejemplo.",
+    "noExample": "Toca para ver la palabra.",
+    "phraseTitle": "Una frase para recordar"
+  },
+  "addVocab": {
+    "title": "Nueva palabra",
+    "selectListPlaceholder": "Selecciona la lista",
+    "alerts": {
+      "errorTitle": "Error",
+      "loadListsFailed": "No se pudieron cargar las listas. Inténtalo de nuevo.",
+      "attentionTitle": "Atención",
+      "listNameRequired": "El nombre de la lista es obligatorio.",
+      "createListFailed": "No se pudo crear la lista. Inténtalo de nuevo.",
+      "successTitle": "¡Listo!",
+      "successMessage": "¡Vocabulario guardado!",
+      "duplicateTitle": "Entrada duplicada",
+      "duplicateMessage": "Esta palabra ya existe en esta lista.",
+      "listNotFound": "Lista no encontrada.",
+      "saveFailed": "No se pudo guardar el vocabulario. Inténtalo de nuevo."
+    },
+    "wordLabel": "Palabra",
+    "wordPlaceholder": "Escribe la palabra",
+    "translationLabel": "Traducción",
+    "translationPlaceholder": "Escribe la traducción",
+    "translationFirstPlaceholder": "Escribe en tu idioma",
+    "swap": {
+      "toTranslation": "¿No sabes la palabra? Empieza por la traducción",
+      "toWord": "Empezar por la palabra"
+    },
+    "lookup": {
+      "loading": "Completando...",
+      "meanings": "¿Qué significado quieres?",
+      "notFound": "No encontramos una palabra para eso. Revisa lo que escribiste.",
+      "failed": "No se pudo completar ahora.",
+      "retry": "Reintentar"
+    },
+    "listLabel": "Lista",
+    "newListLink": "Crear lista nueva",
+    "examplesLabel": "Ejemplos",
+    "examplePlaceholder": "Añade una frase de ejemplo",
+    "saveButton": "Guardar",
+    "modals": {
+      "selectListTitle": "Selecciona una lista",
+      "defaultSuffix": " (Predeterminada)",
+      "close": "Cerrar",
+      "createListTitle": "Crear lista nueva",
+      "listNamePlaceholder": "Escribe el nombre de la lista",
+      "cancel": "Cancelar",
+      "create": "Crear"
+    }
+  },
+  "tabs": {
+    "read": "Leer",
+    "today": "Hoy",
+    "words": "Palabras"
+  },
+  "reading": {
+    "back": "Volver",
+    "hint": "Toca una palabra para ver su significado. Mantenla pulsada para elegir un fragmento.",
+    "loadFailed": "No se pudo abrir el texto.",
+    "list": {
+      "title": "Lectura",
+      "subtitle": "{{language}} · {{level}} · Sobre tus intereses",
+      "noLanguage": "Elige un idioma para ver los textos.",
+      "all": "Todos",
+      "empty": "Aún no hay textos sobre este interés.",
+      "loadFailed": "No se pudieron cargar los textos.",
+      "create": "Crear un texto nuevo",
+      "createAbout": "Crear un texto sobre {{interest}}",
+      "creating": "Escribiendo un texto para ti…",
+      "slow": "La IA está saturada ahora mismo y seguimos intentándolo. Puedes salir de esta pantalla: el texto aparecerá aquí cuando esté listo.",
+      "read": "Leído",
+      "createQuota": "Se alcanzó por ahora el límite gratuito de la IA. Inténtalo más tarde.",
+      "createFailed": "No se pudo crear un texto ahora. Inténtalo de nuevo en un minuto."
+    },
+    "wordMenu": {
+      "listen": "Escuchar la pronunciación",
+      "preparing": "La IA está ocupada. El significado aparecerá aquí en cuanto esté listo.",
+      "explainFailed": "No se pudo obtener el significado.",
+      "add": "Añadir a una lista",
+      "addToAnother": "Añadir a otra lista",
+      "chooseList": "¿En qué lista?",
+      "newList": "Crear lista nueva",
+      "savedIn": "Guardada en {{lists}}",
+      "listsFailed": "No se pudieron cargar tus listas.",
+      "addFailed": "No se pudo añadir a la lista.",
+      "selectExcerpt": "Seleccionar fragmento",
+      "wholeSentence": "Frase completa",
+      "wholeSentenceMeans": "La frase completa significa: {{translation}}"
+    },
+    "selection": {
+      "hint": "Toca la última palabra del fragmento.",
+      "confirm": "Ver significado"
+    },
+    "questions": {
+      "title": "Ejercicios",
+      "subtitle": "Responde según el texto.",
+      "check": "Comprobar respuestas",
+      "restart": "Repetir",
+      "score": "Acertaste {{score}} de {{total}}."
+    }
+  },
+  "vocabListDetail": {
+    "errors": {
+      "notFound": "Lista no encontrada (o no pertenece al usuario).",
+      "loadFailed": "No se pudo cargar esta lista.",
+      "noData": "No hay datos disponibles para esta lista."
+    },
+    "subtitle_one": "{{count}} palabra",
+    "subtitle_other": "{{count}} palabras",
+    "searchPlaceholder": "Buscar palabra o traducción...",
+    "empty": {
+      "noResultsTitle": "Sin resultados",
+      "noResultsText": "Ninguna palabra coincide con tu búsqueda.",
+      "title": "Aún no hay nada aquí",
+      "addVocabButton": "Añadir palabra",
+      "addFirstVocab": "Añade la primera palabra de esta lista."
+    },
+    "subtitle_zero": "0 palabras"
+  },
+  "profile": {
+    "loadingProfile": "Cargando perfil...",
+    "errors": {
+      "saveProfileTitle": "No se pudo guardar",
+      "saveProfileMessage": "No se pudo actualizar tu perfil. Inténtalo de nuevo.",
+      "saveInterestsTitle": "No se pudo guardar",
+      "saveInterestsMessage": "No se pudieron actualizar tus intereses. Inténtalo de nuevo."
+    },
+    "nativeLanguageSection": {
+      "title": "Mi idioma"
+    },
+    "interestsSection": {
+      "title": "Intereses",
+      "emptyState": "No hay intereses seleccionados."
+    },
+    "manageLanguagesButton": "Idiomas que estudio",
+    "editNameModal": {
+      "title": "Editar nombre visible",
+      "subtitle": "Actualiza el nombre que aparece en tu perfil.",
+      "placeholder": "Escribe tu nombre visible"
+    },
+    "editNativeLanguageModal": {
+      "title": "Editar idioma nativo",
+      "subtitle": "Selecciona el idioma que ya dominas."
+    },
+    "editInterestsModal": {
+      "title": "Editar intereses",
+      "subtitle": "Elige los temas que te gustan para personalizar tu aprendizaje."
+    },
+    "customInterest": {
+      "addCustomInterestButton": "Añadir interés personalizado",
+      "placeholder": "Escribe el nuevo interés",
+      "emptyAlertTitle": "Atención",
+      "emptyAlertMessage": "El interés no puede estar vacío.",
+      "existsAlertTitle": "Atención",
+      "existsAlertMessage": "Este interés ya se añadió o ya está en la lista."
+    }
+  },
+  "modalScreen": {
+    "title": "Información"
+  },
+  "home": {
+    "header": {
+      "defaultUserName": "Usuario",
+      "languageTitle": "Idioma de estudio",
+      "myProfile": "Mi perfil",
+      "manageLanguages": "Gestionar idiomas"
+    },
+    "loading": "Preparando tu día...",
+    "addVocabButton": "Añadir palabra",
+    "searchBar": {
+      "placeholder": "Buscar palabra o lista...",
+      "clear": "Borrar búsqueda",
+      "words": "Palabras",
+      "lists": "Listas",
+      "noResultsTitle": "Sin resultados",
+      "noResultsText": "Ninguna palabra, traducción o lista coincide con \"{{query}}\".",
+      "incomplete": "Algunas listas no se cargaron, así que pueden faltar resultados. Desliza hacia abajo para reintentar."
+    },
+    "errors": {
+      "loadFailed": "No se pudo cargar la página de inicio. Comprueba que el servidor esté encendido."
+    },
+    "hello": "¡Hola, {{name}}!",
+    "headline": {
+      "studied": "¡Buen trabajo hoy!",
+      "ready": "¿Aprendemos?",
+      "first": "¿Empezamos?"
+    },
+    "noLanguage": "Elige un idioma para empezar",
+    "session": {
+      "title": "Tu sesión de hoy",
+      "againTitle": "¿Un poco más?",
+      "words_one": "{{count}} palabra",
+      "words_other": "{{count}} palabras",
+      "minutes_one": "cerca de {{count}} minuto",
+      "minutes_other": "cerca de {{count}} minutos",
+      "start": "Empezar",
+      "again": "Hacer otra",
+      "doneTitle": "Todo al día por aquí",
+      "doneText": "No hay palabras que repasar ahora. ¡Hasta mañana!",
+      "practice": "Practicar de todos modos",
+      "emptyTitle": "Reunamos tus primeras palabras",
+      "emptyText": "Añade una palabra que quieras aprender. Yo me encargo del resto.",
+      "addFirst": "Añadir palabra"
+    },
+    "week": {
+      "start": "Empieza una racha hoy",
+      "progress": "Abre tu progreso"
+    },
+    "wordOfTheDay": "Palabra del día",
+    "nextReading": "Tu próxima lectura"
+  },
+  "studyList": {
+    "button": "Estudiar lista",
+    "backToList": "Volver a la lista",
+    "emptyTitle": "Nada que estudiar",
+    "emptyMessage": "Ahora mismo no hay palabras que estudiar en esta lista."
+  },
+  "practiceWord": {
+    "errorTitle": "Error al practicar",
+    "errorMessage": "No se pudo abrir el ejercicio. Inténtalo de nuevo."
+  },
+  "languagesScreen": {
+    "alerts": {
+      "activateErrorTitle": "Error de activación",
+      "activateErrorMessage": "No se pudo activar el idioma. Inténtalo de nuevo.",
+      "selectLanguageTitle": "Seleccionar idioma",
+      "selectLanguageMessage": "Selecciona un idioma para añadir.",
+      "alreadyAddedTitle": "Idioma ya añadido",
+      "alreadyAddedMessage": "Este idioma ya está en tu perfil.",
+      "addErrorTitle": "Error al añadir idioma",
+      "addErrorMessage": "No se pudo añadir el idioma. Inténtalo de nuevo.",
+      "updateErrorTitle": "Error al actualizar idioma",
+      "updateErrorMessage": "No se pudo actualizar el idioma. Inténtalo de nuevo.",
+      "lastLanguageTitle": "Este es tu único idioma",
+      "lastLanguageMessage": "Añade otro idioma antes de eliminar este.",
+      "deleteTitle": "¿Eliminar {{name}}?",
+      "deleteMessage": "Se borrarán todas las listas, palabras y repasos de {{name}}. No se puede deshacer.",
+      "deleteErrorTitle": "Error al eliminar idioma",
+      "deleteErrorMessage": "No se pudo eliminar el idioma. Inténtalo de nuevo."
+    },
+    "loading": "Cargando idiomas...",
+    "title": "Mis idiomas",
+    "subtitle": "Gestiona los idiomas que estás aprendiendo.",
+    "infoText": "Toca un idioma para activarlo y estudiarlo.",
+    "listsCount_one": "{{count}} lista",
+    "listsCount_many": "{{count}} listas",
+    "listsCount_other": "{{count}} listas",
+    "activeBadge": "Activo",
+    "activateButton": "Activar",
+    "levelButton": "Nivel",
+    "addLanguage": "Añadir idioma",
+    "goToProfile": "Ir al perfil",
+    "addModal": {
+      "subtitle": "Añade un nuevo idioma para aprender.",
+      "languageLabel": "Idioma",
+      "levelLabel": "Tu nivel",
+      "useNowTitle": "¿Usar como idioma activo?",
+      "useNowDescription": "Este será tu idioma de estudio activo."
+    },
+    "editModal": {
+      "title": "Editar idioma",
+      "subtitle": "Actualiza la configuración del idioma."
+    },
+    "languageNames": {
+      "en": "Inglés",
+      "es": "Español",
+      "fr": "Francés",
+      "it": "Italiano",
+      "de": "Alemán",
+      "ja": "Japonés",
+      "ko": "Coreano",
+      "zh": "Chino",
+      "pt": "Portugués"
+    },
+    "levels": {
+      "beginner": {
+        "label": "Principiante",
+        "description": "Estás empezando y aprendes frases básicas y gramática."
+      },
+      "intermediate": {
+        "label": "Intermedio",
+        "description": "Puedes conversar y entiendes la mayoría de los textos comunes."
+      },
+      "advanced": {
+        "label": "Avanzado",
+        "description": "Te expresas con fluidez en casi cualquier situación y lees textos complejos."
+      }
+    }
+  },
+  "common": {
+    "defaultListName": "Lista general",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "add": "Añadir",
+    "close": "Cerrar",
+    "attention": "Atención",
+    "error": "Error",
+    "success": "Éxito",
+    "loading": "Cargando...",
+    "retry": "Reintentar",
+    "back": "Volver",
+    "create": "Crear",
+    "tryAgain": "Intentar de nuevo"
+  },
+  "progressScreen": {
+    "loading": "Cargando progreso...",
+    "retryButton": "Reintentar",
+    "title": "Mi progreso",
+    "score": {
+      "title": "Aciertos"
+    },
+    "activity": {
+      "title": "Últimos días"
+    },
+    "reviewsButton": "Ir a repasos",
+    "streak": {
+      "label_one": "{{count}} día seguido",
+      "label_other": "{{count}} días seguidos",
+      "caption_one": "día seguido",
+      "caption_other": "días seguidos"
+    },
+    "performance": {
+      "empty": "Aún no hay datos de rendimiento.",
+      "excellent": "¡Excelente! Dominas tu vocabulario.",
+      "good": "¡Buen trabajo! Sigue así.",
+      "practicing": "Sigue practicando para mejorar tu puntuación."
+    },
+    "attention": {
+      "dueNow_one": "{{count}} palabra para repasar ahora",
+      "dueNow_other": "{{count}} palabras para repasar ahora"
+    },
+    "errors": {
+      "loadFailed": "No se pudo cargar tu progreso."
+    },
+    "words": {
+      "title": "Tus palabras",
+      "new": "Nuevas",
+      "due": "Para repasar",
+      "learning": "Aprendiendo",
+      "scheduled": "Repaso programado",
+      "learned": "Aprendidas"
+    },
+    "reviewsDone_one": "{{count}} repaso hecho",
+    "reviewsDone_other": "{{count}} repasos hechos"
+  },
+  "reviewScreen": {
+    "date": {
+      "never": "Nunca",
+      "invalid": "Fecha no válida"
+    },
+    "item": {
+      "repetitionsLabel": "Repeticiones",
+      "streakLabel": "Racha",
+      "intervalLabel": "Intervalo",
+      "intervalValue_one": "{{count}} día",
+      "intervalValue_other": "{{count}} días",
+      "notStudiedYet": "Aún sin estudiar",
+      "nextReview": "Próximo repaso: {{date}}"
+    },
+    "errors": {
+      "loadFailed": "No se pudieron cargar los repasos.",
+      "listChangeFailed": "No se pudo cambiar la lista de repaso."
+    },
+    "loading": "Cargando repasos...",
+    "retry": "Reintentar",
+    "title": "Repasos",
+    "subtitle": "Mira cuándo vuelve cada palabra.",
+    "lists": {
+      "empty": "Aún no hay listas con repasos."
+    },
+    "summary": {
+      "due": "Para repasar",
+      "new": "Nuevas",
+      "learning": "Aprendiendo",
+      "scheduled": "Programadas"
+    },
+    "buttons": {
+      "reviewPendingAndNew": "Repasar ahora"
+    },
+    "allDone": "¡Todo al día por ahora!",
+    "wordsList": {
+      "title": "Palabras",
+      "count_one": "{{count}} palabra",
+      "count_other": "{{count}} palabras",
+      "empty": "No hay palabras en esta lista de repaso."
+    },
+    "status": {
+      "due": "Para repasar",
+      "new": "Nueva",
+      "learning": "Aprendiendo",
+      "scheduled": "Programada"
+    }
+  },
+  "studyConfig": {
+    "errors": {
+      "loadConfig": "No se pudieron cargar tus listas."
+    },
+    "startSession": {
+      "noVocabTitle": "Nada que practicar",
+      "noVocabMessage": "Ahora mismo no hay palabras de este tipo en esta lista.",
+      "listNotFoundTitle": "Lista no encontrada",
+      "listNotFoundMessage": "No se encontró la lista seleccionada.",
+      "genericErrorTitle": "No se pudo empezar",
+      "genericErrorMessage": "Algo falló al abrir la práctica. Inténtalo de nuevo."
+    },
+    "loadingText": "Cargando tus listas...",
+    "title": "Crea tu práctica",
+    "subtitle": "Elige qué practicar. Solo lleva unos minutos.",
+    "listSection": {
+      "title": "¿Qué lista?",
+      "emptyState": "Aún no tienes listas."
+    },
+    "reviewSection": {
+      "title": "¿Qué palabras?",
+      "quantityTitle": "¿Cuántas?",
+      "scope": {
+        "LAST_10": "Últimas 10",
+        "ALL": "Todas",
+        "DUE": "Para repasar",
+        "NEW": "Nuevas"
+      }
+    },
+    "directionSection": {
+      "title": "Dirección",
+      "option": {
+        "WORD_TO_TRANSLATION": "De palabra a traducción",
+        "TRANSLATION_TO_WORD": "De traducción a palabra"
+      }
+    },
+    "exerciseFormatSection": {
+      "title": "Ejercicio",
+      "option": {
+        "RANDOM": "Variado",
+        "FLASHCARD": "Tarjeta",
+        "MULTIPLE_CHOICE_TRANSLATION": "Opción múltiple",
+        "CLOZE": "Completar la frase",
+        "CHOOSE_CORRECT_EXAMPLE": "Elegir la frase correcta",
+        "WORD_ORDER": "Ordenar la frase",
+        "DICTATION": "Dictado",
+        "MATCH": "Emparejar",
+        "CREATE_SENTENCE": "Escribir una frase"
+      }
+    },
+    "startButton": "Empezar práctica",
+    "more": "Tipo de ejercicio"
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "Escuchar pronunciación",
+      "tabs": {
+        "examples": "Ejemplos",
+        "notes": "Notas"
+      },
+      "practiceWord": "Practicar palabra",
+      "errors": {
+        "loadFailed": "No se pudo cargar esta palabra.",
+        "notFound": "Palabra no encontrada."
+      },
+      "retry": "Intentar de nuevo",
+      "noExamples": "Aún no hay ejemplos.",
+      "noNotes": "Aún no hay notas."
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "Cargando ejercicio...",
+      "finishTitle": "¡Sesión completada!",
+      "finishText": "Terminaste todos los ejercicios de esta sesión.",
+      "noExerciseAvailable": "No hay ejercicios disponibles.",
+      "endSessionButton": "Terminar sesión",
+      "checkAnswer": "Comprobar respuesta",
+      "nextExercise": "Siguiente ejercicio",
+      "score": "Puntuación: {{score}} %",
+      "nextReviewDate": "Próximo repaso: {{date}}",
+      "reviewSoon": "Volverás a ver esta palabra pronto.",
+      "choiceInstruction": {
+        "multipleChoice": "Elige la traducción correcta",
+        "cloze": "Completa la frase",
+        "chooseExample": "Elige el ejemplo correcto"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "Palabra no disponible",
+        "sentenceUnavailable": "Frase no disponible",
+        "chooseExampleWithWord": "¿Qué frase usa \"{{word}}\" correctamente?",
+        "chooseExampleDefault": "¿Qué frase usa la palabra correctamente?"
+      },
+      "choice": {
+        "optionsUnavailable": "Las opciones de este ejercicio no están disponibles."
+      },
+      "label": {
+        "flashcard": "Tarjeta",
+        "multipleChoice": "Opción múltiple",
+        "cloze": "Rellenar huecos",
+        "chooseExample": "Elegir ejemplo",
+        "wordOrder": "Orden de las palabras",
+        "match": "Emparejar",
+        "dictation": "Dictado",
+        "createSentence": "Crear frase",
+        "default": "Ejercicio"
+      },
+      "verdict": {
+        "correct": "¡Correcto!",
+        "partial": "¡Casi!",
+        "incorrect": "Incorrecto",
+        "unavailable": "Resultado no disponible"
+      },
+      "nextReview": {
+        "pending": "por definir",
+        "invalid": "fecha no válida"
+      },
+      "direction": {
+        "wordToTranslation": "Palabra → Traducción",
+        "translationToWord": "Traducción → Palabra"
+      },
+      "unsupported": {
+        "title": "Ejercicio no disponible",
+        "description1": "Esta aplicación aún no admite este tipo de ejercicio:",
+        "description2": "Termina la sesión y empieza otra con un formato distinto."
+      },
+      "flashcard": {
+        "eyebrow": "¿Cuál es la traducción?",
+        "defaultWord": "Palabra",
+        "placeholder": "Escribe tu respuesta"
+      },
+      "dictation": {
+        "eyebrow": "Escucha y escribe",
+        "audioTitle": "Escucha con atención",
+        "audioDescription": "Toca para escuchar y escribe lo que oigas.",
+        "speedLabel": "Velocidad",
+        "speedNormal": "Normal",
+        "speedSlow": "Lenta",
+        "replay": "Escuchar",
+        "skip": "Ahora no puedo escuchar",
+        "skipping": "Saltando...",
+        "hint": "Pista: {{hint}}",
+        "placeholder": "Escribe lo que oíste",
+        "correctAnswerTitle": "Respuesta correcta"
+      },
+      "createSentence": {
+        "eyebrow": "Crea una frase con la palabra",
+        "defaultWord": "Palabra",
+        "requirementUseWord": "Usa la palabra en la frase",
+        "requirementMinWords_one": "Escribe al menos {{count}} palabra",
+        "requirementMinWords_other": "Escribe al menos {{count}} palabras",
+        "requirementLanguage": "Escribe en el idioma que estás aprendiendo",
+        "placeholder": "Escribe tu frase",
+        "wordCount": "palabra(s)",
+        "correctionTitle": "Frase corregida",
+        "issuesTitle": "Qué mejorar"
+      },
+      "wordOrder": {
+        "eyebrow": "Forma la frase",
+        "instruction": "Toca las palabras para ponerlas en el orden correcto.",
+        "emptyText": "Tu frase aparecerá aquí",
+        "availableLabel": "Palabras disponibles",
+        "correctionTitle": "Corrección",
+        "correctionDescription": "En verde, las palabras en su sitio. En rojo, las que están fuera de lugar.",
+        "correctAnswerTitle": "Frase correcta"
+      },
+      "match": {
+        "eyebrow": "Une las parejas",
+        "instruction": "Toca una palabra y luego su traducción.",
+        "pairsUnavailable": "Las parejas de este ejercicio no están disponibles.",
+        "wordsColumn": "Palabras",
+        "translationsColumn": "Traducciones",
+        "progress": "{{matched}} de {{total}} parejas formadas",
+        "correctionTitle": "Corrección de las parejas",
+        "correctionDescription": "Mira la traducción correcta de cada palabra.",
+        "yourAnswer": "Tu respuesta:",
+        "notMatched": "sin pareja",
+        "correctAnswer": "Correcto: {{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "Sesión de estudio no encontrada.",
+        "initialExerciseNotFound": "No se encontró el primer ejercicio.",
+        "loadExerciseFailed": "No se pudo cargar el ejercicio.",
+        "dictationTextMissing": "El texto del dictado no está disponible.",
+        "dictationLocaleMissing": "El idioma del dictado no está disponible.",
+        "dictationPlaybackFailed": "No se pudo reproducir el audio.",
+        "matchPairsNotLoaded": "No se cargaron las parejas.",
+        "typeNotAvailable": "El ejercicio de tipo {{type}} aún no está disponible.",
+        "invalidResponseShape": "La respuesta no tiene el formato esperado.",
+        "exerciseNotFound": "Ejercicio no encontrado.",
+        "evaluateFailed": "No se pudo evaluar tu respuesta. Inténtalo de nuevo.",
+        "nextExerciseFailed": "No se pudo cargar el siguiente ejercicio.",
+        "skipFailed": "No se pudo saltar el ejercicio."
+      },
+      "alerts": {
+        "chooseAnswerTitle": "Elige una respuesta",
+        "chooseAnswerMessage": "Selecciona una opción antes de comprobar.",
+        "typeAnswerTitle": "Escribe una respuesta",
+        "typeAnswerMessage": "Escribe tu respuesta antes de comprobar.",
+        "buildSentenceTitle": "Forma la frase",
+        "buildSentenceMessage": "Toca las palabras para formar la frase antes de comprobar.",
+        "incompleteSentenceTitle": "Frase incompleta",
+        "incompleteSentenceMessage": "Usa todas las palabras disponibles.",
+        "completeAllPairsTitle": "Faltan parejas",
+        "completeAllPairsMessage": "Une todas las parejas antes de comprobar.",
+        "typeWhatYouHeardTitle": "Escribe lo que oíste",
+        "typeWhatYouHeardMessage": "Escribe la frase del audio antes de comprobar.",
+        "writeSentenceTitle": "Escribe una frase",
+        "writeSentenceMessage": "Crea una frase con la palabra antes de comprobar.",
+        "endSessionTitle": "¿Terminar sesión?",
+        "endSessionMessage": "Puedes empezar otra sesión cuando quieras.",
+        "continueStudying": "Seguir estudiando",
+        "endSessionConfirm": "Terminar"
+      }
+    },
+    "results": {
+      "preparing": "Preparando tus resultados...",
+      "unavailableTitle": "Resultados no disponibles",
+      "unavailableText": "No se pudieron cargar los resultados de esta sesión.",
+      "sessionCompleted": "¡Sesión completada!",
+      "performanceLabel": "Rendimiento",
+      "performance": {
+        "excellent": "¡Excelente!",
+        "veryGood": "¡Muy bien!",
+        "goodProgress": "¡Buen progreso!",
+        "keepPracticing": "¡Sigue practicando!"
+      },
+      "metrics": {
+        "answered": "Respondidos",
+        "duration": "Duración",
+        "known": "Aciertos",
+        "review": "Por repasar"
+      },
+      "correct": "Correctos",
+      "partial": "Parciales",
+      "incorrect": "Incorrectos",
+      "skipped": "Saltados",
+      "exercisesPracticed": "Ejercicios practicados",
+      "exercisesSkipped": "Ejercicios saltados",
+      "timesCount_one": "{{count}} vez",
+      "timesCount_other": "{{count}} veces",
+      "viewReviews": "Ver repasos",
+      "studyAgain": "Estudiar de nuevo",
+      "backToHome": "Volver al inicio",
+      "details": "Ver detalles",
+      "finish": "Listo",
+      "goodbye": "Por hoy está genial. ¡Hasta mañana!"
+    }
+  },
+  "onboarding": {
+    "common": {
+      "continueButton": "Continuar"
+    },
+    "languageDropdown": {
+      "placeholder": "Selecciona un idioma"
+    },
+    "flow": {
+      "alerts": {
+        "attentionTitle": "Atención",
+        "selectLanguages": "Elige tu idioma nativo y el idioma que quieres aprender.",
+        "selectLevel": "Elige tu nivel.",
+        "selectInterest": "Elige al menos un interés.",
+        "successTitle": "¡Todo listo!",
+        "successMessage": "Se creó tu perfil.",
+        "errorTitle": "Error",
+        "errorMessage": "No se pudo crear tu perfil. Comprueba que el servidor esté encendido e inténtalo de nuevo."
+      }
+    },
+    "step1": {
+      "nativeLanguageTitle": "¿Cuál es tu idioma nativo?",
+      "nativeLanguageLabel": "Idioma nativo",
+      "targetLanguageTitle": "¿Qué idioma quieres aprender?",
+      "searchPlaceholder": "Buscar idioma",
+      "continueButton": "Continuar"
+    },
+    "step2": {
+      "title": "¿Cuál es tu nivel?"
+    },
+    "step3": {
+      "title": "¿Cuáles son tus intereses?",
+      "searchPlaceholder": "Buscar interés",
+      "customInterestLabel": "Otro interés",
+      "customInterestPlaceholder": "Escribe un interés",
+      "addButton": "Añadir",
+      "startButton": "Empezar",
+      "preparing": "Preparando tus palabras y tus textos. Puede tardar hasta un minuto.",
+      "alerts": {
+        "attentionTitle": "Atención",
+        "duplicateInterest": "Ya añadiste este interés."
+      }
+    },
+    "interests": {
+      "tv_series": "Series",
+      "football": "Fútbol",
+      "volleyball": "Voleibol",
+      "basketball": "Baloncesto",
+      "books": "Libros",
+      "nature": "Naturaleza",
+      "meditation": "Meditación",
+      "history": "Historia",
+      "philosophy": "Filosofía",
+      "psychology": "Psicología",
+      "technology": "Tecnología",
+      "music": "Música",
+      "travel": "Viajes",
+      "cooking": "Cocina",
+      "work": "Trabajo"
+    }
+  },
+  "levels": {
+    "beginner": {
+      "label": "Principiante",
+      "description": "Estás empezando y aprendes frases básicas y gramática."
+    },
+    "intermediate": {
+      "label": "Intermedio",
+      "description": "Puedes conversar y entiendes la mayoría de los textos comunes."
+    },
+    "advanced": {
+      "label": "Avanzado",
+      "description": "Te expresas con fluidez en casi cualquier situación y lees textos complejos."
+    }
+  },
+  "editVocab": {
+    "title": "Editar palabra",
+    "delete": "Eliminar palabra",
+    "deleteTitle": "¿Eliminar \"{{word}}\"?",
+    "deleteMessage": "También se eliminarán sus ejemplos, notas y progreso. No se puede deshacer.",
+    "deleteFailed": "No se pudo eliminar la palabra. Inténtalo de nuevo.",
+    "duplicate": "Esta palabra ya existe en esta lista.",
+    "loadFailed": "No se pudo cargar la palabra.",
+    "saveFailed": "No se pudieron guardar los cambios. Inténtalo de nuevo."
+  },
+  "manageList": {
+    "options": "Opciones de la lista",
+    "vocabOptions": "Opciones de {{word}}",
+    "rename": "Renombrar lista",
+    "renameFailed": "No se pudo renombrar la lista. Inténtalo de nuevo.",
+    "delete": "Eliminar lista",
+    "deleteTitle": "¿Eliminar \"{{name}}\"?",
+    "deleteMessage_one": "También se eliminarán la palabra de esta lista y su progreso. No se puede deshacer.",
+    "deleteMessage_other": "También se eliminarán las {{count}} palabras de esta lista y su progreso. No se puede deshacer.",
+    "deleteEmptyMessage": "Esta lista está vacía. No se puede deshacer.",
+    "deleteFailed": "No se pudo eliminar la lista. Inténtalo de nuevo."
+  },
+  "vocabNotes": {
+    "add": "Añadir nota",
+    "edit": "Editar nota",
+    "delete": "Eliminar nota",
+    "placeholder": "Ej.: un truco para recordarla, un sinónimo, dónde viste la palabra",
+    "saveFailed": "No se pudo guardar la nota. Inténtalo de nuevo.",
+    "deleteTitle": "¿Eliminar esta nota?",
+    "deleteMessage": "No se puede deshacer.",
+    "deleteFailed": "No se pudo eliminar la nota. Inténtalo de nuevo."
+  },
+  "learnedVocab": {
+    "badge": "Aprendida",
+    "mark": "Marcar como aprendida",
+    "unmark": "Volver a estudiar",
+    "markHint": "Sale de tus repasos, ejercicios y recordatorios. Puedes deshacerlo.",
+    "unmarkHint": "Esta palabra está fuera de tus repasos, ejercicios y recordatorios.",
+    "section": "Aprendidas ({{count}})",
+    "allLearned": "Ya aprendiste todas las palabras de esta lista.",
+    "failed": "No se pudo guardar. Inténtalo de nuevo."
+  },
+  "words": {
+    "title": "Palabras",
+    "loadFailed": "No se pudieron cargar tus palabras.",
+    "recent": "Añadidas hace poco",
+    "allLearnedTitle": "¡Las aprendiste todas!",
+    "allLearnedText": "Añade palabras nuevas para seguir creciendo.",
+    "emptyTitle": "Aún no hay palabras",
+    "emptyText": "¿Oíste o leíste algo nuevo? Guárdalo aquí.",
+    "lists": {
+      "count_one": "{{count}} palabra",
+      "count_other": "{{count}} palabras",
+      "unit_one": "palabra",
+      "unit_other": "palabras",
+      "learned_one": "{{count}} aprendida",
+      "learned_other": "{{count}} aprendidas",
+      "new": "Nueva lista",
+      "count_zero": "0 palabras",
+      "unit_zero": "palabras"
+    },
+    "practice": {
+      "title": "Practicar",
+      "reviews": "Repasos",
+      "reviewsText": "Todo al día",
+      "custom": "Práctica libre",
+      "customText": "A tu manera"
+    }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "goHome": "Ir al inicio"
+  }
+}
