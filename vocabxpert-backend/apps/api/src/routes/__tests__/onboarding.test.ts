@@ -29,7 +29,6 @@ const reading = {
 
 async function signUp(answer: (prompt: string) => Response) {
   process.env.GEMINI_API_KEY = "teste";
-  process.env.GEMINI_MODEL = "teste";
   globalThis.fetch = (async (_url: unknown, init: { body: string }) =>
     answer(JSON.parse(init.body).contents[0].parts[0].text)) as unknown as typeof fetch;
 

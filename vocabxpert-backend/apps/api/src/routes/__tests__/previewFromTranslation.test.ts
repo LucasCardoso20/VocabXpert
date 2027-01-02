@@ -31,7 +31,6 @@ describe("POST /vocabs/preview-from-translation", () => {
 
   beforeEach(async () => {
     process.env.GEMINI_API_KEY = "teste";
-    process.env.GEMINI_MODEL = "teste";
     activeLearningLanguage = { id: "l1", language: "en", level: "BEGINNER" };
     prompt = "";
 

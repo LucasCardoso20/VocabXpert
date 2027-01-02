@@ -1,4 +1,5 @@
 import { askGeminiForJson } from "../askGemini.js";
+import { FALLBACK_MODEL, MAIN_MODEL } from "../models.js";
 
 const realFetch = globalThis.fetch;
 let models: string[];
@@ -25,7 +26,6 @@ const ask = () =>
 describe("askGeminiForJson", () => {
   beforeEach(() => {
     process.env.GEMINI_API_KEY = "teste";
-    process.env.GEMINI_MODEL = "antigo";
   });
   afterEach(() => {
     globalThis.fetch = realFetch;
@@ -34,7 +34,7 @@ describe("askGeminiForJson", () => {
   it.each([404, 429, 503])("usa o modelo reserva quando o principal responde %i", async (status) => {
     mockAi(failure(status), '{"ok":true}');
     expect(await ask()).toEqual({ ok: true });
-    expect(models).toEqual(["antigo", "gemini-3.5-flash-lite"]);
+    expect(models).toEqual([MAIN_MODEL, FALLBACK_MODEL]);
   });
 
   it("tenta de novo quando a resposta vem fora do formato", async () => {
@@ -50,6 +50,6 @@ describe("askGeminiForJson", () => {
 
   it("informa o motivo da última falha", async () => {
     mockAi(failure(503), failure(429));
-    await expect(ask()).rejects.toMatchObject({ reason: "QUOTA", model: "gemini-3.5-flash-lite" });
+    await expect(ask()).rejects.toMatchObject({ reason: "QUOTA", model: FALLBACK_MODEL });
   });
 });

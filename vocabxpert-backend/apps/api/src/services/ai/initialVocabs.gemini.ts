@@ -35,10 +35,8 @@ export async function generateInitialVocabsViaGemini(
   input: GenerateInitialVocabsInput
 ): Promise<z.infer<typeof InitialVocabListSchema>> { // ✅ Retornar o tipo correto
   const apiKey = process.env.GEMINI_API_KEY;
-  const modelName = process.env.GEMINI_MODEL; // ✅ Usar GEMINI_MODEL
 
   if (!apiKey) throw new Error("MISSING_GEMINI_API_KEY");
-  if (!modelName) throw new Error("MISSING_GEMINI_MODEL_NAME"); // ✅ Lançar erro se o nome do modelo estiver faltando
 
   if (input.count !== 10) {
     throw new Error("INVALID_INITIAL_VOCABS_COUNT");

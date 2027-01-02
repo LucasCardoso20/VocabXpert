@@ -1,7 +1,5 @@
 import { GoogleGenerativeAI, GoogleGenerativeAIFetchError } from "@google/generative-ai";
-
-/** Usado quando GEMINI_MODEL falha ou não existe mais. Cada modelo tem a própria cota grátis. */
-const FALLBACK_MODEL = "gemini-3.5-flash-lite";
+import { FALLBACK_MODEL, MAIN_MODEL } from "./models.js";
 
 export type AiFailure = "KEY" | "MODEL" | "QUOTA" | "OVERLOADED" | "TIMEOUT" | "FORMAT" | "OTHER";
 
@@ -66,8 +64,7 @@ export async function askGeminiForJson<T>(
   timeoutMs = 18000
 ): Promise<T> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  const mainModel = process.env.GEMINI_MODEL?.trim() || FALLBACK_MODEL;
-  if (!apiKey) throw new AiError("KEY", mainModel, "GEMINI_API_KEY não definida");
+  if (!apiKey) throw new AiError("KEY", MAIN_MODEL, "GEMINI_API_KEY não definida");
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const deadline = Date.now() + timeoutMs;
@@ -89,14 +86,10 @@ export async function askGeminiForJson<T>(
   };
 
   try {
-    return await attempt(mainModel, timeoutMs * 0.6);
+    return await attempt(MAIN_MODEL, timeoutMs * 0.6);
   } catch (error) {
-    const { reason } = error as AiError;
-    const sameModel = mainModel === FALLBACK_MODEL;
-    const canRetry = reason !== "KEY" && !(sameModel && (reason === "QUOTA" || reason === "MODEL"));
-
     console.warn(`Gemini falhou: ${(error as AiError).message}`);
-    if (!canRetry) throw error;
+    if ((error as AiError).reason === "KEY") throw error;
 
     return await attempt(FALLBACK_MODEL, deadline - Date.now());
   }

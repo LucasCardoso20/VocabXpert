@@ -56,7 +56,6 @@ describe("/readings", () => {
 
   beforeEach(async () => {
     process.env.GEMINI_API_KEY = "teste";
-    process.env.GEMINI_MODEL = "teste";
     language = { id: "l1", language: "en", level: "BEGINNER" };
     interests = ["football", "music"];
     stored = [];

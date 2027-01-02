@@ -5,6 +5,7 @@ import { ExerciseType } from "@vocabxpert/db";
 import { z } from "zod";
 import { languageNameForPrompt } from "../../lib/languages.js";
 import { callGeminiWithResilience } from "./geminiClient.js";
+import { MAIN_MODEL } from "./models.js";
 
 const IssueSchema = z.object({
   type: z.enum(["grammar", "spelling", "vocabulary", "meaning", "other"]),
@@ -146,7 +147,7 @@ Return only valid JSON, without Markdown fences:
       verdict: geminiResult.data.verdict,
       feedback: geminiResult.data.feedback,
       score: geminiResult.data.score,
-      aiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash", // Modelo usado
+      aiModel: MAIN_MODEL,
       latencyMs: latencyMs,
     };
   } else {

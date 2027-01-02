@@ -2,6 +2,7 @@ import type { FastifyPluginAsync } from "fastify";
 import { prisma } from "@vocabxpert/db";
 import { OnboardingBodySchema, OnboardingResponseSchema } from "../http/onboarding.js";
 import { generateInitialVocabsViaGemini } from "../services/ai/initialVocabs.gemini.js";
+import { MAIN_MODEL } from "../services/ai/models.js";
 import { availableEmail, findRegisteredUser } from "../services/auth/registeredUser.ts";
 import { createStarterTexts } from "../services/readings/library.js";
 import { wordFields } from "../utils/wordFields.js";
@@ -148,7 +149,7 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
           step: "GEMINI_CALL_START",
           count: INITIAL_VOCABS_COUNT,
           hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
-          model: process.env.GEMINI_MODEL, // ok logar o nome do modelo, não é segredo
+          model: MAIN_MODEL,
         },
         "onboarding"
       );
