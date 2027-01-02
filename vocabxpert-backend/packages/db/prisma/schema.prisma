@@ -275,3 +275,17 @@ model StudyAttempt {
   @@index([exerciseId, createdAt])
   @@index([userId, createdAt])
 }
+
+// Texto para leitura criado pela IA. É de todos os usuários com o mesmo idioma, nível e interesse.
+model ReadingText {
+  id         String      @id @default(uuid())
+  language   String
+  level      TargetLevel
+  interest   String
+  title      String
+  paragraphs Json // string[]
+  questions  Json // { question, options }[], com a opção correta primeiro
+  createdAt  DateTime    @default(now())
+
+  @@index([language, level, interest, createdAt])
+}

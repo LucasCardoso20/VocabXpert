@@ -260,6 +260,17 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get studyAttempt(): Prisma.StudyAttemptDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    /**
+     * `prisma.readingText`: Exposes CRUD operations for the **ReadingText** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more ReadingTexts
+      * const readingTexts = await prisma.readingText.findMany()
+      * ```
+      */
+    get readingText(): Prisma.ReadingTextDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;
 //# sourceMappingURL=class.d.ts.map

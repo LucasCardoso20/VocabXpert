@@ -86,4 +86,9 @@ export type StudyExercise = Prisma.StudyExerciseModel;
  *
  */
 export type StudyAttempt = Prisma.StudyAttemptModel;
+/**
+ * Model ReadingText
+ *
+ */
+export type ReadingText = Prisma.ReadingTextModel;
 //# sourceMappingURL=client.d.ts.map

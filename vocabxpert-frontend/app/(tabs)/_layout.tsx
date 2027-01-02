@@ -33,6 +33,13 @@ export default function TabsLayout() {
       />
 
       <Tabs.Screen
+        name="read"
+        options={{
+          title: t('tabs.read'),
+        }}
+      />
+
+      <Tabs.Screen
         name="reviews"
         options={{
           title: t('tabs.reviews'), // Usando a chave de tradução

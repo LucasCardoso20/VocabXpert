@@ -79,7 +79,8 @@ export const ModelName = {
     VocabProgress: 'VocabProgress',
     StudySession: 'StudySession',
     StudyExercise: 'StudyExercise',
-    StudyAttempt: 'StudyAttempt'
+    StudyAttempt: 'StudyAttempt',
+    ReadingText: 'ReadingText'
 };
 /**
  * Enums
@@ -206,6 +207,16 @@ export const StudyAttemptScalarFieldEnum = {
     aiVerdict: 'aiVerdict',
     aiModel: 'aiModel',
     aiLatencyMs: 'aiLatencyMs',
+    createdAt: 'createdAt'
+};
+export const ReadingTextScalarFieldEnum = {
+    id: 'id',
+    language: 'language',
+    level: 'level',
+    interest: 'interest',
+    title: 'title',
+    paragraphs: 'paragraphs',
+    questions: 'questions',
     createdAt: 'createdAt'
 };
 export const SortOrder = {
