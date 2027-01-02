@@ -1,5 +1,11 @@
 {
   "auth": {
+    "google": {
+      "or": "or",
+      "continue": "Continue with Google",
+      "passwordNeeded": "This email already has an account with a password. Sign in with it once to connect Google to the same account.",
+      "notConfigured": "Google sign-in is not available yet. Use your email and password."
+    },
     "signIn": {
       "title": "Sign in",
       "subtitle": "Sign in to see your words on any device.",
@@ -41,7 +47,7 @@
       "invalidEmail": "Enter a valid email.",
       "weakPassword": "Use a stronger password with at least 6 characters.",
       "emailInUse": "An account with this email already exists. Try signing in.",
-      "wrongCredentials": "Wrong email or password.",
+      "wrongCredentials": "Wrong email or password. If you have signed in with Google before, use the Google button.",
       "tooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
       "disabled": "This account has been disabled.",
       "sessionExpired": "Your session has expired. Sign in again.",

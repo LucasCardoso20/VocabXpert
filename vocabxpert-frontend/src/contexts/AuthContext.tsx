@@ -5,6 +5,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 
@@ -16,8 +17,10 @@ import {
 import {
   AuthError,
   createAccount,
+  linkGoogle,
   signInWithPassword,
   type FirebaseTokens,
+  type GooglePendingLink,
   type SessionEndCode,
 } from '../services/auth/firebaseAuth';
 import {
@@ -27,6 +30,7 @@ import {
   setSessionExpiredHandler,
   startSession,
 } from '../services/auth/session';
+import { signInWithGoogle as askGoogle } from '../services/auth/googleSignIn';
 import { restoreAppLanguage } from '../i18n/i18n';
 import { appStorage } from '../storage/appStorage';
 import { restoreDevUser } from '../storage/restoreDevUser';
@@ -53,6 +57,11 @@ type AuthContextValue = {
   /** Por que o app voltou sozinho para o login; null se a pessoa saiu. */
   sessionEndCode: SessionEndCode | null;
   signIn: (email: string, password: string) => Promise<void>;
+  /**
+   * Devolve um e-mail quando ele já tem conta com senha: entrar com ela uma
+   * vez liga o Google à mesma conta. Nos outros casos, devolve null.
+   */
+  signInWithGoogle: (locale: string) => Promise<string | null>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   linkLegacyWords: () => Promise<void>;
@@ -182,9 +191,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [loadAccount, signOut]
   );
 
+  const pendingGoogleLink = useRef<GooglePendingLink | null>(null);
+
   const signIn = useCallback(
-    async (email: string, password: string) =>
-      enter(await signInWithPassword(email, password)),
+    async (email: string, password: string) => {
+      const tokens = await signInWithPassword(email, password);
+      const link = pendingGoogleLink.current;
+      pendingGoogleLink.current = null;
+
+      if (link && link.email.toLowerCase() === email.toLowerCase()) {
+        // Se a ligação falhar, a senha continua valendo.
+        await enter(await linkGoogle(tokens, link).catch(() => tokens));
+        return;
+      }
+
+      await enter(tokens);
+    },
+    [enter]
+  );
+
+  const signInWithGoogle = useCallback(
+    async (locale: string) => {
+      pendingGoogleLink.current = null;
+
+      const result = await askGoogle(locale);
+
+      if (!result) return null; // Fechou a tela do Google.
+
+      if ('pendingLink' in result) {
+        pendingGoogleLink.current = result.pendingLink;
+        return result.pendingLink.email;
+      }
+
+      await enter(result.tokens);
+
+      return null;
+    },
     [enter]
   );
 
@@ -234,6 +276,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       userId,
       sessionEndCode,
       signIn,
+      signInWithGoogle,
       signUp,
       signOut,
       linkLegacyWords,
@@ -245,6 +288,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       userId,
       sessionEndCode,
       signIn,
+      signInWithGoogle,
       signUp,
       signOut,
       linkLegacyWords,

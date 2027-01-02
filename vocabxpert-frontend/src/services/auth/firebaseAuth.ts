@@ -124,6 +124,65 @@ export async function signInWithPassword(email: string, password: string) {
   );
 }
 
+const GOOGLE = 'google.com';
+
+/** Endereço da tela de login do Google e a chave que amarra a resposta a este pedido. */
+export async function startGoogleSignIn(continueUri: string, locale: string) {
+  const data = await callAccounts('createAuthUri', {
+    providerId: GOOGLE,
+    continueUri,
+    authFlowType: 'CODE_FLOW',
+    customParameter: { prompt: 'select_account', hl: locale },
+  });
+
+  return { authUri: String(data.authUri), sessionId: String(data.sessionId) };
+}
+
+export type GoogleSignInResult =
+  | { tokens: FirebaseTokens }
+  /** Conta com senha no mesmo e-mail, que o Google não garante ser da pessoa. */
+  | { pendingLink: GooglePendingLink };
+
+export type GooglePendingLink = { email: string; pendingToken: string };
+
+/** O Firebase troca o código do Google com a chave secreta que só ele guarda. */
+export async function finishGoogleSignIn(
+  responseUrl: string,
+  sessionId: string
+): Promise<GoogleSignInResult> {
+  const data = await callAccounts('signInWithIdp', {
+    requestUri: responseUrl,
+    sessionId,
+    returnSecureToken: true,
+    returnIdpCredential: true,
+  });
+
+  if (data.needConfirmation) {
+    return {
+      pendingLink: { email: data.email, pendingToken: data.pendingToken },
+    };
+  }
+
+  if (!data.idToken) throw new AuthError('unknown');
+
+  return { tokens: toTokens(data) };
+}
+
+/** Liga o Google à conta com senha que acabou de entrar. */
+export async function linkGoogle(
+  tokens: FirebaseTokens,
+  { pendingToken }: GooglePendingLink
+): Promise<FirebaseTokens> {
+  const data = await callAccounts('signInWithIdp', {
+    requestUri: 'http://localhost',
+    idToken: tokens.idToken,
+    pendingToken,
+    returnSecureToken: true,
+  });
+
+  return data.idToken ? toTokens(data) : tokens;
+}
+
 export async function createAccount(
   name: string,
   email: string,
