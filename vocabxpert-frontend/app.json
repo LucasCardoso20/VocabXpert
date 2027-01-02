@@ -24,6 +24,7 @@
       "package": "com.vocabxpert.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
+        "monochromeImage": "./assets/images/adaptive-icon-monochrome.png",
         "backgroundColor": "#2563EB"
       },
       "edgeToEdgeEnabled": true,
