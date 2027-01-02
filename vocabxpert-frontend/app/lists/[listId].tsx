@@ -29,7 +29,7 @@ import {
   cacheInitialStudyExercise,
   createStudySession,
 } from '../../src/screens/study/services/studyService';
-import { deleteVocab } from '../../src/screens/vocab/services/vocabDetailService';
+import { deleteVocab, setVocabLearned } from '../../src/screens/vocab/services/vocabDetailService';
 import ListNameModal from '../../src/screens/lists/ListNameModal';
 import ActionMenu, { type ActionMenuItem } from '../../src/components/common/ActionMenu';
 import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
@@ -39,6 +39,9 @@ import { getListName } from '@/src/i18n/listName';
 const STUDY_SESSION_SIZE = 10;
 
 type OpenModal = 'listMenu' | 'renameList' | 'deleteList' | 'vocabMenu' | 'deleteVocab' | null;
+
+/** As aprendidas ficam no fim da lista, atrás de um título que abre e fecha. */
+type Row = VocabListItem | { id: 'learned-header' };
 
 export default function VocabListDetailScreen() {
   const { t } = useTranslation(); // Inicialize o hook de tradução
@@ -51,6 +54,7 @@ export default function VocabListDetailScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const [query, setQuery] = useState('');
+  const [showLearned, setShowLearned] = useState(false);
 
   const [openModal, setOpenModal] = useState<OpenModal>(null);
   const [selectedVocab, setSelectedVocab] = useState<VocabListItem | null>(null);
@@ -138,8 +142,43 @@ export default function VocabListDetailScreen() {
     );
   }, [data?.items, query]);
 
-  const renderItem = useCallback(
-    ({ item }: { item: VocabListItem }) => (
+  const studyingItems = filteredItems.filter((item) => !item.learnedAt);
+  const learnedItems = filteredItems.filter((item) => item.learnedAt);
+  // Na busca, as aprendidas aparecem sem precisar abrir a seção.
+  const learnedOpen = showLearned || !!query.trim();
+  const rows: Row[] = [...studyingItems];
+  if (learnedItems.length > 0) {
+    rows.push({ id: 'learned-header' }, ...(learnedOpen ? learnedItems : []));
+  }
+
+  const toggleLearned = useCallback(
+    async (item: VocabListItem) => {
+      const save = (learnedAt: string | null) =>
+        setData(
+          (prev) =>
+            prev && {
+              ...prev,
+              items: prev.items.map((other) =>
+                other.id === item.id ? { ...other, learnedAt } : other
+              ),
+            }
+        );
+
+      // Muda na hora e volta atrás se o servidor recusar.
+      save(item.learnedAt ? null : new Date().toISOString());
+      try {
+        await setVocabLearned(item.id, !item.learnedAt);
+      } catch (e: any) {
+        console.error('Erro ao marcar como aprendida:', e?.response?.data || e?.message || e);
+        save(item.learnedAt ?? null);
+        Alert.alert(t('common.error'), t('learnedVocab.failed'));
+      }
+    },
+    [t]
+  );
+
+  const renderVocab = useCallback(
+    (item: VocabListItem) => (
       <Pressable
         style={styles.row}
         onPress={() => {
@@ -162,6 +201,19 @@ export default function VocabListDetailScreen() {
         </View>
 
         <Pressable
+          style={styles.learnedBtn}
+          onPress={() => toggleLearned(item)}
+          accessibilityRole="button"
+          accessibilityLabel={`${t(item.learnedAt ? 'learnedVocab.unmark' : 'learnedVocab.mark')}: ${item.word}`}
+        >
+          <Ionicons
+            name={item.learnedAt ? 'checkmark-circle' : 'checkmark-circle-outline'}
+            size={24}
+            color={item.learnedAt ? colors.success : colors.light}
+          />
+        </Pressable>
+
+        <Pressable
           style={styles.rowMenuBtn}
           onPress={() => {
             setSelectedVocab(item);
@@ -175,8 +227,30 @@ export default function VocabListDetailScreen() {
         </Pressable>
       </Pressable>
     ),
-    [router, t]
+    [router, t, toggleLearned]
   );
+
+  const renderItem = ({ item }: { item: Row }) =>
+    'word' in item ? (
+      renderVocab(item)
+    ) : (
+      <Pressable
+        style={styles.learnedHeader}
+        onPress={() => setShowLearned((open) => !open)}
+        disabled={!!query.trim()}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: learnedOpen }}
+      >
+        <Text style={styles.learnedHeaderText}>
+          {t('learnedVocab.section', { count: learnedItems.length })}
+        </Text>
+        <Ionicons
+          name={learnedOpen ? 'chevron-up' : 'chevron-down'}
+          size={18}
+          color={colors.muted}
+        />
+      </Pressable>
+    );
 
   if (loading) {
     return (
@@ -283,7 +357,7 @@ export default function VocabListDetailScreen() {
         </Pressable>
       </View>
 
-      {data.items.length > 0 && (
+      {data.items.some((item) => !item.learnedAt) && (
         <Pressable
           style={[styles.primaryBtn, styles.studyBtn]}
           onPress={onStudyList}
@@ -323,12 +397,17 @@ export default function VocabListDetailScreen() {
 
       {/* List */}
       <FlatList
-        data={filteredItems}
+        data={rows}
         keyExtractor={(item) => item.id}
         renderItem={renderItem}
         contentContainerStyle={[styles.listContent, filteredItems.length === 0 && { flex: 1 }]}
         ItemSeparatorComponent={() => <View style={{ height: spacing.s2 }} />}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} />}
+        ListHeaderComponent={
+          studyingItems.length === 0 && learnedItems.length > 0 && !query.trim() ? (
+            <Text style={styles.allLearned}>{t('learnedVocab.allLearned')}</Text>
+          ) : null
+        }
         ListEmptyComponent={
           <View style={styles.empty}>
             <Text style={styles.emptyTitle}>
@@ -447,6 +526,32 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   headerCenter: { flex: 1, alignItems: 'center' },
+  learnedBtn: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  learnedHeader: {
+    minHeight: 44,
+    marginTop: spacing.s2,
+    paddingHorizontal: spacing.s1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  learnedHeaderText: {
+    fontSize: 14,
+    color: colors.muted,
+    fontFamily: 'DM Sans SemiBold',
+  },
+  allLearned: {
+    paddingVertical: spacing.s4,
+    fontSize: 13,
+    color: colors.muted,
+    fontFamily: 'DM Sans',
+    textAlign: 'center',
+  },
   rowMenuBtn: {
     width: 32,
     height: 40,

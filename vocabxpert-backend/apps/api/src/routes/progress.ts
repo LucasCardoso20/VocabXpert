@@ -96,6 +96,7 @@ export const progressRoutes: FastifyPluginAsync = async (app) => {
         },
         select: {
           id: true,
+          learnedAt: true,
           progresses: {
             where: {
               userId: req.userId,
@@ -162,6 +163,9 @@ export const progressRoutes: FastifyPluginAsync = async (app) => {
     let scheduled = 0;
 
     for (const vocab of vocabs) {
+      // Conta no total, mas não está mais em estudo.
+      if (vocab.learnedAt) continue;
+
       const progress = vocab.progresses[0] ?? null;
 
       if (!progress) {

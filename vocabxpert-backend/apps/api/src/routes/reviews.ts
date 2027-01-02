@@ -75,6 +75,7 @@ export const reviewsRoutes: FastifyPluginAsync = async (app) => {
       where: {
         userId: req.userId,
         listId: query.listId,
+        learnedAt: null,
       },
       select: {
         id: true,

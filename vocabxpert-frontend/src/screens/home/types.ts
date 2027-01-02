@@ -20,6 +20,8 @@ export type SearchableVocab = {
 
 export type HomeData = {
   vocabs: VocabCard[];
+  /** Verdadeiro quando a lista padrão tem palavras, mas todas já foram aprendidas. */
+  allLearned: boolean;
   lists: VocabList[];
   searchableVocabs: SearchableVocab[];
   /** Verdadeiro quando as palavras de alguma lista não carregaram. */

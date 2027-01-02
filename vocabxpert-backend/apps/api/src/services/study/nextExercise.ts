@@ -50,11 +50,17 @@ if (!user) {
 
   const vocabIds = parseStrings(session.vocabIds);
 
-  // Pula palavras apagadas ou movidas para outra lista depois que a sessão começou.
+  // Pula palavras apagadas, movidas para outra lista ou aprendidas depois que a sessão começou.
+  // A primeira pode já estar aprendida: é o "Praticar Palavra", pedido para ela.
   const available = new Set(
     (
       await prisma.vocab.findMany({
-        where: { id: { in: vocabIds }, userId: input.userId, listId: session.listId },
+        where: {
+          id: { in: vocabIds },
+          userId: input.userId,
+          listId: session.listId,
+          ...(session.currentIndex > 0 && { learnedAt: null }),
+        },
         select: { id: true },
       })
     ).map((v) => v.id)

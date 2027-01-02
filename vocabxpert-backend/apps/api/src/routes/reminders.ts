@@ -24,6 +24,7 @@ export const remindersRoutes: FastifyPluginAsync = async (app) => {
       where: {
         userId: req.userId,
         list: { learningLanguageId: activeLanguage.id },
+        learnedAt: null,
         // Sem tradução não há o que mostrar na notificação.
         translation: { not: null },
         NOT: { translation: "" },

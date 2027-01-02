@@ -16,6 +16,7 @@ type ApiVocab = {
   wordNormalized: string;
   translation: string | null;
   createdAt: string;
+  learnedAt?: string | null;
 };
 
 export async function fetchHomeData(): Promise<HomeData> {
@@ -94,7 +95,8 @@ export async function fetchHomeData(): Promise<HomeData> {
     searchIncomplete = true;
   });
 
-  const vocabs: VocabCard[] = defaultVocabs.slice(0, 10).map((vocab) => ({
+  const studying = defaultVocabs.filter((vocab) => !vocab.learnedAt);
+  const vocabs: VocabCard[] = studying.slice(0, 10).map((vocab) => ({
     id: vocab.id,
     word: vocab.word,
     translation: vocab.translation ?? '-',
@@ -108,6 +110,7 @@ export async function fetchHomeData(): Promise<HomeData> {
 
   return {
     vocabs,
+    allLearned: defaultVocabs.length > 0 && studying.length === 0,
     lists,
     searchableVocabs,
     searchIncomplete,

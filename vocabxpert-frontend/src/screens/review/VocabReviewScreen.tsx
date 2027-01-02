@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { getDateLocale } from '@/src/i18n/i18n';
 import { getListName } from '@/src/i18n/listName';
@@ -288,6 +288,16 @@ export default function VocabReviewScreen() {
      */
     void loadScreen('');
   }, [activeLanguage?.id, isLoadingProfile, loadScreen]);
+
+  const selectedListIdRef = useRef(selectedListId);
+  selectedListIdRef.current = selectedListId;
+
+  // A aba continua montada: ao voltar, tira da tela o que foi aprendido, apagado ou estudado.
+  useFocusEffect(
+    useCallback(() => {
+      if (selectedListIdRef.current) void loadScreen(selectedListIdRef.current, true);
+    }, [loadScreen])
+  );
 
   const selectList = useCallback(
     async (listId: string) => {

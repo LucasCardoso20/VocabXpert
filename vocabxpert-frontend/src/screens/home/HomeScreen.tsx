@@ -34,6 +34,7 @@ export default function HomeScreen() {
   const { activeLanguage, isLoadingProfile } = useProfile(); // Obter activeLanguage do contexto
 
   const [vocabs, setVocabs] = useState<VocabCard[]>([]);
+  const [allLearned, setAllLearned] = useState(false);
   const [lists, setLists] = useState<VocabList[]>([]);
   const [searchableVocabs, setSearchableVocabs] = useState<SearchableVocab[]>([]);
   const [searchIncomplete, setSearchIncomplete] = useState(false);
@@ -66,6 +67,7 @@ export default function HomeScreen() {
     try {
       const data = await fetchHomeData();
       setVocabs(data.vocabs);
+      setAllLearned(data.allLearned);
       setLists(data.lists);
       setSearchableVocabs(data.searchableVocabs);
       setSearchIncomplete(data.searchIncomplete);
@@ -197,6 +199,7 @@ export default function HomeScreen() {
         >
           <MyVocabsSection
             vocabs={vocabs}
+            allLearned={allLearned}
             onAddVocab={() => {
               router.push('/vocab/create');
             }}

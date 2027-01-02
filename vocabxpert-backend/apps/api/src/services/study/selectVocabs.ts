@@ -9,7 +9,7 @@ export async function selectVocabIds(input: {
 }) {
   if (input.scope === "LAST_10") {
     const vocabs = await prisma.vocab.findMany({
-      where: { userId: input.userId, listId: input.listId },
+      where: { userId: input.userId, listId: input.listId, learnedAt: null },
       orderBy: { createdAt: "desc" },
       take: Math.min(10, input.limit),
       select: { id: true },
@@ -22,7 +22,7 @@ export async function selectVocabIds(input: {
     where: {
       userId: input.userId,
       nextDueAt: { lte: new Date() },
-      vocab: { listId: input.listId },
+      vocab: { listId: input.listId, learnedAt: null },
     },
     orderBy: { nextDueAt: "asc" },
     take: input.limit,
@@ -37,6 +37,7 @@ export async function selectVocabIds(input: {
   where: {
     userId: input.userId,
     listId: input.listId,
+    learnedAt: null,
     progresses: {
       none: {},
     },
@@ -62,7 +63,7 @@ export async function selectVocabIds(input: {
       where: {
         userId: input.userId,
         vocabId: { notIn: dueIds },
-        vocab: { listId: input.listId },
+        vocab: { listId: input.listId, learnedAt: null },
       },
       orderBy: { nextDueAt: "asc" },
       take: input.limit - dueIds.length,

@@ -7,6 +7,7 @@ export type VocabListItem = {
   wordNormalized?: string;
   translation: string | null;
   createdAt?: string;
+  learnedAt?: string | null;
 };
 
 export type VocabListDetail = {

@@ -282,7 +282,8 @@
     "myVocabs": {
       "title": "My Vocabularies",
       "empty": "You haven't added any vocabulary yet.",
-      "testKnowledge": "Test Knowledge"
+      "testKnowledge": "Test Knowledge",
+      "allLearned": "You have learned every word in your main list. Add new ones to keep going."
     },
     "vocabLists": {
       "title": "Vocabulary Lists",
@@ -916,5 +917,15 @@
     "deleteTitle": "Delete this note?",
     "deleteMessage": "This can't be undone.",
     "deleteFailed": "Could not delete the note. Try again."
+  },
+  "learnedVocab": {
+    "badge": "Learned",
+    "mark": "Mark as learned",
+    "unmark": "Study again",
+    "markHint": "It leaves your reviews, exercises and reminders. You can undo this.",
+    "unmarkHint": "This word is out of your reviews, exercises and reminders.",
+    "section": "Learned ({{count}})",
+    "allLearned": "You have learned every word in this list.",
+    "failed": "Could not save. Please try again."
   }
 }
