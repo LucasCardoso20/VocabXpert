@@ -110,6 +110,9 @@ model Vocab {
   wordNormalized String
   // Frases que usam a palavra de forma errada, para CHOOSE_CORRECT_EXAMPLE.
   misuses        String[]        @default([])
+  // Preenchido quando a pessoa marca a palavra como aprendida: ela sai das
+  // revisões, dos exercícios e dos lembretes, mas continua na lista.
+  learnedAt      DateTime?
   user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   list           VocabList       @relation(fields: [listId], references: [id], onDelete: Cascade)
   examples       VocabExample[]

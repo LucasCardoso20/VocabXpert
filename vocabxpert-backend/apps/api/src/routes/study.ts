@@ -494,7 +494,7 @@ export const studyRoutes: FastifyPluginAsync = async (app) => {
     if (!list) return reply.status(404).send({ ok: false, error: "LIST_NOT_FOUND" });
 
     const vocabs = await prisma.vocab.findMany({
-      where: { userId: req.userId, listId: q.listId },
+      where: { userId: req.userId, listId: q.listId, learnedAt: null },
       select: { id: true },
     });
     const vocabIds = vocabs.map((v) => v.id);

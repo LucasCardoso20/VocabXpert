@@ -20,7 +20,12 @@ import { radio } from '../../src/theme/radio';
 
 import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
 import VocabNotesPanel from '../../src/screens/vocab/VocabNotesPanel';
-import { deleteVocab, fetchVocabDetail, type VocabDetail } from '../../src/screens/vocab/services/vocabDetailService';
+import {
+  deleteVocab,
+  fetchVocabDetail,
+  setVocabLearned,
+  type VocabDetail,
+} from '../../src/screens/vocab/services/vocabDetailService';
 import { useTranslation } from 'react-i18next';
 import { useProfile } from '../../src/contexts/ProfileContext';
 import {
@@ -116,6 +121,22 @@ export default function VocabDetailScreen() {
     }
   }, [detail, router, t]);
 
+  const [savingLearned, setSavingLearned] = useState(false);
+  const onToggleLearned = useCallback(async () => {
+    if (!detail) return;
+
+    try {
+      setSavingLearned(true);
+      const { learnedAt } = await setVocabLearned(detail.id, !detail.learnedAt);
+      setDetail((prev) => prev && { ...prev, learnedAt });
+    } catch (e: any) {
+      console.error('Erro ao marcar como aprendida:', e?.response?.data || e?.message || e);
+      Alert.alert(t('common.error'), t('learnedVocab.failed'));
+    } finally {
+      setSavingLearned(false);
+    }
+  }, [detail, t]);
+
   if (loading) {
     return (
       <View style={styles.center}>
@@ -180,8 +201,18 @@ export default function VocabDetailScreen() {
 
         {/* Hero card */}
         <View style={styles.heroCard}>
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>{badgeText}</Text>
+          <View style={styles.badges}>
+            <View style={styles.badge}>
+              <Text style={styles.badgeText}>{badgeText}</Text>
+            </View>
+            {!!detail.learnedAt && (
+              <View style={[styles.badge, styles.learnedBadge]}>
+                <Ionicons name="checkmark-circle" size={14} color={LEARNED_COLOR} />
+                <Text style={[styles.badgeText, styles.learnedBadgeText]}>
+                  {t('learnedVocab.badge')}
+                </Text>
+              </View>
+            )}
           </View>
 
           <Text style={styles.word}>{detail.word}</Text>
@@ -255,6 +286,31 @@ export default function VocabDetailScreen() {
               <Text style={styles.primaryBtnText}>{t('vocab.detail.practiceWord')}</Text>
             )}
           </Pressable>
+
+          <Pressable
+            style={styles.learnedBtn}
+            onPress={onToggleLearned}
+            disabled={savingLearned}
+            accessibilityRole="button"
+          >
+            {savingLearned ? (
+              <ActivityIndicator size="small" color={colors.primary} />
+            ) : (
+              <>
+                <Ionicons
+                  name={detail.learnedAt ? 'refresh' : 'checkmark-circle-outline'}
+                  size={20}
+                  color={colors.primary}
+                />
+                <Text style={styles.learnedBtnText}>
+                  {t(detail.learnedAt ? 'learnedVocab.unmark' : 'learnedVocab.mark')}
+                </Text>
+              </>
+            )}
+          </Pressable>
+          <Text style={styles.learnedHint}>
+            {t(detail.learnedAt ? 'learnedVocab.unmarkHint' : 'learnedVocab.markHint')}
+          </Text>
         </View>
       </ScrollView>
 
@@ -273,6 +329,9 @@ export default function VocabDetailScreen() {
     </View>
   );
 }
+
+const LEARNED_COLOR = '#166534';
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flex: 1 },
@@ -336,13 +395,24 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     marginBottom: spacing.s4,
   },
+  badges: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.s2,
+    marginBottom: spacing.s3,
+  },
+  learnedBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#DCFCE7',
+  },
+  learnedBadgeText: { color: LEARNED_COLOR },
   badge: {
-    alignSelf: 'flex-start',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 999,
     backgroundColor: 'rgba(79,70,229,0.12)',
-    marginBottom: spacing.s3,
   },
   badgeText: {
     color: colors.primary,
@@ -430,6 +500,31 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  learnedBtn: {
+    height: 52,
+    marginTop: spacing.s3,
+    borderRadius: radio.full,
+    borderWidth: 1,
+    borderColor: colors.primary,
+    backgroundColor: colors.surface,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.s2,
+  },
+  learnedBtnText: {
+    color: colors.primary,
+    fontFamily: 'DM Sans SemiBold',
+    fontSize: 15,
+  },
+  learnedHint: {
+    marginTop: spacing.s2,
+    color: colors.muted,
+    fontFamily: 'DM Sans',
+    fontSize: 12.5,
+    lineHeight: 18,
+    textAlign: 'center',
   },
   primaryBtnText: {
     color: '#fff',

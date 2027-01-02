@@ -14,6 +14,7 @@ export const UpdateVocabBodySchema = z
     word: z.string().trim().min(1),
     translation: z.string().trim().nullable(),
     examples: z.array(z.string().trim().min(1)).max(20),
+    learned: z.boolean(),
   })
   .partial();
 
@@ -33,6 +34,7 @@ export const VocabDetailSchema = z.object({
   word: z.string(),
   translation: z.string().nullable(),
   listId: z.string().uuid(),
+  learnedAt: z.date().nullable(),
   examples: z.array(VocabExampleSchema),
   notes: z.array(VocabNoteSchema),
 });

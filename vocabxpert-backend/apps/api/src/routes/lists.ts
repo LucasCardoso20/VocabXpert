@@ -156,6 +156,7 @@ export const listsRoutes: FastifyPluginAsync = async (app) => {
     wordNormalized: true,
     translation: true,
     createdAt: true,
+    learnedAt: true,
   },
 });
     return { items };

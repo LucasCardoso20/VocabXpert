@@ -47,7 +47,12 @@ export async function generateExercise(input: {
   if (!vocab) throw new Error("VOCAB_NOT_FOUND");
 
   const others = await prisma.vocab.findMany({
-    where: { userId: input.userId, listId: input.listId, id: { not: input.vocabId } },
+    where: {
+      userId: input.userId,
+      listId: input.listId,
+      id: { not: input.vocabId },
+      learnedAt: null,
+    },
     select: vocabSelect,
     take: 50,
   });

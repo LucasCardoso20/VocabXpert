@@ -1,5 +1,6 @@
 import { appStorage } from '../../../storage/appStorage';
 import apiClient from '../../../api/client';
+import { syncWordReminders } from '../../../services/reminders/wordReminders';
 
 export type VocabExample = {
   id: string;
@@ -19,6 +20,8 @@ export type VocabDetail = {
   wordNormalized?: string;
   translation: string | null;
   listId: string;
+  /** Data em que foi marcada como aprendida; null enquanto está em estudo. */
+  learnedAt: string | null;
   examples: VocabExample[];
   notes: VocabNote[];
 };
@@ -45,6 +48,14 @@ export type UpdateVocabPayload = {
 
 export async function updateVocab(vocabId: string, payload: UpdateVocabPayload): Promise<VocabDetail> {
   const { data } = await apiClient.patch<VocabDetail>(`/vocabs/${vocabId}`, payload);
+  return data;
+}
+
+/** Aprendida, a palavra sai das revisões, dos exercícios e dos lembretes. */
+export async function setVocabLearned(vocabId: string, learned: boolean): Promise<VocabDetail> {
+  const { data } = await apiClient.patch<VocabDetail>(`/vocabs/${vocabId}`, { learned });
+  // Os lembretes ficam agendados no celular por um mês: sem isto, ela ainda apareceria neles.
+  void syncWordReminders();
   return data;
 }
 

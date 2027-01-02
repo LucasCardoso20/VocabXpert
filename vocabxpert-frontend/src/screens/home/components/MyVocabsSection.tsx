@@ -24,6 +24,7 @@ function chunk<T>(arr: T[], size: number): T[][] {
 
 interface Props {
   vocabs: VocabCard[];
+  allLearned?: boolean;
   onAddVocab?: () => void;
   onStartQuiz?: () => void;
   onPressVocab?: (vocab: VocabCard) => void;
@@ -33,6 +34,7 @@ interface Props {
 
 export default function MyVocabsSection({
   vocabs,
+  allLearned,
   onAddVocab,
   onStartQuiz,
   onPressVocab,
@@ -77,7 +79,9 @@ export default function MyVocabsSection({
           </Pressable>
         </View>
 
-        <Text style={styles.emptyText}>{t('home.myVocabs.empty')}</Text>
+        <Text style={styles.emptyText}>
+          {t(allLearned ? 'home.myVocabs.allLearned' : 'home.myVocabs.empty')}
+        </Text>
 
         <Pressable style={styles.primaryBtn} onPress={onStartQuiz}>
           <Text style={styles.primaryBtnText}>{t('home.myVocabs.testKnowledge')}</Text>

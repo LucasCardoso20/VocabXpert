@@ -156,12 +156,13 @@ app.post("/vocabs", async (req, reply) => {
       wordNormalized,
       translation: vocab.translation,
       listId: vocab.listId,
+      learnedAt: vocab.learnedAt,
       examples: vocab.examples,
       notes: vocab.notes,
     });
   });
 
-  // PATCH /vocabs/:vocabId (editar palavra, tradução, exemplos ou mudar de lista)
+  // PATCH /vocabs/:vocabId (editar palavra, tradução, exemplos, mudar de lista ou marcar como aprendida)
   // O progresso das revisões é mantido.
   app.patch("/vocabs/:vocabId", async (req, reply) => {
     const { vocabId } = req.params as { vocabId: string };
@@ -183,7 +184,7 @@ app.post("/vocabs", async (req, reply) => {
 
     const vocab = await prisma.vocab.findFirst({
       where: { id: vocabId, userId: req.userId, list: { learningLanguageId: activeLanguage.id } },
-      select: { id: true, listId: true, word: true, translation: true },
+      select: { id: true, listId: true, word: true, translation: true, learnedAt: true },
     });
     if (!vocab) return reply.status(404).send({ ok: false, error: "VOCAB_NOT_FOUND" });
 
@@ -208,6 +209,12 @@ app.post("/vocabs", async (req, reply) => {
           listId: body.listId,
           ...fields,
           translation,
+          learnedAt:
+            body.learned === undefined
+              ? undefined
+              : body.learned
+                ? (vocab.learnedAt ?? new Date())
+                : null,
           // As frases com uso errado foram escritas para a palavra antiga.
           misuses: meaningChanged ? [] : undefined,
           examples: body.examples

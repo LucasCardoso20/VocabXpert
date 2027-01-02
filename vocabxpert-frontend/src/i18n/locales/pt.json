@@ -453,7 +453,8 @@
     "myVocabs": {
       "title": "Meus Vocabulários",
       "empty": "Você ainda não adicionou nenhum vocabulário.",
-      "testKnowledge": "Testar Conhecimento"
+      "testKnowledge": "Testar Conhecimento",
+      "allLearned": "Você já aprendeu todas as palavras da sua lista principal. Adicione novas para continuar."
     },
     "vocabLists": {
       "title": "Listas de Vocabulário",
@@ -875,5 +876,15 @@
     "deleteTitle": "Excluir esta nota?",
     "deleteMessage": "Não dá para desfazer.",
     "deleteFailed": "Não foi possível excluir a nota. Tente novamente."
+  },
+  "learnedVocab": {
+    "badge": "Aprendida",
+    "mark": "Marcar como aprendida",
+    "unmark": "Voltar a estudar",
+    "markHint": "Ela sai das revisões, dos exercícios e dos lembretes. Dá para desfazer.",
+    "unmarkHint": "Esta palavra está fora das revisões, dos exercícios e dos lembretes.",
+    "section": "Aprendidas ({{count}})",
+    "allLearned": "Você já aprendeu todas as palavras desta lista.",
+    "failed": "Não foi possível salvar. Tente novamente."
   }
 }
