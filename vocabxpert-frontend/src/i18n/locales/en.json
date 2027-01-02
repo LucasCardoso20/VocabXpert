@@ -294,6 +294,12 @@
       "loadFailed": "Could not load the home page. Check that the server is running."
     }
   },
+  "studyList": {
+    "button": "Study list",
+    "backToList": "Back to the list",
+    "emptyTitle": "Nothing to study",
+    "emptyMessage": "There are no words to study in this list right now."
+  },
   "practiceWord": {
     "errorTitle": "Practice error",
     "errorMessage": "Could not open the exercise. Please try again."
