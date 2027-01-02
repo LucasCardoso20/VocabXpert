@@ -11,5 +11,6 @@ export type * from './models/VocabProgress.js';
 export type * from './models/StudySession.js';
 export type * from './models/StudyExercise.js';
 export type * from './models/StudyAttempt.js';
+export type * from './models/ReadingText.js';
 export type * from './commonInputTypes.js';
 //# sourceMappingURL=models.d.ts.map

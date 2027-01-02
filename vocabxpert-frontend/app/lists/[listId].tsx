@@ -25,12 +25,18 @@ import {
   type VocabListDetail,
   type VocabListItem,
 } from '../../src/screens/lists/services/vocabListDetailService';
+import {
+  cacheInitialStudyExercise,
+  createStudySession,
+} from '../../src/screens/study/services/studyService';
 import { deleteVocab, setVocabLearned } from '../../src/screens/vocab/services/vocabDetailService';
 import ListNameModal from '../../src/screens/lists/ListNameModal';
 import ActionMenu, { type ActionMenuItem } from '../../src/components/common/ActionMenu';
 import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
 import { useTranslation } from 'react-i18next';
 import { getListName } from '@/src/i18n/listName';
+
+const STUDY_SESSION_SIZE = 10;
 
 type OpenModal = 'listMenu' | 'renameList' | 'deleteList' | 'vocabMenu' | 'deleteVocab' | null;
 
@@ -87,6 +93,43 @@ export default function VocabListDetailScreen() {
       load(false);
     }, [load])
   );
+
+  const [startingStudy, setStartingStudy] = useState(false);
+  const onStudyList = useCallback(async () => {
+    if (!listId) return;
+
+    try {
+      setStartingStudy(true);
+
+      const session = await createStudySession({
+        listId: String(listId),
+        exerciseType: 'RANDOM',
+        scope: 'ALL',
+        limit: STUDY_SESSION_SIZE,
+        direction: 'WORD_TO_TRANSLATION',
+      });
+
+      if (!session.firstExercise) {
+        Alert.alert(t('studyList.emptyTitle'), t('studyList.emptyMessage'));
+        return;
+      }
+
+      await cacheInitialStudyExercise(session.sessionId, session.firstExercise);
+
+      router.push({
+        pathname: '/study/exercise',
+        params: { sessionId: session.sessionId, listId: String(listId) },
+      });
+    } catch (e: any) {
+      console.error('Erro ao estudar lista:', e?.response?.data || e?.message || e);
+      Alert.alert(
+        t('studyConfig.startSession.genericErrorTitle'),
+        t('studyConfig.startSession.genericErrorMessage')
+      );
+    } finally {
+      setStartingStudy(false);
+    }
+  }, [listId, router, t]);
 
   const filteredItems = useMemo(() => {
     const items = data?.items ?? [];
@@ -313,6 +356,25 @@ export default function VocabListDetailScreen() {
           <Ionicons name="add" size={20} color="#fff" />
         </Pressable>
       </View>
+
+      {data.items.some((item) => !item.learnedAt) && (
+        <Pressable
+          style={[styles.primaryBtn, styles.studyBtn]}
+          onPress={onStudyList}
+          disabled={startingStudy}
+          accessibilityRole="button"
+          accessibilityLabel={t('studyList.button')}
+        >
+          {startingStudy ? (
+            <ActivityIndicator size="small" color="#fff" />
+          ) : (
+            <>
+              <Ionicons name="school-outline" size={18} color="#fff" />
+              <Text style={styles.primaryBtnText}>{t('studyList.button')}</Text>
+            </>
+          )}
+        </Pressable>
+      )}
 
       {/* Search */}
       <View style={styles.searchBox}>
@@ -594,6 +656,12 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontFamily: 'DM Sans SemiBold',
     fontSize: 14,
+  },
+
+  studyBtn: {
+    marginHorizontal: spacing.s4,
+    flexDirection: 'row',
+    gap: spacing.s2,
   },
 
   secondaryBtn: {

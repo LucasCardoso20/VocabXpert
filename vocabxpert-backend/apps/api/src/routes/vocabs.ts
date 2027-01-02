@@ -50,25 +50,27 @@ app.post("/vocabs", async (req, reply) => {
   const { word, wordNormalized } = wordFields(body.word);
 
   try {
-    // IA sempre tenta enriquecer
+    const manualTranslation = body.translation?.trim() || null;
+    const manualExamples = (body.examples ?? []).map((t) => t.trim()).filter(Boolean).slice(0, 5);
+
     let aiTranslation: string | null = null;
     let aiExamples: string[] = [];
 
-    try {
-      const enriched = await enrichVocabViaGemini({
-        nativeLanguage: user.nativeLanguage,
-        targetLanguage: activeLanguage.language,
-        level: activeLanguage.level,
-        word,
-      });
-      aiTranslation = enriched.translation ?? null;
-      aiExamples = (enriched.examples ?? []).map((t) => t.trim()).filter(Boolean).slice(0, 3);
-    } catch {
-      // fallback silencioso: não quebra criação
+    // A IA só completa o que falta.
+    if (!manualTranslation || manualExamples.length === 0) {
+      try {
+        const enriched = await enrichVocabViaGemini({
+          nativeLanguage: user.nativeLanguage,
+          targetLanguage: activeLanguage.language,
+          level: activeLanguage.level,
+          word,
+        });
+        aiTranslation = enriched.translation ?? null;
+        aiExamples = (enriched.examples ?? []).map((t) => t.trim()).filter(Boolean).slice(0, 3);
+      } catch {
+        // fallback silencioso: não quebra criação
+      }
     }
-
-    const manualTranslation = body.translation?.trim() || null;
-    const manualExamples = (body.examples ?? []).map((t) => t.trim()).filter(Boolean).slice(0, 5);
 
     const finalTranslation = manualTranslation || aiTranslation || null;
     const finalExamples = manualExamples.length > 0 ? manualExamples : aiExamples;

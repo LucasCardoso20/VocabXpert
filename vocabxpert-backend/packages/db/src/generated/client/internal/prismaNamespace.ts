@@ -396,7 +396,8 @@ export const ModelName = {
   VocabProgress: 'VocabProgress',
   StudySession: 'StudySession',
   StudyExercise: 'StudyExercise',
-  StudyAttempt: 'StudyAttempt'
+  StudyAttempt: 'StudyAttempt',
+  ReadingText: 'ReadingText'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -412,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userLearningLanguage" | "interest" | "userInterest" | "vocabList" | "vocab" | "vocabExample" | "vocabNote" | "vocabReview" | "vocabProgress" | "studySession" | "studyExercise" | "studyAttempt"
+    modelProps: "user" | "userLearningLanguage" | "interest" | "userInterest" | "vocabList" | "vocab" | "vocabExample" | "vocabNote" | "vocabReview" | "vocabProgress" | "studySession" | "studyExercise" | "studyAttempt" | "readingText"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1378,6 +1379,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ReadingText: {
+      payload: Prisma.$ReadingTextPayload<ExtArgs>
+      fields: Prisma.ReadingTextFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReadingTextFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReadingTextFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>
+        }
+        findFirst: {
+          args: Prisma.ReadingTextFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReadingTextFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>
+        }
+        findMany: {
+          args: Prisma.ReadingTextFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>[]
+        }
+        create: {
+          args: Prisma.ReadingTextCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>
+        }
+        createMany: {
+          args: Prisma.ReadingTextCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReadingTextCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>[]
+        }
+        delete: {
+          args: Prisma.ReadingTextDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>
+        }
+        update: {
+          args: Prisma.ReadingTextUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReadingTextDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReadingTextUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReadingTextUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReadingTextUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingTextPayload>
+        }
+        aggregate: {
+          args: Prisma.ReadingTextAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReadingText>
+        }
+        groupBy: {
+          args: Prisma.ReadingTextGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReadingTextGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReadingTextCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReadingTextCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1585,6 +1660,20 @@ export const StudyAttemptScalarFieldEnum = {
 } as const
 
 export type StudyAttemptScalarFieldEnum = (typeof StudyAttemptScalarFieldEnum)[keyof typeof StudyAttemptScalarFieldEnum]
+
+
+export const ReadingTextScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  level: 'level',
+  interest: 'interest',
+  title: 'title',
+  paragraphs: 'paragraphs',
+  questions: 'questions',
+  createdAt: 'createdAt'
+} as const
+
+export type ReadingTextScalarFieldEnum = (typeof ReadingTextScalarFieldEnum)[keyof typeof ReadingTextScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1896,6 +1985,7 @@ export type GlobalOmitConfig = {
   studySession?: Prisma.StudySessionOmit
   studyExercise?: Prisma.StudyExerciseOmit
   studyAttempt?: Prisma.StudyAttemptOmit
+  readingText?: Prisma.ReadingTextOmit
 }
 
 /* Types for Logging */

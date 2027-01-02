@@ -249,10 +249,21 @@ export default function ExerciseScreen() {
   const { t } = useTranslation(); // Inicialize o hook de tradução
   const params = useLocalSearchParams<{
     sessionId?: string | string[];
+    /** Presente quando o estudo começou na tela de uma lista. */
+    listId?: string;
   }>();
+  const { listId } = params;
   const sessionId = Array.isArray(params.sessionId)
     ? params.sessionId[0]
     : params.sessionId;
+
+  const leaveSession = useCallback(() => {
+    if (listId) {
+      router.dismissTo({ pathname: '/lists/[listId]', params: { listId } });
+    } else {
+      router.replace('/study');
+    }
+  }, [listId, router]);
 
   const [loading, setLoading] = useState(true);
   const [loadingNext, setLoadingNext] = useState(false);
@@ -797,6 +808,7 @@ const selectMatchTranslation = (translation: string) => {
           pathname: '/study/results',
           params: {
             sessionId,
+            ...(listId && { listId }),
           },
         });
 
@@ -819,7 +831,7 @@ const selectMatchTranslation = (translation: string) => {
     } finally {
       setLoadingNext(false);
     }
-  }, [loadingNext, sessionId, t]);
+  }, [listId, loadingNext, router, sessionId, t]);
 
   const skipCurrentExercise = useCallback(async () => {
   if (!sessionId || submitting || loadingNext || attempt) {
@@ -854,7 +866,7 @@ const selectMatchTranslation = (translation: string) => {
 
   const endSession = useCallback(() => {
     if (!sessionId) {
-      router.replace('/study');
+      leaveSession();
       return;
     }
 
@@ -875,13 +887,13 @@ const selectMatchTranslation = (translation: string) => {
             } catch (err) {
               console.warn('[ExerciseScreen] finish session error:', err);
             } finally {
-              router.replace('/study');
+              leaveSession();
             }
           },
         },
       ]
     );
-  }, [router, sessionId, t]);
+  }, [leaveSession, sessionId, t]);
 
   if (loading) {
     return (
@@ -899,9 +911,9 @@ const selectMatchTranslation = (translation: string) => {
 
         <Pressable
           style={styles.primaryBtn}
-          onPress={() => router.replace('/study')}
+          onPress={leaveSession}
         >
-          <Text style={styles.primaryBtnText}>{t('study.exercise.backToStudy')}</Text>
+          <Text style={styles.primaryBtnText}>{t(listId ? 'studyList.backToList' : 'study.exercise.backToStudy')}</Text>
         </Pressable>
       </View>
     );
@@ -922,9 +934,9 @@ const selectMatchTranslation = (translation: string) => {
 
         <Pressable
           style={styles.primaryBtn}
-          onPress={() => router.replace('/study')}
+          onPress={leaveSession}
         >
-          <Text style={styles.primaryBtnText}>{t('study.exercise.backToStudy')}</Text>
+          <Text style={styles.primaryBtnText}>{t(listId ? 'studyList.backToList' : 'study.exercise.backToStudy')}</Text>
         </Pressable>
       </View>
     );
