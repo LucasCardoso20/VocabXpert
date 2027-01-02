@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator,
-  Alert,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -12,20 +10,19 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import Button from '@/src/components/ui/Button';
+import Chip from '@/src/components/ui/Chip';
+import StatusView from '@/src/components/ui/StatusView';
 import { getDateLocale } from '@/src/i18n/i18n';
 import { getListName } from '@/src/i18n/listName';
 
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
 import { radio } from '../../theme/radio';
+import { fonts } from '../../theme/typography';
+import { useStartStudy } from '../study/useStartStudy';
 
-import {
-  cacheInitialStudyExercise,
-  createStudySession,
-  fetchStudyLists,
-  type ConcreteExerciseType,
-  type StudyList,
-} from '../study/services/studyService';
+import { fetchStudyLists, type StudyList } from '../study/services/studyService';
 
 import {
   fetchReviewDashboard,
@@ -35,21 +32,11 @@ import {
 } from './services/reviewService';
 import { useProfile } from '@/src/contexts/ProfileContext';
 
-const REVIEW_EXERCISE_TYPES: ConcreteExerciseType[] = [
-  'FLASHCARD',
-  'MULTIPLE_CHOICE_TRANSLATION',
-  'CLOZE',
-  'CHOOSE_CORRECT_EXAMPLE',
-  'WORD_ORDER',
-  'MATCH',
-  'DICTATION',
-  'CREATE_SENTENCE',
-];
-
 const statusConfig: Record<
   ReviewStatus,
   {
     labelKey: string;
+    summaryKey: string;
     icon: React.ComponentProps<typeof Ionicons>['name'];
     backgroundColor: string;
     textColor: string;
@@ -57,27 +44,31 @@ const statusConfig: Record<
 > = {
   DUE: {
     labelKey: 'reviewScreen.status.due',
+    summaryKey: 'reviewScreen.summary.due',
     icon: 'alarm-outline',
-    backgroundColor: '#FEE2E2',
-    textColor: '#B91C1C',
+    backgroundColor: colors.coral,
+    textColor: colors.coralText,
   },
   NEW: {
     labelKey: 'reviewScreen.status.new',
+    summaryKey: 'reviewScreen.summary.new',
     icon: 'sparkles-outline',
-    backgroundColor: '#E0E7FF',
-    textColor: '#3730A3',
+    backgroundColor: colors.primaryMid,
+    textColor: colors.primaryDark,
   },
   LEARNING: {
     labelKey: 'reviewScreen.status.learning',
+    summaryKey: 'reviewScreen.summary.learning',
     icon: 'school-outline',
-    backgroundColor: '#FEF3C7',
-    textColor: '#92400E',
+    backgroundColor: colors.sunLight,
+    textColor: colors.sunText,
   },
   SCHEDULED: {
     labelKey: 'reviewScreen.status.scheduled',
+    summaryKey: 'reviewScreen.summary.scheduled',
     icon: 'calendar-outline',
-    backgroundColor: '#DCFCE7',
-    textColor: '#166534',
+    backgroundColor: colors.mint,
+    textColor: colors.mintText,
   },
 };
 
@@ -102,35 +93,32 @@ function formatReviewDate(
   });
 }
 
-function SummaryCard({
-  label,
-  value,
-  icon,
-  color,
-}: {
-  label: string;
-  value: number;
-  icon: React.ComponentProps<typeof Ionicons>['name'];
-  color: string;
-}) {
-  return (
-    <View style={styles.summaryCard}>
-      <View style={[styles.summaryIcon, { backgroundColor: `${color}18` }]}>
-        <Ionicons name={icon} size={19} color={color} />
-      </View>
+function SummaryTile({ status, value }: { status: ReviewStatus; value: number }) {
+  const { t } = useTranslation();
+  const config = statusConfig[status];
 
-      <Text style={styles.summaryValue}>{value}</Text>
-      <Text style={styles.summaryLabel}>{label}</Text>
+  return (
+    <View style={[styles.summaryTile, { backgroundColor: config.backgroundColor }]}>
+      <Text style={[styles.summaryValue, { color: config.textColor }]}>{value}</Text>
+      <Text style={[styles.summaryLabel, { color: config.textColor }]}>
+        {t(config.summaryKey)}
+      </Text>
     </View>
   );
 }
 
-function VocabReviewItem({ item }: { item: ReviewDashboardItem }) {
+function VocabReviewItem({
+  item,
+  onPress,
+}: {
+  item: ReviewDashboardItem;
+  onPress: () => void;
+}) {
   const { t } = useTranslation();
   const config = statusConfig[item.status];
 
   return (
-    <View style={styles.vocabCard}>
+    <Pressable style={styles.vocabCard} onPress={onPress} accessibilityRole="button">
       <View style={styles.vocabTopRow}>
         <View style={styles.vocabTexts}>
           <Text style={styles.word}>{item.word}</Text>
@@ -154,36 +142,27 @@ function VocabReviewItem({ item }: { item: ReviewDashboardItem }) {
         </View>
       </View>
 
-      <View style={styles.vocabDetails}>
-        <Text style={styles.detailText}>
-          {t('reviewScreen.item.repetitionsLabel')} <Text style={styles.detailValue}>{item.repetitions}</Text>
-        </Text>
-
-        <Text style={styles.detailText}>
-          {t('reviewScreen.item.streakLabel')} <Text style={styles.detailValue}>{item.streak}</Text>
-        </Text>
-
-        <Text style={styles.detailText}>
-          {t('reviewScreen.item.intervalLabel')}{' '}
-          <Text style={styles.detailValue}>
-            {t('reviewScreen.item.intervalValue', { count: item.interval })}
-          </Text>
-        </Text>
-      </View>
-
       <Text style={styles.nextReviewText}>
         {item.status === 'NEW'
           ? t('reviewScreen.item.notStudiedYet')
-          : t('reviewScreen.item.nextReview', {
-              date: formatReviewDate(t, item.nextDueAt),
-            })}
+          : t('reviewScreen.item.nextReview', { date: formatReviewDate(t, item.nextDueAt) })}
       </Text>
-    </View>
+
+      {item.status === 'NEW' ? null : (
+        <Text style={styles.detailText}>
+          {t('reviewScreen.item.repetitionsLabel')}: {item.repetitions} ·{' '}
+          {t('reviewScreen.item.streakLabel')}: {item.streak} ·{' '}
+          {t('reviewScreen.item.intervalLabel')}:{' '}
+          {t('reviewScreen.item.intervalValue', { count: item.interval })}
+        </Text>
+      )}
+    </Pressable>
   );
 }
 
 export default function VocabReviewScreen() {
   const router = useRouter();
+  const { start, starting } = useStartStudy();
   const { t } = useTranslation();
   const { activeLanguage, isLoadingProfile } = useProfile();
   const [lists, setLists] = useState<StudyList[]>([]);
@@ -192,13 +171,7 @@ export default function VocabReviewScreen() {
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const selectedList = useMemo(
-    () => lists.find((list) => list.id === selectedListId),
-    [lists, selectedListId]
-  );
 
   const hasItemsToStudy = useMemo(() => {
     if (!dashboard) {
@@ -332,82 +305,27 @@ export default function VocabReviewScreen() {
     [t]
   );
 
-  const startDueReview = useCallback(async () => {
-    if (!selectedListId) {
-      Alert.alert(
-        t('reviewScreen.alerts.selectListTitle'),
-        t('reviewScreen.alerts.selectListMessage')
-      );
-      return;
-    }
+  const startDueReview = async () => {
+    const started = await start({
+      listId: selectedListId,
+      scope: 'DUE',
+      limit: 10,
+      direction: 'WORD_TO_TRANSLATION',
+      exerciseType: 'RANDOM',
+    });
+    if (!started) void loadScreen(selectedListId, true);
+  };
 
-    try {
-      setStarting(true);
-
-      const session = await createStudySession({
-        listId: selectedListId,
-        scope: 'DUE',
-        limit: 10,
-        direction: 'WORD_TO_TRANSLATION',
-        exerciseType: 'RANDOM',
-        enabledExerciseTypes: REVIEW_EXERCISE_TYPES,
-      });
-
-      if (!session.firstExercise) {
-        Alert.alert(
-          t('reviewScreen.alerts.noWordsTitle'),
-          t('reviewScreen.alerts.noWordsMessage')
-        );
-
-        setDashboard(await fetchReviewDashboard(selectedListId));
-        return;
-      }
-
-      await cacheInitialStudyExercise(
-        session.sessionId,
-        session.firstExercise
-      );
-
-      router.push({
-        pathname: '/study/exercise',
-        params: {
-          sessionId: session.sessionId,
-        },
-      });
-    } catch (err: any) {
-      console.error(
-        '[VocabReviewScreen] start review error:',
-        err?.response?.data ?? err?.message ?? err
-      );
-
-      Alert.alert(
-        t('reviewScreen.alerts.startErrorTitle'),
-        t('reviewScreen.alerts.startErrorMessage')
-      );
-    } finally {
-      setStarting(false);
-    }
-  }, [router, selectedListId, t]);
-
-  if (loading) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>{t('reviewScreen.loading')}</Text>
-      </View>
-    );
-  }
+  if (loading) return <StatusView mood="wave" message={t('reviewScreen.loading')} />;
 
   if (error && !dashboard) {
     return (
-      <View style={styles.center}>
-        <Ionicons name="cloud-offline-outline" size={40} color={colors.muted} />
-        <Text style={styles.errorText}>{error}</Text>
-
-        <Pressable style={styles.primaryButton} onPress={() => loadScreen(selectedListId)}>
-          <Text style={styles.primaryButtonText}>{t('reviewScreen.retry')}</Text>
-        </Pressable>
-      </View>
+      <StatusView message={error}>
+        <Button
+          label={t('reviewScreen.retry')}
+          onPress={() => void loadScreen(selectedListId)}
+        />
+      </StatusView>
     );
   }
 
@@ -424,132 +342,51 @@ export default function VocabReviewScreen() {
         />
       }
     >
-      <View style={styles.pageHeader}>
-        <View style={styles.headerText}>
-          <Text style={styles.title}>{t('reviewScreen.title')}</Text>
+      <View>
+        <Text style={styles.title} accessibilityRole="header">
+          {t('reviewScreen.title')}
+        </Text>
+        <Text style={styles.subtitle}>{t('reviewScreen.subtitle')}</Text>
+      </View>
 
-          <Text style={styles.subtitle}>
-            {t('reviewScreen.subtitle')}
-          </Text>
-        </View>
-
-        <Pressable
-          style={styles.progressButton}
-          onPress={() => router.push('/progress')}
-          accessibilityRole="button"
-          accessibilityLabel={t('reviewScreen.progressButton.accessibilityLabel')}
+      {lists.length === 0 ? (
+        <Text style={styles.subtitle}>{t('reviewScreen.lists.empty')}</Text>
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={styles.chipsRow}
+          contentContainerStyle={styles.chips}
         >
-          <Ionicons
-            name="stats-chart-outline"
-            size={18}
-            color={colors.primary}
-          />
-
-          <Text style={styles.progressButtonText}>{t('reviewScreen.progressButton.label')}</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.sectionTitle}>{t('reviewScreen.lists.title')}</Text>
-
-        {lists.length === 0 ? (
-          <Text style={styles.emptyText}>
-            {t('reviewScreen.lists.empty')}
-          </Text>
-        ) : (
-          <>
-            <View style={styles.chipsWrap}>
-              {lists.map((list) => {
-                const active = list.id === selectedListId;
-
-                return (
-                  <Pressable
-                    key={list.id}
-                    style={[styles.chip, active && styles.chipActive]}
-                    onPress={() => selectList(list.id)}
-                    disabled={refreshing}
-                  >
-                    <Text
-                      numberOfLines={1}
-                      style={[
-                        styles.chipText,
-                        active && styles.chipTextActive,
-                      ]}
-                    >
-                      {getListName(list)}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-
-            {!!selectedList && (
-              <Text style={styles.helperText}>
-                {t('reviewScreen.lists.showingProgressOf', {
-                  name: getListName(selectedList),
-                })}
-              </Text>
-            )}
-          </>
-        )}
-      </View>
+          {lists.map((list) => (
+            <Chip
+              key={list.id}
+              label={getListName(list)}
+              selected={list.id === selectedListId}
+              onPress={() => void selectList(list.id)}
+              disabled={refreshing}
+            />
+          ))}
+        </ScrollView>
+      )}
 
       {!!dashboard && (
         <>
-          <View style={styles.summaryGrid}>
-            <SummaryCard
-              label={t('reviewScreen.summary.due')}
-              value={dashboard.summary.dueNow}
-              icon="alarm-outline"
-              color="#DC2626"
-            />
-
-            <SummaryCard
-              label={t('reviewScreen.summary.new')}
-              value={dashboard.summary.newVocabs}
-              icon="sparkles-outline"
-              color="#4F46E5"
-            />
-
-            <SummaryCard
-              label={t('reviewScreen.summary.learning')}
-              value={dashboard.summary.learning}
-              icon="school-outline"
-              color="#D97706"
-            />
-
-            <SummaryCard
-              label={t('reviewScreen.summary.scheduled')}
-              value={dashboard.summary.scheduled}
-              icon="calendar-outline"
-              color="#16A34A"
-            />
+          <View style={styles.summary}>
+            <SummaryTile status="DUE" value={dashboard.summary.dueNow} />
+            <SummaryTile status="NEW" value={dashboard.summary.newVocabs} />
+            <SummaryTile status="LEARNING" value={dashboard.summary.learning} />
+            <SummaryTile status="SCHEDULED" value={dashboard.summary.scheduled} />
           </View>
 
-          <Pressable
-            style={[
-              styles.primaryButton,
-              (!hasItemsToStudy || starting) && styles.primaryButtonDisabled,
-            ]}
-            onPress={startDueReview}
-            disabled={!hasItemsToStudy || starting}
-          >
-            {starting ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
-            ) : (
-              <>
-                <Ionicons name="play-outline" size={20} color="#FFFFFF" />
-                <Text style={styles.primaryButtonText}>
-                  {t('reviewScreen.buttons.reviewPendingAndNew')}
-                </Text>
-              </>
-            )}
-          </Pressable>
-
-          {!hasItemsToStudy && (
-            <Text style={styles.allDoneText}>
-              {t('reviewScreen.allDone')}
-            </Text>
+          {hasItemsToStudy ? (
+            <Button
+              label={t('reviewScreen.buttons.reviewPendingAndNew')}
+              onPress={() => void startDueReview()}
+              loading={starting}
+            />
+          ) : (
+            <StatusView fill={false} mood="rest" title={t('reviewScreen.allDone')} />
           )}
 
           <View style={styles.listHeader}>
@@ -563,20 +400,17 @@ export default function VocabReviewScreen() {
           </View>
 
           {dashboard.items.length === 0 ? (
-            <View style={styles.emptyCard}>
-              <Ionicons
-                name="library-outline"
-                size={34}
-                color={colors.muted}
-              />
-              <Text style={styles.emptyText}>
-                {t('reviewScreen.wordsList.empty')}
-              </Text>
-            </View>
+            <Text style={styles.subtitle}>{t('reviewScreen.wordsList.empty')}</Text>
           ) : (
             <View style={styles.vocabsList}>
               {dashboard.items.map((item) => (
-                <VocabReviewItem key={item.id} item={item} />
+                <VocabReviewItem
+                  key={item.id}
+                  item={item}
+                  onPress={() =>
+                    router.push({ pathname: '/vocab/[vocabId]', params: { vocabId: item.id } })
+                  }
+                />
               ))}
             </View>
           )}
@@ -587,280 +421,77 @@ export default function VocabReviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
+  screen: { flex: 1, backgroundColor: colors.background },
   content: {
+    gap: spacing.s4,
     padding: spacing.s5,
-    paddingBottom: spacing.s6,
-    gap: spacing.s3,
+    paddingTop: spacing.s2,
+    paddingBottom: spacing.s8 * 2,
   },
-  center: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s5,
-    gap: spacing.s3,
-  },
-
   title: {
-    fontFamily: 'DM Sans Bold',
-    fontSize: 24,
+    fontFamily: fonts.display,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
     color: colors.text,
   },
   subtitle: {
     marginTop: spacing.s1,
     fontFamily: 'DM Sans',
-    fontSize: 13,
-    lineHeight: 19,
-    color: colors.muted,
-  },
-  pageHeader: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: spacing.s3,
-  },
-
-  headerText: {
-    flex: 1,
-  },
-
-  progressButton: {
-    minHeight: 38,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    paddingHorizontal: spacing.s3,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: radio.full,
-    backgroundColor: colors.surface,
-  },
-
-  progressButtonText: {
-    color: colors.primary,
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 12,
-  },
-
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.s4,
-  },
-  sectionTitle: {
-    fontFamily: 'DM Sans Bold',
-    fontSize: 14,
-    color: colors.text,
-  },
-  helperText: {
-    marginTop: spacing.s3,
-    fontFamily: 'DM Sans',
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.muted,
-  },
-
-  chipsWrap: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s2,
-    marginTop: spacing.s3,
-  },
-  chip: {
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radio.full,
-    backgroundColor: '#F2F5FF',
-    paddingHorizontal: spacing.s3,
-    paddingVertical: 10,
-  },
-  chipActive: {
-    backgroundColor: colors.primary,
-    borderColor: colors.primary,
-  },
-  chipText: {
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 12,
-    color: colors.text,
-  },
-  chipTextActive: {
-    color: '#FFFFFF',
-  },
-
-  summaryGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s2,
-  },
-  summaryCard: {
-    width: '48%',
-    minHeight: 122,
-    backgroundColor: colors.surface,
-    borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.s3,
-  },
-  summaryIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: radio.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  summaryValue: {
-    marginTop: spacing.s2,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 24,
-    color: colors.text,
-  },
-  summaryLabel: {
-    marginTop: 2,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 12,
-    color: colors.muted,
-  },
-
-  primaryButton: {
-    minHeight: 54,
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.s2,
-    paddingHorizontal: spacing.s4,
-  },
-  primaryButtonDisabled: {
-    opacity: 0.5,
-  },
-  primaryButtonText: {
-    color: '#FFFFFF',
-    fontFamily: 'DM Sans SemiBold',
     fontSize: 15,
-  },
-
-  allDoneText: {
-    marginTop: -spacing.s1,
-    textAlign: 'center',
-    fontFamily: 'DM Sans',
-    fontSize: 12,
-    lineHeight: 17,
+    lineHeight: 22,
     color: colors.muted,
   },
+
+  chipsRow: { flexGrow: 0, marginHorizontal: -spacing.s5 },
+  chips: { gap: spacing.s2, paddingHorizontal: spacing.s5 },
+
+  summary: { flexDirection: 'row', gap: spacing.s2 },
+  summaryTile: {
+    flex: 1,
+    minHeight: 88,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.s1,
+    borderRadius: radio.md,
+  },
+  summaryValue: { fontFamily: fonts.display, fontSize: 28, lineHeight: 34 },
+  summaryLabel: { fontFamily: 'DM Sans SemiBold', fontSize: 12, textAlign: 'center' },
 
   listHeader: {
-    marginTop: spacing.s1,
+    marginTop: spacing.s2,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  listCount: {
-    fontFamily: 'DM Sans Medium',
-    fontSize: 12,
-    color: colors.muted,
-  },
+  sectionTitle: { fontFamily: fonts.title, fontSize: 20, color: colors.text },
+  listCount: { fontFamily: 'DM Sans Medium', fontSize: 14, color: colors.muted },
 
-  vocabsList: {
-    gap: spacing.s2,
-  },
-  vocabCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radio.md,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.s3,
-  },
+  vocabsList: { gap: spacing.s2 },
+  vocabCard: { padding: spacing.s4, borderRadius: radio.md, backgroundColor: colors.surface },
   vocabTopRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
     gap: spacing.s2,
   },
-  vocabTexts: {
-    flex: 1,
-  },
-  word: {
-    fontFamily: 'DM Sans Bold',
-    fontSize: 16,
-    color: colors.text,
-  },
-  translation: {
-    marginTop: 2,
-    fontFamily: 'DM Sans',
-    fontSize: 13,
-    color: colors.muted,
-  },
-
+  vocabTexts: { flex: 1 },
+  word: { fontFamily: 'DM Sans Bold', fontSize: 17, color: colors.text },
+  translation: { marginTop: 2, fontFamily: 'DM Sans', fontSize: 14, color: colors.muted },
   statusBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
     borderRadius: radio.full,
-    paddingHorizontal: 9,
+    paddingHorizontal: 10,
     paddingVertical: 6,
   },
-  statusText: {
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 10,
-  },
-
-  vocabDetails: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s2,
+  statusText: { fontFamily: 'DM Sans Bold', fontSize: 12 },
+  nextReviewText: {
     marginTop: spacing.s3,
-  },
-  detailText: {
-    fontFamily: 'DM Sans',
-    fontSize: 11,
-    color: colors.muted,
-  },
-  detailValue: {
-    fontFamily: 'DM Sans SemiBold',
+    fontFamily: 'DM Sans Medium',
+    fontSize: 13,
     color: colors.text,
   },
-  nextReviewText: {
-    marginTop: spacing.s2,
-    fontFamily: 'DM Sans',
-    fontSize: 11,
-    color: colors.muted,
-  },
-
-  emptyCard: {
-    alignItems: 'center',
-    gap: spacing.s2,
-    backgroundColor: colors.surface,
-    borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderStyle: 'dashed',
-    padding: spacing.s5,
-  },
-  emptyText: {
-    fontFamily: 'DM Sans',
-    fontSize: 13,
-    color: colors.muted,
-    textAlign: 'center',
-  },
-
-  loadingText: {
-    fontFamily: 'DM Sans',
-    fontSize: 14,
-    color: colors.muted,
-  },
-  errorText: {
-    fontFamily: 'DM Sans Medium',
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.danger,
-    textAlign: 'center',
-  },
+  detailText: { marginTop: 2, fontFamily: 'DM Sans', fontSize: 12.5, color: colors.muted },
 });

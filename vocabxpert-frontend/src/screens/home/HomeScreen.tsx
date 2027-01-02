@@ -1,283 +1,246 @@
-// app/index.tsx (ou onde sua HomeScreen está definida)
-import React, { useCallback, useMemo, useRef, useState } from 'react';
-import {
-  View,
-  ScrollView,
-  StyleSheet,
-  ActivityIndicator,
-  Text,
-  Pressable,
-  RefreshControl,
-  Alert, // Importar Alert para exibir mensagens de erro
-} from 'react-native';
+import React, { useCallback, useRef, useState } from 'react';
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import * as Speech from 'expo-speech'; // Importar expo-speech
-import HomeSearchBar from './components/HomeSearchBar';
-import HomeSearchResults from './components/HomeSearchResults';
-import MyVocabsSection from './components/MyVocabsSection';
-import VocabListsSection from './components/VocabListsSection';
-import ListNameModal from '../lists/ListNameModal';
-import { createList } from '../vocab/services/createVocabService';
-import { fetchHomeData } from './services/homeService';
-import { searchHome } from './searchHome';
-import { SearchableVocab, VocabCard, VocabList } from './types';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { TAB_BAR_SPACE } from '@/src/components/layout/CustomTabBar';
+import LanguagePicker from '@/src/components/layout/LanguagePicker';
+import Button from '@/src/components/ui/Button';
+import Highlight from '@/src/components/ui/Highlight';
+import StatusView from '@/src/components/ui/StatusView';
 import { useProfile } from '@/src/contexts/ProfileContext';
 import { syncWordReminders } from '@/src/services/reminders/wordReminders';
 import { colors } from '@/src/theme/colors';
+import { radio } from '@/src/theme/radio';
 import { spacing } from '@/src/theme/spacing';
+import { fonts } from '@/src/theme/typography';
+import type { ReadingSummary } from '../reading/services/readingService';
+import { useStartStudy } from '../study/useStartStudy';
+import { NextReadingCard, WordOfTheDayCard } from './components/DiscoverCards';
+import SessionCard from './components/SessionCard';
+import WeekCard from './components/WeekCard';
+import { DAILY_WORDS, fetchNextReading, fetchToday, type Today } from './services/todayService';
 
-
+/** Responde a uma pergunta só: o que eu faço agora? */
 export default function HomeScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { t } = useTranslation();
-  const { activeLanguage, isLoadingProfile } = useProfile(); // Obter activeLanguage do contexto
+  const { profile, activeLanguage, isLoadingProfile, refreshProfile } = useProfile();
+  const { start, starting } = useStartStudy();
 
-  const [vocabs, setVocabs] = useState<VocabCard[]>([]);
-  const [allLearned, setAllLearned] = useState(false);
-  const [lists, setLists] = useState<VocabList[]>([]);
-  const [searchableVocabs, setSearchableVocabs] = useState<SearchableVocab[]>([]);
-  const [searchIncomplete, setSearchIncomplete] = useState(false);
-  const [query, setQuery] = useState('');
-  const [createListOpen, setCreateListOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [today, setToday] = useState<Today | null>(null);
+  const [reading, setReading] = useState<ReadingSummary | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [speakingWordId, setSpeakingWordId] = useState<string | null>(null); // Estado para controlar qual palavra está sendo falada
+  const [failed, setFailed] = useState(false);
 
-  // Idioma dos dados que já estão na tela; undefined enquanto nada foi carregado.
-  const loadedLanguageId = useRef<string | null | undefined>(undefined);
-  const activeLanguageId = activeLanguage?.id ?? null;
+  const languageId = activeLanguage?.id ?? null;
+  // Idioma e número do último carregamento, para descartar respostas atrasadas.
+  const loadedLanguageId = useRef<string | null>(null);
+  const latestLoad = useRef(0);
 
-  const loadHome = useCallback(async (isRefresh = false) => {
-    if (isLoadingProfile) {
-      // Se o perfil ainda está carregando, não tenta carregar a home para evitar erros de activeLanguage
-      return;
-    }
+  const load = useCallback(
+    async (isRefresh = false) => {
+      if (!languageId) return;
 
-    // Se os dados deste idioma já estão na tela, atualiza sem mostrar "carregando".
-    const hasData = loadedLanguageId.current === activeLanguageId;
+      const loadId = ++latestLoad.current;
+      const hasData = loadedLanguageId.current === languageId;
 
-    if (isRefresh) {
-      setRefreshing(true);
-    } else if (!hasData) {
-      setLoading(true);
-    }
-
-    try {
-      const data = await fetchHomeData();
-      setVocabs(data.vocabs);
-      setAllLearned(data.allLearned);
-      setLists(data.lists);
-      setSearchableVocabs(data.searchableVocabs);
-      setSearchIncomplete(data.searchIncomplete);
-      setError(null);
-      loadedLanguageId.current = activeLanguageId;
-      void syncWordReminders();
-    } catch (err) {
-      console.error("Failed to load home data:", err);
-      // Uma falha ao atualizar em segundo plano não apaga o que já está na tela.
-      if (isRefresh || !hasData) {
-        loadedLanguageId.current = undefined;
-        setError(t('home.errors.loadFailed'));
+      if (!hasData) {
+        setToday(null);
+        setReading(null);
       }
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, [activeLanguageId, isLoadingProfile, t]);
+      setRefreshing(isRefresh);
+      setFailed(false);
 
-  // Carrega quando o perfil termina de carregar, quando o idioma ativo muda e sempre que
-  // a tela volta a ter foco (ex: depois de adicionar, editar ou apagar uma palavra).
-  // Sem idioma ativo também carrega; senão a tela ficaria em "carregando" para sempre.
+      void fetchNextReading().then((next) => {
+        if (loadId === latestLoad.current) setReading(next);
+      });
+
+      try {
+        const data = await fetchToday();
+        if (loadId !== latestLoad.current) return;
+
+        setToday(data);
+        loadedLanguageId.current = languageId;
+        void syncWordReminders();
+      } catch (err) {
+        if (loadId !== latestLoad.current) return;
+
+        console.error('Failed to load home data:', err);
+        // Uma falha ao atualizar em segundo plano não apaga o que já está na tela.
+        if (isRefresh || !hasData) setFailed(true);
+      } finally {
+        if (loadId === latestLoad.current) setRefreshing(false);
+      }
+    },
+    [languageId]
+  );
+
+  // Ao voltar para a aba, atualiza sem mostrar "carregando".
   useFocusEffect(
     useCallback(() => {
-      if (!isLoadingProfile) {
-        loadHome();
-      }
-    }, [isLoadingProfile, loadHome])
+      if (!isLoadingProfile) void load();
+    }, [isLoadingProfile, load])
   );
 
-  const searchResults = useMemo(
-    () => searchHome(query, searchableVocabs, lists),
-    [query, searchableVocabs, lists]
-  );
+  const startSession = async () => {
+    if (!today?.session) return;
 
-  const openVocab = (vocabId: string) => {
-    router.push({ pathname: '/vocab/[vocabId]', params: { vocabId } });
-  };
-
-  const openList = (listId: string) => {
-    router.push({ pathname: '/lists/[listId]', params: { listId } });
-  };
-
-  // Abre a lista recém-criada, onde dá para adicionar palavras. A home recarrega ao voltar.
-  const handleCreateList = async (name: string) => {
-    const created = await createList(name);
-    setCreateListOpen(false);
-    openList(created.id);
-  };
-
-  // Função para lidar com a reprodução de áudio
- const handleSpeak = useCallback(
-  (vocab: VocabCard) => {
-    const word = vocab.word.trim();
-
-    if (!word) {
-      Alert.alert(
-        t('common.error'),
-        t('vocab.myVocabs.alerts.noWordToSpeak')
-      );
-      return;
-    }
-
-    if (!activeLanguage?.language) {
-      Alert.alert(
-        t('common.error'),
-        t('vocab.myVocabs.alerts.noLanguageSelected')
-      );
-      return;
-    }
-
-    Speech.stop();
-    setSpeakingWordId(vocab.id);
-
-    Speech.speak(word, {
-      language: activeLanguage.language,
-      rate: 0.95,
-      pitch: 1,
-      onDone: () => setSpeakingWordId(null),
-      onStopped: () => setSpeakingWordId(null),
-      onError: () => setSpeakingWordId(null),
+    const started = await start({
+      listId: today.session.listId,
+      scope: 'DUE',
+      limit: DAILY_WORDS,
+      direction: 'WORD_TO_TRANSLATION',
+      exerciseType: 'RANDOM',
     });
-  },
-  [activeLanguage, t]
-);
+    if (!started) void load();
+  };
 
+  const name = profile?.displayName?.trim() || t('home.header.defaultUserName');
 
-  if (loading && !refreshing) {
+  const renderContent = () => {
+    if (!isLoadingProfile && profile && !activeLanguage) {
+      return (
+        <StatusView fill={false} title={t('home.noLanguage')}>
+          <Button
+            label={t('home.header.manageLanguages')}
+            onPress={() => router.push('/languages')}
+          />
+        </StatusView>
+      );
+    }
+
+    if (failed || (!isLoadingProfile && !profile)) {
+      return (
+        <StatusView fill={false} message={t('home.errors.loadFailed')}>
+          <Button
+            label={t('common.retry')}
+            onPress={() => void (profile ? load() : refreshProfile())}
+          />
+        </StatusView>
+      );
+    }
+
+    if (!today) return <StatusView fill={false} mood="wave" message={t('home.loading')} />;
+
+    const { wordOfTheDay } = today;
+
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>{t('home.loading')}</Text>
-      </View>
-    );
-  }
+      <>
+        <View accessible accessibilityRole="header">
+          <Text style={styles.hello}>{t('home.hello', { name })}</Text>
+          <Highlight>
+            {t(
+              today.studiedToday
+                ? 'home.headline.studied'
+                : today.hasWords
+                  ? 'home.headline.ready'
+                  : 'home.headline.first'
+            )}
+          </Highlight>
+        </View>
 
-  if (error) {
-    return (
-      <View style={styles.center}>
-        <Text style={styles.errorText}>{error}</Text>
-        <Pressable style={styles.retryBtn} onPress={() => loadHome(false)}>
-          <Text style={styles.retryText}>{t('common.retry')}</Text>
-        </Pressable>
-      </View>
+        <SessionCard
+          today={today}
+          starting={starting}
+          onStart={() => void startSession()}
+          onAddWord={() => router.push('/vocab/create')}
+          onPractice={() => router.push('/study')}
+        />
+
+        <WeekCard
+          streak={today.streak}
+          week={today.week}
+          onPress={() => router.push('/progress')}
+        />
+
+        {wordOfTheDay ? (
+          <WordOfTheDayCard
+            word={wordOfTheDay}
+            language={activeLanguage?.language}
+            onPress={() =>
+              router.push({ pathname: '/vocab/[vocabId]', params: { vocabId: wordOfTheDay.id } })
+            }
+          />
+        ) : null}
+
+        {reading ? (
+          <NextReadingCard
+            reading={reading}
+            onPress={() =>
+              router.push({ pathname: '/reading/[readingId]', params: { readingId: reading.id } })
+            }
+          />
+        ) : null}
+      </>
     );
-  }
+  };
 
   return (
-    <View style={styles.container}>
-      {/* Fica fora da rolagem para não perder o foco quando os resultados aparecem. */}
-      <HomeSearchBar value={query} onChangeText={setQuery} />
-
-      {searchResults ? (
-        <HomeSearchResults
-          results={searchResults}
-          incomplete={searchIncomplete}
-          refreshing={refreshing}
-          onRefresh={() => loadHome(true)}
-          onPressVocab={openVocab}
-          onPressList={openList}
-        />
-      ) : (
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={styles.content}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={() => loadHome(true)} />
-          }
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <View style={styles.header}>
+        <Pressable
+          style={({ pressed }) => [styles.avatar, pressed && styles.pressed]}
+          onPress={() => router.push('/profile')}
+          accessibilityRole="button"
+          accessibilityLabel={t('home.header.myProfile')}
         >
-          <MyVocabsSection
-            vocabs={vocabs}
-            allLearned={allLearned}
-            onAddVocab={() => {
-              router.push('/vocab/create');
-            }}
-            onStartQuiz={() => {
-              router.push('/study');
-            }}
-            onPressVocab={(vocab) => openVocab(vocab.id)}
-            onPressSound={handleSpeak}
-            speakingWordId={speakingWordId}
+          <Text style={styles.avatarText}>{name.charAt(0).toUpperCase()}</Text>
+        </Pressable>
+        <LanguagePicker />
+      </View>
+
+      <ScrollView
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => void load(true)}
+            tintColor={colors.primary}
           />
-
-          <VocabListsSection
-            lists={lists}
-            onPressList={(list) => openList(list.id)}
-            onAddList={() => setCreateListOpen(true)}
-          />
-
-          <View style={styles.bottomSpacer} />
-        </ScrollView>
-      )}
-
-      <ListNameModal
-        visible={createListOpen}
-        title={t('addVocab.modals.createListTitle')}
-        confirmLabel={t('addVocab.modals.create')}
-        errorMessage={t('addVocab.alerts.createListFailed')}
-        onClose={() => setCreateListOpen(false)}
-        onSave={handleCreateList}
-      />
-
-      {refreshing && (
-        <View style={styles.refreshBadge}>
-          <ActivityIndicator size="small" color={colors.primary} />
-        </View>
-      )}
+        }
+      >
+        {renderContent()}
+      </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background },
-  content: { paddingBottom: spacing.s4 },
-  bottomSpacer: { height: 110 },
-
-  center: {
-    flex: 1,
-    backgroundColor: colors.background,
+  screen: { flex: 1, backgroundColor: colors.background },
+  header: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.s4,
     paddingHorizontal: spacing.s5,
-  },
-  errorText: {
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 14,
-    textAlign: 'center',
-    marginBottom: spacing.s3,
-  },
-  retryBtn: {
-    backgroundColor: colors.primary,
-    borderRadius: 999,
-    paddingHorizontal: spacing.s4,
     paddingVertical: spacing.s2,
   },
-  retryText: {
-    color: '#fff',
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 13,
+  avatar: {
+    width: 46,
+    height: 46,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radio.full,
+    backgroundColor: colors.primary,
   },
-  refreshBadge: {
-    position: 'absolute',
-    top: 12,
-    right: 16,
+  pressed: { opacity: 0.7 },
+  avatarText: { fontFamily: fonts.display, fontSize: 20, color: '#FFFFFF' },
+  content: {
+    gap: spacing.s3,
+    paddingHorizontal: spacing.s5,
+    paddingTop: spacing.s2,
+    paddingBottom: TAB_BAR_SPACE,
   },
-  loadingText: {
-    marginTop: spacing.s3,
-    color: colors.muted,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 16,
+  hello: {
+    marginBottom: 2,
+    fontFamily: fonts.display,
+    fontSize: 34,
+    lineHeight: 42,
+    letterSpacing: -0.5,
+    color: colors.text,
   },
 });

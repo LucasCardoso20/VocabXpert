@@ -96,6 +96,6 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 12,
+    fontSize: 13,
   },
 });

@@ -1,126 +1,220 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { getDateLocale } from '@/src/i18n/i18n';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
 
+import Vox from '@/src/components/brand/Vox';
+import Button from '@/src/components/ui/Button';
+import StatusView from '@/src/components/ui/StatusView';
+import { useProfile } from '@/src/contexts/ProfileContext';
+import { getWeekday } from '@/src/i18n/weekday';
 import { colors } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
 import { spacing } from '@/src/theme/spacing';
-
+import { fonts } from '@/src/theme/typography';
 import {
   fetchProgressOverview,
   type ProgressActivityItem,
   type ProgressOverview,
 } from './services/progressService';
-import { useProfile } from '@/src/contexts/ProfileContext';
 
-function getPerformanceMessage(
-  t: (key: string, options?: Record<string, unknown>) => string,
-  score: number,
-  totalReviews: number
-) {
-  if (totalReviews === 0) {
-    return t('progressScreen.performance.empty');
-  }
+const BAR_HEIGHT = 110;
 
-  if (score >= 85) {
-    return t('progressScreen.performance.excellent');
-  }
-
-  if (score >= 60) {
-    return t('progressScreen.performance.good');
-  }
-
-  return t('progressScreen.performance.practicing');
+function getPerformanceKey(score: number, totalReviews: number) {
+  if (totalReviews === 0) return 'empty';
+  if (score >= 85) return 'excellent';
+  return score >= 60 ? 'good' : 'practicing';
 }
 
-function getDayLabel(dateString: string) {
-  const date = new Date(`${dateString}T12:00:00`);
+export default function ProgressScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
+  const { activeLanguage, isLoadingProfile } = useProfile();
 
-  return date.toLocaleDateString(getDateLocale(), {
-    weekday: 'short',
-  })
-    .replace('.', '')
-    .slice(0, 3)
-    .replace(/^./, (letter) => letter.toUpperCase());
-}
+  const [data, setData] = useState<ProgressOverview | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const latestLoad = useRef(0);
 
-function getStreakLabel(
-  t: (key: string, options?: Record<string, unknown>) => string,
-  streak: number
-) {
-  if (streak === 0) {
-    return t('progressScreen.streak.zero');
+  const languageId = activeLanguage?.id;
+
+  const load = useCallback(async (isRefresh = false) => {
+    const loadId = ++latestLoad.current;
+
+    setRefreshing(isRefresh);
+    setFailed(false);
+    if (!isRefresh) setData(null);
+
+    try {
+      const overview = await fetchProgressOverview();
+      if (loadId === latestLoad.current) setData(overview);
+    } catch (err: any) {
+      if (loadId !== latestLoad.current) return;
+      console.error('[ProgressScreen] load error:', err?.response?.data ?? err?.message ?? err);
+      setFailed(true);
+    } finally {
+      if (loadId === latestLoad.current) setRefreshing(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isLoadingProfile && languageId) void load();
+  }, [isLoadingProfile, languageId, load]);
+
+  if (failed) {
+    return (
+      <StatusView message={t('progressScreen.errors.loadFailed')}>
+        <Button label={t('progressScreen.retryButton')} onPress={() => void load()} />
+      </StatusView>
+    );
   }
 
-  return t('progressScreen.streak.label', { count: streak });
-}
+  if (!data) return <StatusView mood="wave" message={t('progressScreen.loading')} />;
 
-function SummaryCard({
-  label,
-  value,
-  icon,
-  color,
-}: {
-  label: string;
-  value: number;
-  icon: React.ComponentProps<typeof Ionicons>['name'];
-  color: string;
-}) {
+  const { summary, activity } = data;
+  const inStudy = summary.newVocabs + summary.dueNow + summary.learning + summary.scheduled;
+
+  const stages = [
+    {
+      label: t('progressScreen.words.new'),
+      value: summary.newVocabs,
+      color: '#8FB2FF',
+    },
+    { label: t('progressScreen.words.due'), value: summary.dueNow, color: '#FF8A65' },
+    { label: t('progressScreen.words.learning'), value: summary.learning, color: colors.sun },
+    { label: t('progressScreen.words.scheduled'), value: summary.scheduled, color: colors.primary },
+    {
+      // O total inclui as aprendidas, que não aparecem nos outros números.
+      label: t('progressScreen.words.learned'),
+      value: Math.max(0, summary.totalVocabs - inStudy),
+      color: '#34C98B',
+    },
+  ];
+
   return (
-    <View style={styles.summaryCard}>
-      <View style={[styles.summaryIcon, { backgroundColor: `${color}18` }]}>
-        <Ionicons name={icon} size={19} color={color} />
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.s6 }]}
+      showsVerticalScrollIndicator={false}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={() => void load(true)}
+          tintColor={colors.primary}
+        />
+      }
+    >
+      <Text style={styles.title} accessibilityRole="header">
+        {t('progressScreen.title')}
+      </Text>
+
+      <View style={styles.streakCard}>
+        <View style={styles.streakTexts}>
+          <Text style={styles.streakNumber}>{summary.currentStreak}</Text>
+          <Text style={styles.streakLabel}>
+            {summary.currentStreak > 0
+              ? t('progressScreen.streak.caption', { count: summary.currentStreak })
+              : t('home.week.start')}
+          </Text>
+        </View>
+        <Vox mood={summary.currentStreak > 0 ? 'celebrate' : 'wave'} size={132} />
       </View>
 
-      <Text style={styles.summaryValue}>{value}</Text>
-      <Text style={styles.summaryLabel}>{label}</Text>
-    </View>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>{t('progressScreen.activity.title')}</Text>
+        <ActivityChart activity={activity} />
+      </View>
+
+      <View style={styles.card}>
+        <View style={styles.wordsHeader}>
+          <Text style={styles.cardTitle}>{t('progressScreen.words.title')}</Text>
+          <Text style={styles.total}>{summary.totalVocabs}</Text>
+        </View>
+
+        <View style={styles.bar} accessible={false}>
+          {stages.map(({ label, value, color }) =>
+            value > 0 ? (
+              <View key={label} style={{ flexGrow: value, backgroundColor: color }} />
+            ) : null
+          )}
+        </View>
+
+        {stages.map(({ label, value, color }) => (
+          <View key={label} style={styles.legendRow}>
+            <View style={[styles.legendDot, { backgroundColor: color }]} />
+            <Text style={styles.legendLabel}>{label}</Text>
+            <Text style={styles.legendValue}>{value}</Text>
+          </View>
+        ))}
+
+        <Button
+          variant="soft"
+          label={t('progressScreen.reviewsButton')}
+          onPress={() => router.push('/reviews')}
+          style={styles.reviewsButton}
+        />
+      </View>
+
+      <View style={[styles.card, styles.scoreCard]}>
+        <ScoreRing score={summary.totalReviews > 0 ? summary.averageScore : null} />
+        <View style={styles.scoreTexts}>
+          <Text style={styles.cardTitle}>{t('progressScreen.score.title')}</Text>
+          <Text style={styles.scoreText}>
+            {t(
+              `progressScreen.performance.${getPerformanceKey(
+                summary.averageScore,
+                summary.totalReviews
+              )}`
+            )}
+          </Text>
+          <View style={styles.reviewsDone}>
+            <Ionicons name="checkmark-done" size={18} color={colors.success} />
+            <Text style={styles.scoreText}>
+              {t('progressScreen.reviewsDone', { count: summary.totalReviews })}
+            </Text>
+          </View>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
 
 function ActivityChart({ activity }: { activity: ProgressActivityItem[] }) {
-  const maxReviews = Math.max(...activity.map((item) => item.reviews), 1);
+  const { t } = useTranslation();
+  const maxReviews = Math.max(...activity.map(({ reviews }) => reviews), 1);
 
   return (
-    <View style={styles.activityChart}>
-      {activity.map((item) => {
-        const hasReviews = item.reviews > 0;
-        const barHeight = hasReviews
-          ? Math.max(12, (item.reviews / maxReviews) * 108)
-          : 5;
+    <View style={styles.chart}>
+      {activity.map(({ date, reviews }, index) => {
+        const isToday = index === activity.length - 1;
 
         return (
-          <View key={item.date} style={styles.activityColumn}>
-            <Text style={styles.activityCount}>
-              {hasReviews ? item.reviews : ''}
+          <View
+            key={date}
+            style={styles.column}
+            accessible
+            accessibilityLabel={`${getWeekday(date)}: ${t('progressScreen.reviewsDone', {
+              count: reviews,
+            })}`}
+          >
+            <Text style={styles.columnValue}>{reviews > 0 ? reviews : ''}</Text>
+            <View
+              style={[
+                styles.columnBar,
+                {
+                  height: reviews > 0 ? Math.max(28, (reviews / maxReviews) * BAR_HEIGHT) : 10,
+                  backgroundColor:
+                    reviews === 0 ? colors.primaryLight : isToday ? colors.sun : colors.primary,
+                },
+              ]}
+            />
+            <Text style={[styles.columnDay, isToday && styles.columnToday]}>
+              {getWeekday(date)}
             </Text>
-
-            <View style={styles.activityBarArea}>
-              <View
-                style={[
-                  styles.activityBar,
-                  {
-                    height: barHeight,
-                    backgroundColor: hasReviews
-                      ? colors.primary
-                      : colors.border,
-                  },
-                ]}
-              />
-            </View>
-
-            <Text style={styles.activityDay}>{getDayLabel(item.date)}</Text>
           </View>
         );
       })}
@@ -128,582 +222,106 @@ function ActivityChart({ activity }: { activity: ProgressActivityItem[] }) {
   );
 }
 
-export default function ProgressScreen() {
-  const router = useRouter();
-  const { t } = useTranslation();
-  const { activeLanguage, isLoadingProfile } = useProfile();
-  const [data, setData] = useState<ProgressOverview | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadProgress = useCallback(async (isRefresh = false) => {
-    try {
-      if (isRefresh) {
-        setRefreshing(true);
-      } else {
-        setLoading(true);
-      }
-
-      setError(null);
-
-      /**
-       * Ao trocar idioma, removemos o resultado anterior enquanto o backend
-       * calcula o overview do novo contexto.
-       */
-      setData(null);
-
-      const overview = await fetchProgressOverview();
-      setData(overview);
-    } catch (err: any) {
-      console.error(
-        '[ProgressScreen] load error:',
-        err?.response?.data ?? err?.message ?? err
-      );
-
-      setError(t('progressScreen.errors.loadFailed'));
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  }, [activeLanguage?.id, t]);
-
-  useEffect(() => {
-  if (isLoadingProfile || !activeLanguage?.id) {
-    return;
-  }
-
-  void loadProgress();
-}, [activeLanguage?.id, isLoadingProfile, loadProgress]);
-
-  const attentionItems = useMemo(() => {
-    if (!data) {
-      return [];
-    }
-
-    const { summary } = data;
-    const items: string[] = [];
-
-    if (summary.dueNow > 0) {
-      items.push(
-        t('progressScreen.attention.dueNow', { count: summary.dueNow })
-      );
-    }
-
-    if (summary.newVocabs > 0) {
-      items.push(
-        t('progressScreen.attention.newVocabs', { count: summary.newVocabs })
-      );
-    }
-
-    if (summary.scheduled > 0) {
-      items.push(
-        t('progressScreen.attention.scheduled', { count: summary.scheduled })
-      );
-    }
-
-    return items;
-  }, [data, t]);
-
-  if (loading) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>{t('progressScreen.loading')}</Text>
-      </View>
-    );
-  }
-
-  if (error && !data) {
-    return (
-      <View style={styles.center}>
-        <Ionicons name="cloud-offline-outline" size={42} color={colors.muted} />
-
-        <Text style={styles.errorText}>{error}</Text>
-
-        <Pressable style={styles.primaryButton} onPress={() => loadProgress()}>
-          <Text style={styles.primaryButtonText}>{t('progressScreen.retryButton')}</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
-  if (!data) {
-    return null;
-  }
-
-  const { summary, activity } = data;
+/** Nota média em volta de um anel; sem nota ainda, o anel fica vazio. */
+function ScoreRing({ score }: { score: number | null }) {
+  const length = 2 * Math.PI * 40;
 
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={styles.content}
-      showsVerticalScrollIndicator={false}
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={() => loadProgress(true)}
-          tintColor={colors.primary}
-        />
-      }
-    >
-      <View>
-        <Text style={styles.title}>{t('progressScreen.title')}</Text>
-
-        <Text style={styles.subtitle}>
-          {t('progressScreen.subtitle')}
-        </Text>
-      </View>
-
-      <View style={styles.streakCard}>
-        <View style={styles.streakIcon}>
-          <Text style={styles.streakEmoji}>🔥</Text>
-        </View>
-
-        <View style={styles.streakContent}>
-          <Text style={styles.streakValue}>
-            {summary.currentStreak === 0
-              ? t('progressScreen.streak.startNow')
-              : t('progressScreen.streak.days', { count: summary.currentStreak })}
-          </Text>
-
-          <Text style={styles.streakLabel}>
-            {getStreakLabel(t, summary.currentStreak)}
-          </Text>
-        </View>
-      </View>
-
-      <View style={styles.scoreCard}>
-        <View style={styles.scoreCircle}>
-          <Text style={styles.scoreValue}>
-            {summary.totalReviews > 0 ? `${summary.averageScore}%` : '—'}
-          </Text>
-
-          <Text style={styles.scoreLabel}>{t('progressScreen.score.label')}</Text>
-        </View>
-
-        <View style={styles.scoreContent}>
-          <Text style={styles.scoreTitle}>{t('progressScreen.score.title')}</Text>
-
-          <Text style={styles.scoreDescription}>
-            {getPerformanceMessage(t, summary.averageScore, summary.totalReviews)}
-          </Text>
-        </View>
-      </View>
-
-      <View style={styles.summaryGrid}>
-        <SummaryCard
-          label={t('progressScreen.summary.total')}
-          value={summary.totalVocabs}
-          icon="library-outline"
-          color={colors.primary}
-        />
-
-        <SummaryCard
-          label={t('progressScreen.summary.reviews')}
-          value={summary.totalReviews}
-          icon="checkmark-done-outline"
-          color="#16A34A"
-        />
-
-        <SummaryCard
-          label={t('progressScreen.summary.pending')}
-          value={summary.dueNow}
-          icon="alarm-outline"
-          color="#DC2626"
-        />
-
-        <SummaryCard
-          label={t('progressScreen.summary.learning')}
-          value={summary.learning}
-          icon="school-outline"
-          color="#D97706"
-        />
-      </View>
-
-      <View style={styles.card}>
-        <View style={styles.cardHeader}>
-          <View>
-            <Text style={styles.cardTitle}>{t('progressScreen.activity.title')}</Text>
-            <Text style={styles.cardSubtitle}>{t('progressScreen.activity.subtitle')}</Text>
-          </View>
-
-          <Ionicons name="bar-chart-outline" size={22} color={colors.primary} />
-        </View>
-
-        <ActivityChart activity={activity} />
-      </View>
-
-      <View style={styles.card}>
-        <View style={styles.cardHeader}>
-          <View>
-            <Text style={styles.cardTitle}>{t('progressScreen.attention.title')}</Text>
-            <Text style={styles.cardSubtitle}>
-              {t('progressScreen.attention.subtitle')}
-            </Text>
-          </View>
-
-          <Ionicons
-            name="information-circle-outline"
-            size={22}
-            color={colors.primary}
+    <View style={styles.ring}>
+      <Svg width={96} height={96} viewBox="0 0 96 96" style={StyleSheet.absoluteFill}>
+        <Circle cx={48} cy={48} r={40} stroke={colors.primaryLight} strokeWidth={10} fill="none" />
+        {score ? (
+          <Circle
+            cx={48}
+            cy={48}
+            r={40}
+            stroke={colors.primary}
+            strokeWidth={10}
+            strokeLinecap="round"
+            strokeDasharray={`${(score / 100) * length} ${length}`}
+            transform="rotate(-90 48 48)"
+            fill="none"
           />
-        </View>
-
-        {attentionItems.length === 0 ? (
-          <Text style={styles.emptyText}>
-            {t('progressScreen.attention.empty')}
-          </Text>
-        ) : (
-          <View style={styles.attentionList}>
-            {attentionItems.map((item) => (
-              <View key={item} style={styles.attentionRow}>
-                <View style={styles.attentionBullet} />
-                <Text style={styles.attentionText}>{item}</Text>
-              </View>
-            ))}
-          </View>
-        )}
-      </View>
-
-      <Pressable
-        style={styles.primaryButton}
-        onPress={() => router.push('/reviews')}
-      >
-        <Ionicons name="calendar-outline" size={19} color="#FFFFFF" />
-        <Text style={styles.primaryButtonText}>{t('progressScreen.reviewsButton')}</Text>
-      </Pressable>
-
-      <Pressable
-        style={styles.outlineButton}
-        onPress={() => router.push('/study')}
-      >
-        <Ionicons name="play-outline" size={19} color={colors.primary} />
-        <Text style={styles.outlineButtonText}>{t('progressScreen.studyButton')}</Text>
-      </Pressable>
-    </ScrollView>
+        ) : null}
+      </Svg>
+      <Text style={styles.ringText}>{score === null ? '—' : `${score}%`}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-
-  content: {
-    gap: spacing.s3,
-    padding: spacing.s4,
-    paddingBottom: spacing.s6,
-  },
-
-  center: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.s3,
-    paddingHorizontal: spacing.s5,
-    backgroundColor: colors.background,
-  },
-
+  screen: { flex: 1, backgroundColor: colors.background },
+  content: { gap: spacing.s3, paddingHorizontal: spacing.s5, paddingTop: spacing.s2 },
   title: {
+    marginBottom: spacing.s1,
+    fontFamily: fonts.display,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 25,
-  },
-
-  subtitle: {
-    marginTop: spacing.s1,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 13,
-    lineHeight: 19,
   },
 
   streakCard: {
-    minHeight: 88,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.s3,
-    padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: '#FDE68A',
-    borderRadius: radio.lg,
-    backgroundColor: '#FFFBEB',
+    paddingLeft: spacing.s5,
+    paddingRight: spacing.s4,
+    paddingVertical: spacing.s3,
+    borderRadius: radio.xl,
+    backgroundColor: colors.primary,
   },
+  streakTexts: { flex: 1 },
+  streakNumber: { fontFamily: fonts.display, fontSize: 64, lineHeight: 72, color: colors.sun },
+  streakLabel: { fontFamily: fonts.title, fontSize: 18, lineHeight: 23, color: '#FFFFFF' },
 
-  streakIcon: {
-    width: 50,
-    height: 50,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radio.full,
-    backgroundColor: '#FEF3C7',
-  },
+  card: { padding: spacing.s5, borderRadius: radio.lg, backgroundColor: colors.surface },
+  cardTitle: { fontFamily: fonts.title, fontSize: 20, color: colors.text },
 
-  streakEmoji: {
-    fontSize: 25,
-  },
-
-  streakContent: {
-    flex: 1,
-  },
-
-  streakValue: {
-    color: '#92400E',
-    fontFamily: 'DM Sans Bold',
-    fontSize: 16,
-  },
-
-  streakLabel: {
-    marginTop: 2,
-    color: '#A16207',
-    fontFamily: 'DM Sans Medium',
-    fontSize: 12,
-  },
-
-  scoreCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s4,
-    padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radio.lg,
-    backgroundColor: colors.surface,
-  },
-
-  scoreCircle: {
-    width: 86,
-    height: 86,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 6,
-    borderColor: colors.primary,
-    borderRadius: radio.full,
-  },
-
-  scoreValue: {
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 22,
-  },
-
-  scoreLabel: {
-    marginTop: 1,
-    color: colors.muted,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 10,
-  },
-
-  scoreContent: {
-    flex: 1,
-  },
-
-  scoreTitle: {
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 16,
-  },
-
-  scoreDescription: {
-    marginTop: spacing.s1,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 12.5,
-    lineHeight: 18,
-  },
-
-  summaryGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s2,
-  },
-
-  summaryCard: {
-    width: '48%',
-    minHeight: 116,
-    padding: spacing.s3,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radio.lg,
-    backgroundColor: colors.surface,
-  },
-
-  summaryIcon: {
-    width: 34,
-    height: 34,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radio.full,
-  },
-
-  summaryValue: {
-    marginTop: spacing.s2,
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 23,
-  },
-
-  summaryLabel: {
-    marginTop: 2,
-    color: colors.muted,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 12,
-  },
-
-  card: {
-    padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radio.lg,
-    backgroundColor: colors.surface,
-  },
-
-  cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: spacing.s2,
-  },
-
-  cardTitle: {
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 16,
-  },
-
-  cardSubtitle: {
-    marginTop: 2,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 12,
-  },
-
-  activityChart: {
-    height: 155,
+  chart: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    justifyContent: 'space-between',
-    gap: 4,
+    gap: spacing.s2,
     marginTop: spacing.s4,
   },
-
-  activityColumn: {
-    flex: 1,
-    height: '100%',
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-  },
-
-  activityCount: {
-    minHeight: 16,
-    marginBottom: 3,
-    color: colors.primary,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 11,
-  },
-
-  activityBarArea: {
-    height: 110,
-    justifyContent: 'flex-end',
-  },
-
-  activityBar: {
-    width: 22,
-    minHeight: 5,
-    borderRadius: radio.full,
-  },
-
-  activityDay: {
+  column: { flex: 1, alignItems: 'center' },
+  columnValue: { marginBottom: 4, fontFamily: 'DM Sans Bold', fontSize: 13, color: colors.text },
+  columnBar: { width: '100%', maxWidth: 34, borderRadius: 12 },
+  columnDay: {
     marginTop: spacing.s2,
-    color: colors.muted,
     fontFamily: 'DM Sans Medium',
-    fontSize: 10,
-  },
-
-  attentionList: {
-    gap: spacing.s3,
-    marginTop: spacing.s4,
-  },
-
-  attentionRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: spacing.s2,
-  },
-
-  attentionBullet: {
-    width: 8,
-    height: 8,
-    marginTop: 5,
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-  },
-
-  attentionText: {
-    flex: 1,
-    color: colors.text,
-    fontFamily: 'DM Sans',
-    fontSize: 13,
-    lineHeight: 19,
-  },
-
-  emptyText: {
-    marginTop: spacing.s4,
+    fontSize: 12,
     color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 13,
-    lineHeight: 19,
   },
+  columnToday: { fontFamily: 'DM Sans Bold', color: colors.text },
 
-  primaryButton: {
-    minHeight: 54,
+  wordsHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  total: { fontFamily: fonts.display, fontSize: 28, color: colors.text },
+  bar: {
+    height: 18,
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.s2,
-    paddingHorizontal: spacing.s4,
+    gap: 3,
+    marginTop: spacing.s3,
+    marginBottom: spacing.s2,
     borderRadius: radio.full,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.primaryLight,
+    overflow: 'hidden',
   },
+  legendRow: { minHeight: 36, flexDirection: 'row', alignItems: 'center', gap: spacing.s3 },
+  legendDot: { width: 12, height: 12, borderRadius: radio.full },
+  legendLabel: { flex: 1, fontFamily: 'DM Sans Medium', fontSize: 15, color: colors.text },
+  legendValue: { fontFamily: 'DM Sans Bold', fontSize: 15, color: colors.text },
+  reviewsButton: { marginTop: spacing.s3 },
 
-  primaryButtonText: {
-    color: '#FFFFFF',
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 15,
-  },
-
-  outlineButton: {
-    minHeight: 52,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.s2,
-    paddingHorizontal: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: radio.full,
-    backgroundColor: colors.surface,
-  },
-
-  outlineButtonText: {
-    color: colors.primary,
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 15,
-  },
-
-  loadingText: {
-    color: colors.muted,
+  scoreCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.s4 },
+  scoreTexts: { flex: 1, gap: spacing.s1 },
+  scoreText: {
+    flexShrink: 1,
     fontFamily: 'DM Sans',
-    fontSize: 14,
-  },
-
-  errorText: {
-    color: colors.danger,
-    fontFamily: 'DM Sans Medium',
     fontSize: 14,
     lineHeight: 20,
-    textAlign: 'center',
+    color: colors.muted,
   },
+  reviewsDone: { flexDirection: 'row', alignItems: 'center', gap: spacing.s1 },
+  ring: { width: 96, height: 96, alignItems: 'center', justifyContent: 'center' },
+  ringText: { fontFamily: fonts.display, fontSize: 21, color: colors.text },
 });

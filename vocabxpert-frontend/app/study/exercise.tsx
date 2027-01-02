@@ -1,8 +1,7 @@
 // app/study/exercise.tsx
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as Speech from 'expo-speech';
 import {
-  ActivityIndicator,
   Alert,
   Pressable,
   ScrollView,
@@ -25,6 +24,7 @@ import {
 } from '@/src/screens/study/services/studyStatsService';
 import {
   fetchNextStudyExercise,
+  fetchStudySessionProgress,
   finishStudySession,
   getCachedInitialStudyExercise,
   removeCachedInitialStudyExercise,
@@ -34,6 +34,12 @@ import {
   type Issue,
 } from '../../src/screens/study/services/studyService';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Vox from '@/src/components/brand/Vox';
+import Button from '@/src/components/ui/Button';
+import { IconButton } from '@/src/components/ui/ScreenHeader';
+import StatusView from '@/src/components/ui/StatusView';
+import { fonts } from '@/src/theme/typography';
 import { getDateLocale } from '@/src/i18n/i18n';
 
 type ChoicePayload = {
@@ -249,7 +255,8 @@ function getDirectionLabel(direction: string | null, t: TranslateFn) {
 
 export default function ExerciseScreen() {
   const router = useRouter();
-  const { t } = useTranslation(); // Inicialize o hook de tradução
+  const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
   const params = useLocalSearchParams<{
     sessionId?: string | string[];
     /** Presente quando o estudo começou na tela de uma lista. */
@@ -263,8 +270,11 @@ export default function ExerciseScreen() {
   const leaveSession = useCallback(() => {
     if (listId) {
       router.dismissTo({ pathname: '/lists/[listId]', params: { listId } });
+    } else if (router.canGoBack()) {
+      // Volta para onde a sessão começou: o início, um treino ou uma palavra.
+      router.back();
     } else {
-      router.replace('/study');
+      router.replace('/');
     }
   }, [listId, router]);
 
@@ -276,6 +286,8 @@ export default function ExerciseScreen() {
   const [exercise, setExercise] = useState<StudyExercise | null>(null);
   const [attempt, setAttempt] = useState<SubmitAttemptResponse | null>(null);
   const [finished, setFinished] = useState(false);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const scrollRef = useRef<ScrollView>(null);
 
   const directionLabel = getDirectionLabel(getExerciseDirection(exercise), t);
 
@@ -374,6 +386,13 @@ const [createdSentence, setCreatedSentence] = useState('');
        * salvo no cache da sessão.
        */
       await loadInitialExercise();
+
+      if (sessionId) {
+        // Sem esta resposta, a sessão segue igual, só que sem a barra de progresso.
+        fetchStudySessionProgress(sessionId)
+          .then(setProgress)
+          .catch(() => undefined);
+      }
     };
 
     void initializeStudySession();
@@ -819,6 +838,8 @@ const selectMatchTranslation = (translation: string) => {
       }
 
       setExercise(result.exercise);
+      setProgress((current) => current && { ...current, done: current.done + 1 });
+      scrollRef.current?.scrollTo({ y: 0, animated: false });
       setAttempt(null);
       setSelectedOptionIndex(null);
       setFlashcardAnswer('');
@@ -898,60 +919,35 @@ const selectMatchTranslation = (translation: string) => {
     );
   }, [leaveSession, sessionId, t]);
 
-  if (loading) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.loadingText}>{t('study.exercise.loadingText')}</Text>
-      </View>
-    );
-  }
+  const leaveLabel = t(listId ? 'studyList.backToList' : 'common.back');
+
+  if (loading) return <StatusView mood="wave" message={t('study.exercise.loadingText')} />;
 
   if (error && !exercise && !finished) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorText}>{error}</Text>
-
-        <Pressable
-          style={styles.primaryBtn}
-          onPress={leaveSession}
-        >
-          <Text style={styles.primaryBtnText}>{t(listId ? 'studyList.backToList' : 'study.exercise.backToStudy')}</Text>
-        </Pressable>
-      </View>
+      <StatusView message={error}>
+        <Button label={leaveLabel} onPress={leaveSession} />
+      </StatusView>
     );
   }
 
   if (finished) {
     return (
-      <View style={styles.center}>
-        <View style={styles.finishIcon}>
-          <Ionicons name="checkmark" size={32} color="#fff" />
-        </View>
-
-        <Text style={styles.finishTitle}>{t('study.exercise.finishTitle')}</Text>
-
-        <Text style={styles.finishText}>
-          {t('study.exercise.finishText')}
-        </Text>
-
-        <Pressable
-          style={styles.primaryBtn}
-          onPress={leaveSession}
-        >
-          <Text style={styles.primaryBtnText}>{t(listId ? 'studyList.backToList' : 'study.exercise.backToStudy')}</Text>
-        </Pressable>
-      </View>
+      <StatusView
+        mood="celebrate"
+        title={t('study.exercise.finishTitle')}
+        message={t('study.exercise.finishText')}
+      >
+        <Button label={leaveLabel} onPress={leaveSession} />
+      </StatusView>
     );
   }
 
   if (!exercise) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorText}>
-          {t('study.exercise.noExerciseAvailable')}
-        </Text>
-      </View>
+      <StatusView message={t('study.exercise.noExerciseAvailable')}>
+        <Button label={leaveLabel} onPress={leaveSession} />
+      </StatusView>
     );
   }
 
@@ -965,30 +961,47 @@ const unsupported =
 
   return (
     <View style={styles.screen}>
-      <View style={styles.header}>
-        <Pressable style={styles.iconBtn} onPress={endSession} hitSlop={10}>
-          <Ionicons name="close" size={22} color={colors.text} />
-        </Pressable>
+      <View style={[styles.header, { paddingTop: insets.top + spacing.s2 }]}>
+        <IconButton icon="close" label={t('study.exercise.endSessionButton')} onPress={endSession} />
 
-          <View style={styles.headerTitleContainer}>
-            <Text style={styles.headerTitle}>
-              {getExerciseLabel(exercise.type, t)}
+        {progress ? (
+          <>
+            <View
+              style={styles.progressTrack}
+              accessibilityRole="progressbar"
+              accessibilityValue={{ min: 0, max: progress.total, now: progress.done }}
+            >
+              <View
+                style={[
+                  styles.progressFill,
+                  {
+                    width: `${Math.min(
+                      100,
+                      ((progress.done + (attempt ? 1 : 0)) / progress.total) * 100
+                    )}%`,
+                  },
+                ]}
+              />
+            </View>
+            <Text style={styles.progressText}>
+              {Math.min(progress.done + 1, progress.total)}/{progress.total}
             </Text>
-
-            {!!directionLabel && (
-              <Text style={styles.headerDirection}>
-                {directionLabel}
-              </Text>
-            )}
-          </View>
-        <View style={{ width: 40 }} />
+          </>
+        ) : null}
       </View>
 
       <ScrollView
+        ref={scrollRef}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
       >
+        <Text style={styles.headerTitle}>
+          {getExerciseLabel(exercise.type, t)}
+          {directionLabel ? ` · ${directionLabel}` : ''}
+        </Text>
+
         {unsupported ? (
           <View style={styles.exerciseCard}>
             <Text style={styles.exerciseTitle}>
@@ -1004,9 +1017,11 @@ const unsupported =
               {t('study.exercise.unsupported.description2')}
             </Text>
 
-            <Pressable style={styles.primaryBtn} onPress={endSession}>
-              <Text style={styles.primaryBtnText}>{t('study.exercise.endSessionButton')}</Text>
-            </Pressable>
+            <Button
+              label={t('study.exercise.endSessionButton')}
+              onPress={endSession}
+              style={styles.endSession}
+            />
           </View>
         ) : (
           <>
@@ -1036,6 +1051,9 @@ const unsupported =
                   <View style={styles.options}>
                     {choicePayload.options.map((option, index) => {
                       const selected = selectedOptionIndex === index;
+                      // Depois da resposta, a certa fica verde e a escolhida errada, vermelha.
+                      const isRight = !!attempt && choicePayload.correctIndex === index;
+                      const isWrong = !!attempt && selected && attempt.verdict === 'INCORRECT';
 
                       return (
                         <Pressable
@@ -1043,7 +1061,9 @@ const unsupported =
                           style={[
                             styles.option,
                             selected && styles.optionSelected,
-                            (submitting || !!attempt) && styles.optionDisabled,
+                            submitting && styles.optionDisabled,
+                            isRight && styles.optionRight,
+                            isWrong && styles.optionWrong,
                           ]}
                           onPress={() => setSelectedOptionIndex(index)}
                           disabled={submitting || !!attempt}
@@ -1052,11 +1072,13 @@ const unsupported =
                             style={[
                               styles.optionCircle,
                               selected && styles.optionCircleSelected,
+                              isRight && styles.optionCircleRight,
+                              isWrong && styles.optionCircleWrong,
                             ]}
                           >
-                            {selected && (
+                            {(selected || isRight) && (
                               <Ionicons
-                                name="checkmark"
+                                name={isWrong ? 'close' : 'checkmark'}
                                 size={14}
                                 color="#fff"
                               />
@@ -1115,13 +1137,7 @@ const unsupported =
     <Text style={styles.eyebrow}>{t('study.exercise.dictation.eyebrow')}</Text>
 
     <View style={styles.dictationAudioArea}>
-      <View style={styles.dictationAudioIcon}>
-        <Ionicons
-          name="volume-high"
-          size={34}
-          color={colors.primary}
-        />
-      </View>
+      <Vox mood="listen" size={112} />
 
       <Text style={styles.dictationAudioTitle}>{t('study.exercise.dictation.audioTitle')}</Text>
 
@@ -1232,7 +1248,7 @@ const unsupported =
         <Ionicons
           name="bulb-outline"
           size={17}
-          color="#A16207"
+          color={colors.sunText}
         />
 
         <Text style={styles.dictationHintText}>
@@ -1508,7 +1524,7 @@ const unsupported =
                     <Ionicons
                       name="checkmark-circle"
                       size={17}
-                      color="#15803D"
+                      color={colors.success}
                     />
                   )}
                 </Pressable>
@@ -1532,26 +1548,12 @@ const unsupported =
 
             {!!error && <Text style={styles.inlineError}>{error}</Text>}
 
-            {!attempt ? (
-              <Pressable
-                style={[
-                  styles.primaryBtn,
-                  submitting && styles.primaryBtnDisabled,
-                ]}
-                onPress={sendAttempt}
-                disabled={submitting}
-              >
-                {submitting ? (
-                  <View style={styles.loadingRow}>
-                    <ActivityIndicator size="small" color="#fff" />
-                    <Text style={styles.primaryBtnText}>{t('study.exercise.evaluating')}</Text>
-                  </View>
-                ) : (
-                  <Text style={styles.primaryBtnText}>{t('study.exercise.checkAnswer')}</Text>
-                )}
-              </Pressable>
-            ) : (
+            {attempt ? (
               <View
+                accessibilityLiveRegion="polite"
+                onLayout={({ nativeEvent }) =>
+                  scrollRef.current?.scrollTo({ y: nativeEvent.layout.y - spacing.s8 })
+                }
                 style={[
                   styles.feedbackCard,
                   attempt.verdict === 'CORRECT'
@@ -1559,9 +1561,19 @@ const unsupported =
                     : styles.feedbackIncorrect,
                 ]}
               >
-                <Text style={styles.feedbackTitle}>
-                  {getVerdictTitle(attempt.verdict, t)}
-                </Text>
+                <View style={styles.feedbackTop}>
+                  <Vox
+                    mood={
+                      attempt.verdict === 'CORRECT'
+                        ? 'celebrate'
+                        : attempt.verdict === 'PARTIAL'
+                          ? 'wave'
+                          : 'think'
+                    }
+                    size={72}
+                  />
+                  <Text style={styles.feedbackTitle}>{getVerdictTitle(attempt.verdict, t)}</Text>
+                </View>
 
                 <Text style={styles.feedbackText}>{attempt.feedback}</Text>
 
@@ -1576,7 +1588,7 @@ const unsupported =
         : 'refresh-outline'
     }
     size={17}
-    color={attempt.outcome === 'KNOWN' ? '#166534' : '#92400E'}
+    color={attempt.outcome === 'KNOWN' ? colors.successText : colors.sunText}
   />
 
   <Text
@@ -1639,7 +1651,7 @@ const unsupported =
                       : 'close-circle'
                   }
                   size={19}
-                  color={isCorrect ? '#15803D' : '#DC2626'}
+                  color={isCorrect ? colors.success : colors.danger}
                 />
 
                 <Text
@@ -1692,7 +1704,7 @@ const unsupported =
         <Ionicons
           name="checkmark-circle"
           size={18}
-          color="#15803D"
+          color={colors.success}
         />
 
         <Text style={styles.dictationCorrectAnswerTitle}>
@@ -1733,7 +1745,7 @@ const unsupported =
                 <Ionicons
                   name="alert-circle-outline"
                   size={17}
-                  color="#EF4444"
+                  color={colors.danger}
                 />
                 <Text style={styles.createSentenceIssueText}>
                   {issue.explanation}
@@ -1796,7 +1808,7 @@ const unsupported =
           <Ionicons
             name="checkmark-circle"
             size={18}
-            color="#15803D"
+            color={colors.success}
           />
 
           <Text style={styles.wordOrderCorrectAnswerTitle}>
@@ -1811,30 +1823,56 @@ const unsupported =
     </View>
   )}
 
-                <Pressable
-                  style={[
-                    styles.primaryBtn,
-                    loadingNext && styles.primaryBtnDisabled,
-                  ]}
-                  onPress={loadNextExercise}
-                  disabled={loadingNext}
-                >
-                  {loadingNext ? (
-                    <ActivityIndicator size="small" color="#fff" />
-                  ) : (
-                    <Text style={styles.primaryBtnText}>{t('study.exercise.nextExercise')}</Text>
-                  )}
-                </Pressable>
               </View>
-            )}
+            ) : null}
           </>
         )}
       </ScrollView>
+
+      {unsupported ? null : (
+        <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.s4 }]}>
+          {attempt ? (
+            <Button
+              label={t('study.exercise.nextExercise')}
+              onPress={() => void loadNextExercise()}
+              loading={loadingNext}
+            />
+          ) : (
+            <Button
+              label={t('study.exercise.checkAnswer')}
+              onPress={() => void sendAttempt()}
+              loading={submitting}
+            />
+          )}
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  progressTrack: {
+    flex: 1,
+    height: 12,
+    borderRadius: radio.full,
+    backgroundColor: colors.primaryMid,
+    overflow: 'hidden',
+  },
+  progressFill: { height: '100%', borderRadius: radio.full, backgroundColor: colors.primary },
+  progressText: {
+    minWidth: 40,
+    color: colors.muted,
+    fontFamily: 'DM Sans Bold',
+    fontSize: 14,
+    textAlign: 'right',
+  },
+  footer: { paddingHorizontal: spacing.s5, paddingTop: spacing.s3 },
+  endSession: { marginTop: spacing.s4 },
+  feedbackTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.s3 },
+  optionRight: { borderColor: colors.success, backgroundColor: colors.successBg },
+  optionWrong: { borderColor: colors.danger, backgroundColor: colors.dangerBg },
+  optionCircleRight: { borderColor: colors.success, backgroundColor: colors.success },
+  optionCircleWrong: { borderColor: colors.danger, backgroundColor: colors.danger },
   screen: {
     flex: 1,
     backgroundColor: colors.background,
@@ -1843,55 +1881,32 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: spacing.s4,
-    paddingBottom: spacing.s6,
-    gap: spacing.s3,
-  },
-  center: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.background,
-    paddingHorizontal: spacing.s5,
+    padding: spacing.s5,
+    paddingTop: spacing.s2,
     gap: spacing.s3,
   },
 
   header: {
-    paddingTop: spacing.s3,
-    paddingHorizontal: spacing.s4,
-    paddingBottom: spacing.s2,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.s2,
-  },
-  iconBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: radio.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
+    gap: spacing.s3,
+    paddingHorizontal: spacing.s4,
+    paddingBottom: spacing.s2,
   },
 
-  exerciseCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.s4,
-  },
+  exerciseCard: { },
   eyebrow: {
-    fontFamily: 'DM Sans SemiBold',
-    color: colors.muted,
-    fontSize: 13,
+    fontFamily: fonts.title,
+    color: colors.text,
+    fontSize: 22,
+    lineHeight: 28,
     textAlign: 'center',
   },
   hero: {
     backgroundColor: colors.primary,
     borderRadius: radio.xl,
-    minHeight: 145,
+    minHeight: 176,
+    paddingVertical: spacing.s5,
     marginTop: spacing.s4,
     paddingHorizontal: spacing.s4,
     justifyContent: 'center',
@@ -1899,13 +1914,13 @@ const styles = StyleSheet.create({
   },
   heroText: {
     color: '#fff',
-    fontFamily: 'DM Sans Bold',
-    fontSize: 30,
+    fontFamily: fonts.display,
+    fontSize: 36,
     textAlign: 'center',
   },
   heroTextLong: {
-    fontSize: 20,
-    lineHeight: 28,
+    fontSize: 23,
+    lineHeight: 31,
   },
 
   options: {
@@ -1913,8 +1928,9 @@ const styles = StyleSheet.create({
     gap: spacing.s2,
   },
   option: {
-    minHeight: 58,
-    borderWidth: 1.5,
+    minHeight: 62,
+    paddingVertical: spacing.s3,
+    borderWidth: 2,
     borderColor: colors.border,
     borderRadius: radio.md,
     paddingHorizontal: spacing.s3,
@@ -1925,7 +1941,7 @@ const styles = StyleSheet.create({
   },
   optionSelected: {
     borderColor: colors.primary,
-    backgroundColor: '#F2F5FF',
+    backgroundColor: colors.primaryLight,
   },
   optionDisabled: {
     opacity: 0.7,
@@ -1934,7 +1950,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderRadius: radio.full,
-    borderWidth: 1.5,
+    borderWidth: 2,
     borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1947,7 +1963,8 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.text,
     fontFamily: 'DM Sans Medium',
-    fontSize: 14,
+    fontSize: 16,
+    lineHeight: 22,
   },
   optionTextSelected: {
     fontFamily: 'DM Sans Bold',
@@ -1956,7 +1973,7 @@ const styles = StyleSheet.create({
   answerInput: {
     height: 54,
     marginTop: spacing.s4,
-    borderWidth: 1.5,
+    borderWidth: 2,
     borderColor: colors.border,
     borderRadius: radio.md,
     backgroundColor: colors.surface,
@@ -1976,28 +1993,26 @@ const styles = StyleSheet.create({
 
   feedbackCard: {
     borderRadius: radio.lg,
-    borderWidth: 1,
     padding: spacing.s4,
   },
   feedbackCorrect: {
-    backgroundColor: '#F0FDF4',
-    borderColor: '#86EFAC',
+    backgroundColor: colors.mint,
   },
   feedbackIncorrect: {
-    backgroundColor: '#FFF7ED',
-    borderColor: '#FDBA74',
+    backgroundColor: colors.coral,
   },
   feedbackTitle: {
+    flex: 1,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 17,
+    fontFamily: fonts.display,
+    fontSize: 24,
   },
   feedbackText: {
     marginTop: spacing.s2,
     color: colors.text,
     fontFamily: 'DM Sans',
     lineHeight: 20,
-    fontSize: 13.5,
+    fontSize: 15,
   },
   feedbackMeta: {
     marginTop: spacing.s3,
@@ -2006,68 +2021,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
 
-  primaryBtn: {
-    height: 54,
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s5,
-  },
-  primaryBtnDisabled: {
-    opacity: 0.6,
-  },
-  primaryBtnText: {
-    color: '#fff',
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 15,
-  },
-  loadingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s2,
-  },
 
-  loadingText: {
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 14,
-  },
-  errorText: {
-    color: colors.danger,
-    fontFamily: 'DM Sans Medium',
-    textAlign: 'center',
-    fontSize: 14,
-    lineHeight: 20,
-  },
   inlineError: {
     color: colors.danger,
     fontFamily: 'DM Sans Medium',
     textAlign: 'center',
-    fontSize: 13,
+    fontSize: 14,
   },
 
-  finishIcon: {
-    width: 68,
-    height: 68,
-    borderRadius: radio.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#22C55E',
-  },
-  finishTitle: {
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 22,
-    textAlign: 'center',
-  },
-  finishText: {
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 13.5,
-    lineHeight: 20,
-    textAlign: 'center',
-  },
 
   exerciseTitle: {
     color: colors.text,
@@ -2077,7 +2038,7 @@ const styles = StyleSheet.create({
   exerciseDescription: {
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 13.5,
+    fontSize: 15,
     lineHeight: 20,
     marginTop: spacing.s2,
   },
@@ -2090,7 +2051,7 @@ const styles = StyleSheet.create({
   marginTop: spacing.s2,
   color: colors.muted,
   fontFamily: 'DM Sans',
-  fontSize: 13,
+  fontSize: 14,
   lineHeight: 19,
   textAlign: 'center',
 },
@@ -2100,17 +2061,17 @@ wordOrderAnswerArea: {
   marginTop: spacing.s4,
   padding: spacing.s3,
   justifyContent: 'center',
-  borderWidth: 1.5,
+  borderWidth: 2,
   borderStyle: 'dashed',
   borderColor: colors.border,
   borderRadius: radio.md,
-  backgroundColor: '#F8FAFF',
+  backgroundColor: colors.surface,
 },
 
 wordOrderEmptyText: {
   color: colors.muted,
   fontFamily: 'DM Sans',
-  fontSize: 13,
+  fontSize: 14,
   lineHeight: 19,
   textAlign: 'center',
 },
@@ -2120,7 +2081,7 @@ wordOrderSectionLabel: {
   marginBottom: spacing.s2,
   color: colors.text,
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 wordOrderTokensWrap: {
@@ -2152,13 +2113,13 @@ wordOrderTokenDisabled: {
 wordOrderTokenText: {
   color: colors.text,
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 wordOrderAnswerTokenText: {
   color: '#FFFFFF',
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 wordOrderCorrection: {
@@ -2197,26 +2158,26 @@ wordOrderCorrectionToken: {
 },
 
 wordOrderCorrectionTokenCorrect: {
-  backgroundColor: '#DCFCE7',
-  borderColor: '#86EFAC',
+  backgroundColor: colors.successBg,
+  borderColor: colors.successBorder,
 },
 
 wordOrderCorrectionTokenWrong: {
-  backgroundColor: '#FEE2E2',
-  borderColor: '#FCA5A5',
+  backgroundColor: colors.dangerBg,
+  borderColor: colors.dangerBorder,
 },
 
 wordOrderCorrectionTokenText: {
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 wordOrderCorrectionTokenTextCorrect: {
-  color: '#166534',
+  color: colors.successText,
 },
 
 wordOrderCorrectionTokenTextWrong: {
-  color: '#B91C1C',
+  color: colors.dangerText,
 },
 
 wordOrderCorrectAnswer: {
@@ -2224,8 +2185,8 @@ wordOrderCorrectAnswer: {
   padding: spacing.s3,
   borderRadius: radio.md,
   borderWidth: 1,
-  borderColor: '#86EFAC',
-  backgroundColor: '#F0FDF4',
+  borderColor: colors.successBorder,
+  backgroundColor: colors.successBg,
 },
 
 wordOrderCorrectAnswerHeader: {
@@ -2235,14 +2196,14 @@ wordOrderCorrectAnswerHeader: {
 },
 
 wordOrderCorrectAnswerTitle: {
-  color: '#166534',
+  color: colors.successText,
   fontFamily: 'DM Sans Bold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 wordOrderCorrectAnswerText: {
   marginTop: spacing.s2,
-  color: '#166534',
+  color: colors.successText,
   fontFamily: 'DM Sans Medium',
   fontSize: 14,
   lineHeight: 21,
@@ -2252,7 +2213,7 @@ matchInstruction: {
   marginTop: spacing.s2,
   color: colors.muted,
   fontFamily: 'DM Sans',
-  fontSize: 13,
+  fontSize: 14,
   lineHeight: 19,
   textAlign: 'center',
 },
@@ -2295,12 +2256,12 @@ matchItem: {
 
 matchItemSelected: {
   borderColor: colors.primary,
-  backgroundColor: '#EAF0FF',
+  backgroundColor: colors.primaryLight,
 },
 
 matchItemMatched: {
-  borderColor: '#86EFAC',
-  backgroundColor: '#F0FDF4',
+  borderColor: colors.successBorder,
+  backgroundColor: colors.successBg,
 },
 
 matchItemInactive: {
@@ -2315,7 +2276,7 @@ matchItemText: {
   flex: 1,
   color: colors.text,
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 12.5,
+  fontSize: 14,
   lineHeight: 17,
   textAlign: 'center',
 },
@@ -2326,7 +2287,7 @@ matchItemTextSelected: {
 },
 
 matchItemTextMatched: {
-  color: '#166534',
+  color: colors.successText,
 },
 
 matchConnectedBadge: {
@@ -2335,16 +2296,16 @@ matchConnectedBadge: {
   alignItems: 'center',
   justifyContent: 'center',
   borderRadius: radio.full,
-  backgroundColor: '#22C55E',
+  backgroundColor: colors.success,
 },
 
 matchTranslationUsed: {
-  borderColor: '#86EFAC',
-  backgroundColor: '#F0FDF4',
+  borderColor: colors.successBorder,
+  backgroundColor: colors.successBg,
 },
 
 matchTranslationUsedText: {
-  color: '#166534',
+  color: colors.successText,
 },
 
 matchProgressText: {
@@ -2361,18 +2322,10 @@ dictationAudioArea: {
   padding: spacing.s4,
   borderRadius: radio.lg,
   borderWidth: 1,
-  borderColor: '#C7D2FE',
-  backgroundColor: '#F2F5FF',
+  borderColor: colors.primaryMid,
+  backgroundColor: colors.primaryLight,
 },
 
-dictationAudioIcon: {
-  width: 64,
-  height: 64,
-  alignItems: 'center',
-  justifyContent: 'center',
-  borderRadius: radio.full,
-  backgroundColor: '#FFFFFF',
-},
 
 dictationAudioTitle: {
   marginTop: spacing.s3,
@@ -2385,7 +2338,7 @@ dictationAudioDescription: {
   marginTop: spacing.s1,
   color: colors.muted,
   fontFamily: 'DM Sans',
-  fontSize: 12.5,
+  fontSize: 14,
   lineHeight: 18,
   textAlign: 'center',
 },
@@ -2407,7 +2360,7 @@ dictationReplayButton: {
 dictationReplayButtonText: {
   color: colors.primary,
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 dictationHint: {
@@ -2417,16 +2370,16 @@ dictationHint: {
   marginTop: spacing.s3,
   padding: spacing.s3,
   borderRadius: radio.md,
-  backgroundColor: '#FEFCE8',
+  backgroundColor: colors.sunLight,
   borderWidth: 1,
-  borderColor: '#FDE68A',
+  borderColor: colors.sunLight,
 },
 
 dictationHintText: {
   flex: 1,
-  color: '#854D0E',
+  color: colors.sunText,
   fontFamily: 'DM Sans Medium',
-  fontSize: 12.5,
+  fontSize: 14,
   lineHeight: 18,
 },
 
@@ -2435,7 +2388,7 @@ dictationInput: {
   marginTop: spacing.s4,
   paddingHorizontal: spacing.s3,
   paddingVertical: spacing.s3,
-  borderWidth: 1.5,
+  borderWidth: 2,
   borderColor: colors.border,
   borderRadius: radio.md,
   backgroundColor: colors.surface,
@@ -2449,9 +2402,9 @@ dictationCorrectAnswer: {
   marginTop: spacing.s4,
   padding: spacing.s3,
   borderWidth: 1,
-  borderColor: '#86EFAC',
+  borderColor: colors.successBorder,
   borderRadius: radio.md,
-  backgroundColor: '#F0FDF4',
+  backgroundColor: colors.successBg,
 },
 
 dictationCorrectAnswerHeader: {
@@ -2461,14 +2414,14 @@ dictationCorrectAnswerHeader: {
 },
 
 dictationCorrectAnswerTitle: {
-  color: '#166534',
+  color: colors.successText,
   fontFamily: 'DM Sans Bold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 dictationCorrectAnswerText: {
   marginTop: spacing.s2,
-  color: '#166534',
+  color: colors.successText,
   fontFamily: 'DM Sans Medium',
   fontSize: 14,
   lineHeight: 21,
@@ -2490,7 +2443,7 @@ dictationSkipButtonDisabled: {
 dictationSkipButtonText: {
   color: colors.muted,
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 13,
+  fontSize: 14,
 },
 createSentenceWordCard: {
   alignItems: 'center',
@@ -2504,8 +2457,8 @@ createSentenceWordCard: {
 
 createSentenceWord: {
   color: '#FFFFFF',
-  fontFamily: 'DM Sans Bold',
-  fontSize: 30,
+  fontFamily: fonts.display,
+  fontSize: 36,
   textAlign: 'center',
 },
 
@@ -2522,9 +2475,9 @@ createSentenceRequirements: {
   marginTop: spacing.s4,
   padding: spacing.s3,
   borderWidth: 1,
-  borderColor: '#C7D2FE',
+  borderColor: colors.primaryMid,
   borderRadius: radio.md,
-  backgroundColor: '#F2F5FF',
+  backgroundColor: colors.primaryLight,
 },
 
 createSentenceRequirementRow: {
@@ -2537,7 +2490,7 @@ createSentenceRequirementText: {
   flex: 1,
   color: colors.text,
   fontFamily: 'DM Sans Medium',
-  fontSize: 12.5,
+  fontSize: 14,
   lineHeight: 18,
 },
 
@@ -2546,7 +2499,7 @@ createSentenceInput: {
   marginTop: spacing.s4,
   paddingHorizontal: spacing.s3,
   paddingVertical: spacing.s3,
-  borderWidth: 1.5,
+  borderWidth: 2,
   borderColor: colors.border,
   borderRadius: radio.md,
   backgroundColor: colors.surface,
@@ -2596,13 +2549,13 @@ matchCorrectionItem: {
 },
 
 matchCorrectionItemCorrect: {
-  borderColor: '#86EFAC',
-  backgroundColor: '#F0FDF4',
+  borderColor: colors.successBorder,
+  backgroundColor: colors.successBg,
 },
 
 matchCorrectionItemWrong: {
-  borderColor: '#FCA5A5',
-  backgroundColor: '#FEF2F2',
+  borderColor: colors.dangerBorder,
+  backgroundColor: colors.dangerBg,
 },
 
 matchCorrectionItemHeader: {
@@ -2618,37 +2571,37 @@ matchCorrectionWord: {
 },
 
 matchCorrectionTextCorrect: {
-  color: '#166534',
+  color: colors.successText,
 },
 
 matchCorrectionTextWrong: {
-  color: '#B91C1C',
+  color: colors.dangerText,
 },
 
 matchCorrectionAnswer: {
   marginTop: spacing.s2,
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 13,
+  fontSize: 14,
 },
 
 matchCorrectionUserAnswer: {
   marginTop: spacing.s2,
   color: colors.text,
   fontFamily: 'DM Sans',
-  fontSize: 12.5,
+  fontSize: 14,
   lineHeight: 18,
 },
 
 matchCorrectionWrongAnswer: {
-  color: '#B91C1C',
+  color: colors.dangerText,
   fontFamily: 'DM Sans SemiBold',
 },
 
 matchCorrectionExpectedAnswer: {
   marginTop: 2,
-  color: '#166534',
+  color: colors.successText,
   fontFamily: 'DM Sans SemiBold',
-  fontSize: 12.5,
+  fontSize: 14,
   lineHeight: 18,
 },
 createSentenceCorrection: {
@@ -2696,7 +2649,7 @@ createSentenceIssueText: {
   flex: 1,
   color: colors.text,
   fontFamily: 'DM Sans',
-  fontSize: 12.5,
+  fontSize: 14,
   lineHeight: 18,
 },
 dictationActions: {
@@ -2721,27 +2674,17 @@ reviewScheduleText: {
   lineHeight: 18,
 },
 reviewScheduleKnown: {
-  color: '#166534',
+  color: colors.successText,
 },
 reviewScheduleUnknown: {
-  color: '#92400E',
+  color: colors.sunText,
 },
-headerTitleContainer: {
-  flex: 1,
-  alignItems: 'center',
-},
-headerTitle: {
-  color: colors.text,
-  fontFamily: 'DM Sans Bold',
-  fontSize: 15,
-  textAlign: 'center',
-},
-headerDirection: {
-  marginTop: 1,
-  color: colors.muted,
-  fontFamily: 'DM Sans Medium',
-  fontSize: 10,
-},
+  headerTitle: {
+    color: colors.muted,
+    fontFamily: 'DM Sans SemiBold',
+    fontSize: 14,
+    textAlign: 'center',
+  },
 
 dictationSpeedSection: {
   width: '100%',

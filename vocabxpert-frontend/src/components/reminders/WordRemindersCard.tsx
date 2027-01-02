@@ -97,8 +97,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.s3,
     padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.lg,
     backgroundColor: colors.surface,
   },
@@ -112,7 +110,7 @@ const styles = StyleSheet.create({
     marginTop: spacing.s1,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 19,
   },
 });

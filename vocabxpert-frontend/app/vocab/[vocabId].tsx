@@ -1,23 +1,19 @@
-// app/vocab/[vocabId].tsx
-import React, { useCallback, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
-import * as Speech from 'expo-speech';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '../../src/theme/colors';
 import { spacing } from '../../src/theme/spacing';
+import { fonts } from '../../src/theme/typography';
 import { radio } from '../../src/theme/radio';
 
+import Button from '../../src/components/ui/Button';
+import ScreenHeader, { IconButton } from '../../src/components/ui/ScreenHeader';
+import SpeakButton from '../../src/components/ui/SpeakButton';
+import StatusView from '../../src/components/ui/StatusView';
 import ConfirmDeleteModal from '../../src/components/common/ConfirmDeleteModal';
 import VocabNotesPanel from '../../src/screens/vocab/VocabNotesPanel';
 import {
@@ -38,6 +34,7 @@ type TabKey = 'examples' | 'notes';
 export default function VocabDetailScreen() {
   const router = useRouter();
   const { t } = useTranslation(); // Inicialize o hook de tradução
+  const insets = useSafeAreaInsets();
   const { activeLanguage } = useProfile();
   const { vocabId } = useLocalSearchParams<{ vocabId: string }>();
 
@@ -70,24 +67,6 @@ export default function VocabDetailScreen() {
       load();
     }, [load])
   );
-
-  const badgeText = useMemo(() => {
-    // No seu backend atual eu não vi "partOfSpeech" no schema.
-    // Mantemos um placeholder elegante até você adicionar no backend.
-    return t('vocab.detail.badge');
-  }, [t]);
-
-  const onSpeak = useCallback(() => {
-    const word = detail?.word?.trim();
-    if (!word) return;
-
-    Speech.stop();
-    Speech.speak(word, {
-      language: activeLanguage?.language,
-      rate: 0.95,
-      pitch: 1.0,
-    });
-  }, [activeLanguage?.language, detail?.word]);
 
   const [startingPractice, setStartingPractice] = useState(false);
   const onPractice = useCallback(async () => {
@@ -137,95 +116,71 @@ export default function VocabDetailScreen() {
     }
   }, [detail, t]);
 
-  if (loading) {
+  // Ao voltar de outra tela, a palavra continua visível enquanto recarrega.
+  if (loading && !detail) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
+      <View style={styles.screen}>
+        <ScreenHeader />
+        <StatusView mood="think" message={t('common.loading')} />
       </View>
     );
   }
 
   if (error || !detail) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorText}>{error ?? t('vocab.detail.errors.notFound')}</Text>
-        <Pressable style={styles.retryBtn} onPress={load}>
-          <Text style={styles.retryText}>{t('vocab.detail.retry')}</Text>
-        </Pressable>
-        <Pressable style={styles.backBtnInline} onPress={() => router.back()}>
-          <Text style={styles.backBtnInlineText}>{t('vocab.detail.back')}</Text>
-        </Pressable>
+      <View style={styles.screen}>
+        <ScreenHeader />
+        <StatusView mood="rest" message={error ?? t('vocab.detail.errors.notFound')}>
+          <Button label={t('vocab.detail.retry')} onPress={load} />
+        </StatusView>
       </View>
     );
   }
 
   return (
     <View style={styles.screen}>
+      <ScreenHeader>
+        <IconButton
+          icon="create-outline"
+          label={t('editVocab.title')}
+          onPress={() =>
+            router.push({ pathname: '/vocab/edit/[vocabId]', params: { vocabId: detail.id } })
+          }
+        />
+        <IconButton
+          icon="trash-outline"
+          label={t('editVocab.delete')}
+          color={colors.dangerText}
+          onPress={() => setConfirmingDelete(true)}
+        />
+      </ScreenHeader>
+
       <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: insets.bottom + spacing.s6 },
+        ]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Header */}
-        <View style={styles.innerHeader}>
-          {/* mesma largura dos botões da direita, pra manter o título centralizado */}
-          <View style={styles.headerSide}>
-            <Pressable style={styles.backBtn} onPress={() => router.back()} hitSlop={10}>
-              <Ionicons name="chevron-back" size={22} color={colors.text} />
-            </Pressable>
-          </View>
-
-          <Text style={styles.innerTitle}>{t('vocab.detail.title')}</Text>
-
-          <View style={styles.headerActions}>
-            <Pressable
-              style={styles.backBtn}
-              onPress={() =>
-                router.push({ pathname: '/vocab/edit/[vocabId]', params: { vocabId: detail.id } })
-              }
-              accessibilityRole="button"
-              accessibilityLabel={t('editVocab.title')}
-            >
-              <Ionicons name="create-outline" size={22} color={colors.text} />
-            </Pressable>
-            <Pressable
-              style={styles.backBtn}
-              onPress={() => setConfirmingDelete(true)}
-              accessibilityRole="button"
-              accessibilityLabel={t('editVocab.delete')}
-            >
-              <Ionicons name="trash-outline" size={20} color={colors.danger} />
-            </Pressable>
-          </View>
-        </View>
-
-        {/* Hero card */}
         <View style={styles.heroCard}>
-          <View style={styles.badges}>
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>{badgeText}</Text>
-            </View>
-            {!!detail.learnedAt && (
-              <View style={[styles.badge, styles.learnedBadge]}>
-                <Ionicons name="checkmark-circle" size={14} color={LEARNED_COLOR} />
-                <Text style={[styles.badgeText, styles.learnedBadgeText]}>
-                  {t('learnedVocab.badge')}
-                </Text>
+          <View style={styles.heroText}>
+            <Text style={styles.word} accessibilityRole="header">
+              {detail.word}
+            </Text>
+            <Text style={styles.translation}>{detail.translation ?? ''}</Text>
+            {detail.learnedAt ? (
+              <View style={styles.learnedBadge}>
+                <Ionicons name="checkmark-circle" size={16} color={colors.mintText} />
+                <Text style={styles.learnedBadgeText}>{t('learnedVocab.badge')}</Text>
               </View>
-            )}
+            ) : null}
           </View>
-
-          <Text style={styles.word}>{detail.word}</Text>
-
-          {/* Se você tiver fonética no backend no futuro, pluga aqui */}
-          {/* <Text style={styles.phonetic}>/əkˈnɒlɪdʒ/</Text> */}
-
-          <Text style={styles.translation}>{detail.translation ?? ''}</Text>
-
-          <Pressable style={styles.soundPill} onPress={onSpeak}>
-            <Ionicons name="volume-high-outline" size={16} color="#fff" />
-            <Text style={styles.soundPillText}>{t('vocab.detail.listenPronunciation')}</Text>
-          </Pressable>
+          <SpeakButton
+            word={detail.word}
+            language={activeLanguage?.language}
+            size={60}
+            background={colors.sun}
+          />
         </View>
 
         {/* Tabs */}
@@ -255,9 +210,7 @@ export default function VocabDetailScreen() {
             {detail.examples?.length ? (
               detail.examples.map((ex) => (
                 <View key={ex.id} style={styles.exampleCard}>
-                  <Text style={styles.exampleEn}>"{ex.text}"</Text>
-                  {/* Seu protótipo tem EN + PT; hoje o backend retorna só text.
-                      Quando você adicionar tradução do exemplo, mostramos aqui. */}
+                  <Text style={styles.exampleEn}>{ex.text}</Text>
                 </View>
               ))
             ) : (
@@ -275,39 +228,19 @@ export default function VocabDetailScreen() {
         )}
 
         <View style={styles.bottomPad}>
-          <Pressable
-            style={styles.primaryBtn}
+          <Button
+            label={t('vocab.detail.practiceWord')}
+            icon="flash"
             onPress={onPractice}
-            disabled={startingPractice}
-          >
-            {startingPractice ? (
-              <ActivityIndicator size="small" color="#fff" />
-            ) : (
-              <Text style={styles.primaryBtnText}>{t('vocab.detail.practiceWord')}</Text>
-            )}
-          </Pressable>
-
-          <Pressable
-            style={styles.learnedBtn}
+            loading={startingPractice}
+          />
+          <Button
+            variant="soft"
+            label={t(detail.learnedAt ? 'learnedVocab.unmark' : 'learnedVocab.mark')}
+            icon={detail.learnedAt ? 'refresh' : 'checkmark-circle-outline'}
             onPress={onToggleLearned}
-            disabled={savingLearned}
-            accessibilityRole="button"
-          >
-            {savingLearned ? (
-              <ActivityIndicator size="small" color={colors.primary} />
-            ) : (
-              <>
-                <Ionicons
-                  name={detail.learnedAt ? 'refresh' : 'checkmark-circle-outline'}
-                  size={20}
-                  color={colors.primary}
-                />
-                <Text style={styles.learnedBtnText}>
-                  {t(detail.learnedAt ? 'learnedVocab.unmark' : 'learnedVocab.mark')}
-                </Text>
-              </>
-            )}
-          </Pressable>
+            loading={savingLearned}
+          />
           <Text style={styles.learnedHint}>
             {t(detail.learnedAt ? 'learnedVocab.unmarkHint' : 'learnedVocab.markHint')}
           </Text>
@@ -330,205 +263,84 @@ export default function VocabDetailScreen() {
   );
 }
 
-const LEARNED_COLOR = '#166534';
-
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  scroll: { flex: 1 },
-  scrollContent: {
-    paddingHorizontal: spacing.s4,
-    paddingTop: spacing.s3,
-    paddingBottom: spacing.s6,
-  },
-
-  center: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s5,
-    gap: spacing.s3,
-  },
-  errorText: {
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 14,
-    textAlign: 'center',
-  },
-  retryBtn: {
-    backgroundColor: colors.primary,
-    borderRadius: 999,
-    paddingHorizontal: spacing.s4,
-    paddingVertical: spacing.s2,
-  },
-  retryText: { color: '#fff', fontFamily: 'DM Sans SemiBold', fontSize: 13 },
-  backBtnInline: { paddingVertical: spacing.s2 },
-  backBtnInlineText: { color: colors.primary, fontFamily: 'DM Sans SemiBold' },
-
-  innerHeader: {
-    height: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: spacing.s3,
-  },
-  backBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: radio.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  headerSide: { width: 76 },
-  headerActions: { width: 76, flexDirection: 'row', gap: 4 },
-  innerTitle: {
-    fontSize: 16,
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-  },
+  scrollContent: { paddingHorizontal: spacing.s5, paddingTop: spacing.s2 },
 
   heroCard: {
-    backgroundColor: colors.surface,
-    borderRadius: 24,
-    padding: spacing.s5,
-    borderWidth: 1,
-    borderColor: colors.border,
-    marginBottom: spacing.s4,
-  },
-  badges: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: spacing.s2,
-    marginBottom: spacing.s3,
-  },
-  learnedBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    backgroundColor: '#DCFCE7',
+    gap: spacing.s4,
+    minHeight: 168,
+    padding: spacing.s6,
+    marginBottom: spacing.s5,
+    borderRadius: radio.xl,
+    backgroundColor: colors.primary,
   },
-  learnedBadgeText: { color: LEARNED_COLOR },
-  badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: 'rgba(79,70,229,0.12)',
-  },
-  badgeText: {
-    color: colors.primary,
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 12,
-  },
+  heroText: { flex: 1, gap: spacing.s1 },
   word: {
-    fontSize: 22,
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    marginBottom: spacing.s2,
+    fontFamily: fonts.display,
+    fontSize: 34,
+    lineHeight: 40,
+    letterSpacing: -0.5,
+    color: '#FFFFFF',
   },
   translation: {
-    fontSize: 15,
-    color: colors.muted,
     fontFamily: 'DM Sans Medium',
-    marginBottom: spacing.s4,
+    fontSize: 18,
+    lineHeight: 25,
+    color: colors.primaryMid,
   },
-  soundPill: {
-    height: 44,
-    borderRadius: 999,
-    backgroundColor: colors.primary,
+  learnedBadge: {
+    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 10,
+    gap: spacing.s1,
+    marginTop: spacing.s2,
+    paddingHorizontal: spacing.s3,
+    paddingVertical: 6,
+    borderRadius: radio.full,
+    backgroundColor: colors.mint,
   },
-  soundPillText: {
-    color: '#fff',
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 13,
-  },
+  learnedBadgeText: { fontFamily: 'DM Sans Bold', fontSize: 13, color: colors.mintText },
 
   tabs: {
     flexDirection: 'row',
-    gap: 10,
+    padding: spacing.s1,
     marginBottom: spacing.s4,
+    borderRadius: radio.full,
+    backgroundColor: colors.primaryMid,
   },
   tabBtn: {
     flex: 1,
-    height: 44,
-    borderRadius: 999,
-    backgroundColor: '#EEF2FF',
+    minHeight: 44,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: 'transparent',
+    borderRadius: radio.full,
   },
-  tabBtnActive: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-  },
-  tabText: {
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 13,
-    color: colors.muted,
-  },
-  tabTextActive: {
-    color: colors.text,
-  },
+  tabBtnActive: { backgroundColor: colors.surface },
+  tabText: { fontFamily: 'DM Sans SemiBold', fontSize: 15, color: colors.primaryDark },
+  tabTextActive: { color: colors.text },
 
   exampleCard: {
-    backgroundColor: colors.surface,
-    borderRadius: 16,
     padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: radio.md,
+    backgroundColor: colors.surface,
   },
   exampleEn: {
-    color: colors.text,
     fontFamily: 'DM Sans Medium',
-    fontSize: 13.5,
-    lineHeight: 19,
+    fontSize: 16,
+    lineHeight: 24,
+    color: colors.text,
   },
-  emptyText: {
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 13,
-  },
+  emptyText: { fontFamily: 'DM Sans', fontSize: 15, color: colors.muted },
 
-  bottomPad: { marginTop: spacing.s5 },
-  primaryBtn: {
-    height: 52,
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  learnedBtn: {
-    height: 52,
-    marginTop: spacing.s3,
-    borderRadius: radio.full,
-    borderWidth: 1,
-    borderColor: colors.primary,
-    backgroundColor: colors.surface,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.s2,
-  },
-  learnedBtnText: {
-    color: colors.primary,
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 15,
-  },
+  bottomPad: { marginTop: spacing.s6, gap: spacing.s3 },
   learnedHint: {
-    marginTop: spacing.s2,
-    color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 12.5,
-    lineHeight: 18,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.muted,
     textAlign: 'center',
-  },
-  primaryBtnText: {
-    color: '#fff',
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 15,
   },
 });

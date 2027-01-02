@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import {
-  ActivityIndicator,
   Alert,
   FlatList,
   Pressable,
@@ -13,10 +12,15 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '../../src/theme/colors';
 import { spacing } from '../../src/theme/spacing';
 import { radio } from '../../src/theme/radio';
+import { fonts } from '../../src/theme/typography';
+import Button from '../../src/components/ui/Button';
+import ScreenHeader, { IconButton } from '../../src/components/ui/ScreenHeader';
+import StatusView from '../../src/components/ui/StatusView';
 
 import {
   deleteList,
@@ -46,6 +50,7 @@ type Row = VocabListItem | { id: 'learned-header' };
 export default function VocabListDetailScreen() {
   const { t } = useTranslation(); // Inicialize o hook de tradução
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { listId } = useLocalSearchParams<{ listId: string }>();
 
   const [data, setData] = useState<VocabListDetail | null>(null);
@@ -137,8 +142,7 @@ export default function VocabListDetailScreen() {
     if (!q) return items;
 
     return items.filter(
-      (item) =>
-        item.word.toLowerCase().includes(q) || item.translation?.toLowerCase().includes(q) // Adicionado '?' para safe navigation
+      (item) => item.word.toLowerCase().includes(q) || item.translation?.toLowerCase().includes(q) // Adicionado '?' para safe navigation
     );
   }, [data?.items, query]);
 
@@ -252,30 +256,28 @@ export default function VocabListDetailScreen() {
       </Pressable>
     );
 
-  if (loading) {
+  // Ao voltar de outra tela, a lista continua visível enquanto recarrega.
+  if (loading && !data) {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={colors.primary} />
-        <Text style={styles.primaryBtnText}>{t('common.loading')}</Text>
+      <View style={styles.screen}>
+        <ScreenHeader />
+        <StatusView mood="think" message={t('common.loading')} />
       </View>
     );
   }
 
   if (error || !data) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorText}>{error ?? t('vocabListDetail.errors.noData')}</Text>
-
-        <Pressable style={styles.primaryBtn} onPress={() => load(false)}>
-          <Text style={styles.primaryBtnText}>{t('common.tryAgain')}</Text>
-        </Pressable>
-
-        <Pressable style={styles.secondaryBtn} onPress={() => router.back()}>
-          <Text style={styles.secondaryBtnText}>{t('common.back')}</Text>
-        </Pressable>
+      <View style={styles.screen}>
+        <ScreenHeader />
+        <StatusView mood="rest" message={error ?? t('vocabListDetail.errors.noData')}>
+          <Button label={t('common.tryAgain')} onPress={() => load(false)} />
+        </StatusView>
       </View>
     );
   }
+
+  const addVocab = () => router.push({ pathname: '/vocab/create', params: { listId: data.id } });
 
   const listActions: ActionMenuItem[] = [
     {
@@ -318,82 +320,50 @@ export default function VocabListDetailScreen() {
 
   return (
     <View style={styles.screen}>
-      {/* Header */}
-      <View style={styles.header}>
-        <Pressable style={styles.iconBtn} onPress={() => router.back()} hitSlop={10}>
-          <Ionicons name="chevron-back" size={22} color={colors.text} />
-        </Pressable>
-
-        <View style={styles.headerCenter}>
-          <Text style={styles.headerTitle} numberOfLines={1}>
-            {getListName(data)}
-          </Text>
-          <Text style={styles.headerSubtitle}>
-            {t('vocabListDetail.subtitle', { count: data.items.length })}
-          </Text>
-        </View>
-
-        <Pressable
-          style={styles.iconBtn}
+      <ScreenHeader>
+        <IconButton
+          icon="ellipsis-horizontal"
+          label={t('manageList.options')}
           onPress={() => setOpenModal('listMenu')}
-          accessibilityRole="button"
-          accessibilityLabel={t('manageList.options')}
-        >
-          <Ionicons name="ellipsis-horizontal" size={20} color={colors.text} />
-        </Pressable>
+        />
+        <IconButton
+          icon="add"
+          label={t('vocabListDetail.empty.addVocabButton')}
+          color="#FFFFFF"
+          background={colors.primary}
+          onPress={addVocab}
+        />
+      </ScreenHeader>
 
-        {/* Botão + já manda listId pra /vocab/create */}
-        <Pressable
-          style={[styles.iconBtn, styles.addBtn]}
-          onPress={() => {
-            router.push({
-              pathname: '/vocab/create',
-              params: { listId: data.id },
-            });
-          }}
-          hitSlop={10}
-        >
-          <Ionicons name="add" size={20} color="#fff" />
-        </Pressable>
+      <View style={styles.heading}>
+        <Text style={styles.title} numberOfLines={2} accessibilityRole="header">
+          {getListName(data)}
+        </Text>
+        <Text style={styles.subtitle}>
+          {t('vocabListDetail.subtitle', { count: data.items.length })}
+        </Text>
       </View>
-
-      {data.items.some((item) => !item.learnedAt) && (
-        <Pressable
-          style={[styles.primaryBtn, styles.studyBtn]}
-          onPress={onStudyList}
-          disabled={startingStudy}
-          accessibilityRole="button"
-          accessibilityLabel={t('studyList.button')}
-        >
-          {startingStudy ? (
-            <ActivityIndicator size="small" color="#fff" />
-          ) : (
-            <>
-              <Ionicons name="school-outline" size={18} color="#fff" />
-              <Text style={styles.primaryBtnText}>{t('studyList.button')}</Text>
-            </>
-          )}
-        </Pressable>
-      )}
 
       {/* Search */}
-      <View style={styles.searchBox}>
-        <Ionicons name="search" size={16} color={colors.muted} />
-        <TextInput
-          style={styles.searchInput}
-          placeholder={t('vocabListDetail.searchPlaceholder')} // Traduzido
-          placeholderTextColor={colors.light}
-          value={query}
-          onChangeText={setQuery}
-          autoCorrect={false}
-          autoCapitalize="none"
-        />
-        {!!query && (
-          <Pressable onPress={() => setQuery('')} hitSlop={10}>
-            <Ionicons name="close-circle" size={18} color={colors.muted} />
-          </Pressable>
-        )}
-      </View>
+      {data.items.length > 0 ? (
+        <View style={styles.searchBox}>
+          <Ionicons name="search" size={16} color={colors.muted} />
+          <TextInput
+            style={styles.searchInput}
+            placeholder={t('vocabListDetail.searchPlaceholder')} // Traduzido
+            placeholderTextColor={colors.light}
+            value={query}
+            onChangeText={setQuery}
+            autoCorrect={false}
+            autoCapitalize="none"
+          />
+          {!!query && (
+            <Pressable onPress={() => setQuery('')} hitSlop={10}>
+              <Ionicons name="close-circle" size={18} color={colors.muted} />
+            </Pressable>
+          )}
+        </View>
+      ) : null}
 
       {/* List */}
       <FlatList
@@ -409,30 +379,38 @@ export default function VocabListDetailScreen() {
           ) : null
         }
         ListEmptyComponent={
-          <View style={styles.empty}>
-            <Text style={styles.emptyTitle}>
-              {query.trim() ? t('vocabListDetail.empty.noResultsTitle') : t('vocabListDetail.empty.title')}
-            </Text>
-            <Text style={styles.emptyText}>
-              {query.trim() ? t('vocabListDetail.empty.noResultsText') : t('vocabListDetail.empty.addFirstVocab')}
-            </Text>
-
-            {!query.trim() && (
-              <Pressable
-                style={styles.primaryBtn}
-                onPress={() =>
-                  router.push({
-                    pathname: '/vocab/create',
-                    params: { listId: data.id },
-                  })
-                }
-              >
-                <Text style={styles.primaryBtnText}>{t('vocabListDetail.empty.addVocabButton')}</Text>
-              </Pressable>
+          <StatusView
+            mood={query.trim() ? 'think' : 'wave'}
+            title={t(
+              query.trim() ? 'vocabListDetail.empty.noResultsTitle' : 'vocabListDetail.empty.title'
             )}
-          </View>
+            message={t(
+              query.trim()
+                ? 'vocabListDetail.empty.noResultsText'
+                : 'vocabListDetail.empty.addFirstVocab'
+            )}
+          >
+            {query.trim() ? null : (
+              <Button
+                label={t('vocabListDetail.empty.addVocabButton')}
+                icon="add"
+                onPress={addVocab}
+              />
+            )}
+          </StatusView>
         }
       />
+
+      {data.items.some((item) => !item.learnedAt) ? (
+        <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.s3 }]}>
+          <Button
+            label={t('studyList.button')}
+            icon="flash"
+            onPress={onStudyList}
+            loading={startingStudy}
+          />
+        </View>
+      ) : null}
 
       <ActionMenu
         visible={openModal === 'listMenu'}
@@ -495,195 +473,75 @@ export default function VocabListDetailScreen() {
     </View>
   );
 }
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
 
-  center: {
-    flex: 1,
-    backgroundColor: colors.background,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s5,
-    gap: spacing.s3,
+  heading: { paddingHorizontal: spacing.s5, paddingTop: spacing.s1 },
+  title: {
+    fontFamily: fonts.display,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+    color: colors.text,
   },
+  subtitle: { marginTop: spacing.s1, fontFamily: 'DM Sans', fontSize: 15, color: colors.muted },
 
-  header: {
-    paddingTop: spacing.s3,
-    paddingHorizontal: spacing.s4,
-    paddingBottom: spacing.s2,
+  searchBox: {
+    minHeight: 50,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.s2,
-  },
-  iconBtn: {
-    width: 40,
-    height: 40,
+    marginHorizontal: spacing.s5,
+    marginTop: spacing.s4,
+    paddingHorizontal: spacing.s4,
     borderRadius: radio.full,
-    alignItems: 'center',
-    justifyContent: 'center',
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
   },
-  headerCenter: { flex: 1, alignItems: 'center' },
-  learnedBtn: {
-    width: 40,
-    height: 40,
+  searchInput: { flex: 1, fontFamily: 'DM Sans', fontSize: 15, color: colors.text },
+
+  listContent: {
+    paddingHorizontal: spacing.s5,
+    paddingTop: spacing.s4,
+    paddingBottom: spacing.s6,
+  },
+  row: {
+    minHeight: 72,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: spacing.s1,
+    paddingLeft: spacing.s5,
+    paddingRight: spacing.s2,
+    paddingVertical: spacing.s3,
+    borderRadius: radio.md,
+    backgroundColor: colors.surface,
   },
+  word: { fontFamily: 'DM Sans Bold', fontSize: 17, color: colors.text },
+  translation: { marginTop: 2, fontFamily: 'DM Sans', fontSize: 15, color: colors.muted },
+  learnedBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  rowMenuBtn: { width: 36, height: 44, alignItems: 'center', justifyContent: 'center' },
+
   learnedHeader: {
-    minHeight: 44,
-    marginTop: spacing.s2,
-    paddingHorizontal: spacing.s1,
+    minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    marginTop: spacing.s2,
+    paddingHorizontal: spacing.s1,
   },
-  learnedHeaderText: {
-    fontSize: 14,
-    color: colors.muted,
-    fontFamily: 'DM Sans SemiBold',
-  },
+  learnedHeaderText: { fontFamily: fonts.title, fontSize: 17, color: colors.text },
   allLearned: {
-    paddingVertical: spacing.s4,
-    fontSize: 13,
-    color: colors.muted,
+    paddingBottom: spacing.s4,
     fontFamily: 'DM Sans',
-    textAlign: 'center',
-  },
-  rowMenuBtn: {
-    width: 32,
-    height: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  addBtn: {
-    backgroundColor: colors.primary,
-    borderColor: 'transparent',
-  },
-  headerTitle: {
-    fontSize: 16,
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-  },
-  headerSubtitle: {
-    marginTop: 2,
-    fontSize: 12,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-  },
-
-  searchBox: {
-    marginHorizontal: spacing.s4,
-    marginTop: spacing.s2,
-    marginBottom: spacing.s3,
-    height: 48,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    paddingHorizontal: spacing.s3,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s2,
-  },
-  searchInput: {
-    flex: 1,
-    color: colors.text,
-    fontFamily: 'DM Sans',
-    fontSize: 14,
-  },
-
-  listContent: {
-    paddingHorizontal: spacing.s4,
-    paddingBottom: spacing.s6,
-  },
-
-  row: {
-    minHeight: 64,
-    borderRadius: 18,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-    paddingHorizontal: spacing.s4,
-    paddingVertical: spacing.s3,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.s3,
-  },
-  word: {
     fontSize: 15,
-    color: colors.text,
-    fontFamily: 'DM Sans SemiBold',
-  },
-  translation: {
-    marginTop: 4,
-    fontSize: 12.5,
+    lineHeight: 22,
     color: colors.muted,
-    fontFamily: 'DM Sans',
-  },
-
-  empty: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s5,
-    gap: spacing.s2,
-  },
-  emptyTitle: {
-    fontSize: 16,
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-  },
-  emptyText: {
-    fontSize: 13,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
     textAlign: 'center',
   },
 
-  primaryBtn: {
-    marginTop: spacing.s2,
-    height: 48,
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
+  footer: {
     paddingHorizontal: spacing.s5,
-  },
-  primaryBtnText: {
-    color: '#fff',
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 14,
-  },
-
-  studyBtn: {
-    marginHorizontal: spacing.s4,
-    flexDirection: 'row',
-    gap: spacing.s2,
-  },
-
-  secondaryBtn: {
-    height: 44,
-    borderRadius: radio.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s5,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
-  },
-  secondaryBtnText: {
-    color: colors.text,
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 14,
-  },
-
-  errorText: {
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 14,
-    textAlign: 'center',
+    paddingTop: spacing.s3,
+    backgroundColor: colors.background,
   },
 });

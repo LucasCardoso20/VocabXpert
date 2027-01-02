@@ -2,6 +2,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ArrowLeftIcon from '../icons/ArrowLeftIcon';
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
@@ -15,6 +16,7 @@ interface OnboardingHeaderProps {
 
 const OnboardingHeader: React.FC<OnboardingHeaderProps> = ({ currentStep, totalSteps, onBack }) => {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const progress = (currentStep / totalSteps) * 100;
 
   const handleBackPress = () => {
@@ -26,7 +28,7 @@ const OnboardingHeader: React.FC<OnboardingHeaderProps> = ({ currentStep, totalS
   };
 
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, { paddingTop: insets.top + spacing.s3 }]}>
       {currentStep > 1 ? ( // Show back button only from step 2 onwards
         <TouchableOpacity onPress={handleBackPress} style={styles.backButton}>
           <ArrowLeftIcon color={colors.text} size={24} />
@@ -44,14 +46,13 @@ const OnboardingHeader: React.FC<OnboardingHeaderProps> = ({ currentStep, totalS
 
 const styles = StyleSheet.create({
   header: {
+    minHeight: 56,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.s4,
-    paddingTop: spacing.s5, // Ajuste para SafeArea
     backgroundColor: colors.background,
     width: '100%',
-    marginTop: spacing.s5,
   },
   backButton: {
     padding: spacing.s2,
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     borderRadius: radio.full,
   },
   progressText: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans SemiBold',
     color: colors.muted,
   },

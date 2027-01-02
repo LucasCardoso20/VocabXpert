@@ -1,17 +1,27 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ActivityIndicator,
+  AccessibilityInfo,
+  Animated,
+  Easing,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors } from '@/src/theme/colors';
-import { spacing } from '@/src/theme/spacing';
+import Vox from '@/src/components/brand/Vox';
+import Button from '@/src/components/ui/Button';
+import Highlight from '@/src/components/ui/Highlight';
+import StatusView from '@/src/components/ui/StatusView';
+import { colors, getTint } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
+import { spacing } from '@/src/theme/spacing';
+import { fonts } from '@/src/theme/typography';
 import {
   getStudyAverageScore,
   getStudySessionStats,
@@ -45,24 +55,108 @@ function getPerformanceLabel(percentage: number, t: any) {
   return t('study.results.performance.keepPracticing');
 }
 
-type MetricProps = {
-  value: string | number;
-  label: string;
-  color: string;
-};
+const CONFETTI_COLORS = [colors.sun, '#FF8A65', '#7CE0B0', '#8FB2FF', '#C9BBFF'];
+const CONFETTI = Array.from({ length: 22 }, (_, index) => ({
+  left: `${(index * 37) % 100}%` as const,
+  color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+  delay: (index * 83) % 500,
+  size: 8 + (index % 3) * 3,
+}));
 
-function Metric({ value, label, color }: MetricProps) {
+/** Uma chuva curta de confete. Não aparece para quem reduz o movimento no aparelho. */
+function Confetti() {
+  const { height } = useWindowDimensions();
+  const [fall] = useState(() => new Animated.Value(0));
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    void AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (!active || reduce) return;
+
+      setVisible(true);
+      Animated.timing(fall, {
+        toValue: 1,
+        duration: 2600,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      }).start(() => active && setVisible(false));
+    });
+
+    return () => {
+      active = false;
+      fall.stopAnimation();
+    };
+  }, [fall]);
+
+  if (!visible) return null;
+
   return (
-    <View style={styles.metric}>
-      <Text style={[styles.metricValue, { color }]}>{value}</Text>
-      <Text style={styles.metricLabel}>{label}</Text>
+    <View style={styles.confetti} accessible={false}>
+      {CONFETTI.map(({ left, color, delay, size }, index) => {
+        const begin = delay / 2600;
+
+        return (
+          <Animated.View
+            key={left}
+            style={{
+              position: 'absolute',
+              top: -20,
+              left,
+              width: size,
+              height: size * 1.6,
+              borderRadius: 3,
+              backgroundColor: color,
+              transform: [
+                {
+                  translateY: fall.interpolate({
+                    inputRange: [0, begin, 1],
+                    outputRange: [0, 0, height + 40],
+                  }),
+                },
+                {
+                  rotate: fall.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: ['0deg', index % 2 ? '540deg' : '-540deg'],
+                  }),
+                },
+              ],
+            }}
+          />
+        );
+      })}
+    </View>
+  );
+}
+
+function Metric({ value, label, tint }: { value: string | number; label: string; tint: number }) {
+  const { background, text } = getTint(tint);
+
+  return (
+    <View style={[styles.metric, { backgroundColor: background }]}>
+      <Text style={[styles.metricValue, { color: text }]} numberOfLines={1} adjustsFontSizeToFit>
+        {value}
+      </Text>
+      <Text style={[styles.metricLabel, { color: text }]}>{label}</Text>
+    </View>
+  );
+}
+
+function DetailRow({ label, value }: { label: string; value: string | number }) {
+  return (
+    <View style={styles.detailRow}>
+      <Text style={styles.detailLabel}>{label}</Text>
+      <Text style={styles.detailValue}>{value}</Text>
     </View>
   );
 }
 
 export default function StudyResultsScreen() {
   const router = useRouter();
-  const { t } = useTranslation(); // Inicialize o hook de tradução
+  const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
+  const [showDetails, setShowDetails] = useState(false);
   const params = useLocalSearchParams<{
     sessionId?: string | string[];
     listId?: string;
@@ -104,402 +198,188 @@ export default function StudyResultsScreen() {
     return Math.round(getStudyAverageScore(stats) * 100);
   }, [stats]);
 
-  if (loading) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator color={colors.primary} />
-        <Text style={styles.loadingText}>{t('study.results.preparing')}</Text>
-      </View>
-    );
-  }
+  const goHome = () => router.dismissTo('/');
+
+  if (loading) return <StatusView mood="wave" message={t('study.results.preparing')} />;
 
   if (!stats) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorTitle}>{t('study.results.unavailableTitle')}</Text>
-
-        <Text style={styles.errorText}>
-          {t('study.results.unavailableText')}
-        </Text>
-
-        <Pressable
-          style={styles.primaryButton}
-          onPress={() => router.replace('/(tabs)')}
-        >
-          <Text style={styles.primaryButtonText}>{t('study.results.backToHome')}</Text>
-        </Pressable>
-      </View>
+      <StatusView
+        title={t('study.results.unavailableTitle')}
+        message={t('study.results.unavailableText')}
+      >
+        <Button label={t('study.results.backToHome')} onPress={goHome} />
+      </StatusView>
     );
   }
 
-  const duration = getSessionDuration(stats.startedAt, stats.finishedAt);
+  const exerciseName = (type: string) => t(`studyConfig.exerciseFormatSection.option.${type}`);
 
   return (
     <View style={styles.screen}>
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing.s6 }]}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.hero}>
-          <View style={styles.trophy}>
-            <Text style={styles.trophyEmoji}>🎉</Text>
-          </View>
+        <Vox mood="celebrate" size={196} animated />
 
-          <Text style={styles.title}>{t('study.results.sessionCompleted')}</Text>
-
-          <Text style={styles.subtitle}>
-            {getPerformanceLabel(performance, t)}
-          </Text>
-
-          <View style={styles.performanceCircle}>
-            <Text style={styles.performanceValue}>{performance}%</Text>
-            <Text style={styles.performanceLabel}>{t('study.results.performanceLabel')}</Text>
-          </View>
+        <Text style={styles.title} accessibilityRole="header">
+          {getPerformanceLabel(performance, t)}
+        </Text>
+        <View style={styles.highlight}>
+          <Highlight size={28}>{t('study.results.sessionCompleted')}</Highlight>
         </View>
+        <Text style={styles.subtitle}>{t('study.results.goodbye')}</Text>
 
-        <View style={styles.summaryCard}>
-          <Text style={styles.cardTitle}>{t('study.results.sessionSummary')}</Text>
-
-          <View style={styles.metricsGrid}>
-            <Metric
-              value={stats.answered}
-              label={t('study.results.metrics.answered')}
-              color={colors.primary}
-            />
-
-            <Metric
-              value={duration}
-              label={t('study.results.metrics.duration')}
-              color="#8B5CF6"
-            />
-
-            <Metric
-              value={stats.known}
-              label={t('study.results.metrics.known')}
-              color="#16A34A"
-            />
-
-            <Metric
-              value={stats.unknown}
-              label={t('study.results.metrics.review')}
-              color="#EA580C"
-            />
-
-            <Metric
-              value={stats.skipped}
-              label={t('study.results.metrics.skipped')}
-              color="#64748B"
-            />
-          </View>
+        <View style={styles.metrics}>
+          <Metric value={`${performance}%`} label={t('study.results.performanceLabel')} tint={0} />
+          <Metric value={stats.known} label={t('study.results.metrics.known')} tint={2} />
+          <Metric value={stats.unknown} label={t('study.results.metrics.review')} tint={3} />
         </View>
-
-        <View style={styles.summaryCard}>
-          <Text style={styles.cardTitle}>{t('study.results.results')}</Text>
-
-          <View style={styles.resultRow}>
-            <View style={[styles.dot, { backgroundColor: '#16A34A' }]} />
-            <Text style={styles.resultLabel}>{t('study.results.correct')}</Text>
-            <Text style={styles.resultValue}>{stats.correct}</Text>
-          </View>
-
-          <View style={styles.resultRow}>
-            <View style={[styles.dot, { backgroundColor: '#F59E0B' }]} />
-            <Text style={styles.resultLabel}>{t('study.results.partial')}</Text>
-            <Text style={styles.resultValue}>{stats.partial}</Text>
-          </View>
-
-          <View style={styles.resultRow}>
-            <View style={[styles.dot, { backgroundColor: '#EF4444' }]} />
-            <Text style={styles.resultLabel}>{t('study.results.incorrect')}</Text>
-            <Text style={styles.resultValue}>{stats.incorrect}</Text>
-          </View>
-
-          <View style={styles.resultRow}>
-            <View style={[styles.dot, { backgroundColor: '#64748B' }]} />
-            <Text style={styles.resultLabel}>{t('study.results.skipped')}</Text>
-            <Text style={styles.resultValue}>{stats.skipped}</Text>
-          </View>
-        </View>
-
-        {Object.keys(stats.exerciseTypes).length > 0 && (
-          <View style={styles.summaryCard}>
-            <Text style={styles.cardTitle}>{t('study.results.exercisesPracticed')}</Text>
-
-            {Object.entries(stats.exerciseTypes).map(
-              ([exerciseType, total]) => (
-                <View style={styles.exerciseTypeRow} key={exerciseType}>
-                  <Text style={styles.exerciseTypeName}>
-                    {exerciseType.replaceAll('_', ' ')}
-                  </Text>
-
-                  <Text style={styles.exerciseTypeValue}>
-                    {t('study.results.timesCount', { count: total })}
-                  </Text>
-                </View>
-              )
-            )}
-          </View>
-        )}
-
-        {Object.keys(stats.skippedExerciseTypes).length > 0 && (
-          <View style={styles.summaryCard}>
-            <Text style={styles.cardTitle}>{t('study.results.exercisesSkipped')}</Text>
-
-            {Object.entries(stats.skippedExerciseTypes).map(
-              ([exerciseType, total]) => (
-                <View style={styles.exerciseTypeRow} key={exerciseType}>
-                  <Text style={styles.exerciseTypeName}>
-                    {exerciseType.replaceAll('_', ' ')}
-                  </Text>
-
-                  <Text style={styles.exerciseTypeValue}>
-                    {t('study.results.timesCount', { count: total })}
-                  </Text>
-                </View>
-              )
-            )}
-          </View>
-        )}
 
         <Pressable
-          style={styles.primaryButton}
-          onPress={() => router.replace('/reviews')}
+          style={styles.detailsToggle}
+          onPress={() => setShowDetails((open) => !open)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: showDetails }}
         >
-          <Text style={styles.primaryButtonText}>{t('study.results.viewReviews')}</Text>
+          <Text style={styles.detailsToggleText}>{t('study.results.details')}</Text>
+          <Ionicons
+            name={showDetails ? 'chevron-up' : 'chevron-down'}
+            size={18}
+            color={colors.primary}
+          />
         </Pressable>
 
-        <Pressable
-          style={styles.outlineButton}
+        {showDetails ? (
+          <View style={styles.details}>
+            <DetailRow
+              label={t('study.results.metrics.duration')}
+              value={getSessionDuration(stats.startedAt, stats.finishedAt)}
+            />
+            <DetailRow label={t('study.results.metrics.answered')} value={stats.answered} />
+            <DetailRow label={t('study.results.correct')} value={stats.correct} />
+            <DetailRow label={t('study.results.partial')} value={stats.partial} />
+            <DetailRow label={t('study.results.incorrect')} value={stats.incorrect} />
+            <DetailRow label={t('study.results.skipped')} value={stats.skipped} />
+
+            {Object.keys(stats.exerciseTypes).length > 0 ? (
+              <Text style={styles.detailsTitle}>{t('study.results.exercisesPracticed')}</Text>
+            ) : null}
+            {Object.entries(stats.exerciseTypes).map(([type, count]) => (
+              <DetailRow
+                key={type}
+                label={exerciseName(type)}
+                value={t('study.results.timesCount', { count })}
+              />
+            ))}
+
+            {Object.keys(stats.skippedExerciseTypes).length > 0 ? (
+              <Text style={styles.detailsTitle}>{t('study.results.exercisesSkipped')}</Text>
+            ) : null}
+            {Object.entries(stats.skippedExerciseTypes).map(([type, count]) => (
+              <DetailRow
+                key={type}
+                label={exerciseName(type)}
+                value={t('study.results.timesCount', { count })}
+              />
+            ))}
+
+            <Button
+              variant="soft"
+              label={t('study.results.viewReviews')}
+              onPress={() => router.replace('/reviews')}
+              style={styles.reviews}
+            />
+          </View>
+        ) : null}
+      </ScrollView>
+
+      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.s3 }]}>
+        <Button label={t('study.results.finish')} onPress={goHome} />
+        <Button
+          variant="ghost"
+          label={t(listId ? 'studyList.backToList' : 'study.results.studyAgain')}
           onPress={() =>
             listId
               ? router.dismissTo({ pathname: '/lists/[listId]', params: { listId } })
               : router.replace('/study')
           }
-        >
-          <Text style={styles.outlineButtonText}>
-            {t(listId ? 'studyList.backToList' : 'study.results.studyAgain')}
-          </Text>
-        </Pressable>
+        />
+      </View>
 
-        <Pressable
-          style={styles.secondaryButton}
-          onPress={() => router.replace('/(tabs)')}
-        >
-          <Text style={styles.secondaryButtonText}>{t('study.results.backToHome')}</Text>
-        </Pressable>
-      </ScrollView>
+      <Confetti />
     </View>
   );
 }
+
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-  },
-  content: {
-    padding: spacing.s4,
-    paddingTop: spacing.s6,
-    paddingBottom: spacing.s6,
-  },
-
-  center: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.background,
-    paddingHorizontal: spacing.s5,
-    gap: spacing.s3,
-  },
-
-  loadingText: {
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 14,
-  },
-
-  hero: {
-    alignItems: 'center',
-    marginBottom: spacing.s5,
-  },
-  trophy: {
-    width: 74,
-    height: 74,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radio.full,
-    backgroundColor: '#FEF3C7',
-  },
-  trophyEmoji: {
-    fontSize: 34,
-  },
+  screen: { flex: 1, backgroundColor: colors.background },
+  content: { alignItems: 'center', padding: spacing.s5 },
   title: {
     marginTop: spacing.s3,
+    fontFamily: fonts.display,
+    fontSize: 34,
+    lineHeight: 42,
+    letterSpacing: -0.5,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 25,
+    textAlign: 'center',
   },
+  highlight: { alignItems: 'center' },
   subtitle: {
-    marginTop: spacing.s1,
+    marginTop: spacing.s4,
+    fontFamily: 'DM Sans',
+    fontSize: 16,
+    lineHeight: 23,
     color: colors.muted,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 14,
+    textAlign: 'center',
   },
 
-  performanceCircle: {
-    width: 138,
-    height: 138,
-    marginTop: spacing.s4,
+  metrics: { alignSelf: 'stretch', flexDirection: 'row', gap: spacing.s2, marginTop: spacing.s5 },
+  metric: {
+    flex: 1,
+    minHeight: 96,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radio.full,
-    borderWidth: 9,
-    borderColor: colors.primary,
-    backgroundColor: colors.surface,
+    padding: spacing.s2,
+    borderRadius: radio.lg,
   },
-  performanceValue: {
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 31,
-  },
-  performanceLabel: {
-    marginTop: 1,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 11,
-  },
+  metricValue: { fontFamily: fonts.display, fontSize: 30, lineHeight: 36 },
+  metricLabel: { fontFamily: 'DM Sans SemiBold', fontSize: 13, textAlign: 'center' },
 
-  summaryCard: {
-    marginBottom: spacing.s3,
-    padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
+  detailsToggle: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.s1,
+    marginTop: spacing.s3,
+    paddingHorizontal: spacing.s4,
+  },
+  detailsToggleText: { fontFamily: 'DM Sans Bold', fontSize: 15, color: colors.primary },
+  details: {
+    alignSelf: 'stretch',
+    padding: spacing.s5,
     borderRadius: radio.lg,
     backgroundColor: colors.surface,
   },
-  cardTitle: {
-    marginBottom: spacing.s4,
+  detailsTitle: {
+    marginTop: spacing.s4,
+    marginBottom: spacing.s1,
+    fontFamily: fonts.title,
+    fontSize: 17,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 16,
   },
-
-  metricsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-  },
-  metric: {
-    width: '50%',
-    marginBottom: spacing.s4,
-  },
-  metricValue: {
-    fontFamily: 'DM Sans Bold',
-    fontSize: 22,
-  },
-  metricLabel: {
-    marginTop: 2,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 12,
-  },
-
-  resultRow: {
-    minHeight: 42,
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-  },
-  dot: {
-    width: 10,
-    height: 10,
-    marginRight: spacing.s3,
-    borderRadius: radio.full,
-  },
-  resultLabel: {
-    flex: 1,
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 14,
-  },
-  resultValue: {
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 15,
-  },
-
-  exerciseTypeRow: {
+  detailRow: {
     minHeight: 38,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    gap: spacing.s3,
   },
-  exerciseTypeName: {
-    flex: 1,
-    marginRight: spacing.s3,
-    color: colors.text,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 12,
-    textTransform: 'capitalize',
-  },
-  exerciseTypeValue: {
-    color: colors.muted,
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 12,
-  },
+  detailLabel: { flex: 1, fontFamily: 'DM Sans', fontSize: 15, color: colors.muted },
+  detailValue: { fontFamily: 'DM Sans Bold', fontSize: 15, color: colors.text },
+  reviews: { marginTop: spacing.s4 },
 
-  primaryButton: {
-    height: 54,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-  },
-  primaryButtonText: {
-    color: '#FFFFFF',
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 15,
-  },
-
-  secondaryButton: {
-    height: 50,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: spacing.s2,
-  },
-  secondaryButtonText: {
-    color: colors.primary,
-    fontFamily: 'DM Sans SemiBold',
-    fontSize: 14,
-  },
-
-  errorTitle: {
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 20,
-  },
-  errorText: {
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    fontSize: 14,
-    lineHeight: 20,
-    textAlign: 'center',
-  },
-  outlineButton: {
-  height: 52,
-  alignItems: 'center',
-  justifyContent: 'center',
-  marginTop: spacing.s2,
-  borderWidth: 1,
-  borderColor: colors.primary,
-  borderRadius: radio.full,
-  backgroundColor: colors.surface,
-},
-
-outlineButtonText: {
-  color: colors.primary,
-  fontFamily: 'DM Sans SemiBold',
-  fontSize: 15,
-},
+  footer: { paddingHorizontal: spacing.s5, paddingTop: spacing.s3 },
+  confetti: { ...StyleSheet.absoluteFillObject, overflow: 'hidden', pointerEvents: 'none' },
 });

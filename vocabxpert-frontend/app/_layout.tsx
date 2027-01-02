@@ -3,17 +3,20 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
-import { useTranslation } from 'react-i18next'; // Importe o hook useTranslation
 import '../src/i18n/i18n'; // Importe o arquivo de configuração do i18n
 
 import { useIsServerWaking } from '@/src/api/serverWake';
 import ServerWakeNotice from '@/src/components/layout/ServerWakeNotice';
+import ScreenHeader from '@/src/components/ui/ScreenHeader';
 import WordReminderListener from '@/src/components/reminders/WordReminderListener';
 import { AuthProvider, useAuth } from '@/src/contexts/AuthContext';
 import { colors } from '@/src/theme/colors';
 import { useAppFonts } from '@/src/theme/typography';
 import { ProfileProvider } from '@/src/contexts/ProfileContext';
 SplashScreen.preventAutoHideAsync();
+
+/** O título fica grande dentro da tela; o topo só tem o botão de voltar. */
+const withHeader = { headerShown: true, header: () => <ScreenHeader /> };
 
 export default function RootLayout() {
   return (
@@ -24,7 +27,6 @@ export default function RootLayout() {
 }
 
 function RootNavigator() {
-  const { t } = useTranslation(); // Inicialize o hook de tradução
   const { status } = useAuth();
   const fontsLoaded = useAppFonts();
   const isServerWaking = useIsServerWaking();
@@ -75,52 +77,16 @@ function RootNavigator() {
               options={{ headerShown: false }}
             />
 
-            <Stack.Screen
-              name="profile"
-              options={{
-                headerShown: true,
-                title: t('rootLayout.titles.profile'),
-                presentation: 'card',
-              }}
-            />
+            <Stack.Screen name="profile" options={withHeader} />
+            <Stack.Screen name="languages" options={withHeader} />
+            <Stack.Screen name="progress" options={withHeader} />
+            <Stack.Screen name="reviews" options={withHeader} />
+            <Stack.Screen name="study/index" options={withHeader} />
+            <Stack.Screen name="vocab/create" options={withHeader} />
+            <Stack.Screen name="vocab/edit/[vocabId]" options={withHeader} />
 
-            <Stack.Screen
-              name="languages"
-              options={{
-                headerShown: true,
-                title: t('rootLayout.titles.languages'),
-                presentation: 'card',
-              }}
-            />
-
-            <Stack.Screen
-              name="vocab/create"
-              options={{
-                headerShown: true,
-                title: t('addVocab.title'),
-                presentation: 'card',
-              }}
-            />
-
-            <Stack.Screen
-              name="study/exercise"
-              options={{ headerShown: false }}
-            />
-
-            <Stack.Screen
-              name="study/results"
-              options={{ headerShown: false }}
-            />
-
-            <Stack.Screen
-              name="vocab/edit/[vocabId]"
-              options={{
-                headerShown: true,
-                title: t('editVocab.title'),
-                presentation: 'card',
-              }}
-            />
-
+            <Stack.Screen name="study/exercise" />
+            <Stack.Screen name="study/results" />
             <Stack.Screen name="vocab/[vocabId]" />
             <Stack.Screen name="lists/[listId]" />
             <Stack.Screen name="reading/[readingId]" />

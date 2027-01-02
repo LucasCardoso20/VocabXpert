@@ -14,15 +14,16 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
-import OnboardingButton from '@/src/components/onboarding/OnboardingButton';
+import Scenery from '@/src/components/brand/Scenery';
+import Vox from '@/src/components/brand/Vox';
+import Button from '@/src/components/ui/Button';
+import Highlight from '@/src/components/ui/Highlight';
 import { useAuth } from '@/src/contexts/AuthContext';
-import {
-  AuthError,
-  requestPasswordReset,
-} from '@/src/services/auth/firebaseAuth';
+import { AuthError, requestPasswordReset } from '@/src/services/auth/firebaseAuth';
 import { colors } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
 import { spacing } from '@/src/theme/spacing';
+import { fonts } from '@/src/theme/typography';
 
 type Mode = 'signIn' | 'signUp' | 'reset';
 
@@ -110,100 +111,99 @@ export default function AuthScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView
-        contentContainerStyle={[
-          styles.content,
-          {
-            paddingTop: insets.top + spacing.s8,
-            paddingBottom: insets.bottom + spacing.s6,
-          },
-        ]}
+        contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.s6 }]}
         keyboardShouldPersistTaps="handled"
       >
-        <Text style={styles.brand}>VocabXpert</Text>
-        <Text style={styles.title}>{t(`auth.${mode}.title`)}</Text>
-        <Text style={styles.subtitle}>{t(`auth.${mode}.subtitle`)}</Text>
-
-        {mode === 'signUp' ? (
-          <Field
-            label={t('auth.fields.name')}
-            value={name}
-            onChangeText={setName}
-            autoComplete="name"
-            maxLength={80}
-          />
-        ) : null}
-
-        <Field
-          label={t('auth.fields.email')}
-          value={email}
-          onChangeText={setEmail}
-          autoCapitalize="none"
-          autoComplete="email"
-          autoCorrect={false}
-          keyboardType="email-address"
-        />
-
-        {mode === 'reset' ? null : (
-          <View>
-            <Field
-              label={t('auth.fields.password')}
-              value={password}
-              onChangeText={setPassword}
-              autoCapitalize="none"
-              autoComplete={
-                mode === 'signUp' ? 'new-password' : 'current-password'
-              }
-              secureTextEntry={!isPasswordVisible}
-              onSubmitEditing={() => void submit()}
-            />
-            <TouchableOpacity
-              style={styles.eye}
-              onPress={() => setIsPasswordVisible((visible) => !visible)}
-              accessibilityRole="button"
-              accessibilityLabel={t(
-                isPasswordVisible
-                  ? 'auth.fields.hidePassword'
-                  : 'auth.fields.showPassword'
-              )}
-            >
-              <Ionicons
-                name={isPasswordVisible ? 'eye-off-outline' : 'eye-outline'}
-                size={20}
-                color={colors.muted}
-              />
-            </TouchableOpacity>
-          </View>
-        )}
-
-        {mode === 'signIn' ? (
-          <TouchableOpacity
-            style={styles.forgot}
-            onPress={() => changeMode('reset')}
-          >
-            <Text style={styles.link}>{t('auth.signIn.forgot')}</Text>
-          </TouchableOpacity>
-        ) : null}
-
-        {error ? (
-          <Text style={styles.error} accessibilityRole="alert">
-            {error}
-          </Text>
-        ) : null}
-        {notice ? <Text style={styles.notice}>{notice}</Text> : null}
-
-        <OnboardingButton
-          label={t(`auth.${mode}.submit`)}
-          onPress={() => void submit()}
-          isLoading={isSubmitting}
-        />
-
-        <TouchableOpacity
-          style={styles.switch}
-          disabled={isSubmitting}
-          onPress={() => changeMode(mode === 'signIn' ? 'signUp' : 'signIn')}
+        <View
+          style={[styles.hero, { height: insets.top + 236, paddingTop: insets.top + spacing.s4 }]}
         >
-          <Text style={styles.link}>{t(`auth.${mode}.switch`)}</Text>
-        </TouchableOpacity>
+          <Scenery tone="blue" />
+          <View>
+            <Highlight size={30}>VocabXpert</Highlight>
+          </View>
+          <Vox mood="wave" size={136} animated />
+        </View>
+
+        <View style={styles.form}>
+          <Text style={styles.title}>{t(`auth.${mode}.title`)}</Text>
+          <Text style={styles.subtitle}>{t(`auth.${mode}.subtitle`)}</Text>
+
+          {mode === 'signUp' ? (
+            <Field
+              label={t('auth.fields.name')}
+              value={name}
+              onChangeText={setName}
+              autoComplete="name"
+              maxLength={80}
+            />
+          ) : null}
+
+          <Field
+            label={t('auth.fields.email')}
+            value={email}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+            autoComplete="email"
+            autoCorrect={false}
+            keyboardType="email-address"
+          />
+
+          {mode === 'reset' ? null : (
+            <View>
+              <Field
+                label={t('auth.fields.password')}
+                value={password}
+                onChangeText={setPassword}
+                autoCapitalize="none"
+                autoComplete={mode === 'signUp' ? 'new-password' : 'current-password'}
+                secureTextEntry={!isPasswordVisible}
+                onSubmitEditing={() => void submit()}
+              />
+              <TouchableOpacity
+                style={styles.eye}
+                onPress={() => setIsPasswordVisible((visible) => !visible)}
+                accessibilityRole="button"
+                accessibilityLabel={t(
+                  isPasswordVisible ? 'auth.fields.hidePassword' : 'auth.fields.showPassword'
+                )}
+              >
+                <Ionicons
+                  name={isPasswordVisible ? 'eye-off-outline' : 'eye-outline'}
+                  size={20}
+                  color={colors.muted}
+                />
+              </TouchableOpacity>
+            </View>
+          )}
+
+          {mode === 'signIn' ? (
+            <TouchableOpacity style={styles.forgot} onPress={() => changeMode('reset')}>
+              <Text style={styles.link}>{t('auth.signIn.forgot')}</Text>
+            </TouchableOpacity>
+          ) : null}
+
+          {error ? (
+            <Text style={styles.error} accessibilityRole="alert">
+              {error}
+            </Text>
+          ) : null}
+          {notice ? <Text style={styles.notice}>{notice}</Text> : null}
+
+          <Button
+            style={styles.submit}
+            label={t(`auth.${mode}.submit`)}
+            onPress={() => void submit()}
+            loading={isSubmitting}
+          />
+
+          <TouchableOpacity
+            style={styles.switch}
+            disabled={isSubmitting}
+            onPress={() => changeMode(mode === 'signIn' ? 'signUp' : 'signIn')}
+          >
+            <Text style={styles.link}>{t(`auth.${mode}.switch`)}</Text>
+          </TouchableOpacity>
+        </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -211,21 +211,30 @@ export default function AuthScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    paddingHorizontal: spacing.s5,
+  content: { flexGrow: 1 },
+  hero: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    overflow: 'hidden',
+    borderBottomLeftRadius: radio.xl,
+    borderBottomRightRadius: radio.xl,
+    backgroundColor: colors.primary,
+  },
+  form: {
     width: '100%',
     maxWidth: 480,
     alignSelf: 'center',
+    paddingHorizontal: spacing.s5,
+    paddingTop: spacing.s6,
   },
-  brand: {
-    fontSize: 15,
-    fontFamily: 'DM Sans Bold',
-    color: colors.primary,
-    marginBottom: spacing.s3,
+  submit: { marginTop: spacing.s4, marginBottom: spacing.s2 },
+  title: {
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+    fontFamily: fonts.display,
+    color: colors.text,
   },
-  title: { fontSize: 26, fontFamily: 'DM Sans Bold', color: colors.text },
   subtitle: {
     fontSize: 15,
     lineHeight: 22,
@@ -236,7 +245,7 @@ const styles = StyleSheet.create({
   },
   field: { marginBottom: spacing.s4 },
   label: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans SemiBold',
     color: colors.text,
     marginBottom: spacing.s2,

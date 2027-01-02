@@ -25,6 +25,7 @@ import {
 import { colors } from '@/src/theme/colors';
 import { radio } from '@/src/theme/radio';
 import { spacing } from '@/src/theme/spacing';
+import { fonts } from '@/src/theme/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
@@ -744,16 +745,18 @@ const styles = StyleSheet.create({
   },
 
   title: {
+    fontFamily: fonts.display,
+    fontSize: 32,
+    lineHeight: 38,
+    letterSpacing: -0.5,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
-    fontSize: 25,
   },
 
   subtitle: {
     marginTop: spacing.s1,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 13,
+    fontSize: 14,
     lineHeight: 19,
   },
 
@@ -763,7 +766,7 @@ const styles = StyleSheet.create({
     gap: spacing.s3,
     padding: spacing.s3,
     borderRadius: radio.md,
-    backgroundColor: 'rgba(79, 70, 229, 0.09)',
+    backgroundColor: colors.primaryLight,
   },
 
   infoIcon: {
@@ -779,7 +782,7 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.text,
     fontFamily: 'DM Sans',
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 18,
   },
 
@@ -789,8 +792,6 @@ const styles = StyleSheet.create({
 
   languageCard: {
     padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.lg,
     backgroundColor: colors.surface,
   },
@@ -832,7 +833,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 12,
+    fontSize: 13,
   },
 
   activeBadge: {
@@ -842,13 +843,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 6,
     borderRadius: radio.full,
-    backgroundColor: 'rgba(79, 70, 229, 0.10)',
+    backgroundColor: colors.primaryLight,
   },
 
   activeBadgeText: {
     color: colors.primary,
     fontFamily: 'DM Sans SemiBold',
-    fontSize: 11,
+    fontSize: 12.5,
   },
 
   languageActions: {
@@ -873,7 +874,7 @@ const styles = StyleSheet.create({
   activateButtonText: {
     color: '#FFFFFF',
     fontFamily: 'DM Sans SemiBold',
-    fontSize: 13,
+    fontSize: 14,
   },
 
   secondaryButton: {
@@ -891,7 +892,7 @@ const styles = StyleSheet.create({
   secondaryButtonText: {
     color: colors.primary,
     fontFamily: 'DM Sans SemiBold',
-    fontSize: 13,
+    fontSize: 14,
   },
 
   deleteButton: {
@@ -930,8 +931,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.s2,
     paddingHorizontal: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.md,
     backgroundColor: colors.surface,
   },
@@ -946,7 +945,7 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     justifyContent: 'flex-end',
-    backgroundColor: 'rgba(15, 23, 42, 0.40)',
+    backgroundColor: colors.overlay,
   },
 
 modalCard: {
@@ -978,7 +977,7 @@ modalScrollContent: {
   modalTitle: {
     maxWidth: 280,
     color: colors.text,
-    fontFamily: 'DM Sans Bold',
+    fontFamily: fonts.display,
     fontSize: 20,
   },
 
@@ -987,7 +986,7 @@ modalScrollContent: {
     marginTop: 3,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 12,
+    fontSize: 13,
     lineHeight: 17,
   },
 
@@ -1020,15 +1019,13 @@ modalScrollContent: {
     gap: 6,
     paddingHorizontal: spacing.s3,
     paddingVertical: 10,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.full,
     backgroundColor: colors.surface,
   },
 
   languageOptionSelected: {
     borderColor: colors.primary,
-    backgroundColor: 'rgba(79, 70, 229, 0.10)',
+    backgroundColor: colors.primaryLight,
   },
 
   optionFlag: {
@@ -1038,7 +1035,7 @@ modalScrollContent: {
   languageOptionText: {
     color: colors.text,
     fontFamily: 'DM Sans Medium',
-    fontSize: 12,
+    fontSize: 13,
   },
 
   languageOptionTextSelected: {
@@ -1056,15 +1053,13 @@ modalScrollContent: {
     alignItems: 'center',
     gap: spacing.s3,
     padding: spacing.s3,
-    borderWidth: 1,
-    borderColor: colors.border,
     borderRadius: radio.md,
     backgroundColor: colors.surface,
   },
 
   levelOptionSelected: {
     borderColor: colors.primary,
-    backgroundColor: 'rgba(79, 70, 229, 0.07)',
+    backgroundColor: colors.primaryLight,
   },
 
   levelOptionTextArea: {
@@ -1086,7 +1081,7 @@ modalScrollContent: {
     marginTop: 2,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 11,
+    fontSize: 12.5,
     lineHeight: 15,
   },
 
@@ -1112,7 +1107,7 @@ modalScrollContent: {
     marginTop: 2,
     color: colors.muted,
     fontFamily: 'DM Sans',
-    fontSize: 11,
+    fontSize: 12.5,
     lineHeight: 15,
   },
 

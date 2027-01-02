@@ -1,9 +1,9 @@
-import { SearchableVocab, VocabList } from './types';
+import type { Word, WordList } from './types';
 
-export type HomeSearchResult = {
+export type SearchResult = {
   query: string;
-  vocabs: SearchableVocab[];
-  lists: VocabList[];
+  vocabs: Word[];
+  lists: WordList[];
 };
 
 /** Ignora maiúsculas, acentos e espaços repetidos: "cafe" encontra "Café". */
@@ -17,7 +17,7 @@ function normalize(text: string) {
 }
 
 /** Menor vem primeiro; null quando a palavra não corresponde à busca. */
-function rankVocab(vocab: SearchableVocab, q: string): number | null {
+function rankWord(vocab: Word, q: string): number | null {
   const word = normalize(vocab.word);
 
   if (word === q) return 0;
@@ -29,17 +29,17 @@ function rankVocab(vocab: SearchableVocab, q: string): number | null {
 }
 
 /** Busca nas palavras, traduções e nomes de lista. Retorna null sem texto para buscar. */
-export function searchHome(
+export function searchWords(
   query: string,
-  vocabs: SearchableVocab[],
-  lists: VocabList[]
-): HomeSearchResult | null {
+  vocabs: Word[],
+  lists: WordList[]
+): SearchResult | null {
   const q = normalize(query);
   if (!q) return null;
 
-  const ranked: { vocab: SearchableVocab; rank: number }[] = [];
+  const ranked: { vocab: Word; rank: number }[] = [];
   for (const vocab of vocabs) {
-    const rank = rankVocab(vocab, q);
+    const rank = rankWord(vocab, q);
     if (rank !== null) ranked.push({ vocab, rank });
   }
   ranked.sort((a, b) => a.rank - b.rank);

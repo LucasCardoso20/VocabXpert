@@ -4,11 +4,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { colors } from '../../../theme/colors';
 import { spacing } from '../../../theme/spacing';
+import StatusView from '../../../components/ui/StatusView';
 import { radio } from '../../../theme/radio';
-import type { HomeSearchResult } from '../searchHome';
+import { TAB_BAR_SPACE } from '../../../components/layout/CustomTabBar';
+import type { SearchResult } from '../searchWords';
 
 interface Props {
-  results: HomeSearchResult;
+  results: SearchResult;
   incomplete: boolean;
   refreshing: boolean;
   onRefresh: () => void;
@@ -25,7 +27,7 @@ type Row = {
   onPress: () => void;
 };
 
-export default function HomeSearchResults({
+export default function SearchResults({
   results,
   incomplete,
   refreshing,
@@ -39,7 +41,7 @@ export default function HomeSearchResults({
     key: `list-${list.id}`,
     icon: 'document-text-outline',
     title: list.title,
-    subtitle: t('home.vocabLists.flashcardsCount', { count: list.count }),
+    subtitle: t('words.lists.count', { count: list.count }),
     onPress: () => onPressList(list.id),
   }));
 
@@ -100,12 +102,11 @@ export default function HomeSearchResults({
         </Pressable>
       )}
       ListEmptyComponent={
-        <View style={styles.empty}>
-          <Text style={styles.emptyTitle}>{t('home.searchBar.noResultsTitle')}</Text>
-          <Text style={styles.emptyText}>
-            {t('home.searchBar.noResultsText', { query: results.query })}
-          </Text>
-        </View>
+        <StatusView
+          fill={false}
+          title={t('home.searchBar.noResultsTitle')}
+          message={t('home.searchBar.noResultsText', { query: results.query })}
+        />
       }
     />
   );
@@ -113,7 +114,7 @@ export default function HomeSearchResults({
 
 const styles = StyleSheet.create({
   // Espaço no fim para a barra de abas não cobrir o último resultado.
-  content: { paddingHorizontal: spacing.s5, paddingBottom: 126 },
+  content: { paddingHorizontal: spacing.s5, paddingBottom: TAB_BAR_SPACE },
 
   notice: {
     fontSize: 12.5,
@@ -131,10 +132,8 @@ const styles = StyleSheet.create({
 
   row: {
     minHeight: 64,
-    borderRadius: 18,
+    borderRadius: radio.md,
     backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.border,
     paddingHorizontal: spacing.s4,
     paddingVertical: spacing.s3,
     marginBottom: spacing.s2,
@@ -172,23 +171,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.s2,
     paddingVertical: spacing.s1,
     overflow: 'hidden',
-  },
-
-  empty: {
-    alignItems: 'center',
-    paddingTop: spacing.s8,
-    paddingHorizontal: spacing.s5,
-    gap: spacing.s2,
-  },
-  emptyTitle: {
-    fontSize: 16,
-    color: colors.text,
-    fontFamily: 'DM Sans Bold',
-  },
-  emptyText: {
-    fontSize: 13,
-    color: colors.muted,
-    fontFamily: 'DM Sans',
-    textAlign: 'center',
   },
 });

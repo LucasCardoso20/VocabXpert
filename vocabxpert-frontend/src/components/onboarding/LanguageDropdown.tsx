@@ -7,7 +7,6 @@ import CheckmarkIcon from '../icons/CheckmarkIcon';
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
 import { radio } from '../../theme/radio';
-import { getShadow } from '../../theme/shadows';
 import { languages } from '../../data/onboardingData'; // Mock data
 
 interface LanguageDropdownProps {
@@ -29,7 +28,7 @@ const LanguageDropdown: React.FC<LanguageDropdownProps> = ({ selectedLanguageId,
   return (
     <View style={styles.container}>
       <TouchableOpacity
-        style={[styles.dropdownButton, getShadow('sh1')]}
+        style={[styles.dropdownButton]}
         onPress={() => setModalVisible(true)}
         activeOpacity={0.7}
       >
@@ -53,7 +52,7 @@ const LanguageDropdown: React.FC<LanguageDropdownProps> = ({ selectedLanguageId,
         onRequestClose={() => setModalVisible(false)}
       >
         <TouchableOpacity style={styles.modalOverlay} activeOpacity={1} onPress={() => setModalVisible(false)}>
-          <View style={[styles.modalContent, getShadow('sh2')]}>
+          <View style={[styles.modalContent]}>
             <FlatList
               data={languages}
               keyExtractor={(item) => item.id}
@@ -83,7 +82,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.s4,
   },
   label: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: 'DM Sans SemiBold',
     color: colors.muted,
     marginBottom: spacing.s2,
@@ -124,7 +123,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: colors.overlay,
   },
   modalContent: {
     backgroundColor: colors.surface,

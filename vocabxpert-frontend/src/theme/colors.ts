@@ -1,32 +1,58 @@
 // src/theme/colors.ts
 
 export const colors = {
-  // Primary
+  // Azul da marca: ações principais e cartão da sessão do dia.
   primary: '#2563EB',
   primaryDark: '#1D4ED8',
-  primaryLight: '#EEF2FF',
-  primaryMid: '#DBEAFE',
+  primaryLight: '#E8EFFF',
+  primaryMid: '#CFDFFF',
 
-  // Neutrals
-  background: '#F0F4FA', // --c-bg
-  surface: '#FFFFFF',    // --c-surface
-  surface2: '#F7F9FC',   // --c-surface-2
-  text: '#0D1B2A',       // --c-text
-  muted: '#6B7A99',      // --c-muted
-  light: '#A0AABF',      // --c-light
-  border: '#E4EAF4',     // --c-border
+  // Amarelo de apoio: o Vox, o item ativo do menu e o botão sobre o azul.
+  sun: '#FFC93C',
+  sunLight: '#FFF1C9',
+  sunText: '#7A4E00',
 
-  // Feedback
-  success: '#22C55E',
-  successBg: '#F0FDF4',
-  danger: '#EF4444',
-  dangerBg: '#FEF2F2',
+  // Tons dos cartões. Só decoram: nunca são a única pista de um estado.
+  mint: '#D9F5E7',
+  mintText: '#11623F',
+  coral: '#FFE2D6',
+  coralText: '#9A3412',
+  lilac: '#E9E3FF',
+  lilacText: '#4C3A9E',
+
+  // Neutros
+  ink: '#101C3D', // menu e avisos escuros
+  background: '#EFF4FF',
+  surface: '#FFFFFF',
+  surface2: '#F6F9FF',
+  text: '#14213D',
+  muted: '#56658A',
+  light: '#8794B3',
+  border: '#DAE4F7',
+
+  // Retorno de certo, errado e atenção
+  success: '#16A34A',
+  successText: '#166534',
+  successBg: '#E7F9EF',
+  successBorder: '#8FE0B1',
+  danger: '#DC2626',
+  dangerText: '#B91C1C',
+  dangerBg: '#FEECEC',
+  dangerBorder: '#FBB4B4',
   warning: '#F59E0B',
 
-  // Flashcard tints
-  flashBg: '#F2F5FF',
-  listBg: '#FFF8F0',
-
-  // Overlay
-  overlay: 'rgba(13,27,62,0.45)', // --c-overlay
+  overlay: 'rgba(16,28,61,0.5)',
 };
+
+/** Cores que se alternam em listas, para cada cartão ter a sua. */
+export const tints = [
+  { background: colors.primaryMid, text: colors.primaryDark },
+  { background: colors.sunLight, text: colors.sunText },
+  { background: colors.mint, text: colors.mintText },
+  { background: colors.coral, text: colors.coralText },
+  { background: colors.lilac, text: colors.lilacText },
+] as const;
+
+export function getTint(index: number) {
+  return tints[index % tints.length];
+}

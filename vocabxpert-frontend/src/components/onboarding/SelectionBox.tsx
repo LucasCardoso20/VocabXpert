@@ -5,7 +5,6 @@ import CheckmarkIcon from '../icons/CheckmarkIcon';
 import { colors } from '../../theme/colors';
 import { spacing } from '../../theme/spacing';
 import { radio } from '../../theme/radio';
-import { getShadow } from '../../theme/shadows';
 
 interface SelectionBoxProps {
   label: string;
@@ -22,7 +21,6 @@ const SelectionBox: React.FC<SelectionBoxProps> = ({ label, description, icon, i
       style={[
         styles.container,
         isSelected && styles.selectedContainer,
-        getShadow('sh1'), // Aplicar sombra
       ]}
       onPress={onPress}
       activeOpacity={0.7}
@@ -85,7 +83,7 @@ const styles = StyleSheet.create({
     color: colors.primary,
   },
   description: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: 'DM Sans',
     color: colors.muted,
     marginTop: spacing.s1,

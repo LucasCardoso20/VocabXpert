@@ -19,6 +19,7 @@ import { colors } from '../../../theme/colors';
 import { radio } from '../../../theme/radio';
 import { getShadow } from '../../../theme/shadows';
 import { spacing } from '../../../theme/spacing';
+import { fonts } from '../../../theme/typography';
 import ListNameModal from '../../lists/ListNameModal';
 import {
   createList,
@@ -344,19 +345,19 @@ export default function WordMenu({
 const styles = StyleSheet.create({
   menu: {
     position: 'absolute',
+    borderWidth: 1.5,
+    borderColor: colors.primaryMid,
     gap: spacing.s2,
     padding: spacing.s4,
     borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
 
   wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.s3 },
   wordColumn: { flex: 1 },
-  word: { fontFamily: 'DM Sans Bold', fontSize: 20, color: colors.text },
+  word: { fontFamily: fonts.display, fontSize: 20, color: colors.text },
   phrase: { fontFamily: 'DM Sans SemiBold', fontSize: 16, lineHeight: 22, color: colors.text },
-  baseForm: { fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.muted },
+  baseForm: { fontFamily: 'DM Sans Medium', fontSize: 14, color: colors.muted },
   speakButton: {
     width: 44,
     height: 44,
@@ -370,11 +371,11 @@ const styles = StyleSheet.create({
   loading: { alignSelf: 'flex-start', marginVertical: spacing.s2 },
   failedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.s3 },
   flex: { flex: 1 },
-  failedText: { fontFamily: 'DM Sans', fontSize: 13, color: colors.muted },
+  failedText: { fontFamily: 'DM Sans', fontSize: 14, color: colors.muted },
   link: { fontFamily: 'DM Sans SemiBold', fontSize: 14, color: colors.primary },
 
   savedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.s1 },
-  savedText: { flex: 1, fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.muted },
+  savedText: { flex: 1, fontFamily: 'DM Sans Medium', fontSize: 14, color: colors.muted },
 
   addButton: {
     minHeight: 44,
@@ -392,7 +393,7 @@ const styles = StyleSheet.create({
   extendButton: { minHeight: 44, justifyContent: 'center' },
 
   picker: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.s2 },
-  pickerTitle: { fontFamily: 'DM Sans Medium', fontSize: 12, color: colors.muted },
+  pickerTitle: { fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.muted },
   lists: { maxHeight: 140 },
   listRow: {
     minHeight: 44,
@@ -403,5 +404,5 @@ const styles = StyleSheet.create({
   },
   listName: { flex: 1, fontFamily: 'DM Sans Medium', fontSize: 14, color: colors.text },
 
-  error: { fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.danger },
+  error: { fontFamily: 'DM Sans Medium', fontSize: 14, color: colors.danger },
 });

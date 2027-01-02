@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { colors } from '../../../theme/colors';
 import { radio } from '../../../theme/radio';
 import { spacing } from '../../../theme/spacing';
+import { fonts } from '../../../theme/typography';
 import type { ReadingQuestion } from '../services/readingService';
 
 interface Props {
@@ -98,11 +99,11 @@ export default function ReadingQuestions({ questions, onChecked }: Props) {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.s3, marginTop: spacing.s2 },
-  title: { fontFamily: 'DM Sans Bold', fontSize: 20, color: colors.text },
+  title: { fontFamily: fonts.display, fontSize: 20, color: colors.text },
   subtitle: {
     marginTop: spacing.s1,
     fontFamily: 'DM Sans',
-    fontSize: 13,
+    fontSize: 14,
     color: colors.muted,
   },
 
@@ -110,8 +111,6 @@ const styles = StyleSheet.create({
     gap: spacing.s2,
     padding: spacing.s4,
     borderRadius: radio.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
     backgroundColor: colors.surface,
   },
   question: {

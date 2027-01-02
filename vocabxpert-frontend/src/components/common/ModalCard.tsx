@@ -49,8 +49,6 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: colors.surface,
     padding: spacing.s4,
-    borderWidth: 1,
-    borderColor: colors.border,
   },
   title: {
     fontSize: 16,

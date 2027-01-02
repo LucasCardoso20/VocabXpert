@@ -7,8 +7,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors } from '../../theme/colors';
 import { radio } from '../../theme/radio';
-import { spacing } from '../../theme/spacing';
 import { getShadow } from '../../theme/shadows';
+import { spacing } from '../../theme/spacing';
+
+/** Espaço que o fim da rolagem das abas precisa deixar livre para o menu. */
+export const TAB_BAR_SPACE = 124;
 
 type TabConfig = {
   labelKey: string;
@@ -17,59 +20,26 @@ type TabConfig = {
 };
 
 const routeConfig: Record<string, TabConfig> = {
-  index: {
-    labelKey: 'tabs.home',
-    icon: 'home-outline',
-    activeIcon: 'home',
-  },
-
-  study: {
-    labelKey: 'tabs.study',
-    icon: 'play-circle-outline',
-    activeIcon: 'play-circle',
-  },
-
-  read: {
-    labelKey: 'tabs.read',
-    icon: 'book-outline',
-    activeIcon: 'book',
-  },
-
-  reviews: {
-    labelKey: 'tabs.reviews',
-    icon: 'calendar-outline',
-    activeIcon: 'calendar',
-  },
-
-  progress: {
-    labelKey: 'tabs.progress',
-    icon: 'stats-chart-outline',
-    activeIcon: 'stats-chart',
-  },
+  index: { labelKey: 'tabs.today', icon: 'sunny-outline', activeIcon: 'sunny' },
+  words: { labelKey: 'tabs.words', icon: 'albums-outline', activeIcon: 'albums' },
+  read: { labelKey: 'tabs.read', icon: 'book-outline', activeIcon: 'book' },
 };
 
-export default function CustomTabBar({
-  state,
-  navigation,
-}: BottomTabBarProps) {
+export default function CustomTabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
 
   return (
-    <View style={[styles.wrapper, { paddingBottom: insets.bottom + 10 }]}>
-      <View style={[styles.bar, getShadow('sh3')]}>
+    <View style={[styles.wrapper, { paddingBottom: insets.bottom + 12 }]}>
+      <View style={[styles.bar, getShadow('sh3')]} accessibilityRole="tablist">
         {state.routes.map((route, index) => {
           const config = routeConfig[route.name];
 
-          /**
-           * Segurança extra: se por acidente uma rota que não pertence
-           * ao menu estiver registrada no navigator, ela não aparece.
-           */
-          if (!config) {
-            return null;
-          }
+          // Uma rota registrada por acidente no navigator não aparece no menu.
+          if (!config) return null;
 
           const isFocused = state.index === index;
+          const color = isFocused ? colors.ink : '#C5D0EC';
 
           const handlePress = () => {
             const event = navigation.emit({
@@ -86,32 +56,18 @@ export default function CustomTabBar({
           return (
             <Pressable
               key={route.key}
-              style={styles.tab}
+              style={[styles.tab, isFocused && styles.tabActive]}
               onPress={handlePress}
-              accessibilityRole="button"
+              accessibilityRole="tab"
               accessibilityState={{ selected: isFocused }}
               accessibilityLabel={t(config.labelKey)}
             >
-              <View
-                style={[
-                  styles.iconContainer,
-                  isFocused && styles.iconContainerActive,
-                ]}
-              >
-                <Ionicons
-                  name={isFocused ? config.activeIcon : config.icon}
-                  size={20}
-                  color={isFocused ? '#FFFFFF' : colors.light}
-                />
-              </View>
-
-              <Text
-                style={[
-                  styles.label,
-                  isFocused && styles.labelActive,
-                ]}
-                numberOfLines={1}
-              >
+              <Ionicons
+                name={isFocused ? config.activeIcon : config.icon}
+                size={21}
+                color={color}
+              />
+              <Text style={[styles.label, { color }]} numberOfLines={1}>
                 {t(config.labelKey)}
               </Text>
             </Pressable>
@@ -128,49 +84,29 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    paddingHorizontal: spacing.s4,
+    alignItems: 'center',
+    paddingHorizontal: spacing.s5,
     pointerEvents: 'box-none',
   },
-
   bar: {
+    width: '100%',
+    maxWidth: 440,
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    paddingHorizontal: spacing.s2,
-    paddingVertical: spacing.s2,
-    borderRadius: radio.xl ?? 24,
-    backgroundColor: colors.surface,
+    gap: spacing.s1,
+    padding: spacing.s2,
+    borderRadius: radio.full,
+    backgroundColor: colors.ink,
   },
-
   tab: {
     flex: 1,
-    minHeight: 54,
+    minHeight: 52,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-
-  iconContainer: {
-    width: 34,
-    height: 30,
-    alignItems: 'center',
-    justifyContent: 'center',
+    gap: 6,
+    paddingHorizontal: spacing.s2,
     borderRadius: radio.full,
   },
-
-  iconContainerActive: {
-    backgroundColor: colors.primary,
-    borderRadius: radio.full,
-  },
-
-  label: {
-    marginTop: 3,
-    color: colors.light,
-    fontFamily: 'DM Sans Medium',
-    fontSize: 10,
-  },
-
-  labelActive: {
-    color: colors.primary,
-    fontFamily: 'DM Sans Bold',
-  },
+  tabActive: { backgroundColor: colors.sun },
+  label: { flexShrink: 1, fontFamily: 'DM Sans Bold', fontSize: 14 },
 });

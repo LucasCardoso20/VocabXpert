@@ -202,6 +202,27 @@ export async function fetchNextStudyExercise(
 }
 
 /**
+ * GET /study/sessions/:sessionId
+ *
+ * O servidor avança currentIndex ao entregar um exercício, então o que está
+ * na tela é o anterior a ele.
+ */
+export async function fetchStudySessionProgress(
+  sessionId: string
+): Promise<{ done: number; total: number } | null> {
+  const headers = await getAuthHeaders();
+
+  const { data } = await apiClient.get<{
+    session: { vocabIds: unknown; currentIndex: number };
+  }>(`/study/sessions/${sessionId}`, { headers, timeout: 20000 });
+
+  const { vocabIds, currentIndex } = data.session;
+  const total = Array.isArray(vocabIds) ? vocabIds.length : 0;
+
+  return total > 0 ? { done: Math.max(0, currentIndex - 1), total } : null;
+}
+
+/**
  * POST /study/sessions/:sessionId/finish
  */
 export async function finishStudySession(
