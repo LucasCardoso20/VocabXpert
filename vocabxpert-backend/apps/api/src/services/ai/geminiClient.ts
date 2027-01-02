@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI, GenerativeModel, GoogleGenerativeAIFetchError, GenerationConfig } from "@google/generative-ai";
+import { FALLBACK_MODEL, generationConfigFor, MAIN_MODEL } from "./models.js";
 
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 1000; // 1 segundo
@@ -7,17 +8,11 @@ let isCircuitOpen = false;
 let circuitOpenUntil = 0;
 const CIRCUIT_BREAKER_DURATION_MS = 60 * 1000; // 1 minuto
 
-let geminiModel: GenerativeModel | null = null;
-
-function getGeminiModel(): GenerativeModel {
+function getGeminiModel(model: string): GenerativeModel {
   if (!process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY is not set in environment variables.");
   }
-  if (!geminiModel) {
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    geminiModel = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || "gemini-2.5-flash" });
-  }
-  return geminiModel;
+  return new GoogleGenerativeAI(process.env.GEMINI_API_KEY).getGenerativeModel({ model });
 }
 
 // --- Função para fazer a chamada à API da Gemini com Retry e Circuit Breaker ---
@@ -37,16 +32,18 @@ export async function callGeminiWithResilience<T>(
     console.info({ ...context }, "Gemini circuit is now half-open. Attempting request.");
   }
 
-  const model = getGeminiModel();
   let lastError: any = null;
 
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
+      // Depois da primeira falha, usa o modelo reserva.
+      const modelName = attempt === 1 ? MAIN_MODEL : FALLBACK_MODEL;
+      const model = getGeminiModel(modelName);
       console.info({ ...context, attempt }, "Calling Gemini API...");
      const result = await model.generateContent({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         // ✅ NOVO: Passar o generationConfig aqui
-        generationConfig: generationConfig,
+        generationConfig: generationConfigFor(modelName, generationConfig),
       });
       const response = result.response;
       const text = response.text();

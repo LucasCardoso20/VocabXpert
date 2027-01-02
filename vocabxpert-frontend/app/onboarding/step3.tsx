@@ -160,6 +160,10 @@ const OnboardingStep3: React.FC<Step3Props> = ({
         </View>
       </ScrollView>
 
+      {isLoading ? (
+        <Text style={styles.preparing}>{t('onboarding.step3.preparing')}</Text>
+      ) : null}
+
       <OnboardingButton
         label={t('onboarding.step3.startButton')}
         onPress={onNext}
@@ -181,6 +185,15 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.s5,
     paddingTop: spacing.s5,
     paddingBottom: spacing.s8,
+  },
+
+  preparing: {
+    fontSize: 13,
+    fontFamily: 'DM Sans Medium',
+    color: colors.muted,
+    textAlign: 'center',
+    paddingHorizontal: spacing.s5,
+    paddingVertical: spacing.s2,
   },
 
   title: {

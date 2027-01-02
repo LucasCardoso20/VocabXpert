@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { languageNameForPrompt } from "../../lib/languages.js";
 import type { ReadingText } from "../readings/types.js";
-import { askGeminiForJson } from "./enrichVocab.gemini.js";
+import { askGeminiForJson } from "./askGemini.js";
 
-const TIMEOUT_MS = 35000;
+const TIMEOUT_MS = 50000;
 
 const LEVEL_GUIDE: Record<ReadingText["level"], string> = {
   BEGINNER:
@@ -59,5 +59,9 @@ function buildPrompt(input: GenerateInput) {
 }
 
 export async function generateReadingViaGemini(input: GenerateInput) {
-  return GeneratedReadingSchema.parse(await askGeminiForJson(buildPrompt(input), TIMEOUT_MS));
+  return askGeminiForJson(
+    buildPrompt(input),
+    (value) => GeneratedReadingSchema.parse(value),
+    TIMEOUT_MS
+  );
 }

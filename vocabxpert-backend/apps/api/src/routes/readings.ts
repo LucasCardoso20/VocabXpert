@@ -10,43 +10,23 @@ import {
 } from "../http/readings.js";
 import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 import { speechLocaleFor } from "../lib/languages.js";
-import { generateReadingViaGemini } from "../services/ai/readingText.gemini.js";
+import { AiError } from "../services/ai/askGemini.js";
 import { explainWordViaGemini } from "../services/ai/wordInContext.gemini.js";
 import { ENGLISH_TEXTS } from "../services/readings/englishTexts.js";
 import { interestKey, leastCoveredInterest, readingInterests } from "../services/readings/interests.js";
+import { createText, findTexts, titlesAbout } from "../services/readings/library.js";
 import { segmentText } from "../services/readings/segmentText.js";
 import { shuffleOptions } from "../services/readings/shuffleOptions.js";
 import type { ReadingText } from "../services/readings/types.js";
 import { findWord } from "../services/study/sentences.js";
 import { wordFields } from "../utils/wordFields.js";
 
-const MAX_TEXTS = 100;
 const MAX_EXAMPLE_LENGTH = 200;
-
-type Shelf = Pick<ReadingText, "language" | "level">;
 
 const toSummary = (text: Omit<ReadingText, "questions">) => ({
   ...text,
   preview: text.paragraphs[0] ?? "",
 });
-
-/** Textos do idioma e nível: primeiro os criados pela IA, dos mais novos aos mais antigos. */
-async function findTexts({ language, level }: Shelf, interests: string[]) {
-  const generated = await prisma.readingText.findMany({
-    where: { language, level, interest: { in: interests } },
-    orderBy: { createdAt: "desc" },
-    take: MAX_TEXTS,
-    select: { id: true, language: true, level: true, interest: true, title: true, paragraphs: true },
-  });
-
-  return [
-    ...generated.map((text) => ({ ...text, paragraphs: text.paragraphs as string[] })),
-    ...ENGLISH_TEXTS.filter(
-      (text) =>
-        text.language === language && text.level === level && interests.includes(text.interest)
-    ),
-  ];
-}
 
 async function getReader(userId: string) {
   const [activeLanguage, user] = await Promise.all([
@@ -71,7 +51,13 @@ async function getReader(userId: string) {
 
 const NO_ACTIVE_LANGUAGE = { ok: false, error: "NO_ACTIVE_LEARNING_LANGUAGE" };
 const INVALID_BODY = { ok: false, error: "INVALID_BODY" };
-const AI_UNAVAILABLE = { ok: false, error: "AI_UNAVAILABLE" };
+
+/** O motivo permite ao app dizer o que fazer. O detalhe fica no log do servidor. */
+const aiUnavailable = (err: unknown) => ({
+  ok: false,
+  error: "AI_UNAVAILABLE",
+  reason: err instanceof AiError ? err.reason : "OTHER",
+});
 
 export const readingsRoutes: FastifyPluginAsync = async (app) => {
   // GET /readings
@@ -106,34 +92,13 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
     const texts = await findTexts(reader.activeLanguage, reader.interests);
     const interest = requested || leastCoveredInterest(reader.interests, texts);
 
-    let generated;
     try {
-      generated = await generateReadingViaGemini({
-        language,
-        level,
-        interest,
-        existingTitles: texts
-          .filter((text) => text.interest === interest)
-          .slice(0, 20)
-          .map((text) => text.title),
-      });
+      const created = await createText({ language, level, interest }, titlesAbout(interest, texts));
+      return reply.code(201).send(ReadingSummarySchema.parse(toSummary(created)));
     } catch (err) {
       req.log.error({ err, language, level }, "READING_GENERATION_FAILED");
-      return reply.code(502).send(AI_UNAVAILABLE);
+      return reply.code(502).send(aiUnavailable(err));
     }
-
-    const created = await prisma.readingText.create({
-      data: { language, level, interest, ...generated },
-      select: { id: true },
-    });
-
-    return reply
-      .code(201)
-      .send(
-        ReadingSummarySchema.parse(
-          toSummary({ id: created.id, language, level, interest, ...generated })
-        )
-      );
   });
 
   // GET /readings/:readingId
@@ -178,7 +143,7 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
       });
     } catch (err) {
       req.log.error({ err }, "EXPLAIN_WORD_FAILED");
-      return reply.code(502).send(AI_UNAVAILABLE);
+      return reply.code(502).send(aiUnavailable(err));
     }
 
     const { word, wordNormalized } = wordFields(explained.word);

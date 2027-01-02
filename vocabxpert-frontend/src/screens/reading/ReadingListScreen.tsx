@@ -36,7 +36,7 @@ export default function ReadingListScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [creating, setCreating] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [createFailed, setCreateFailed] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
 
   // Muda quando o idioma ou o nível muda, para descartar respostas do anterior.
   const shelf = activeLanguage ? `${activeLanguage.id}/${activeLanguage.level}` : null;
@@ -58,7 +58,7 @@ export default function ReadingListScreen() {
 
       creatingShelf.current = shelf;
       setCreating(true);
-      setCreateFailed(false);
+      setCreateError(null);
 
       try {
         for (let i = 0; i < count && currentShelf.current === shelf; i++) {
@@ -66,8 +66,11 @@ export default function ReadingListScreen() {
           if (currentShelf.current !== shelf) return;
           setItems((current) => [created, ...current.filter(({ id }) => id !== created.id)]);
         }
-      } catch {
-        if (currentShelf.current === shelf) setCreateFailed(true);
+      } catch (err: any) {
+        if (currentShelf.current !== shelf) return;
+
+        const isQuota = err?.response?.data?.reason === 'QUOTA';
+        setCreateError(t(isQuota ? 'reading.list.createQuota' : 'reading.list.createFailed'));
       } finally {
         if (creatingShelf.current === shelf) {
           creatingShelf.current = null;
@@ -75,7 +78,7 @@ export default function ReadingListScreen() {
         }
       }
     },
-    [shelf]
+    [shelf, t]
   );
 
   const load = useCallback(
@@ -86,7 +89,7 @@ export default function ReadingListScreen() {
         setLoading(true);
         setItems([]);
         setSelectedInterest(null);
-        setCreateFailed(false);
+        setCreateError(null);
         setCreating(creatingShelf.current === shelf);
       }
       setRefreshing(isRefresh);
@@ -221,11 +224,11 @@ export default function ReadingListScreen() {
 
       {shelf && !loading && !loadFailed ? (
         <>
-          {visibleItems.length === 0 && !creating && !createFailed ? (
+          {visibleItems.length === 0 && !creating && !createError ? (
             <Text style={styles.noticeText}>{t('reading.list.empty')}</Text>
           ) : null}
-          {createFailed ? (
-            <Text style={styles.noticeText}>{t('reading.list.createFailed')}</Text>
+          {createError ? (
+            <Text style={styles.noticeText}>{createError}</Text>
           ) : null}
 
           <Pressable

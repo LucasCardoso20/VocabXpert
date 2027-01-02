@@ -53,7 +53,8 @@ export async function createReading(interest?: string): Promise<ReadingSummary> 
   const { data } = await apiClient.post<ReadingSummary>(
     '/readings',
     { interest },
-    { timeout: 45000 }
+    // O servidor tenta por até 50 segundos.
+    { timeout: 60000 }
   );
   return data;
 }

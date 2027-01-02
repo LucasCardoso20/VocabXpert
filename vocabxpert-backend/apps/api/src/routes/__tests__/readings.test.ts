@@ -56,7 +56,6 @@ describe("/readings", () => {
 
   beforeEach(async () => {
     process.env.GEMINI_API_KEY = "teste";
-    process.env.GEMINI_MODEL = "teste";
     language = { id: "l1", language: "en", level: "BEGINNER" };
     interests = ["football", "music"];
     stored = [];
@@ -112,7 +111,9 @@ describe("/readings", () => {
 
   it("não salva um texto malformado nem um interesse de fora do perfil", async () => {
     aiAnswer = { ...generated, questions: [] };
-    expect((await post("/readings", {})).statusCode).toBe(502);
+    const failed = await post("/readings", {});
+    expect(failed.statusCode).toBe(502);
+    expect(failed.json()).toMatchObject({ error: "AI_UNAVAILABLE", reason: "FORMAT" });
     expect((await post("/readings", { interest: "cooking" })).statusCode).toBe(404);
     expect(stored).toEqual([]);
   });

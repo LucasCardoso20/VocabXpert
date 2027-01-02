@@ -28,4 +28,4 @@ Quando o deploy terminar, `https://<endereço>.onrender.com/health` responde `"o
 - Cada mudança na `main` gera um novo deploy, que também aplica as migrações do banco.
 - Depois de 15 minutos sem uso o servidor dorme, e a próxima abertura leva cerca de um minuto. O app espera e mostra "Acordando o servidor…".
 - O banco na nuvem e o do computador são separados: depois da cópia, uma palavra criada em um não aparece no outro.
-- Para trocar de modelo do Gemini, mude `GEMINI_MODEL` em `render.yaml`.
+- Para trocar de modelo do Gemini, mude `MAIN_MODEL` em `apps/api/src/services/ai/models.ts`.

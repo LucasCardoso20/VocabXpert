@@ -21,8 +21,6 @@ services:
         value: production
       - key: NODE_VERSION
         value: 22.24.0
-      - key: GEMINI_MODEL
-        value: gemini-3.5-flash-lite
       - key: DATABASE_URL
         sync: false
       - key: FIREBASE_PROJECT_ID

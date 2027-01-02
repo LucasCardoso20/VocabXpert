@@ -135,6 +135,7 @@
       "create": "Create a new text",
       "createAbout": "Create a text about {{interest}}",
       "creating": "Writing a text for you…",
+      "createQuota": "The free AI limit has been reached for now. Try again later.",
       "createFailed": "Could not create a text right now. Try again in a minute."
     },
     "wordMenu": {
@@ -849,6 +850,7 @@
       "customInterestPlaceholder": "Type an interest",
       "addButton": "Add",
       "startButton": "Start",
+      "preparing": "Preparing your words and texts. This can take up to a minute.",
       "alerts": {
         "attentionTitle": "Attention",
         "duplicateInterest": "You already added this interest."

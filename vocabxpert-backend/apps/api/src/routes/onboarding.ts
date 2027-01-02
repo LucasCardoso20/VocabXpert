@@ -2,7 +2,9 @@ import type { FastifyPluginAsync } from "fastify";
 import { prisma } from "@vocabxpert/db";
 import { OnboardingBodySchema, OnboardingResponseSchema } from "../http/onboarding.js";
 import { generateInitialVocabsViaGemini } from "../services/ai/initialVocabs.gemini.js";
+import { MAIN_MODEL } from "../services/ai/models.js";
 import { availableEmail, findRegisteredUser } from "../services/auth/registeredUser.ts";
+import { createStarterTexts } from "../services/readings/library.js";
 import { wordFields } from "../utils/wordFields.js";
 
 const INITIAL_VOCABS_COUNT = 10;
@@ -133,6 +135,12 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
       "onboarding"
     );
 
+    // Os textos da aba Ler são criados enquanto a IA escolhe as palavras.
+    const starterTexts = createStarterTexts(
+      { language: body.targetLanguage, level: body.level },
+      interestNames
+    );
+
     // 2) Gemini + persist (best-effort)
     const geminiStartedAt = Date.now();
     try {
@@ -141,7 +149,7 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
           step: "GEMINI_CALL_START",
           count: INITIAL_VOCABS_COUNT,
           hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
-          model: process.env.GEMINI_MODEL, // ok logar o nome do modelo, não é segredo
+          model: MAIN_MODEL,
         },
         "onboarding"
       );
@@ -201,6 +209,10 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
         "onboarding"
       );
     }
+
+    const { created, errors } = await starterTexts;
+    req.log.info({ step: "STARTER_TEXTS", created }, "onboarding");
+    for (const err of errors) req.log.error({ step: "STARTER_TEXT_FAILED", err }, "onboarding");
 
     const payload = { userId, defaultListId };
     OnboardingResponseSchema.parse(payload);
