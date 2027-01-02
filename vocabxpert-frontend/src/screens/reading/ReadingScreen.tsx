@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Speech from 'expo-speech';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import ResultsView from '../../components/results/ResultsView';
 import Button from '../../components/ui/Button';
 import { IconButton } from '../../components/ui/ScreenHeader';
 import StatusView from '../../components/ui/StatusView';
@@ -59,6 +60,10 @@ export default function ReadingScreen() {
   // Palavras salvas durante esta leitura, para a marca valer no texto todo.
   const [added, setAdded] = useState<Record<string, ListItem[]>>({});
 
+  // Nota da última correção. Continua guardada enquanto a tela de finalização se fecha.
+  const [result, setResult] = useState({ score: 0, total: 1 });
+  const [showResult, setShowResult] = useState(false);
+
   const load = useCallback(async () => {
     setFailed(false);
     try {
@@ -111,8 +116,10 @@ export default function ReadingScreen() {
     setAdded((current) => ({ ...current, [key]: [...(current[key] ?? []), list] }));
   }, []);
 
-  const saveResult = useCallback(
+  const finishExercises = useCallback(
     (score: number, total: number) => {
+      setResult({ score, total });
+      setShowResult(true);
       // Sem rede, a correção continua na tela, e o texto só não fica marcado como lido.
       saveReadingResult(readingId, score, total).catch(() => undefined);
     },
@@ -172,6 +179,11 @@ export default function ReadingScreen() {
         : null;
 
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/read'));
+
+  const finish = () => {
+    setShowResult(false);
+    goBack();
+  };
 
   const interest = reading && getInterestLabel(reading.interest, t);
 
@@ -234,7 +246,11 @@ export default function ReadingScreen() {
             ))}
           </View>
 
-          <ReadingQuestions questions={reading.questions} onChecked={saveResult} />
+          <ReadingQuestions
+            questions={reading.questions}
+            onChecked={finishExercises}
+            onFinish={finish}
+          />
         </ScrollView>
       ) : (
         <StatusView
@@ -271,6 +287,39 @@ export default function ReadingScreen() {
           onClose={clear}
         />
       ) : null}
+
+      {/* Por cima do texto, para a correção continuar embaixo. */}
+      <Modal
+        visible={showResult}
+        animationType="slide"
+        statusBarTranslucent
+        navigationBarTranslucent
+        onRequestClose={() => setShowResult(false)}
+      >
+        <ResultsView
+          performance={Math.round((result.score / result.total) * 100)}
+          headline={t('reading.results.completed')}
+          message={t('reading.questions.score', result)}
+          metrics={[
+            { value: result.score, label: t('study.results.metrics.known'), tint: 2 },
+            {
+              value: result.total - result.score,
+              label: t('reading.results.mistakes'),
+              tint: 3,
+            },
+          ]}
+          actions={
+            <>
+              <Button label={t('study.results.finish')} onPress={finish} />
+              <Button
+                variant="ghost"
+                label={t('reading.results.review')}
+                onPress={() => setShowResult(false)}
+              />
+            </>
+          }
+        />
+      </Modal>
     </View>
   );
 }

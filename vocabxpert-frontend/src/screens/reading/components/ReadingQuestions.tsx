@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
+import Button from '../../../components/ui/Button';
 import { colors } from '../../../theme/colors';
 import { radio } from '../../../theme/radio';
 import { spacing } from '../../../theme/spacing';
@@ -13,10 +14,12 @@ interface Props {
   questions: ReadingQuestion[];
   /** Chamada a cada correção, com a nota. */
   onChecked: (score: number, total: number) => void;
+  /** Sai da leitura, depois da correção. */
+  onFinish: () => void;
 }
 
 /** Perguntas sobre o texto, corrigidas de uma vez depois que todas têm resposta. */
-export default function ReadingQuestions({ questions, onChecked }: Props) {
+export default function ReadingQuestions({ questions, onChecked, onFinish }: Props) {
   const { t } = useTranslation();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
@@ -83,16 +86,14 @@ export default function ReadingQuestions({ questions, onChecked }: Props) {
         </Text>
       ) : null}
 
-      <Pressable
-        style={[styles.button, !checked && !allAnswered && styles.buttonDisabled]}
-        onPress={checked ? restart : check}
-        disabled={!checked && !allAnswered}
-        accessibilityRole="button"
-      >
-        <Text style={styles.buttonText}>
-          {checked ? t('reading.questions.restart') : t('reading.questions.check')}
-        </Text>
-      </Pressable>
+      {checked ? (
+        <View>
+          <Button label={t('study.results.finish')} onPress={onFinish} />
+          <Button variant="ghost" label={t('reading.questions.restart')} onPress={restart} />
+        </View>
+      ) : (
+        <Button label={t('reading.questions.check')} onPress={check} disabled={!allAnswered} />
+      )}
     </View>
   );
 }
@@ -148,13 +149,4 @@ const styles = StyleSheet.create({
     color: colors.text,
     textAlign: 'center',
   },
-  button: {
-    minHeight: 50,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radio.full,
-    backgroundColor: colors.primary,
-  },
-  buttonDisabled: { opacity: 0.5 },
-  buttonText: { fontFamily: 'DM Sans SemiBold', fontSize: 15, color: '#fff' },
 });
