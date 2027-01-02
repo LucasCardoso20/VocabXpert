@@ -157,6 +157,11 @@
       "check": "Conferir respostas",
       "restart": "Refazer",
       "score": "Você acertou {{score}} de {{total}}."
+    },
+    "results": {
+      "completed": "Leitura concluída!",
+      "mistakes": "Erros",
+      "review": "Ver correção"
     }
   },
   "vocab": {
