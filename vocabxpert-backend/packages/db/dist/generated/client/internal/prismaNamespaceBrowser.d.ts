@@ -40,6 +40,8 @@ export declare const ModelName: {
     readonly StudyExercise: "StudyExercise";
     readonly StudyAttempt: "StudyAttempt";
     readonly ReadingText: "ReadingText";
+    readonly ReadingGlossary: "ReadingGlossary";
+    readonly ReadText: "ReadText";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -192,6 +194,22 @@ export declare const ReadingTextScalarFieldEnum: {
     readonly createdAt: "createdAt";
 };
 export type ReadingTextScalarFieldEnum = (typeof ReadingTextScalarFieldEnum)[keyof typeof ReadingTextScalarFieldEnum];
+export declare const ReadingGlossaryScalarFieldEnum: {
+    readonly readingId: "readingId";
+    readonly nativeLanguage: "nativeLanguage";
+    readonly entries: "entries";
+    readonly createdAt: "createdAt";
+};
+export type ReadingGlossaryScalarFieldEnum = (typeof ReadingGlossaryScalarFieldEnum)[keyof typeof ReadingGlossaryScalarFieldEnum];
+export declare const ReadTextScalarFieldEnum: {
+    readonly userId: "userId";
+    readonly readingId: "readingId";
+    readonly score: "score";
+    readonly total: "total";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type ReadTextScalarFieldEnum = (typeof ReadTextScalarFieldEnum)[keyof typeof ReadTextScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";

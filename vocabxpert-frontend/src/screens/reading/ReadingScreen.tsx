@@ -17,10 +17,21 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { colors } from '../../theme/colors';
 import { radio } from '../../theme/radio';
 import { spacing } from '../../theme/spacing';
+import type { ListItem } from '../vocab/services/createVocabService';
 import ReadingQuestions from './components/ReadingQuestions';
 import WordMenu, { type TappedWord } from './components/WordMenu';
 import { getInterestLabel } from './interestLabel';
-import { explainWord, fetchReading, type Reading, type WordExplanation } from './services/readingService';
+import {
+  explainWord,
+  fetchGlossary,
+  fetchReading,
+  saveReadingResult,
+  type Glossary,
+  type Reading,
+  type WordExplanation,
+} from './services/readingService';
+
+const GLOSSARY_POLL_MS = 3000;
 
 export default function ReadingScreen() {
   const router = useRouter();
@@ -29,16 +40,23 @@ export default function ReadingScreen() {
   const { readingId } = useLocalSearchParams<{ readingId: string }>();
 
   const [reading, setReading] = useState<Reading | null>(null);
+  const [glossary, setGlossary] = useState<Glossary | null>(null);
+  const [preparing, setPreparing] = useState(false);
   const [failed, setFailed] = useState(false);
   const [tapped, setTapped] = useState<TappedWord | null>(null);
 
-  // Tocar de novo na mesma palavra não repete a consulta.
+  // Consultas feitas antes de o glossário ficar pronto: tocar de novo não as repete.
   const explanations = useRef(new Map<string, WordExplanation>());
+  // Palavras salvas durante esta leitura, para a marca valer no texto todo.
+  const [added, setAdded] = useState<Record<string, ListItem[]>>({});
 
   const load = useCallback(async () => {
     setFailed(false);
     try {
-      setReading(await fetchReading(readingId));
+      const loaded = await fetchReading(readingId);
+      setReading(loaded);
+      setGlossary(loaded.glossary);
+      setPreparing(!loaded.glossary);
     } catch {
       setFailed(true);
     }
@@ -51,6 +69,23 @@ export default function ReadingScreen() {
     };
   }, [load]);
 
+  // O servidor prepara os significados em segundo plano na primeira leitura do texto.
+  useEffect(() => {
+    if (!preparing) return;
+
+    const poll = setInterval(async () => {
+      try {
+        const next = await fetchGlossary(readingId);
+        if (next.glossary) setGlossary(next.glossary);
+        if (!next.preparing) setPreparing(false);
+      } catch {
+        // Sem rede agora; a próxima consulta tenta de novo.
+      }
+    }, GLOSSARY_POLL_MS);
+
+    return () => clearInterval(poll);
+  }, [preparing, readingId]);
+
   const explain = useCallback(async ({ key, word, sentence }: TappedWord) => {
     const known = explanations.current.get(key);
     if (known) return known;
@@ -60,9 +95,18 @@ export default function ReadingScreen() {
     return explanation;
   }, []);
 
-  const rememberExplanation = useCallback((key: string, explanation: WordExplanation) => {
-    explanations.current.set(key, explanation);
+  const rememberAdded = useCallback((word: string, list: ListItem) => {
+    const key = word.toLowerCase();
+    setAdded((current) => ({ ...current, [key]: [...(current[key] ?? []), list] }));
   }, []);
+
+  const saveResult = useCallback(
+    (score: number, total: number) => {
+      // Sem rede, a correção continua na tela, e o texto só não fica marcado como lido.
+      saveReadingResult(readingId, score, total).catch(() => undefined);
+    },
+    [readingId]
+  );
 
   const closeMenu = useCallback(() => setTapped(null), []);
 
@@ -133,7 +177,7 @@ export default function ReadingScreen() {
             ))}
           </View>
 
-          <ReadingQuestions questions={reading.questions} />
+          <ReadingQuestions questions={reading.questions} onChecked={saveResult} />
         </ScrollView>
       ) : (
         <View style={styles.center}>
@@ -155,8 +199,11 @@ export default function ReadingScreen() {
           key={tapped.key}
           tapped={tapped}
           speechLocale={reading.speechLocale}
+          ready={glossary?.[tapped.key] ?? null}
+          preparing={preparing}
+          added={added}
           explain={explain}
-          onChange={rememberExplanation}
+          onAdded={rememberAdded}
           onClose={closeMenu}
         />
       ) : null}

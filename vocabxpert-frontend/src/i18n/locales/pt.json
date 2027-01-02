@@ -135,11 +135,14 @@
       "create": "Criar um texto novo",
       "createAbout": "Criar um texto sobre {{interest}}",
       "creating": "Escrevendo um texto para você…",
+      "slow": "A IA está sobrecarregada agora, e seguimos tentando. Pode sair desta tela: o texto aparece aqui quando ficar pronto.",
+      "read": "Lido",
       "createQuota": "O limite grátis da IA acabou por enquanto. Tente de novo mais tarde.",
       "createFailed": "Não foi possível criar um texto agora. Tente de novo em um minuto."
     },
     "wordMenu": {
       "listen": "Ouvir a pronúncia",
+      "preparing": "A IA está ocupada. O significado aparece aqui assim que ficar pronto.",
       "explainFailed": "Não foi possível buscar o significado.",
       "add": "Adicionar a uma lista",
       "addToAnother": "Adicionar a outra lista",

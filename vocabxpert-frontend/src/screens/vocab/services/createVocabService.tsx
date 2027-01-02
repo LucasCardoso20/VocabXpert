@@ -77,6 +77,8 @@ export async function createVocab(params: {
   word: string;
   translation?: string;
   examples?: string[];
+  /** Frase em que a palavra apareceu. Sem exemplos, o servidor os cria a partir dela. */
+  sentence?: string;
 }) {
   const userId = await appStorage.getItem('x-user-id');
   if (!userId) throw new Error('USER_ID_NOT_FOUND');
@@ -87,6 +89,7 @@ export async function createVocab(params: {
     translation: params.translation?.trim() || undefined,
     // backend: prioriza manualExamples se vierem preenchidos
     examples: (params.examples ?? []).map((t) => t.trim()).filter(Boolean).slice(0, 5),
+    sentence: params.sentence,
   };
 
   const { data } = await apiClient.post('/vocabs', payload, {

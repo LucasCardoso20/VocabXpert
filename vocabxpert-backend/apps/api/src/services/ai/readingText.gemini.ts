@@ -3,7 +3,7 @@ import { languageNameForPrompt } from "../../lib/languages.js";
 import type { ReadingText } from "../readings/types.js";
 import { askGeminiForJson } from "./askGemini.js";
 
-const TIMEOUT_MS = 50000;
+const TIMEOUTS = { timeoutMs: 45000, hedgeMs: 15000 };
 
 const LEVEL_GUIDE: Record<ReadingText["level"], string> = {
   BEGINNER:
@@ -62,6 +62,6 @@ export async function generateReadingViaGemini(input: GenerateInput) {
   return askGeminiForJson(
     buildPrompt(input),
     (value) => GeneratedReadingSchema.parse(value),
-    TIMEOUT_MS
+    TIMEOUTS
   );
 }

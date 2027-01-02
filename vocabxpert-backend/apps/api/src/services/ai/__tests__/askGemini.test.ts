@@ -1,11 +1,11 @@
 import { askGeminiForJson } from "../askGemini.js";
-import { FALLBACK_MODEL, MAIN_MODEL } from "../models.js";
+import { MODELS } from "../models.js";
 
 const realFetch = globalThis.fetch;
 let models: string[];
 let configs: any[];
 
-function mockAi(...answers: (Response | string)[]) {
+function mockAi(...answers: (Response | string | Promise<Response>)[]) {
   models = [];
   configs = [];
   globalThis.fetch = (async (url: unknown, init: { body: string }) => {
@@ -34,11 +34,12 @@ describe("askGeminiForJson", () => {
     globalThis.fetch = realFetch;
   });
 
-  it.each([404, 429, 503])("usa o modelo reserva quando o principal responde %i", async (status) => {
-    mockAi(failure(status), '{"ok":true}');
+  it.each([404, 429, 503])("passa por todos os modelos quando eles respondem %i", async (status) => {
+    mockAi(failure(status), failure(status), '{"ok":true}');
     expect(await ask()).toEqual({ ok: true });
-    expect(models).toEqual([MAIN_MODEL, FALLBACK_MODEL]);
+    expect(models).toEqual(MODELS);
     expect(configs).toEqual([
+      { responseMimeType: "application/json" },
       { responseMimeType: "application/json" },
       { responseMimeType: "application/json", thinkingConfig: { thinkingLevel: "low" } },
     ]);
@@ -49,14 +50,21 @@ describe("askGeminiForJson", () => {
     expect(await ask()).toEqual({ ok: true });
   });
 
+  it("chama o próximo modelo quando o principal demora, e fica com quem responder", async () => {
+    mockAi(new Promise<Response>(() => {}), '{"ok":true}');
+    const result = askGeminiForJson("?", (value) => value, { timeoutMs: 1000, hedgeMs: 20 });
+    expect(await result).toEqual({ ok: true });
+    expect(models).toHaveLength(2);
+  });
+
   it("não insiste quando a chave é recusada", async () => {
     mockAi(failure(400, "API key not valid"));
     await expect(ask()).rejects.toMatchObject({ reason: "KEY" });
     expect(models).toHaveLength(1);
   });
 
-  it("informa o motivo da última falha", async () => {
-    mockAi(failure(503), failure(429));
-    await expect(ask()).rejects.toMatchObject({ reason: "QUOTA", model: FALLBACK_MODEL });
+  it("informa o motivo da falha do modelo principal", async () => {
+    mockAi(failure(503), failure(429), failure(404));
+    await expect(ask()).rejects.toMatchObject({ reason: "OVERLOADED", model: MODELS[0] });
   });
 });

@@ -135,11 +135,14 @@
       "create": "Create a new text",
       "createAbout": "Create a text about {{interest}}",
       "creating": "Writing a text for you…",
+      "slow": "The AI is overloaded right now, and we keep trying. You can leave this screen: the text will show up here when it is ready.",
+      "read": "Read",
       "createQuota": "The free AI limit has been reached for now. Try again later.",
       "createFailed": "Could not create a text right now. Try again in a minute."
     },
     "wordMenu": {
       "listen": "Listen to the pronunciation",
+      "preparing": "The AI is busy. The meaning will show up here as soon as it is ready.",
       "explainFailed": "Could not get the meaning.",
       "add": "Add to a list",
       "addToAnother": "Add to another list",

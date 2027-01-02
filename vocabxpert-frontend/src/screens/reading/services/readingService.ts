@@ -9,6 +9,15 @@ export type ReadingSummary = {
   interest: string;
   level: ReadingLevel;
   preview: string;
+  /** A pessoa já fez os exercícios. */
+  isRead: boolean;
+};
+
+export type CreationStatus = {
+  /** Interesses dos textos que a IA está escrevendo agora. */
+  creating: string[];
+  /** Por que a IA desistiu do último texto; null se não desistiu. */
+  failure: string | null;
 };
 
 export type ReadingSentence = {
@@ -31,31 +40,35 @@ export type Reading = {
   /** Cada parágrafo é uma lista de frases. */
   paragraphs: ReadingSentence[][];
   questions: ReadingQuestion[];
+  /** Null enquanto o servidor prepara os significados. */
+  glossary: Glossary | null;
 };
 
+/** Significados por posição no texto: "parágrafo-frase-token". */
+export type Glossary = Record<string, WordExplanation>;
+
+/** O que dá para salvar numa lista. Sem exemplos, o servidor os completa depois. */
 export type WordExplanation = {
   /** Forma de dicionário, que é a que vai para a lista. */
   word: string;
   translation: string;
-  examples: string[];
+  examples?: string[];
   savedIn: ListItem[];
 };
 
 export async function fetchReadings() {
-  const { data } = await apiClient.get<{ interests: string[]; items: ReadingSummary[] }>(
+  const { data } = await apiClient.get<CreationStatus & { interests: string[]; items: ReadingSummary[] }>(
     '/readings'
   );
   return data;
 }
 
-/** Cria um texto com a IA. Sem interesse, o servidor escolhe o que tem menos textos. */
-export async function createReading(interest?: string): Promise<ReadingSummary> {
-  const { data } = await apiClient.post<ReadingSummary>(
-    '/readings',
-    { interest },
-    // O servidor tenta por até 50 segundos.
-    { timeout: 60000 }
-  );
+/**
+ * Pede um texto à IA. O servidor escreve em segundo plano, e o texto aparece em
+ * fetchReadings. Sem interesse, ele escolhe o que tem menos textos.
+ */
+export async function requestReading(interest?: string): Promise<CreationStatus> {
+  const { data } = await apiClient.post<CreationStatus>('/readings', { interest });
   return data;
 }
 
@@ -71,4 +84,16 @@ export async function explainWord(word: string, sentence: string): Promise<WordE
     { timeout: 20000 }
   );
   return data;
+}
+
+export async function fetchGlossary(readingId: string) {
+  const { data } = await apiClient.get<{ glossary: Glossary | null; preparing: boolean }>(
+    `/readings/${encodeURIComponent(readingId)}/glossary`
+  );
+  return data;
+}
+
+/** Marca o texto como lido, com a nota dos exercícios. */
+export async function saveReadingResult(readingId: string, score: number, total: number) {
+  await apiClient.put(`/readings/${encodeURIComponent(readingId)}/result`, { score, total });
 }

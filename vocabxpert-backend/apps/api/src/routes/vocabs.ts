@@ -12,9 +12,13 @@ import {
 } from "../http/vocabs.js";
 import { enrichVocabViaGemini } from "../services/ai/enrichVocab.gemini.js";
 import { suggestWordsViaGemini } from "../services/ai/suggestWords.gemini.js";
+import { addExamplesLater } from "../services/vocab/addExamplesLater.js";
+import { findWord } from "../services/study/sentences.js";
 import { wordFields } from "../utils/wordFields.js";
 import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 
+/** Frase longa demais não serve de exemplo. */
+const MAX_SENTENCE_EXAMPLE = 200;
 
 export const vocabsRoutes: FastifyPluginAsync = async (app) => {
   // POST /vocabs (manual, sem IA)
@@ -52,12 +56,21 @@ app.post("/vocabs", async (req, reply) => {
   try {
     const manualTranslation = body.translation?.trim() || null;
     const manualExamples = (body.examples ?? []).map((t) => t.trim()).filter(Boolean).slice(0, 5);
+    const sentence = manualTranslation && manualExamples.length === 0 ? body.sentence : undefined;
+
+    if (
+      sentence &&
+      sentence.length <= MAX_SENTENCE_EXAMPLE &&
+      findWord(sentence, word, activeLanguage.language)
+    ) {
+      manualExamples.push(sentence);
+    }
 
     let aiTranslation: string | null = null;
     let aiExamples: string[] = [];
 
     // A IA só completa o que falta.
-    if (!manualTranslation || manualExamples.length === 0) {
+    if (!sentence && (!manualTranslation || manualExamples.length === 0)) {
       try {
         const enriched = await enrichVocabViaGemini({
           nativeLanguage: user.nativeLanguage,
@@ -91,6 +104,17 @@ app.post("/vocabs", async (req, reply) => {
         notes: { select: { id: true, vocabId: true, text: true, createdAt: true, updatedAt: true } },
       },
     });
+
+    if (sentence) {
+      addExamplesLater({
+        vocabId: vocab.id,
+        word,
+        sentence,
+        nativeLanguage: user.nativeLanguage,
+        targetLanguage: activeLanguage.language,
+        level: activeLanguage.level,
+      });
+    }
 
     return vocab;
   } catch (e: any) {
