@@ -13,7 +13,7 @@ import {
 import { enrichVocabViaGemini } from "../services/ai/enrichVocab.gemini.js";
 import { suggestWordsViaGemini } from "../services/ai/suggestWords.gemini.js";
 import { addExamplesLater } from "../services/vocab/addExamplesLater.js";
-import { findWord } from "../services/study/sentences.js";
+import { findWord, isLongPhrase } from "../services/study/sentences.js";
 import { wordFields } from "../utils/wordFields.js";
 import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 
@@ -60,6 +60,7 @@ app.post("/vocabs", async (req, reply) => {
 
     if (
       sentence &&
+      sentence !== word &&
       sentence.length <= MAX_SENTENCE_EXAMPLE &&
       findWord(sentence, word, activeLanguage.language)
     ) {
@@ -105,7 +106,8 @@ app.post("/vocabs", async (req, reply) => {
       },
     });
 
-    if (sentence) {
+    // Uma frase longa já é o próprio exemplo.
+    if (sentence && !isLongPhrase(word, activeLanguage.language)) {
       addExamplesLater({
         vocabId: vocab.id,
         word,

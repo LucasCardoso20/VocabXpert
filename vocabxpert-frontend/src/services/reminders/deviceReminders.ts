@@ -21,6 +21,7 @@ export const remindersSupported: boolean = true;
 const CHANNEL_ID = 'word-reminders';
 const TURNED_OFF_KEY = 'word-reminders-off';
 const ASKED_KEY = 'word-reminders-asked';
+const MAX_TITLE_LENGTH = 60;
 
 type ReminderData = { vocabId: string; createdAt: string; at: number };
 
@@ -116,8 +117,15 @@ async function schedule(startedIn: number) {
   for (const { identifier, at, word, example } of reminders) {
     if (startedIn !== generation) return;
 
-    const title = `${word.word} · ${word.translation}`;
-    const body = example ? `“${example}”` : i18n.t('wordReminders.noExample');
+    const wordAndTranslation = `${word.word} · ${word.translation}`;
+    // O título da notificação só tem uma linha: uma frase vai inteira no corpo.
+    const isLong = wordAndTranslation.length > MAX_TITLE_LENGTH;
+    const title = isLong ? i18n.t('wordReminders.phraseTitle') : wordAndTranslation;
+    const body = isLong
+      ? `${word.word}\n${word.translation}`
+      : example
+        ? `“${example}”`
+        : i18n.t('wordReminders.noExample');
     const current = pending.find((item) => item.identifier === identifier);
 
     if (

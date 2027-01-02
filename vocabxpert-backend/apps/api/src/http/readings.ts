@@ -11,6 +11,11 @@ export const ExplainWordBodySchema = z.object({
   sentence: z.string().trim().min(1).max(1000),
 });
 
+export const TranslateExcerptBodySchema = z.object({
+  excerpt: z.string().trim().min(1).max(500),
+  sentence: z.string().trim().min(1).max(1000),
+});
+
 export const FinishReadingBodySchema = z
   .object({ score: z.number().int().min(0), total: z.number().int().min(1).max(20) })
   .refine(({ score, total }) => score <= total);
@@ -41,8 +46,16 @@ const GlossarySchema = z.record(
   z.object({ word: z.string(), translation: z.string(), savedIn: SavedInSchema })
 );
 
+const SentenceTranslationSchema = z.object({ translation: z.string(), savedIn: SavedInSchema });
+
+/** Tradução das frases, na mesma divisão de parágrafos do texto. */
+const TranslationsSchema = z.array(z.array(SentenceTranslationSchema));
+
+export const TranslateExcerptResponseSchema = SentenceTranslationSchema;
+
 export const GlossaryResponseSchema = z.object({
   glossary: GlossarySchema.nullable(),
+  translations: TranslationsSchema.nullable(),
   preparing: z.boolean(),
 });
 
@@ -68,6 +81,7 @@ export const ReadingDetailSchema = z.object({
     })
   ),
   glossary: GlossarySchema.nullable(),
+  translations: TranslationsSchema.nullable(),
 });
 
 export const ExplainWordResponseSchema = z.object({

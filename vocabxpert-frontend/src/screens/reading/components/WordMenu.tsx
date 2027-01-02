@@ -12,6 +12,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import * as Speech from 'expo-speech';
 import { useTranslation } from 'react-i18next';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getListName } from '../../../i18n/listName';
 import { colors } from '../../../theme/colors';
@@ -27,18 +28,19 @@ import {
 } from '../../vocab/services/createVocabService';
 import type { WordExplanation } from '../services/readingService';
 
-export type TappedWord = {
-  /** Posição da palavra no texto. */
+export type Selection = {
+  /** Posição no texto. */
   key: string;
-  word: string;
+  kind: 'word' | 'excerpt' | 'sentence';
+  text: string;
+  /** Frase em que o texto escolhido está. */
   sentence: string;
-  /** Onde a pessoa tocou na tela. */
-  x: number;
-  y: number;
 };
 
 interface Props {
-  tapped: TappedWord;
+  selection: Selection;
+  /** Onde a pessoa tocou na tela, ou 'bottom' para abrir no rodapé. */
+  at: { x: number; y: number } | 'bottom';
   speechLocale: string;
   /** Significado já preparado pelo servidor; null se ainda não chegou. */
   ready: WordExplanation | null;
@@ -46,27 +48,36 @@ interface Props {
   preparing: boolean;
   /** Listas que receberam cada palavra nesta leitura. */
   added: Record<string, ListItem[]>;
-  explain: (tapped: TappedWord) => Promise<WordExplanation>;
+  /** Ajuda quando a IA não consegue traduzir só o trecho. */
+  sentenceTranslation: string | null;
+  explain: (selection: Selection) => Promise<WordExplanation>;
   onAdded: (word: string, list: ListItem) => void;
+  onSelectSentence: () => void;
+  onSelectExcerpt: () => void;
   onClose: () => void;
 }
 
 const MAX_WIDTH = 320;
 const GAP_FROM_TOUCH = 22;
 
-/** Mini menu ao lado da palavra tocada: significado, pronúncia e adicionar a uma lista. */
+/** Mini menu da palavra, do trecho ou da frase: significado, pronúncia e adicionar a uma lista. */
 export default function WordMenu({
-  tapped,
+  selection,
+  at,
   speechLocale,
   ready,
   preparing,
+  sentenceTranslation,
   added,
   explain,
   onAdded,
+  onSelectSentence,
+  onSelectExcerpt,
   onClose,
 }: Props) {
   const { t } = useTranslation();
   const screen = useWindowDimensions();
+  const insets = useSafeAreaInsets();
 
   const [live, setLive] = useState<WordExplanation | null>(null);
   // O que apareceu primeiro continua na tela: o texto não muda enquanto a pessoa lê.
@@ -91,12 +102,12 @@ export default function WordMenu({
   const loadExplanation = useCallback(async () => {
     setExplainFailed(false);
     try {
-      const answer = await explain(tapped);
+      const answer = await explain(selection);
       if (!hasReady.current) setLive(answer);
     } catch {
       setExplainFailed(true);
     }
-  }, [explain, tapped]);
+  }, [explain, selection]);
 
   // Sem o significado preparado, pergunta à IA. Se ele chegar antes, a resposta é ignorada.
   useEffect(() => {
@@ -113,7 +124,7 @@ export default function WordMenu({
 
   const speak = () => {
     void Speech.stop();
-    Speech.speak(tapped.word, { language: speechLocale, rate: 0.95, pitch: 1 });
+    Speech.speak(selection.text, { language: speechLocale, rate: 0.95, pitch: 1 });
   };
 
   const openLists = async () => {
@@ -138,7 +149,7 @@ export default function WordMenu({
         word: explanation.word,
         translation: explanation.translation,
         examples: explanation.examples,
-        sentence: tapped.sentence,
+        sentence: selection.sentence,
       });
     } catch (err: any) {
       // 409: a palavra já estava na lista, que é o resultado esperado.
@@ -162,18 +173,22 @@ export default function WordMenu({
   };
 
   const width = Math.min(MAX_WIDTH, screen.width - 2 * spacing.s4);
+  const center = at === 'bottom' ? screen.width / 2 : at.x;
   const left = Math.min(
-    Math.max(tapped.x - width / 2, spacing.s4),
+    Math.max(center - width / 2, spacing.s4),
     screen.width - width - spacing.s4
   );
   // Abre para o lado com mais espaço, sem cobrir a palavra.
   const vertical =
-    tapped.y < screen.height / 2
-      ? { top: tapped.y + GAP_FROM_TOUCH }
-      : { bottom: screen.height - tapped.y + GAP_FROM_TOUCH };
+    at === 'bottom'
+      ? { bottom: insets.bottom + spacing.s5 }
+      : at.y < screen.height / 2
+        ? { top: at.y + GAP_FROM_TOUCH }
+        : { bottom: screen.height - at.y + GAP_FROM_TOUCH };
 
+  const isWord = selection.kind === 'word';
   const isOtherForm =
-    explanation && explanation.word.toLowerCase() !== tapped.word.toLowerCase();
+    isWord && explanation && explanation.word.toLowerCase() !== selection.text.toLowerCase();
 
   return (
     <View style={StyleSheet.absoluteFill}>
@@ -187,7 +202,9 @@ export default function WordMenu({
       <View style={[styles.menu, getShadow('sh3'), { width, left }, vertical]}>
         <View style={styles.wordRow}>
           <View style={styles.wordColumn}>
-            <Text style={styles.word}>{tapped.word}</Text>
+            <Text style={isWord ? styles.word : styles.phrase} numberOfLines={isWord ? undefined : 4}>
+              {selection.text}
+            </Text>
             {isOtherForm ? <Text style={styles.baseForm}>{explanation.word}</Text> : null}
           </View>
           <Pressable
@@ -203,14 +220,21 @@ export default function WordMenu({
         {explanation ? (
           <Text style={styles.translation}>{explanation.translation}</Text>
         ) : explainFailed ? (
-          <View style={styles.failedRow}>
-            <Text style={styles.failedText}>
-              {t(preparing ? 'reading.wordMenu.preparing' : 'reading.wordMenu.explainFailed')}
-            </Text>
-            <Pressable onPress={loadExplanation} accessibilityRole="button" hitSlop={10}>
-              <Text style={styles.link}>{t('common.retry')}</Text>
-            </Pressable>
-          </View>
+          <>
+            {selection.kind === 'excerpt' && sentenceTranslation ? (
+              <Text style={styles.failedText}>
+                {t('reading.wordMenu.wholeSentenceMeans', { translation: sentenceTranslation })}
+              </Text>
+            ) : null}
+            <View style={styles.failedRow}>
+              <Text style={[styles.failedText, styles.flex]}>
+                {t(preparing ? 'reading.wordMenu.preparing' : 'reading.wordMenu.explainFailed')}
+              </Text>
+              <Pressable onPress={loadExplanation} accessibilityRole="button" hitSlop={10}>
+                <Text style={styles.link}>{t('common.retry')}</Text>
+              </Pressable>
+            </View>
+          </>
         ) : (
           <ActivityIndicator style={styles.loading} color={colors.primary} />
         )}
@@ -282,6 +306,27 @@ export default function WordMenu({
         ) : null}
 
         {error ? <Text style={styles.error}>{error}</Text> : null}
+
+        {selection.kind !== 'sentence' && !pickingList ? (
+          <View style={styles.extendRow}>
+            {isWord ? (
+              <Pressable
+                style={styles.extendButton}
+                onPress={onSelectExcerpt}
+                accessibilityRole="button"
+              >
+                <Text style={styles.link}>{t('reading.wordMenu.selectExcerpt')}</Text>
+              </Pressable>
+            ) : null}
+            <Pressable
+              style={styles.extendButton}
+              onPress={onSelectSentence}
+              accessibilityRole="button"
+            >
+              <Text style={styles.link}>{t('reading.wordMenu.wholeSentence')}</Text>
+            </Pressable>
+          </View>
+        ) : null}
       </View>
 
       <ListNameModal
@@ -310,6 +355,7 @@ const styles = StyleSheet.create({
   wordRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.s3 },
   wordColumn: { flex: 1 },
   word: { fontFamily: 'DM Sans Bold', fontSize: 20, color: colors.text },
+  phrase: { fontFamily: 'DM Sans SemiBold', fontSize: 16, lineHeight: 22, color: colors.text },
   baseForm: { fontFamily: 'DM Sans Medium', fontSize: 13, color: colors.muted },
   speakButton: {
     width: 44,
@@ -323,7 +369,8 @@ const styles = StyleSheet.create({
   translation: { fontFamily: 'DM Sans Medium', fontSize: 16, lineHeight: 22, color: colors.text },
   loading: { alignSelf: 'flex-start', marginVertical: spacing.s2 },
   failedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.s3 },
-  failedText: { flex: 1, fontFamily: 'DM Sans', fontSize: 13, color: colors.muted },
+  flex: { flex: 1 },
+  failedText: { fontFamily: 'DM Sans', fontSize: 13, color: colors.muted },
   link: { fontFamily: 'DM Sans SemiBold', fontSize: 14, color: colors.primary },
 
   savedRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.s1 },
@@ -340,6 +387,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
   },
   addText: { fontFamily: 'DM Sans SemiBold', fontSize: 14, color: '#fff' },
+
+  extendRow: { flexDirection: 'row', justifyContent: 'space-around', gap: spacing.s3 },
+  extendButton: { minHeight: 44, justifyContent: 'center' },
 
   picker: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: spacing.s2 },
   pickerTitle: { fontFamily: 'DM Sans Medium', fontSize: 12, color: colors.muted },

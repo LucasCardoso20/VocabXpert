@@ -58,7 +58,8 @@
   "wordReminders": {
     "title": "Palavras do dia",
     "description": "Duas notificações por dia, por volta das {{morning}} e das {{evening}}, com uma palavra que você está aprendendo, a tradução e um exemplo.",
-    "noExample": "Toque para ver a palavra."
+    "noExample": "Toque para ver a palavra.",
+    "phraseTitle": "Frase para lembrar"
   },
   "rootLayout": {
     "titles": {
@@ -123,7 +124,7 @@
   },
   "reading": {
     "back": "Voltar",
-    "hint": "Toque em uma palavra para ver o significado.",
+    "hint": "Toque em uma palavra para ver o significado. Segure para escolher um trecho.",
     "loadFailed": "Não foi possível abrir o texto.",
     "list": {
       "title": "Leitura",
@@ -150,7 +151,14 @@
       "newList": "Criar nova lista",
       "savedIn": "Salva em {{lists}}",
       "listsFailed": "Não foi possível carregar suas listas.",
-      "addFailed": "Não foi possível adicionar a palavra."
+      "addFailed": "Não foi possível adicionar à lista.",
+      "selectExcerpt": "Selecionar trecho",
+      "wholeSentence": "Frase inteira",
+      "wholeSentenceMeans": "A frase inteira significa: {{translation}}"
+    },
+    "selection": {
+      "hint": "Toque na última palavra do trecho.",
+      "confirm": "Ver significado"
     },
     "questions": {
       "title": "Exercícios",

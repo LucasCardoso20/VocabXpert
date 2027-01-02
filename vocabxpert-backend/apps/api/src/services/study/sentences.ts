@@ -51,6 +51,12 @@ export function blankWord(sentence: string, word: string, language: string) {
   return `${text.slice(0, found.start)}____${text.slice(found.end)}`;
 }
 
+const LONG_PHRASE_BLOCKS = 6;
+
+/** Frase ou trecho comprido salvo no lugar de uma palavra, como os que vêm da leitura. */
+export const isLongPhrase = (word: string, language: string) =>
+  splitSentence(word, language).length >= LONG_PHRASE_BLOCKS;
+
 /** Divide a frase em blocos para ordenar, com a pontuação junto da palavra vizinha. */
 export function splitSentence(sentence: string, language: string): string[] {
   if (!writesWithoutSpaces(language)) {

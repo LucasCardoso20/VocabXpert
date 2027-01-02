@@ -1,7 +1,7 @@
 import { prisma } from "@vocabxpert/db";
 import { generateMisusesViaGemini } from "../ai/misuses.gemini.js";
 import { WRONG_EXAMPLES } from "./buildExercise.js";
-import { findWord } from "./sentences.js";
+import { findWord, isLongPhrase } from "./sentences.js";
 
 const BATCH_SIZE = 10;
 const LOOKAHEAD = 3;
@@ -62,7 +62,12 @@ export async function prepareMisuses(input: {
   const missing = rows
     .map((v) => ({ ...v, examples: v.examples.map((e) => e.text) }))
     // Sem um exemplo certo, o exercício não pode ser montado de qualquer forma.
-    .filter((v) => !inFlight.has(v.id) && v.examples.some((e) => findWord(e, v.word, language)))
+    .filter(
+      (v) =>
+        !inFlight.has(v.id) &&
+        !isLongPhrase(v.word, language) &&
+        v.examples.some((e) => findWord(e, v.word, language))
+    )
     .sort((a, b) => vocabIds.indexOf(a.id) - vocabIds.indexOf(b.id));
 
   // Sozinha no pedido, a palavra que o aluno está esperando fica pronta mais rápido.

@@ -1,5 +1,5 @@
 import { speechLocaleFor, writesWithoutSpaces } from "../../lib/languages.js";
-import { blankWord, findWord, splitSentence } from "./sentences.js";
+import { blankWord, findWord, isLongPhrase, splitSentence } from "./sentences.js";
 
 export const CONCRETE_EXERCISE_TYPES = [
   "MULTIPLE_CHOICE_TRANSLATION",
@@ -66,6 +66,23 @@ function pickDistinct(pool: string[], exclude: string, count: number) {
   return picked;
 }
 
+/** Alternativas erradas, de preferência do mesmo tamanho: uma palavra entre frases entregaria a resposta. */
+function pickWrong(
+  { vocab, others, language }: BuildExerciseInput,
+  textOf: (vocab: StudyVocab) => string
+) {
+  const correct = textOf(vocab);
+  const isLong = isLongPhrase(vocab.word, language);
+  const similar = others.filter((o) => isLongPhrase(o.word, language) === isLong);
+
+  const picked = pickDistinct(similar.map(textOf), correct, MAX_OPTIONS - 1);
+  if (picked.length === MAX_OPTIONS - 1) return picked;
+
+  const used = new Set(picked.map(keyOf));
+  const rest = others.map(textOf).filter((text) => !used.has(keyOf(text)));
+  return [...picked, ...pickDistinct(rest, correct, MAX_OPTIONS - 1 - picked.length)];
+}
+
 function withOptions(correct: string, wrong: string[]) {
   const options = shuffle([correct, ...wrong]);
   return { options, correctIndex: options.indexOf(correct) };
@@ -76,8 +93,9 @@ function withOptions(correct: string, wrong: string[]) {
  * Nunca completamos com frases prontas: elas estariam no idioma errado.
  */
 const builders: Record<ConcreteExerciseType, Builder> = {
-  FLASHCARD: ({ vocab, direction }) => {
-    if (!vocab.translation) return null;
+  FLASHCARD: ({ vocab, direction, language }) => {
+    // A resposta é digitada: numa frase longa, uma tradução certa quase nunca sai igual.
+    if (!vocab.translation || isLongPhrase(vocab.word, language)) return null;
 
     const [front, back] =
       direction === "WORD_TO_TRANSLATION"
@@ -87,13 +105,13 @@ const builders: Record<ConcreteExerciseType, Builder> = {
     return { front, back, direction, note: null };
   },
 
-  MULTIPLE_CHOICE_TRANSLATION: ({ vocab, others, direction }) => {
+  MULTIPLE_CHOICE_TRANSLATION: (input) => {
+    const { vocab, direction } = input;
     if (!vocab.translation) return null;
 
     const toTranslation = direction === "WORD_TO_TRANSLATION";
     const correct = toTranslation ? vocab.translation : vocab.word;
-    const pool = others.map((o) => (toTranslation ? o.translation ?? "" : o.word));
-    const wrong = pickDistinct(pool, correct, MAX_OPTIONS - 1);
+    const wrong = pickWrong(input, (o) => (toTranslation ? (o.translation ?? "") : o.word));
     if (wrong.length === 0) return null;
 
     return {
@@ -103,11 +121,15 @@ const builders: Record<ConcreteExerciseType, Builder> = {
     };
   },
 
-  MATCH: ({ vocab, others }) => {
+  MATCH: ({ vocab, others, language }) => {
+    const isLong = (word: string) => isLongPhrase(word, language);
+    // Frases longas não cabem nas duas colunas.
+    if (isLong(vocab.word)) return null;
+
     const pairs: Array<{ word: string; translation: string }> = [];
 
     // A palavra estudada vem primeiro, porque é o progresso dela que será atualizado.
-    for (const { word, translation } of [vocab, ...shuffle(others)]) {
+    for (const { word, translation } of [vocab, ...shuffle(others.filter((o) => !isLong(o.word)))]) {
       if (pairs.length === MAX_OPTIONS) break;
       if (!translation) {
         if (pairs.length === 0) return null;
@@ -130,6 +152,8 @@ const builders: Record<ConcreteExerciseType, Builder> = {
   },
 
   CHOOSE_CORRECT_EXAMPLE: ({ vocab, language }) => {
+    if (isLongPhrase(vocab.word, language)) return null;
+
     const hasWord = (sentence: string) => findWord(sentence, vocab.word, language) !== null;
 
     const [correct] = shuffle(vocab.examples.filter(hasWord));
@@ -142,20 +166,24 @@ const builders: Record<ConcreteExerciseType, Builder> = {
     return { word: vocab.word, ...withOptions(correct, wrong) };
   },
 
-  CLOZE: ({ vocab, others, language }) => {
+  CLOZE: (input) => {
+    const { vocab, language } = input;
     const sentence = vocab.examples
       .map((e) => blankWord(e, vocab.word, language))
-      .find((s) => s !== null);
+      // Se a palavra é a frase toda, a lacuna ficaria sem contexto.
+      .find((s) => s !== null && /\p{L}/u.test(s));
     if (!sentence) return null;
 
-    const wrong = pickDistinct(others.map((o) => o.word), vocab.word, MAX_OPTIONS - 1);
+    const wrong = pickWrong(input, (o) => o.word);
     if (wrong.length === 0) return null;
 
     return { sentence, ...withOptions(vocab.word, wrong) };
   },
 
   WORD_ORDER: ({ vocab, language }) => {
-    const usable = vocab.examples
+    // Uma frase inteira não precisa de exemplos: ela mesma é ordenada.
+    const sentences = isLongPhrase(vocab.word, language) ? [vocab.word] : vocab.examples;
+    const usable = sentences
       .map((sentence) => ({ sentence, tokens: splitSentence(sentence, language) }))
       .filter(({ tokens }) => tokens.length >= MIN_WORD_ORDER_TOKENS);
     const chosen =
@@ -177,13 +205,16 @@ const builders: Record<ConcreteExerciseType, Builder> = {
     return {
       language: "target",
       locale,
-      textToDictate: (vocab.examples[0] ?? vocab.word).trim(),
+      textToDictate: (isLongPhrase(vocab.word, language)
+        ? vocab.word
+        : (vocab.examples[0] ?? vocab.word)
+      ).trim(),
       hintTranslation: vocab.translation,
     };
   },
 
   CREATE_SENTENCE: ({ vocab, language }) => {
-    if (!vocab.translation) return null;
+    if (!vocab.translation || isLongPhrase(vocab.word, language)) return null;
 
     return {
       word: vocab.word,
@@ -218,6 +249,7 @@ export function buildExercise(input: BuildExerciseInput): {
     "MULTIPLE_CHOICE_TRANSLATION",
     "FLASHCARD",
     "DICTATION",
+    "WORD_ORDER",
   ];
 
   for (const type of candidates) {

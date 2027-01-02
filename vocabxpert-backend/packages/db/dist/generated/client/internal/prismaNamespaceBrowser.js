@@ -54,6 +54,7 @@ export const ModelName = {
     StudyAttempt: 'StudyAttempt',
     ReadingText: 'ReadingText',
     ReadingGlossary: 'ReadingGlossary',
+    ReadingTranslation: 'ReadingTranslation',
     ReadText: 'ReadText'
 };
 /*
@@ -198,6 +199,12 @@ export const ReadingGlossaryScalarFieldEnum = {
     readingId: 'readingId',
     nativeLanguage: 'nativeLanguage',
     entries: 'entries',
+    createdAt: 'createdAt'
+};
+export const ReadingTranslationScalarFieldEnum = {
+    readingId: 'readingId',
+    nativeLanguage: 'nativeLanguage',
+    sentences: 'sentences',
     createdAt: 'createdAt'
 };
 export const ReadTextScalarFieldEnum = {

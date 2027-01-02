@@ -42,7 +42,11 @@ export type Reading = {
   questions: ReadingQuestion[];
   /** Null enquanto o servidor prepara os significados. */
   glossary: Glossary | null;
+  /** Tradução das frases, por parágrafo; null enquanto o servidor prepara. */
+  translations: SentenceTranslation[][] | null;
 };
+
+export type SentenceTranslation = Pick<WordExplanation, 'translation' | 'savedIn'>;
 
 /** Significados por posição no texto: "parágrafo-frase-token". */
 export type Glossary = Record<string, WordExplanation>;
@@ -86,8 +90,23 @@ export async function explainWord(word: string, sentence: string): Promise<WordE
   return data;
 }
 
+/** Tradução de um trecho com várias palavras, pelo sentido que tem na frase. */
+export async function translateExcerpt(
+  excerpt: string,
+  sentence: string
+): Promise<WordExplanation> {
+  const { data } = await apiClient.post<SentenceTranslation>(
+    '/readings/translate',
+    { excerpt, sentence },
+    { timeout: 20000 }
+  );
+  return { ...data, word: excerpt };
+}
+
 export async function fetchGlossary(readingId: string) {
-  const { data } = await apiClient.get<{ glossary: Glossary | null; preparing: boolean }>(
+  const { data } = await apiClient.get<
+    Pick<Reading, 'glossary' | 'translations'> & { preparing: boolean }
+  >(
     `/readings/${encodeURIComponent(readingId)}/glossary`
   );
   return data;
