@@ -63,7 +63,8 @@ export const ModelName = {
   VocabProgress: 'VocabProgress',
   StudySession: 'StudySession',
   StudyExercise: 'StudyExercise',
-  StudyAttempt: 'StudyAttempt'
+  StudyAttempt: 'StudyAttempt',
+  ReadingText: 'ReadingText'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -250,6 +251,20 @@ export const StudyAttemptScalarFieldEnum = {
 } as const
 
 export type StudyAttemptScalarFieldEnum = (typeof StudyAttemptScalarFieldEnum)[keyof typeof StudyAttemptScalarFieldEnum]
+
+
+export const ReadingTextScalarFieldEnum = {
+  id: 'id',
+  language: 'language',
+  level: 'level',
+  interest: 'interest',
+  title: 'title',
+  paragraphs: 'paragraphs',
+  questions: 'questions',
+  createdAt: 'createdAt'
+} as const
+
+export type ReadingTextScalarFieldEnum = (typeof ReadingTextScalarFieldEnum)[keyof typeof ReadingTextScalarFieldEnum]
 
 
 export const SortOrder = {

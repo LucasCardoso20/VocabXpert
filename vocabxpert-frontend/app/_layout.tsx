@@ -123,6 +123,7 @@ function RootNavigator() {
 
             <Stack.Screen name="vocab/[vocabId]" />
             <Stack.Screen name="lists/[listId]" />
+            <Stack.Screen name="reading/[readingId]" />
             <Stack.Screen name="modal" />
           </Stack.Protected>
 

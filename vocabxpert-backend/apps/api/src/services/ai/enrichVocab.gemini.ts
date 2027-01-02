@@ -48,7 +48,7 @@ function buildPrompt(input: {
 }
 
 /** Envia o prompt à IA e devolve o JSON da resposta, ainda sem validar o formato. */
-export async function askGeminiForJson(prompt: string): Promise<unknown> {
+export async function askGeminiForJson(prompt: string, timeoutMs = 12000): Promise<unknown> {
   const apiKey = process.env.GEMINI_API_KEY;
   const modelName = process.env.GEMINI_MODEL; // gemini-2.5-flash
   if (!apiKey) throw new Error("MISSING_GEMINI_API_KEY");
@@ -57,7 +57,7 @@ export async function askGeminiForJson(prompt: string): Promise<unknown> {
   const genAI = new GoogleGenerativeAI(apiKey);
   const model = genAI.getGenerativeModel({ model: modelName });
 
-  const result = await withTimeout(model.generateContent(prompt), 12000);
+  const result = await withTimeout(model.generateContent(prompt), timeoutMs);
   const text = result.response.text().trim();
 
   return JSON.parse(extractJson(text));

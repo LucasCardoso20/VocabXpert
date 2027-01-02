@@ -39,6 +39,7 @@ export declare const ModelName: {
     readonly StudySession: "StudySession";
     readonly StudyExercise: "StudyExercise";
     readonly StudyAttempt: "StudyAttempt";
+    readonly ReadingText: "ReadingText";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export declare const TransactionIsolationLevel: {
@@ -179,6 +180,17 @@ export declare const StudyAttemptScalarFieldEnum: {
     readonly createdAt: "createdAt";
 };
 export type StudyAttemptScalarFieldEnum = (typeof StudyAttemptScalarFieldEnum)[keyof typeof StudyAttemptScalarFieldEnum];
+export declare const ReadingTextScalarFieldEnum: {
+    readonly id: "id";
+    readonly language: "language";
+    readonly level: "level";
+    readonly interest: "interest";
+    readonly title: "title";
+    readonly paragraphs: "paragraphs";
+    readonly questions: "questions";
+    readonly createdAt: "createdAt";
+};
+export type ReadingTextScalarFieldEnum = (typeof ReadingTextScalarFieldEnum)[keyof typeof ReadingTextScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";

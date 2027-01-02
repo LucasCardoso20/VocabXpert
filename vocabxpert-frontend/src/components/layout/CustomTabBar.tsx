@@ -29,6 +29,12 @@ const routeConfig: Record<string, TabConfig> = {
     activeIcon: 'play-circle',
   },
 
+  read: {
+    labelKey: 'tabs.read',
+    icon: 'book-outline',
+    activeIcon: 'book',
+  },
+
   reviews: {
     labelKey: 'tabs.reviews',
     icon: 'calendar-outline',
