@@ -4,6 +4,8 @@ let language: { id: string; language: string; level: string } | null;
 let interests: string[];
 let stored: any[];
 let savedWords: any[];
+let glossaries: any[];
+let readTexts: any[];
 
 (import.meta.jest as any).unstable_mockModule("@vocabxpert/db", () => ({
   prisma: {
@@ -32,7 +34,18 @@ let savedWords: any[];
     },
     vocab: {
       findMany: async ({ where }: any) =>
-        savedWords.filter((v) => v.wordNormalized === where.wordNormalized),
+        savedWords.filter((v) =>
+          (where.wordNormalized.in ?? [where.wordNormalized]).includes(v.wordNormalized)
+        ),
+    },
+    readingGlossary: {
+      findUnique: async ({ where }: any) =>
+        glossaries.find((g) => g.readingId === where.readingId_nativeLanguage.readingId) ?? null,
+      upsert: async ({ create }: any) => void glossaries.push(create),
+    },
+    readText: {
+      findMany: async () => readTexts,
+      upsert: async ({ create }: any) => void readTexts.push(create),
     },
   },
 }));
@@ -48,6 +61,17 @@ const generated = {
   })),
 };
 
+/** Glossário simulado: cada palavra "x" significa "x!". */
+function explainAll(prompt: string) {
+  const line = prompt.split("\n").find((l) => l.startsWith("[{"))!;
+  return {
+    sentences: JSON.parse(line).map(({ id, words }: any) => ({
+      id,
+      words: words.map((w: string) => [w, w, `${w}!`]),
+    })),
+  };
+}
+
 describe("/readings", () => {
   const realFetch = globalThis.fetch;
   let app: FastifyInstance;
@@ -60,12 +84,16 @@ describe("/readings", () => {
     interests = ["football", "music"];
     stored = [];
     savedWords = [];
+    glossaries = [];
+    readTexts = [];
     prompt = "";
 
     globalThis.fetch = (async (_url: unknown, init: { body: string }) => {
       prompt = JSON.parse(init.body).contents[0].parts[0].text;
+      const answer = prompt.includes("Explain every listed word") ? explainAll(prompt) : aiAnswer;
+      if (!answer) return Response.json({}, { status: 403 });
       return Response.json({
-        candidates: [{ content: { parts: [{ text: JSON.stringify(aiAnswer) }] } }],
+        candidates: [{ content: { parts: [{ text: JSON.stringify(answer) }] } }],
       });
     }) as unknown as typeof fetch;
 
@@ -77,6 +105,12 @@ describe("/readings", () => {
     globalThis.fetch = realFetch;
     await app.close();
   });
+
+  /** Espera o trabalho em segundo plano. */
+  const until = async (done: () => boolean) => {
+    for (let i = 0; i < 100 && !done(); i++) await new Promise((r) => setTimeout(r, 5));
+    expect(done()).toBe(true);
+  };
 
   const list = async () => (await app.inject("/readings")).json();
   const post = (url: string, payload: object) => app.inject({ method: "POST", url, payload });
@@ -94,28 +128,69 @@ describe("/readings", () => {
     expect((await list()).items).toHaveLength(15);
   });
 
-  it("cria um texto do interesse com menos textos e o mostra primeiro", async () => {
+  it("cria o texto em segundo plano, já com os significados", async () => {
     interests = ["football", "Xadrez"];
     aiAnswer = generated;
     const res = await post("/readings", {});
 
-    expect(res.statusCode).toBe(201);
-    expect(res.json()).toMatchObject({ title: "El tablero", interest: "xadrez" });
-    expect(prompt).toContain('"xadrez"');
-    expect((await list()).items[0].title).toBe("El tablero");
+    expect(res.statusCode).toBe(202);
+    expect(res.json()).toEqual({ creating: ["xadrez"], failure: null });
 
-    const detail = (await app.inject(`/readings/${res.json().id}`)).json();
+    await until(() => glossaries.length === 1);
+    const { items, creating } = await list();
+    expect(creating).toEqual([]);
+    expect(items[0]).toMatchObject({ title: "El tablero", interest: "xadrez", isRead: false });
+
+    savedWords = [
+      { wordNormalized: "juega", list: { id: "1", name: "Verbos", isDefault: false } },
+    ];
+    const detail = (await app.inject(`/readings/${items[0].id}`)).json();
     expect(detail.paragraphs[0]).toHaveLength(2);
     for (const q of detail.questions) expect(q.options[q.correctIndex]).toBe("sí");
+    expect(detail.glossary["0-0-0"]).toEqual({ word: "ana", translation: "ana!", savedIn: [] });
+    expect(detail.glossary["0-0-2"].savedIn).toEqual([
+      { id: "1", name: "Verbos", isDefault: false },
+    ]);
   });
 
-  it("não salva um texto malformado nem um interesse de fora do perfil", async () => {
-    aiAnswer = { ...generated, questions: [] };
-    const failed = await post("/readings", {});
-    expect(failed.statusCode).toBe(502);
-    expect(failed.json()).toMatchObject({ error: "AI_UNAVAILABLE", reason: "FORMAT" });
+  it("varia o interesse entre pedidos seguidos", async () => {
+    interests = ["Xadrez", "Vinho"];
+    aiAnswer = generated;
+    await post("/readings", {});
+    await post("/readings", {});
+    await until(() => stored.length === 2);
+    expect(stored.map((t) => t.interest).sort()).toEqual(["vinho", "xadrez"]);
+  });
+
+  it("informa a desistência e recusa um interesse de fora do perfil", async () => {
+    aiAnswer = null;
+    expect((await post("/readings", {})).statusCode).toBe(202);
+    await new Promise((r) => setTimeout(r, 30));
+    expect(await list()).toMatchObject({ creating: [], failure: "KEY" });
+
     expect((await post("/readings", { interest: "cooking" })).statusCode).toBe(404);
     expect(stored).toEqual([]);
+  });
+
+  it("prepara os significados de um texto inicial na primeira leitura", async () => {
+    const first = (await app.inject("/readings/en-music-beginner")).json();
+    expect(first.glossary).toBeNull();
+
+    await until(() => glossaries.length === 1);
+    const res = (await app.inject("/readings/en-music-beginner/glossary")).json();
+    expect(res.preparing).toBe(false);
+    expect(res.glossary["0-0-0"].translation).toBe("every!");
+  });
+
+  it("marca o texto como lido depois dos exercícios", async () => {
+    const put = (payload: object) =>
+      app.inject({ method: "PUT", url: "/readings/en-music-beginner/result", payload });
+
+    expect((await put({ score: 4, total: 3 })).statusCode).toBe(400);
+    expect((await put({ score: 2, total: 3 })).statusCode).toBe(200);
+
+    const { items } = await list();
+    expect(items.filter((t: any) => t.isRead).map((t: any) => t.id)).toEqual(["en-music-beginner"]);
   });
 
   it("explica a palavra pela frase e avisa se ela já foi salva", async () => {

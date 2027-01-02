@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI, GoogleGenerativeAIFetchError } from "@google/generative-ai";
-import { FALLBACK_MODEL, generationConfigFor, MAIN_MODEL } from "./models.js";
+import { generationConfigFor, MAIN_MODEL, MODELS } from "./models.js";
 
 export type AiFailure = "KEY" | "MODEL" | "QUOTA" | "OVERLOADED" | "TIMEOUT" | "FORMAT" | "OTHER";
 
@@ -53,23 +53,32 @@ function parseJson<T>(text: string, parse: (value: unknown) => T): T {
   }
 }
 
+type AskOptions = {
+  /** Tempo máximo, somando todos os modelos. */
+  timeoutMs?: number;
+  /** Sem resposta neste tempo, chama também o próximo modelo, sem desistir do anterior. */
+  hedgeMs?: number;
+};
+
 /**
  * Envia o prompt à IA e devolve o JSON já validado por `parse`.
- * Se a primeira tentativa falhar, faz mais uma, com o modelo reserva.
- * `timeoutMs` vale para as duas tentativas juntas.
+ * Quando um modelo falha ou demora, chama o próximo. Vale a primeira resposta boa.
+ * Se todos falharem, lança o erro do primeiro, que é o modelo principal.
  */
-export async function askGeminiForJson<T>(
+export function askGeminiForJson<T>(
   prompt: string,
   parse: (value: unknown) => T,
-  timeoutMs = 18000
+  { timeoutMs = 12000, hedgeMs = 3000 }: AskOptions = {}
 ): Promise<T> {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) throw new AiError("KEY", MAIN_MODEL, "GEMINI_API_KEY não definida");
+  if (!apiKey) {
+    return Promise.reject(new AiError("KEY", MAIN_MODEL, "GEMINI_API_KEY não definida"));
+  }
 
   const genAI = new GoogleGenerativeAI(apiKey);
   const deadline = Date.now() + timeoutMs;
 
-  const attempt = async (model: string, ms: number) => {
+  const attempt = async (model: string) => {
     try {
       const result = await withTimeout(
         genAI.getGenerativeModel({ model }).generateContent({
@@ -77,7 +86,7 @@ export async function askGeminiForJson<T>(
           // Sem isto, aspas dentro de um diálogo podem chegar sem escape e quebrar o JSON.
           generationConfig: generationConfigFor(model, { responseMimeType: "application/json" }),
         }),
-        ms
+        deadline - Date.now()
       );
       return parseJson(result.response.text(), parse);
     } catch (error) {
@@ -85,12 +94,44 @@ export async function askGeminiForJson<T>(
     }
   };
 
-  try {
-    return await attempt(MAIN_MODEL, timeoutMs * 0.6);
-  } catch (error) {
-    console.warn(`Gemini falhou: ${(error as AiError).message}`);
-    if ((error as AiError).reason === "KEY") throw error;
+  return new Promise<T>((resolve, reject) => {
+    let started = 0;
+    let running = 0;
+    let settled = false;
+    let hedge: ReturnType<typeof setTimeout> | undefined;
+    let mainError: AiError | undefined;
 
-    return await attempt(FALLBACK_MODEL, deadline - Date.now());
-  }
+    const settle = (action: () => void) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(hedge);
+      action();
+    };
+
+    const startNext = () => {
+      clearTimeout(hedge);
+      if (settled || started === MODELS.length) return;
+
+      const model = MODELS[started++];
+      running++;
+      hedge = setTimeout(startNext, hedgeMs);
+
+      attempt(model).then(
+        (value) => settle(() => resolve(value)),
+        (error: AiError) => {
+          running--;
+          if (settled) return;
+
+          console.warn(`Gemini falhou: ${error.message}`);
+          if (model === MAIN_MODEL) mainError = error;
+
+          if (error.reason === "KEY") settle(() => reject(error));
+          else if (started < MODELS.length && Date.now() < deadline) startNext();
+          else if (running === 0) settle(() => reject(mainError ?? error));
+        }
+      );
+    };
+
+    startNext();
+  });
 }

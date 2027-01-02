@@ -245,6 +245,8 @@ export declare const ModelName: {
     readonly StudyExercise: "StudyExercise";
     readonly StudyAttempt: "StudyAttempt";
     readonly ReadingText: "ReadingText";
+    readonly ReadingGlossary: "ReadingGlossary";
+    readonly ReadText: "ReadText";
 };
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
 export interface TypeMapCb<GlobalOmitOptions = {}> extends runtime.Types.Utils.Fn<{
@@ -257,7 +259,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         omit: GlobalOmitOptions;
     };
     meta: {
-        modelProps: "user" | "userLearningLanguage" | "interest" | "userInterest" | "vocabList" | "vocab" | "vocabExample" | "vocabNote" | "vocabReview" | "vocabProgress" | "studySession" | "studyExercise" | "studyAttempt" | "readingText";
+        modelProps: "user" | "userLearningLanguage" | "interest" | "userInterest" | "vocabList" | "vocab" | "vocabExample" | "vocabNote" | "vocabReview" | "vocabProgress" | "studySession" | "studyExercise" | "studyAttempt" | "readingText" | "readingGlossary" | "readText";
         txIsolationLevel: TransactionIsolationLevel;
     };
     model: {
@@ -1297,6 +1299,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
                 };
             };
         };
+        ReadingGlossary: {
+            payload: Prisma.$ReadingGlossaryPayload<ExtArgs>;
+            fields: Prisma.ReadingGlossaryFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.ReadingGlossaryFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.ReadingGlossaryFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>;
+                };
+                findFirst: {
+                    args: Prisma.ReadingGlossaryFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.ReadingGlossaryFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>;
+                };
+                findMany: {
+                    args: Prisma.ReadingGlossaryFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>[];
+                };
+                create: {
+                    args: Prisma.ReadingGlossaryCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>;
+                };
+                createMany: {
+                    args: Prisma.ReadingGlossaryCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.ReadingGlossaryCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>[];
+                };
+                delete: {
+                    args: Prisma.ReadingGlossaryDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>;
+                };
+                update: {
+                    args: Prisma.ReadingGlossaryUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.ReadingGlossaryDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.ReadingGlossaryUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.ReadingGlossaryUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>[];
+                };
+                upsert: {
+                    args: Prisma.ReadingGlossaryUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>;
+                };
+                aggregate: {
+                    args: Prisma.ReadingGlossaryAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateReadingGlossary>;
+                };
+                groupBy: {
+                    args: Prisma.ReadingGlossaryGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ReadingGlossaryGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.ReadingGlossaryCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ReadingGlossaryCountAggregateOutputType> | number;
+                };
+            };
+        };
+        ReadText: {
+            payload: Prisma.$ReadTextPayload<ExtArgs>;
+            fields: Prisma.ReadTextFieldRefs;
+            operations: {
+                findUnique: {
+                    args: Prisma.ReadTextFindUniqueArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload> | null;
+                };
+                findUniqueOrThrow: {
+                    args: Prisma.ReadTextFindUniqueOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>;
+                };
+                findFirst: {
+                    args: Prisma.ReadTextFindFirstArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload> | null;
+                };
+                findFirstOrThrow: {
+                    args: Prisma.ReadTextFindFirstOrThrowArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>;
+                };
+                findMany: {
+                    args: Prisma.ReadTextFindManyArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>[];
+                };
+                create: {
+                    args: Prisma.ReadTextCreateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>;
+                };
+                createMany: {
+                    args: Prisma.ReadTextCreateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                createManyAndReturn: {
+                    args: Prisma.ReadTextCreateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>[];
+                };
+                delete: {
+                    args: Prisma.ReadTextDeleteArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>;
+                };
+                update: {
+                    args: Prisma.ReadTextUpdateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>;
+                };
+                deleteMany: {
+                    args: Prisma.ReadTextDeleteManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateMany: {
+                    args: Prisma.ReadTextUpdateManyArgs<ExtArgs>;
+                    result: BatchPayload;
+                };
+                updateManyAndReturn: {
+                    args: Prisma.ReadTextUpdateManyAndReturnArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>[];
+                };
+                upsert: {
+                    args: Prisma.ReadTextUpsertArgs<ExtArgs>;
+                    result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>;
+                };
+                aggregate: {
+                    args: Prisma.ReadTextAggregateArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.AggregateReadText>;
+                };
+                groupBy: {
+                    args: Prisma.ReadTextGroupByArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ReadTextGroupByOutputType>[];
+                };
+                count: {
+                    args: Prisma.ReadTextCountArgs<ExtArgs>;
+                    result: runtime.Types.Utils.Optional<Prisma.ReadTextCountAggregateOutputType> | number;
+                };
+            };
+        };
     };
 } & {
     other: {
@@ -1474,6 +1624,22 @@ export declare const ReadingTextScalarFieldEnum: {
     readonly createdAt: "createdAt";
 };
 export type ReadingTextScalarFieldEnum = (typeof ReadingTextScalarFieldEnum)[keyof typeof ReadingTextScalarFieldEnum];
+export declare const ReadingGlossaryScalarFieldEnum: {
+    readonly readingId: "readingId";
+    readonly nativeLanguage: "nativeLanguage";
+    readonly entries: "entries";
+    readonly createdAt: "createdAt";
+};
+export type ReadingGlossaryScalarFieldEnum = (typeof ReadingGlossaryScalarFieldEnum)[keyof typeof ReadingGlossaryScalarFieldEnum];
+export declare const ReadTextScalarFieldEnum: {
+    readonly userId: "userId";
+    readonly readingId: "readingId";
+    readonly score: "score";
+    readonly total: "total";
+    readonly createdAt: "createdAt";
+    readonly updatedAt: "updatedAt";
+};
+export type ReadTextScalarFieldEnum = (typeof ReadTextScalarFieldEnum)[keyof typeof ReadTextScalarFieldEnum];
 export declare const SortOrder: {
     readonly asc: "asc";
     readonly desc: "desc";
@@ -1706,6 +1872,8 @@ export type GlobalOmitConfig = {
     studyExercise?: Prisma.StudyExerciseOmit;
     studyAttempt?: Prisma.StudyAttemptOmit;
     readingText?: Prisma.ReadingTextOmit;
+    readingGlossary?: Prisma.ReadingGlossaryOmit;
+    readText?: Prisma.ReadTextOmit;
 };
 export type LogLevel = 'info' | 'query' | 'warn' | 'error';
 export type LogDefinition = {

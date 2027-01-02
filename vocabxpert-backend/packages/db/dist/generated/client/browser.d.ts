@@ -72,4 +72,14 @@ export type StudyAttempt = Prisma.StudyAttemptModel;
  *
  */
 export type ReadingText = Prisma.ReadingTextModel;
+/**
+ * Model ReadingGlossary
+ *
+ */
+export type ReadingGlossary = Prisma.ReadingGlossaryModel;
+/**
+ * Model ReadText
+ *
+ */
+export type ReadText = Prisma.ReadTextModel;
 //# sourceMappingURL=browser.d.ts.map

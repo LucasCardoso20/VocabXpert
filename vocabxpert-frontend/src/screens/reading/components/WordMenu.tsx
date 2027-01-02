@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   BackHandler,
@@ -40,8 +40,14 @@ export type TappedWord = {
 interface Props {
   tapped: TappedWord;
   speechLocale: string;
+  /** Significado já preparado pelo servidor; null se ainda não chegou. */
+  ready: WordExplanation | null;
+  /** O servidor ainda está preparando os significados do texto. */
+  preparing: boolean;
+  /** Listas que receberam cada palavra nesta leitura. */
+  added: Record<string, ListItem[]>;
   explain: (tapped: TappedWord) => Promise<WordExplanation>;
-  onChange: (key: string, explanation: WordExplanation) => void;
+  onAdded: (word: string, list: ListItem) => void;
   onClose: () => void;
 }
 
@@ -49,11 +55,27 @@ const MAX_WIDTH = 320;
 const GAP_FROM_TOUCH = 22;
 
 /** Mini menu ao lado da palavra tocada: significado, pronúncia e adicionar a uma lista. */
-export default function WordMenu({ tapped, speechLocale, explain, onChange, onClose }: Props) {
+export default function WordMenu({
+  tapped,
+  speechLocale,
+  ready,
+  preparing,
+  added,
+  explain,
+  onAdded,
+  onClose,
+}: Props) {
   const { t } = useTranslation();
   const screen = useWindowDimensions();
 
-  const [explanation, setExplanation] = useState<WordExplanation | null>(null);
+  const [live, setLive] = useState<WordExplanation | null>(null);
+  // O que apareceu primeiro continua na tela: o texto não muda enquanto a pessoa lê.
+  const explanation = live ?? ready;
+  const savedIn = explanation
+    ? [...explanation.savedIn, ...(added[explanation.word.toLowerCase()] ?? [])].filter(
+        (list, index, all) => all.findIndex(({ id }) => id === list.id) === index
+      )
+    : [];
   const [explainFailed, setExplainFailed] = useState(false);
 
   const [pickingList, setPickingList] = useState(false);
@@ -62,18 +84,24 @@ export default function WordMenu({ tapped, speechLocale, explain, onChange, onCl
   const [savingListId, setSavingListId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const isReady = ready !== null;
+  const hasReady = useRef(isReady);
+  hasReady.current = isReady;
+
   const loadExplanation = useCallback(async () => {
     setExplainFailed(false);
     try {
-      setExplanation(await explain(tapped));
+      const answer = await explain(tapped);
+      if (!hasReady.current) setLive(answer);
     } catch {
       setExplainFailed(true);
     }
   }, [explain, tapped]);
 
+  // Sem o significado preparado, pergunta à IA. Se ele chegar antes, a resposta é ignorada.
   useEffect(() => {
-    void loadExplanation();
-  }, [loadExplanation]);
+    if (!isReady) void loadExplanation();
+  }, [isReady, loadExplanation]);
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -110,6 +138,7 @@ export default function WordMenu({ tapped, speechLocale, explain, onChange, onCl
         word: explanation.word,
         translation: explanation.translation,
         examples: explanation.examples,
+        sentence: tapped.sentence,
       });
     } catch (err: any) {
       // 409: a palavra já estava na lista, que é o resultado esperado.
@@ -120,12 +149,7 @@ export default function WordMenu({ tapped, speechLocale, explain, onChange, onCl
       }
     }
 
-    const updated = {
-      ...explanation,
-      savedIn: [...explanation.savedIn.filter(({ id }) => id !== list.id), list],
-    };
-    setExplanation(updated);
-    onChange(tapped.key, updated);
+    onAdded(explanation.word, list);
     setSavingListId(null);
     setPickingList(false);
   };
@@ -180,7 +204,9 @@ export default function WordMenu({ tapped, speechLocale, explain, onChange, onCl
           <Text style={styles.translation}>{explanation.translation}</Text>
         ) : explainFailed ? (
           <View style={styles.failedRow}>
-            <Text style={styles.failedText}>{t('reading.wordMenu.explainFailed')}</Text>
+            <Text style={styles.failedText}>
+              {t(preparing ? 'reading.wordMenu.preparing' : 'reading.wordMenu.explainFailed')}
+            </Text>
             <Pressable onPress={loadExplanation} accessibilityRole="button" hitSlop={10}>
               <Text style={styles.link}>{t('common.retry')}</Text>
             </Pressable>
@@ -189,12 +215,12 @@ export default function WordMenu({ tapped, speechLocale, explain, onChange, onCl
           <ActivityIndicator style={styles.loading} color={colors.primary} />
         )}
 
-        {explanation && explanation.savedIn.length > 0 ? (
+        {savedIn.length > 0 ? (
           <View style={styles.savedRow}>
             <Ionicons name="checkmark-circle" size={16} color={colors.success} />
             <Text style={styles.savedText}>
               {t('reading.wordMenu.savedIn', {
-                lists: explanation.savedIn.map(getListName).join(', '),
+                lists: savedIn.map(getListName).join(', '),
               })}
             </Text>
           </View>
@@ -206,7 +232,7 @@ export default function WordMenu({ tapped, speechLocale, explain, onChange, onCl
             {lists ? (
               <ScrollView style={styles.lists} keyboardShouldPersistTaps="handled">
                 {lists.map((list) => {
-                  const saved = explanation.savedIn.some(({ id }) => id === list.id);
+                  const saved = savedIn.some(({ id }) => id === list.id);
 
                   return (
                     <Pressable
@@ -248,7 +274,7 @@ export default function WordMenu({ tapped, speechLocale, explain, onChange, onCl
           <Pressable style={styles.addButton} onPress={openLists} accessibilityRole="button">
             <Ionicons name="add" size={18} color="#fff" />
             <Text style={styles.addText}>
-              {explanation.savedIn.length > 0
+              {savedIn.length > 0
                 ? t('reading.wordMenu.addToAnother')
                 : t('reading.wordMenu.add')}
             </Text>

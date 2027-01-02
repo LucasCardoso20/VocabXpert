@@ -18,10 +18,19 @@ import { colors } from '../../theme/colors';
 import { radio } from '../../theme/radio';
 import { spacing } from '../../theme/spacing';
 import { getInterestLabel } from './interestLabel';
-import { createReading, fetchReadings, type ReadingSummary } from './services/readingService';
+import {
+  fetchReadings,
+  requestReading,
+  type CreationStatus,
+  type ReadingSummary,
+} from './services/readingService';
 
 /** Quantos textos o app cria sozinho quando ainda não há nenhum. */
 const STARTER_TEXTS = 3;
+const POLL_MS = 3000;
+/** Depois deste tempo, a tela explica que a demora é da IA. */
+const SLOW_AFTER_MS = 20000;
+const IDLE: CreationStatus = { creating: [], failure: null };
 
 export default function ReadingListScreen() {
   const router = useRouter();
@@ -34,15 +43,16 @@ export default function ReadingListScreen() {
   const [selectedInterest, setSelectedInterest] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [creating, setCreating] = useState(false);
+  const [status, setStatus] = useState<CreationStatus>(IDLE);
+  const [requesting, setRequesting] = useState(false);
+  const [isSlow, setIsSlow] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
-  const [createError, setCreateError] = useState<string | null>(null);
+  const [requestFailed, setRequestFailed] = useState(false);
 
   // Muda quando o idioma ou o nível muda, para descartar respostas do anterior.
   const shelf = activeLanguage ? `${activeLanguage.id}/${activeLanguage.level}` : null;
   const currentShelf = useRef(shelf);
   const loadedShelf = useRef<string | null>(null);
-  const creatingShelf = useRef<string | null>(null);
   currentShelf.current = shelf;
 
   useEffect(
@@ -54,32 +64,42 @@ export default function ReadingListScreen() {
 
   const create = useCallback(
     async (count: number, interest?: string) => {
-      if (creatingShelf.current === shelf) return;
-
-      creatingShelf.current = shelf;
-      setCreating(true);
-      setCreateError(null);
+      setRequesting(true);
+      setRequestFailed(false);
 
       try {
-        for (let i = 0; i < count && currentShelf.current === shelf; i++) {
-          const created = await createReading(interest);
+        for (let i = 0; i < count; i++) {
+          const next = await requestReading(interest);
           if (currentShelf.current !== shelf) return;
-          setItems((current) => [created, ...current.filter(({ id }) => id !== created.id)]);
+          setStatus(next);
         }
-      } catch (err: any) {
-        if (currentShelf.current !== shelf) return;
-
-        const isQuota = err?.response?.data?.reason === 'QUOTA';
-        setCreateError(t(isQuota ? 'reading.list.createQuota' : 'reading.list.createFailed'));
+      } catch {
+        if (currentShelf.current === shelf) setRequestFailed(true);
       } finally {
-        if (creatingShelf.current === shelf) {
-          creatingShelf.current = null;
-          setCreating(false);
-        }
+        if (currentShelf.current === shelf) setRequesting(false);
       }
     },
-    [shelf, t]
+    [shelf]
   );
+
+  /** Busca os textos e a situação dos que estão sendo escritos. */
+  const update = useCallback(async () => {
+    const data = await fetchReadings();
+    if (currentShelf.current !== shelf) return;
+
+    const isFirst = loadedShelf.current !== shelf;
+    loadedShelf.current = shelf;
+
+    setInterests(data.interests);
+    setItems(data.items);
+    setStatus({ creating: data.creating, failure: data.failure });
+    // O interesse escolhido pode ter saído do perfil.
+    setSelectedInterest((current) => (current && data.interests.includes(current) ? current : null));
+
+    if (isFirst && data.items.length === 0 && data.creating.length === 0) {
+      void create(STARTER_TEXTS);
+    }
+  }, [create, shelf]);
 
   const load = useCallback(
     async (isRefresh = false) => {
@@ -89,25 +109,15 @@ export default function ReadingListScreen() {
         setLoading(true);
         setItems([]);
         setSelectedInterest(null);
-        setCreateError(null);
-        setCreating(creatingShelf.current === shelf);
+        setStatus(IDLE);
+        setRequesting(false);
+        setRequestFailed(false);
       }
       setRefreshing(isRefresh);
       setLoadFailed(false);
 
       try {
-        const data = await fetchReadings();
-        if (currentShelf.current !== shelf) return;
-
-        loadedShelf.current = shelf;
-        setInterests(data.interests);
-        setItems(data.items);
-        // O interesse escolhido pode ter saído do perfil.
-        setSelectedInterest((current) =>
-          current && data.interests.includes(current) ? current : null
-        );
-
-        if (data.items.length === 0) void create(STARTER_TEXTS);
+        await update();
       } catch {
         // Uma falha ao atualizar não esconde os textos que já estão na tela.
         if (currentShelf.current === shelf && (isNewShelf || isRefresh)) setLoadFailed(true);
@@ -118,7 +128,7 @@ export default function ReadingListScreen() {
         }
       }
     },
-    [create, shelf]
+    [shelf, update]
   );
 
   useFocusEffect(
@@ -128,6 +138,31 @@ export default function ReadingListScreen() {
       else setLoading(false);
     }, [isLoadingProfile, load, shelf])
   );
+
+  const isWriting = status.creating.length > 0;
+  const creating = requesting || isWriting;
+
+  // Enquanto a IA escreve, confere de tempos em tempos se o texto chegou.
+  useFocusEffect(
+    useCallback(() => {
+      if (!isWriting) return;
+
+      const poll = setInterval(() => void update().catch(() => undefined), POLL_MS);
+      const slow = setTimeout(() => setIsSlow(true), SLOW_AFTER_MS);
+
+      return () => {
+        clearInterval(poll);
+        clearTimeout(slow);
+        setIsSlow(false);
+      };
+    }, [isWriting, update])
+  );
+
+  const createError = requestFailed
+    ? t('reading.list.createFailed')
+    : status.failure && !creating
+      ? t(status.failure === 'QUOTA' ? 'reading.list.createQuota' : 'reading.list.createFailed')
+      : null;
 
   const visibleItems = selectedInterest
     ? items.filter(({ interest }) => interest === selectedInterest)
@@ -206,13 +241,23 @@ export default function ReadingListScreen() {
               router.push({ pathname: '/reading/[readingId]', params: { readingId: item.id } })
             }
             accessibilityRole="button"
-            accessibilityLabel={item.title}
+            accessibilityLabel={
+              item.isRead ? `${item.title}, ${t('reading.list.read')}` : item.title
+            }
           >
             <View style={styles.cardIcon}>
               <Text style={styles.cardEmoji}>{interest.icon}</Text>
             </View>
             <View style={styles.cardBody}>
-              <Text style={styles.cardInterest}>{interest.name}</Text>
+              <View style={styles.cardTop}>
+                <Text style={styles.cardInterest}>{interest.name}</Text>
+                {item.isRead ? (
+                  <View style={styles.readBadge}>
+                    <Ionicons name="checkmark-circle" size={14} color={colors.success} />
+                    <Text style={styles.readText}>{t('reading.list.read')}</Text>
+                  </View>
+                ) : null}
+              </View>
               <Text style={styles.cardTitle}>{item.title}</Text>
               <Text style={styles.cardPreview} numberOfLines={2}>
                 {item.preview}
@@ -229,6 +274,9 @@ export default function ReadingListScreen() {
           ) : null}
           {createError ? (
             <Text style={styles.noticeText}>{createError}</Text>
+          ) : null}
+          {creating && isSlow ? (
+            <Text style={styles.noticeText}>{t('reading.list.slow')}</Text>
           ) : null}
 
           <Pressable
@@ -311,6 +359,9 @@ const styles = StyleSheet.create({
   },
   cardEmoji: { fontSize: 22 },
   cardBody: { flex: 1 },
+  cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  readBadge: { flexDirection: 'row', alignItems: 'center', gap: spacing.s1 },
+  readText: { fontFamily: 'DM Sans Medium', fontSize: 12, color: colors.muted },
   cardInterest: { fontFamily: 'DM Sans Medium', fontSize: 12, color: colors.primary },
   cardTitle: {
     marginTop: 2,

@@ -8,6 +8,7 @@ const tx = { user: created, userLearningLanguage: created, vocabList: created, i
   prisma: {
     $transaction: (run: any) => run(tx),
     user: { findUnique: async () => null },
+    readingGlossary: { upsert: async () => ({}) },
     readingText: {
       findMany: async ({ where }: any) => texts.filter((t) => where.interest.in.includes(t.interest)),
       create: async ({ data }: any) => {
@@ -66,7 +67,10 @@ describe("POST /onboarding", () => {
   });
 
   it("cria textos dos primeiros interesses e não repete os que já existem", async () => {
-    const answer = (prompt: string) => reply(prompt.includes("reading text") ? reading : []);
+    const answer = (prompt: string) =>
+      prompt.includes("Explain every listed word")
+        ? Response.json({}, { status: 403 })
+        : reply(prompt.includes("reading text") ? reading : []);
 
     expect((await signUp(answer)).statusCode).toBe(200);
     expect(texts.map((t) => [t.interest, t.language, t.level])).toEqual(

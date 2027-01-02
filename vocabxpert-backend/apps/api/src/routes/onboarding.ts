@@ -8,6 +8,7 @@ import { createStarterTexts } from "../services/readings/library.js";
 import { wordFields } from "../utils/wordFields.js";
 
 const INITIAL_VOCABS_COUNT = 10;
+const STARTER_TEXTS_WAIT_MS = 20_000;
 
 export const onboardingRoutes: FastifyPluginAsync = async (app) => {
   app.post("/onboarding", { config: { auth: "account" } }, async (req, reply) => {
@@ -137,7 +138,7 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
 
     // Os textos da aba Ler são criados enquanto a IA escolhe as palavras.
     const starterTexts = createStarterTexts(
-      { language: body.targetLanguage, level: body.level },
+      { userId, nativeLanguage: body.nativeLanguage, language: body.targetLanguage, level: body.level },
       interestNames
     );
 
@@ -210,9 +211,15 @@ export const onboardingRoutes: FastifyPluginAsync = async (app) => {
       );
     }
 
-    const { created, errors } = await starterTexts;
-    req.log.info({ step: "STARTER_TEXTS", created }, "onboarding");
-    for (const err of errors) req.log.error({ step: "STARTER_TEXT_FAILED", err }, "onboarding");
+    // Se a IA demorar, o cadastro termina e os textos chegam depois na aba Ler.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([
+      starterTexts,
+      new Promise((resolve) => {
+        timer = setTimeout(resolve, STARTER_TEXTS_WAIT_MS);
+      }),
+    ]);
+    clearTimeout(timer);
 
     const payload = { userId, defaultListId };
     OnboardingResponseSchema.parse(payload);

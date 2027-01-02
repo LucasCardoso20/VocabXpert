@@ -271,6 +271,28 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
     get readingText(): Prisma.ReadingTextDelegate<ExtArgs, {
         omit: OmitOpts;
     }>;
+    /**
+     * `prisma.readingGlossary`: Exposes CRUD operations for the **ReadingGlossary** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more ReadingGlossaries
+      * const readingGlossaries = await prisma.readingGlossary.findMany()
+      * ```
+      */
+    get readingGlossary(): Prisma.ReadingGlossaryDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
+     * `prisma.readText`: Exposes CRUD operations for the **ReadText** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more ReadTexts
+      * const readTexts = await prisma.readText.findMany()
+      * ```
+      */
+    get readText(): Prisma.ReadTextDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
 }
 export declare function getPrismaClientClass(): PrismaClientConstructor;
 //# sourceMappingURL=class.d.ts.map

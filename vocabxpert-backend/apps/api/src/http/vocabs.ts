@@ -5,6 +5,9 @@ export const CreateVocabBodySchema = z.object({
   word: z.string().min(1),
   translation: z.string().optional(),
   examples: z.array(z.string().min(1)).max(5).optional(),
+  // Frase em que a palavra foi encontrada, na tela de leitura. Com ela e a tradução,
+  // a palavra é salva na hora, e a IA completa os exemplos depois.
+  sentence: z.string().trim().min(1).max(1000).optional(),
 });
 
 // Só os campos enviados são alterados. "examples" substitui a lista inteira.

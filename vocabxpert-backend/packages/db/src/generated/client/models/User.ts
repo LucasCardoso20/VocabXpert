@@ -238,6 +238,7 @@ export type UserWhereInput = {
   studySessions?: Prisma.StudySessionListRelationFilter
   studyExercises?: Prisma.StudyExerciseListRelationFilter
   studyAttempts?: Prisma.StudyAttemptListRelationFilter
+  readTexts?: Prisma.ReadTextListRelationFilter
   learningLanguages?: Prisma.UserLearningLanguageListRelationFilter
   activeLearningLanguage?: Prisma.XOR<Prisma.UserLearningLanguageNullableScalarRelationFilter, Prisma.UserLearningLanguageWhereInput> | null
 }
@@ -262,6 +263,7 @@ export type UserOrderByWithRelationInput = {
   studySessions?: Prisma.StudySessionOrderByRelationAggregateInput
   studyExercises?: Prisma.StudyExerciseOrderByRelationAggregateInput
   studyAttempts?: Prisma.StudyAttemptOrderByRelationAggregateInput
+  readTexts?: Prisma.ReadTextOrderByRelationAggregateInput
   learningLanguages?: Prisma.UserLearningLanguageOrderByRelationAggregateInput
   activeLearningLanguage?: Prisma.UserLearningLanguageOrderByWithRelationInput
 }
@@ -289,6 +291,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   studySessions?: Prisma.StudySessionListRelationFilter
   studyExercises?: Prisma.StudyExerciseListRelationFilter
   studyAttempts?: Prisma.StudyAttemptListRelationFilter
+  readTexts?: Prisma.ReadTextListRelationFilter
   learningLanguages?: Prisma.UserLearningLanguageListRelationFilter
   activeLearningLanguage?: Prisma.XOR<Prisma.UserLearningLanguageNullableScalarRelationFilter, Prisma.UserLearningLanguageWhereInput> | null
 }, "id" | "firebaseUid" | "email">
@@ -346,6 +349,7 @@ export type UserCreateInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -370,6 +374,7 @@ export type UserUncheckedCreateInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -392,6 +397,7 @@ export type UserUpdateInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -416,6 +422,7 @@ export type UserUncheckedUpdateInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -701,6 +708,20 @@ export type UserUpdateOneRequiredWithoutStudyAttemptsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStudyAttemptsInput, Prisma.UserUpdateWithoutStudyAttemptsInput>, Prisma.UserUncheckedUpdateWithoutStudyAttemptsInput>
 }
 
+export type UserCreateNestedOneWithoutReadTextsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReadTextsInput, Prisma.UserUncheckedCreateWithoutReadTextsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReadTextsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReadTextsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReadTextsInput, Prisma.UserUncheckedCreateWithoutReadTextsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReadTextsInput
+  upsert?: Prisma.UserUpsertWithoutReadTextsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReadTextsInput, Prisma.UserUpdateWithoutReadTextsInput>, Prisma.UserUncheckedUpdateWithoutReadTextsInput>
+}
+
 export type UserCreateWithoutLearningLanguagesInput = {
   id?: string
   firebaseUid?: string | null
@@ -720,6 +741,7 @@ export type UserCreateWithoutLearningLanguagesInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
 
@@ -743,6 +765,7 @@ export type UserUncheckedCreateWithoutLearningLanguagesInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLearningLanguagesInput = {
@@ -769,6 +792,7 @@ export type UserCreateWithoutActiveLearningLanguageInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
 }
 
@@ -791,6 +815,7 @@ export type UserUncheckedCreateWithoutActiveLearningLanguageInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -834,6 +859,7 @@ export type UserUpdateWithoutLearningLanguagesInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
 
@@ -857,6 +883,7 @@ export type UserUncheckedUpdateWithoutLearningLanguagesInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithWhereUniqueWithoutActiveLearningLanguageInput = {
@@ -910,6 +937,7 @@ export type UserCreateWithoutInterestsInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -933,6 +961,7 @@ export type UserUncheckedCreateWithoutInterestsInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -970,6 +999,7 @@ export type UserUpdateWithoutInterestsInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -993,6 +1023,7 @@ export type UserUncheckedUpdateWithoutInterestsInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1014,6 +1045,7 @@ export type UserCreateWithoutListsInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -1037,6 +1069,7 @@ export type UserUncheckedCreateWithoutListsInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1074,6 +1107,7 @@ export type UserUpdateWithoutListsInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -1097,6 +1131,7 @@ export type UserUncheckedUpdateWithoutListsInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1118,6 +1153,7 @@ export type UserCreateWithoutVocabsInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -1141,6 +1177,7 @@ export type UserUncheckedCreateWithoutVocabsInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1178,6 +1215,7 @@ export type UserUpdateWithoutVocabsInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -1201,6 +1239,7 @@ export type UserUncheckedUpdateWithoutVocabsInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1222,6 +1261,7 @@ export type UserCreateWithoutReviewsInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -1245,6 +1285,7 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1282,6 +1323,7 @@ export type UserUpdateWithoutReviewsInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -1305,6 +1347,7 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1326,6 +1369,7 @@ export type UserCreateWithoutProgressesInput = {
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -1349,6 +1393,7 @@ export type UserUncheckedCreateWithoutProgressesInput = {
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1386,6 +1431,7 @@ export type UserUpdateWithoutProgressesInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -1409,6 +1455,7 @@ export type UserUncheckedUpdateWithoutProgressesInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1430,6 +1477,7 @@ export type UserCreateWithoutStudySessionsInput = {
   progresses?: Prisma.VocabProgressCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -1453,6 +1501,7 @@ export type UserUncheckedCreateWithoutStudySessionsInput = {
   progresses?: Prisma.VocabProgressUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1490,6 +1539,7 @@ export type UserUpdateWithoutStudySessionsInput = {
   progresses?: Prisma.VocabProgressUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -1513,6 +1563,7 @@ export type UserUncheckedUpdateWithoutStudySessionsInput = {
   progresses?: Prisma.VocabProgressUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1534,6 +1585,7 @@ export type UserCreateWithoutStudyExercisesInput = {
   progresses?: Prisma.VocabProgressCreateNestedManyWithoutUserInput
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -1557,6 +1609,7 @@ export type UserUncheckedCreateWithoutStudyExercisesInput = {
   progresses?: Prisma.VocabProgressUncheckedCreateNestedManyWithoutUserInput
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1594,6 +1647,7 @@ export type UserUpdateWithoutStudyExercisesInput = {
   progresses?: Prisma.VocabProgressUpdateManyWithoutUserNestedInput
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -1617,6 +1671,7 @@ export type UserUncheckedUpdateWithoutStudyExercisesInput = {
   progresses?: Prisma.VocabProgressUncheckedUpdateManyWithoutUserNestedInput
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1638,6 +1693,7 @@ export type UserCreateWithoutStudyAttemptsInput = {
   progresses?: Prisma.VocabProgressCreateNestedManyWithoutUserInput
   studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
   activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
 }
@@ -1661,6 +1717,7 @@ export type UserUncheckedCreateWithoutStudyAttemptsInput = {
   progresses?: Prisma.VocabProgressUncheckedCreateNestedManyWithoutUserInput
   studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
   studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
+  readTexts?: Prisma.ReadTextUncheckedCreateNestedManyWithoutUserInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
 }
 
@@ -1698,6 +1755,7 @@ export type UserUpdateWithoutStudyAttemptsInput = {
   progresses?: Prisma.VocabProgressUpdateManyWithoutUserNestedInput
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
   activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
 }
@@ -1721,6 +1779,115 @@ export type UserUncheckedUpdateWithoutStudyAttemptsInput = {
   progresses?: Prisma.VocabProgressUncheckedUpdateManyWithoutUserNestedInput
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
+  learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutReadTextsInput = {
+  id?: string
+  firebaseUid?: string | null
+  email?: string | null
+  passwordHash?: string | null
+  displayName?: string
+  nativeLanguage: string
+  targetLanguage: string
+  level: $Enums.TargetLevel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  interests?: Prisma.UserInterestCreateNestedManyWithoutUserInput
+  lists?: Prisma.VocabListCreateNestedManyWithoutUserInput
+  vocabs?: Prisma.VocabCreateNestedManyWithoutUserInput
+  reviews?: Prisma.VocabReviewCreateNestedManyWithoutUserInput
+  progresses?: Prisma.VocabProgressCreateNestedManyWithoutUserInput
+  studySessions?: Prisma.StudySessionCreateNestedManyWithoutUserInput
+  studyExercises?: Prisma.StudyExerciseCreateNestedManyWithoutUserInput
+  studyAttempts?: Prisma.StudyAttemptCreateNestedManyWithoutUserInput
+  learningLanguages?: Prisma.UserLearningLanguageCreateNestedManyWithoutUserInput
+  activeLearningLanguage?: Prisma.UserLearningLanguageCreateNestedOneWithoutActiveForUsersInput
+}
+
+export type UserUncheckedCreateWithoutReadTextsInput = {
+  id?: string
+  firebaseUid?: string | null
+  email?: string | null
+  passwordHash?: string | null
+  displayName?: string
+  nativeLanguage: string
+  targetLanguage: string
+  level: $Enums.TargetLevel
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  activeLearningLanguageId?: string | null
+  interests?: Prisma.UserInterestUncheckedCreateNestedManyWithoutUserInput
+  lists?: Prisma.VocabListUncheckedCreateNestedManyWithoutUserInput
+  vocabs?: Prisma.VocabUncheckedCreateNestedManyWithoutUserInput
+  reviews?: Prisma.VocabReviewUncheckedCreateNestedManyWithoutUserInput
+  progresses?: Prisma.VocabProgressUncheckedCreateNestedManyWithoutUserInput
+  studySessions?: Prisma.StudySessionUncheckedCreateNestedManyWithoutUserInput
+  studyExercises?: Prisma.StudyExerciseUncheckedCreateNestedManyWithoutUserInput
+  studyAttempts?: Prisma.StudyAttemptUncheckedCreateNestedManyWithoutUserInput
+  learningLanguages?: Prisma.UserLearningLanguageUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutReadTextsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReadTextsInput, Prisma.UserUncheckedCreateWithoutReadTextsInput>
+}
+
+export type UserUpsertWithoutReadTextsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReadTextsInput, Prisma.UserUncheckedUpdateWithoutReadTextsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReadTextsInput, Prisma.UserUncheckedCreateWithoutReadTextsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReadTextsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReadTextsInput, Prisma.UserUncheckedUpdateWithoutReadTextsInput>
+}
+
+export type UserUpdateWithoutReadTextsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  targetLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  interests?: Prisma.UserInterestUpdateManyWithoutUserNestedInput
+  lists?: Prisma.VocabListUpdateManyWithoutUserNestedInput
+  vocabs?: Prisma.VocabUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.VocabReviewUpdateManyWithoutUserNestedInput
+  progresses?: Prisma.VocabProgressUpdateManyWithoutUserNestedInput
+  studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
+  studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
+  studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
+  activeLearningLanguage?: Prisma.UserLearningLanguageUpdateOneWithoutActiveForUsersNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReadTextsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firebaseUid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayName?: Prisma.StringFieldUpdateOperationsInput | string
+  nativeLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  targetLanguage?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumTargetLevelFieldUpdateOperationsInput | $Enums.TargetLevel
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  activeLearningLanguageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  interests?: Prisma.UserInterestUncheckedUpdateManyWithoutUserNestedInput
+  lists?: Prisma.VocabListUncheckedUpdateManyWithoutUserNestedInput
+  vocabs?: Prisma.VocabUncheckedUpdateManyWithoutUserNestedInput
+  reviews?: Prisma.VocabReviewUncheckedUpdateManyWithoutUserNestedInput
+  progresses?: Prisma.VocabProgressUncheckedUpdateManyWithoutUserNestedInput
+  studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
+  studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
+  studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1756,6 +1923,7 @@ export type UserUpdateWithoutActiveLearningLanguageInput = {
   studySessions?: Prisma.StudySessionUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUpdateManyWithoutUserNestedInput
 }
 
@@ -1778,6 +1946,7 @@ export type UserUncheckedUpdateWithoutActiveLearningLanguageInput = {
   studySessions?: Prisma.StudySessionUncheckedUpdateManyWithoutUserNestedInput
   studyExercises?: Prisma.StudyExerciseUncheckedUpdateManyWithoutUserNestedInput
   studyAttempts?: Prisma.StudyAttemptUncheckedUpdateManyWithoutUserNestedInput
+  readTexts?: Prisma.ReadTextUncheckedUpdateManyWithoutUserNestedInput
   learningLanguages?: Prisma.UserLearningLanguageUncheckedUpdateManyWithoutUserNestedInput
 }
 
@@ -1808,6 +1977,7 @@ export type UserCountOutputType = {
   studySessions: number
   studyExercises: number
   studyAttempts: number
+  readTexts: number
   learningLanguages: number
 }
 
@@ -1820,6 +1990,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   studySessions?: boolean | UserCountOutputTypeCountStudySessionsArgs
   studyExercises?: boolean | UserCountOutputTypeCountStudyExercisesArgs
   studyAttempts?: boolean | UserCountOutputTypeCountStudyAttemptsArgs
+  readTexts?: boolean | UserCountOutputTypeCountReadTextsArgs
   learningLanguages?: boolean | UserCountOutputTypeCountLearningLanguagesArgs
 }
 
@@ -1892,6 +2063,13 @@ export type UserCountOutputTypeCountStudyAttemptsArgs<ExtArgs extends runtime.Ty
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountReadTextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReadTextWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountLearningLanguagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserLearningLanguageWhereInput
 }
@@ -1917,6 +2095,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   studySessions?: boolean | Prisma.User$studySessionsArgs<ExtArgs>
   studyExercises?: boolean | Prisma.User$studyExercisesArgs<ExtArgs>
   studyAttempts?: boolean | Prisma.User$studyAttemptsArgs<ExtArgs>
+  readTexts?: boolean | Prisma.User$readTextsArgs<ExtArgs>
   learningLanguages?: boolean | Prisma.User$learningLanguagesArgs<ExtArgs>
   activeLearningLanguage?: boolean | Prisma.User$activeLearningLanguageArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1976,6 +2155,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   studySessions?: boolean | Prisma.User$studySessionsArgs<ExtArgs>
   studyExercises?: boolean | Prisma.User$studyExercisesArgs<ExtArgs>
   studyAttempts?: boolean | Prisma.User$studyAttemptsArgs<ExtArgs>
+  readTexts?: boolean | Prisma.User$readTextsArgs<ExtArgs>
   learningLanguages?: boolean | Prisma.User$learningLanguagesArgs<ExtArgs>
   activeLearningLanguage?: boolean | Prisma.User$activeLearningLanguageArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1998,6 +2178,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     studySessions: Prisma.$StudySessionPayload<ExtArgs>[]
     studyExercises: Prisma.$StudyExercisePayload<ExtArgs>[]
     studyAttempts: Prisma.$StudyAttemptPayload<ExtArgs>[]
+    readTexts: Prisma.$ReadTextPayload<ExtArgs>[]
     learningLanguages: Prisma.$UserLearningLanguagePayload<ExtArgs>[]
     activeLearningLanguage: Prisma.$UserLearningLanguagePayload<ExtArgs> | null
   }
@@ -2415,6 +2596,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   studySessions<T extends Prisma.User$studySessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studySessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudySessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studyExercises<T extends Prisma.User$studyExercisesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studyExercisesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudyExercisePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studyAttempts<T extends Prisma.User$studyAttemptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studyAttemptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StudyAttemptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  readTexts<T extends Prisma.User$readTextsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$readTextsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReadTextPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   learningLanguages<T extends Prisma.User$learningLanguagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$learningLanguagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserLearningLanguagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   activeLearningLanguage<T extends Prisma.User$activeLearningLanguageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activeLearningLanguageArgs<ExtArgs>>): Prisma.Prisma__UserLearningLanguageClient<runtime.Types.Result.GetResult<Prisma.$UserLearningLanguagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -3047,6 +3229,30 @@ export type User$studyAttemptsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.StudyAttemptScalarFieldEnum | Prisma.StudyAttemptScalarFieldEnum[]
+}
+
+/**
+ * User.readTexts
+ */
+export type User$readTextsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReadText
+   */
+  select?: Prisma.ReadTextSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReadText
+   */
+  omit?: Prisma.ReadTextOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReadTextInclude<ExtArgs> | null
+  where?: Prisma.ReadTextWhereInput
+  orderBy?: Prisma.ReadTextOrderByWithRelationInput | Prisma.ReadTextOrderByWithRelationInput[]
+  cursor?: Prisma.ReadTextWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReadTextScalarFieldEnum | Prisma.ReadTextScalarFieldEnum[]
 }
 
 /**

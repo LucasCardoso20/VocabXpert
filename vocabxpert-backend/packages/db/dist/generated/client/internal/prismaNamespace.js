@@ -80,7 +80,9 @@ export const ModelName = {
     StudySession: 'StudySession',
     StudyExercise: 'StudyExercise',
     StudyAttempt: 'StudyAttempt',
-    ReadingText: 'ReadingText'
+    ReadingText: 'ReadingText',
+    ReadingGlossary: 'ReadingGlossary',
+    ReadText: 'ReadText'
 };
 /**
  * Enums
@@ -219,6 +221,20 @@ export const ReadingTextScalarFieldEnum = {
     paragraphs: 'paragraphs',
     questions: 'questions',
     createdAt: 'createdAt'
+};
+export const ReadingGlossaryScalarFieldEnum = {
+    readingId: 'readingId',
+    nativeLanguage: 'nativeLanguage',
+    entries: 'entries',
+    createdAt: 'createdAt'
+};
+export const ReadTextScalarFieldEnum = {
+    userId: 'userId',
+    readingId: 'readingId',
+    score: 'score',
+    total: 'total',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
 };
 export const SortOrder = {
     asc: 'asc',

@@ -397,7 +397,9 @@ export const ModelName = {
   StudySession: 'StudySession',
   StudyExercise: 'StudyExercise',
   StudyAttempt: 'StudyAttempt',
-  ReadingText: 'ReadingText'
+  ReadingText: 'ReadingText',
+  ReadingGlossary: 'ReadingGlossary',
+  ReadText: 'ReadText'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -413,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userLearningLanguage" | "interest" | "userInterest" | "vocabList" | "vocab" | "vocabExample" | "vocabNote" | "vocabReview" | "vocabProgress" | "studySession" | "studyExercise" | "studyAttempt" | "readingText"
+    modelProps: "user" | "userLearningLanguage" | "interest" | "userInterest" | "vocabList" | "vocab" | "vocabExample" | "vocabNote" | "vocabReview" | "vocabProgress" | "studySession" | "studyExercise" | "studyAttempt" | "readingText" | "readingGlossary" | "readText"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1453,6 +1455,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ReadingGlossary: {
+      payload: Prisma.$ReadingGlossaryPayload<ExtArgs>
+      fields: Prisma.ReadingGlossaryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReadingGlossaryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReadingGlossaryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>
+        }
+        findFirst: {
+          args: Prisma.ReadingGlossaryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReadingGlossaryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>
+        }
+        findMany: {
+          args: Prisma.ReadingGlossaryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>[]
+        }
+        create: {
+          args: Prisma.ReadingGlossaryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>
+        }
+        createMany: {
+          args: Prisma.ReadingGlossaryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReadingGlossaryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>[]
+        }
+        delete: {
+          args: Prisma.ReadingGlossaryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>
+        }
+        update: {
+          args: Prisma.ReadingGlossaryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReadingGlossaryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReadingGlossaryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReadingGlossaryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReadingGlossaryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadingGlossaryPayload>
+        }
+        aggregate: {
+          args: Prisma.ReadingGlossaryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReadingGlossary>
+        }
+        groupBy: {
+          args: Prisma.ReadingGlossaryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReadingGlossaryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReadingGlossaryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReadingGlossaryCountAggregateOutputType> | number
+        }
+      }
+    }
+    ReadText: {
+      payload: Prisma.$ReadTextPayload<ExtArgs>
+      fields: Prisma.ReadTextFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ReadTextFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ReadTextFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>
+        }
+        findFirst: {
+          args: Prisma.ReadTextFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ReadTextFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>
+        }
+        findMany: {
+          args: Prisma.ReadTextFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>[]
+        }
+        create: {
+          args: Prisma.ReadTextCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>
+        }
+        createMany: {
+          args: Prisma.ReadTextCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ReadTextCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>[]
+        }
+        delete: {
+          args: Prisma.ReadTextDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>
+        }
+        update: {
+          args: Prisma.ReadTextUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>
+        }
+        deleteMany: {
+          args: Prisma.ReadTextDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ReadTextUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ReadTextUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>[]
+        }
+        upsert: {
+          args: Prisma.ReadTextUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReadTextPayload>
+        }
+        aggregate: {
+          args: Prisma.ReadTextAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReadText>
+        }
+        groupBy: {
+          args: Prisma.ReadTextGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReadTextGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ReadTextCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ReadTextCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1675,6 +1825,28 @@ export const ReadingTextScalarFieldEnum = {
 } as const
 
 export type ReadingTextScalarFieldEnum = (typeof ReadingTextScalarFieldEnum)[keyof typeof ReadingTextScalarFieldEnum]
+
+
+export const ReadingGlossaryScalarFieldEnum = {
+  readingId: 'readingId',
+  nativeLanguage: 'nativeLanguage',
+  entries: 'entries',
+  createdAt: 'createdAt'
+} as const
+
+export type ReadingGlossaryScalarFieldEnum = (typeof ReadingGlossaryScalarFieldEnum)[keyof typeof ReadingGlossaryScalarFieldEnum]
+
+
+export const ReadTextScalarFieldEnum = {
+  userId: 'userId',
+  readingId: 'readingId',
+  score: 'score',
+  total: 'total',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReadTextScalarFieldEnum = (typeof ReadTextScalarFieldEnum)[keyof typeof ReadTextScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1987,6 +2159,8 @@ export type GlobalOmitConfig = {
   studyExercise?: Prisma.StudyExerciseOmit
   studyAttempt?: Prisma.StudyAttemptOmit
   readingText?: Prisma.ReadingTextOmit
+  readingGlossary?: Prisma.ReadingGlossaryOmit
+  readText?: Prisma.ReadTextOmit
 }
 
 /* Types for Logging */

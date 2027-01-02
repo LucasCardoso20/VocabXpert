@@ -10,16 +10,23 @@ import type { ReadingQuestion } from '../services/readingService';
 
 interface Props {
   questions: ReadingQuestion[];
+  /** Chamada a cada correção, com a nota. */
+  onChecked: (score: number, total: number) => void;
 }
 
 /** Perguntas sobre o texto, corrigidas de uma vez depois que todas têm resposta. */
-export default function ReadingQuestions({ questions }: Props) {
+export default function ReadingQuestions({ questions, onChecked }: Props) {
   const { t } = useTranslation();
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [checked, setChecked] = useState(false);
 
   const allAnswered = questions.every((_, index) => answers[index] !== undefined);
   const score = questions.filter(({ correctIndex }, i) => answers[i] === correctIndex).length;
+
+  const check = () => {
+    setChecked(true);
+    onChecked(score, questions.length);
+  };
 
   const restart = () => {
     setAnswers({});
@@ -77,7 +84,7 @@ export default function ReadingQuestions({ questions }: Props) {
 
       <Pressable
         style={[styles.button, !checked && !allAnswered && styles.buttonDisabled]}
-        onPress={checked ? restart : () => setChecked(true)}
+        onPress={checked ? restart : check}
         disabled={!checked && !allAnswered}
         accessibilityRole="button"
       >
