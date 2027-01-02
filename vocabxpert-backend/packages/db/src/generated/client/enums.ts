@@ -18,6 +18,17 @@ export const TargetLevel = {
 export type TargetLevel = (typeof TargetLevel)[keyof typeof TargetLevel]
 
 
+export const StudyFocus = {
+  SPEAKING: 'SPEAKING',
+  LISTENING: 'LISTENING',
+  READING: 'READING',
+  WRITING: 'WRITING',
+  BALANCED: 'BALANCED'
+} as const
+
+export type StudyFocus = (typeof StudyFocus)[keyof typeof StudyFocus]
+
+
 export const ReviewOutcome = {
   KNOWN: 'KNOWN',
   UNKNOWN: 'UNKNOWN'

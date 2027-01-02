@@ -24,7 +24,7 @@ import {
   isPreparingGlossary,
   prepareGlossary,
 } from "../services/readings/glossary.js";
-import { interestKey, leastCoveredInterest, readingInterests } from "../services/readings/interests.js";
+import { interestKey, leastCoveredInterest, readingSubjects } from "../services/readings/interests.js";
 import { creationStatus, createText, findTexts, titlesAbout } from "../services/readings/library.js";
 import { segmentText } from "../services/readings/segmentText.js";
 import { shuffleOptions } from "../services/readings/shuffleOptions.js";
@@ -59,7 +59,10 @@ async function getReader(userId: string) {
   return {
     activeLanguage,
     nativeLanguage: user.nativeLanguage,
-    interests: readingInterests(user.interests.map(({ interest }) => interest.name)),
+    interests: readingSubjects(
+      activeLanguage.goalTopics,
+      user.interests.map(({ interest }) => interest.name)
+    ),
   };
 }
 

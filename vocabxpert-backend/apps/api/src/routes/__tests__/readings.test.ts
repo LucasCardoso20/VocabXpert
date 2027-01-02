@@ -1,6 +1,6 @@
 import Fastify, { type FastifyInstance } from "fastify";
 
-let language: { id: string; language: string; level: string } | null;
+let language: { id: string; language: string; level: string; goalTopics: string[] } | null;
 let interests: string[];
 let stored: any[];
 let savedWords: any[];
@@ -94,7 +94,7 @@ describe("/readings", () => {
 
   beforeEach(async () => {
     process.env.GEMINI_API_KEY = "teste";
-    language = { id: "l1", language: "en", level: "BEGINNER" };
+    language = { id: "l1", language: "en", level: "BEGINNER", goalTopics: [] };
     interests = ["football", "music"];
     stored = [];
     savedWords = [];

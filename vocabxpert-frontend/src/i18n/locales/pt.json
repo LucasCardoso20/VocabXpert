@@ -899,5 +899,50 @@
       "custom": "Treino livre",
       "customText": "Do seu jeito"
     }
+  },
+  "goalChat": {
+    "opening": "Oi, eu sou o Vox! Por que você quer aprender este idioma? Quero deixar o app do seu jeito.",
+    "reasons": {
+      "work": "Para o trabalho",
+      "travel": "Para viajar",
+      "study": "Para estudar ou fazer uma prova",
+      "living": "Para morar fora",
+      "culture": "Para séries, músicas e livros",
+      "people": "Para falar com quem eu gosto"
+    },
+    "focusQuestion": "Entendi! E o que você mais quer conseguir fazer?",
+    "focusOptions": {
+      "SPEAKING": "Falar",
+      "LISTENING": "Entender o que ouço",
+      "READING": "Ler",
+      "WRITING": "Escrever",
+      "BALANCED": "Um pouco de tudo"
+    },
+    "closing": "Combinado! Vou usar isso para escolher o que você vai estudar.",
+    "placeholder": "Escreva do seu jeito",
+    "send": "Enviar",
+    "thinking": "O Vox está pensando",
+    "privacy": "As respostas vão para a IA do Google. Não escreva nomes, contatos nem dados pessoais.",
+    "skip": "Pular conversa",
+    "finish": "Já contei tudo",
+    "restart": "Conversar de novo",
+    "save": "Salvar objetivo",
+    "saveError": "Não foi possível salvar seu objetivo. Tente novamente.",
+    "plan": {
+      "title": "Seu plano",
+      "topics": "Textos para ler",
+      "words": "Palavras e exemplos",
+      "wordsText": "Ligados ao seu objetivo",
+      "exercises": "Exercícios",
+      "focus": {
+        "SPEAKING": "Mais frases criadas por você e ditados",
+        "LISTENING": "Mais ditados para treinar o ouvido",
+        "READING": "Mais frases para ler e completar",
+        "WRITING": "Mais frases para escrever e ordenar",
+        "BALANCED": "Um pouco de cada tipo"
+      }
+    },
+    "profileRow": "Meu objetivo",
+    "profileRowEmpty": "Conte ao Vox por que você quer aprender"
   }
 }

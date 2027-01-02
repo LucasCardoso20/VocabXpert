@@ -79,6 +79,7 @@ function RootNavigator() {
 
             <Stack.Screen name="profile" options={withHeader} />
             <Stack.Screen name="languages" options={withHeader} />
+            <Stack.Screen name="goal" options={withHeader} />
             <Stack.Screen name="progress" options={withHeader} />
             <Stack.Screen name="reviews" options={withHeader} />
             <Stack.Screen name="study/index" options={withHeader} />

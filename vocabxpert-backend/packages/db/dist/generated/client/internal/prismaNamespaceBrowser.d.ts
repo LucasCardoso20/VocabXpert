@@ -71,6 +71,9 @@ export declare const UserLearningLanguageScalarFieldEnum: {
     readonly userId: "userId";
     readonly language: "language";
     readonly level: "level";
+    readonly goal: "goal";
+    readonly goalTopics: "goalTopics";
+    readonly focus: "focus";
     readonly createdAt: "createdAt";
     readonly updatedAt: "updatedAt";
 };

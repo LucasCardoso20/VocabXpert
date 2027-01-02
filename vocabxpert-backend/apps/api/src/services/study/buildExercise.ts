@@ -31,7 +31,22 @@ export type BuildExerciseInput = {
   enabledExerciseTypes?: ConcreteExerciseType[] | null;
   direction: StudyDirection;
   language: string;
+  /** O que a pessoa mais quer praticar. */
+  focus?: StudyFocus;
 };
+
+export type StudyFocus = "SPEAKING" | "LISTENING" | "READING" | "WRITING" | "BALANCED";
+
+/** Exercícios mais próximos do que a pessoa quer conseguir fazer. */
+const FOCUS_TYPES: Record<StudyFocus, readonly ConcreteExerciseType[]> = {
+  SPEAKING: ["CREATE_SENTENCE", "DICTATION"],
+  LISTENING: ["DICTATION"],
+  READING: ["CLOZE", "CHOOSE_CORRECT_EXAMPLE"],
+  WRITING: ["CREATE_SENTENCE", "WORD_ORDER"],
+  BALANCED: [],
+};
+/** Os outros tipos continuam aparecendo, para o treino não ficar repetitivo. */
+const FOCUS_CHANCE = 0.5;
 
 type Payload = Record<string, unknown>;
 type Builder = (input: BuildExerciseInput) => Payload | null;
@@ -230,16 +245,25 @@ const builders: Record<ConcreteExerciseType, Builder> = {
   },
 };
 
+function shuffleForFocus(types: readonly ConcreteExerciseType[], focus: StudyFocus) {
+  const shuffled = shuffle(types);
+  if (Math.random() >= FOCUS_CHANCE) return shuffled;
+
+  const preferred = shuffled.filter((type) => FOCUS_TYPES[focus].includes(type));
+  return [...preferred, ...shuffled.filter((type) => !preferred.includes(type))];
+}
+
 export function buildExercise(input: BuildExerciseInput): {
   type: ConcreteExerciseType;
   payload: Payload;
 } {
   const requested =
     input.exerciseType === "RANDOM"
-      ? shuffle(
+      ? shuffleForFocus(
           input.enabledExerciseTypes?.length
             ? input.enabledExerciseTypes
-            : CONCRETE_EXERCISE_TYPES
+            : CONCRETE_EXERCISE_TYPES,
+          input.focus ?? "BALANCED"
         )
       : [input.exerciseType];
 

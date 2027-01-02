@@ -1739,6 +1739,9 @@ export const UserLearningLanguageScalarFieldEnum = {
   userId: 'userId',
   language: 'language',
   level: 'level',
+  goal: 'goal',
+  goalTopics: 'goalTopics',
+  focus: 'focus',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2027,6 +2030,20 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+/**
+ * Reference to a field of type 'StudyFocus'
+ */
+export type EnumStudyFocusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyFocus'>
+    
+
+
+/**
+ * Reference to a field of type 'StudyFocus[]'
+ */
+export type ListEnumStudyFocusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StudyFocus[]'>
     
 
 

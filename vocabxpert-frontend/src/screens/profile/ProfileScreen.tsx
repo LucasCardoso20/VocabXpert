@@ -85,7 +85,7 @@ export default function ProfileScreen() {
   const { t } = useTranslation(); // Adicionado o hook de tradução
 
   const { signOut } = useAuth();
-  const { profile, isLoadingProfile, refreshProfile } = useProfile();
+  const { profile, activeLanguage, isLoadingProfile, refreshProfile } = useProfile();
   const [customInterestText, setCustomInterestText] = useState('');
   const [isAddingCustomInterest, setIsAddingCustomInterest] = useState(false);
   const [displayName, setDisplayName] = useState('');
@@ -295,6 +295,15 @@ export default function ProfileScreen() {
             label={t('profile.manageLanguagesButton')}
             onPress={() => router.push('/languages')}
           />
+          {activeLanguage ? (
+            <ProfileRow
+              icon="flag"
+              tint={tints[3]}
+              label={t('goalChat.profileRow')}
+              value={activeLanguage.goal ?? t('goalChat.profileRowEmpty')}
+              onPress={() => router.push('/goal')}
+            />
+          ) : null}
           <ProfileRow
             icon="home"
             tint={tints[2]}

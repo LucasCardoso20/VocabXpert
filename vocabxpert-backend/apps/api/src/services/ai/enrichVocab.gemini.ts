@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { languageNameForPrompt } from "../../lib/languages.js";
 import { askGeminiForJson } from "./askGemini.js";
+import { goalLines } from "./goalLines.js";
 
 const EnrichSchema = z.object({
   translation: z.string().min(1).max(120),
@@ -12,6 +13,7 @@ function buildPrompt(input: {
   targetLanguage: string;
   word: string;
   level: string;
+  goal?: string | null;
 }) {
   return [
     "Return ONLY a valid JSON object. No markdown, no extra text.",
@@ -20,6 +22,7 @@ function buildPrompt(input: {
     `Target language: ${languageNameForPrompt(input.targetLanguage)}`,
     `Level: ${input.level}`,
     `Target word/term: ${JSON.stringify(input.word)}`,
+    ...goalLines(input.goal),
     "",
     "Rules:",
     "- translation must be in native language",
@@ -36,6 +39,7 @@ export async function enrichVocabViaGemini(input: {
   targetLanguage: string;
   word: string;
   level: string;
+  goal?: string | null;
 }) {
   return askGeminiForJson(buildPrompt(input), (value) => EnrichSchema.parse(value));
 }

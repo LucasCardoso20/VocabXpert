@@ -1,5 +1,5 @@
 /** Mesmos ids de APP_INTERESTS no app. */
-const APP_INTERESTS = [
+export const APP_INTERESTS = [
   "tv_series",
   "football",
   "volleyball",
@@ -26,6 +26,11 @@ export function interestKey(name: string) {
 export function readingInterests(names: string[]) {
   const keys = [...new Set(names.map(interestKey).filter(Boolean))];
   return keys.length > 0 ? keys : APP_INTERESTS;
+}
+
+/** Os assuntos do objetivo vêm primeiro: são eles que ganham texto antes. */
+export function readingSubjects(goalTopics: string[], interestNames: string[]) {
+  return [...new Set([...goalTopics.map(interestKey), ...readingInterests(interestNames)])];
 }
 
 /** O interesse com menos textos, para a biblioteca crescer variada. */
