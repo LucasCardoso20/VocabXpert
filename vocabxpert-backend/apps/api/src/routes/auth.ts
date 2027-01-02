@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from "fastify";
 import { z } from "zod";
 import { prisma } from "@vocabxpert/db";
+import { googleReturnPage } from "../services/auth/googleReturnPage.ts";
 import {
   availableEmail,
   findRegisteredUser,
@@ -12,6 +13,23 @@ const ClaimBodySchema = z.object({ legacyUserId: z.string().min(1).max(100) });
 const PLACEHOLDER_NAMES = ["Usuário", "Usuário Anônimo"];
 
 export const authRoutes: FastifyPluginAsync = async (app) => {
+  /**
+   * GET /auth/google/callback
+   *
+   * O Google só devolve o login para um endereço https. Esta página leva a
+   * resposta de volta ao app. O código sozinho não serve para entrar: o
+   * Firebase também exige a sessão que ficou no aparelho.
+   */
+  app.get("/auth/google/callback", { config: { auth: "public" } }, async (req, reply) => {
+    const query = new URL(req.url, "http://localhost").search;
+
+    return reply
+      .header("Cache-Control", "no-store")
+      .header("Referrer-Policy", "no-referrer")
+      .type("text/html; charset=utf-8")
+      .send(googleReturnPage(query));
+  });
+
   /** GET /auth/me: diz se a conta que entrou já tem usuário no banco. */
   app.get("/auth/me", { config: { auth: "account" } }, async (req) => {
     const user = await findRegisteredUser(req.account.uid);
