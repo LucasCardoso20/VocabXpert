@@ -189,12 +189,12 @@ export default function VocabListDetailScreen() {
         }}
       >
         <View style={{ flex: 1 }}>
-          <Text style={styles.word} numberOfLines={1}>
+          <Text style={styles.word} numberOfLines={3}>
             {item.word}
           </Text>
           {/* Correção para 'item.translation' is possibly 'null'. */}
           {!!item.translation && (
-            <Text style={styles.translation} numberOfLines={1}>
+            <Text style={styles.translation} numberOfLines={3}>
               {item.translation}
             </Text>
           )}

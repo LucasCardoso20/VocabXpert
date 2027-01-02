@@ -120,6 +120,9 @@ function isChoiceExercise(
   );
 }
 
+/** Acima disto o enunciado é uma frase, e a letra grande ocuparia a tela toda. */
+const LONG_PROMPT = 40;
+
 function getChoiceInstruction(type: ChoiceExerciseType, t: TranslateFn) {
   if (type === 'MULTIPLE_CHOICE_TRANSLATION') {
     return t('study.exercise.choiceInstruction.multipleChoice');
@@ -1014,7 +1017,13 @@ const unsupported =
                 </Text>
 
                 <View style={styles.hero}>
-                  <Text style={styles.heroText}>
+                  <Text
+                    style={[
+                      styles.heroText,
+                      getChoicePrompt(exercise.type, choicePayload, t).length > LONG_PROMPT &&
+                        styles.heroTextLong,
+                    ]}
+                  >
                     {getChoicePrompt(exercise.type, choicePayload, t)}
                   </Text>
                 </View>
@@ -1893,6 +1902,10 @@ const styles = StyleSheet.create({
     fontFamily: 'DM Sans Bold',
     fontSize: 30,
     textAlign: 'center',
+  },
+  heroTextLong: {
+    fontSize: 20,
+    lineHeight: 28,
   },
 
   options: {

@@ -58,7 +58,8 @@
   "wordReminders": {
     "title": "Daily words",
     "description": "Two notifications a day, around {{morning}} and {{evening}}, each with a word you are learning, its translation and an example.",
-    "noExample": "Tap to see the word."
+    "noExample": "Tap to see the word.",
+    "phraseTitle": "A sentence to remember"
   },
   "rootLayout": {
     "titles": {
@@ -123,7 +124,7 @@
   },
   "reading": {
     "back": "Back",
-    "hint": "Tap a word to see what it means.",
+    "hint": "Tap a word to see its meaning. Hold it to pick a passage.",
     "loadFailed": "Could not open the text.",
     "list": {
       "title": "Reading",
@@ -150,7 +151,14 @@
       "newList": "Create new list",
       "savedIn": "Saved in {{lists}}",
       "listsFailed": "Could not load your lists.",
-      "addFailed": "Could not add the word."
+      "addFailed": "Could not add to the list.",
+      "selectExcerpt": "Select passage",
+      "wholeSentence": "Whole sentence",
+      "wholeSentenceMeans": "The whole sentence means: {{translation}}"
+    },
+    "selection": {
+      "hint": "Tap the last word of the passage.",
+      "confirm": "See meaning"
     },
     "questions": {
       "title": "Exercises",

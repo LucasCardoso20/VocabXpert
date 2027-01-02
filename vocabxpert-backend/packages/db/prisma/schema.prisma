@@ -305,6 +305,16 @@ model ReadingGlossary {
   @@id([readingId, nativeLanguage])
 }
 
+// Tradução de cada frase de um texto, na ordem em que aparecem.
+model ReadingTranslation {
+  readingId      String
+  nativeLanguage String
+  sentences      String[]
+  createdAt      DateTime @default(now())
+
+  @@id([readingId, nativeLanguage])
+}
+
 // Texto cujos exercícios o usuário já fez. Refazer atualiza a nota.
 model ReadText {
   userId    String

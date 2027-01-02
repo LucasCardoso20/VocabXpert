@@ -283,6 +283,17 @@ export interface PrismaClient<in LogOpts extends Prisma.LogLevel = never, in out
         omit: OmitOpts;
     }>;
     /**
+     * `prisma.readingTranslation`: Exposes CRUD operations for the **ReadingTranslation** model.
+      * Example usage:
+      * ```ts
+      * // Fetch zero or more ReadingTranslations
+      * const readingTranslations = await prisma.readingTranslation.findMany()
+      * ```
+      */
+    get readingTranslation(): Prisma.ReadingTranslationDelegate<ExtArgs, {
+        omit: OmitOpts;
+    }>;
+    /**
      * `prisma.readText`: Exposes CRUD operations for the **ReadText** model.
       * Example usage:
       * ```ts

@@ -8,13 +8,22 @@ import {
   GlossaryResponseSchema,
   ReadingDetailSchema,
   ReadingListResponseSchema,
+  TranslateExcerptBodySchema,
+  TranslateExcerptResponseSchema,
 } from "../http/readings.js";
 import { getActiveLearningLanguage } from "../lib/active-learning-language.js";
 import { speechLocaleFor } from "../lib/languages.js";
 import { AiError } from "../services/ai/askGemini.js";
+import { translateExcerptViaGemini } from "../services/ai/translation.gemini.js";
 import { explainWordViaGemini } from "../services/ai/wordInContext.gemini.js";
 import { ENGLISH_TEXTS } from "../services/readings/englishTexts.js";
-import { findGlossary, isPreparingGlossary, prepareGlossary } from "../services/readings/glossary.js";
+import {
+  findGlossary,
+  findSavedIn,
+  findTranslations,
+  isPreparingGlossary,
+  prepareGlossary,
+} from "../services/readings/glossary.js";
 import { interestKey, leastCoveredInterest, readingInterests } from "../services/readings/interests.js";
 import { creationStatus, createText, findTexts, titlesAbout } from "../services/readings/library.js";
 import { segmentText } from "../services/readings/segmentText.js";
@@ -144,8 +153,12 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
     if (!text) return reply.code(404).send(READING_NOT_FOUND);
     if (!reader) return reply.code(409).send(NO_ACTIVE_LANGUAGE);
 
-    const glossary = await findGlossary(text, glossaryReader(req.userId, reader));
-    if (!glossary) prepareGlossary(text, reader.nativeLanguage);
+    const owner = glossaryReader(req.userId, reader);
+    const [glossary, translations] = await Promise.all([
+      findGlossary(text, owner),
+      findTranslations(text, owner),
+    ]);
+    if (!glossary || !translations) prepareGlossary(text, reader.nativeLanguage);
 
     return ReadingDetailSchema.parse({
       ...text,
@@ -153,6 +166,7 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
       paragraphs: text.paragraphs.map((paragraph) => segmentText(paragraph, text.language)),
       questions: text.questions.map(shuffleOptions),
       glossary,
+      translations,
     });
   });
 
@@ -169,9 +183,17 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
 
       // Lido antes da busca, para não perder um glossário que termine entre os dois.
       const preparing = isPreparingGlossary(text, reader.nativeLanguage);
-      const glossary = await findGlossary(text, glossaryReader(req.userId, reader));
+      const owner = glossaryReader(req.userId, reader);
+      const [glossary, translations] = await Promise.all([
+        findGlossary(text, owner),
+        findTranslations(text, owner),
+      ]);
 
-      return GlossaryResponseSchema.parse({ glossary, preparing: !glossary && preparing });
+      return GlossaryResponseSchema.parse({
+        glossary,
+        translations,
+        preparing: preparing && !(glossary && translations),
+      });
     }
   );
 
@@ -192,6 +214,34 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
     });
 
     return { ok: true };
+  });
+
+  // POST /readings/translate
+  // Tradução de um trecho escolhido no texto. Não salva nada.
+  app.post("/readings/translate", async (req, reply) => {
+    const body = TranslateExcerptBodySchema.safeParse(req.body);
+    if (!body.success) return reply.code(400).send(INVALID_BODY);
+
+    const reader = await getReader(req.userId);
+    if (!reader) return reply.code(409).send(NO_ACTIVE_LANGUAGE);
+
+    let translation;
+    try {
+      translation = await translateExcerptViaGemini({
+        ...body.data,
+        nativeLanguage: reader.nativeLanguage,
+        language: reader.activeLanguage.language,
+      });
+    } catch (err) {
+      req.log.error({ err }, "TRANSLATE_EXCERPT_FAILED");
+      return reply.code(502).send(aiUnavailable(err));
+    }
+
+    const savedIn = await findSavedIn([body.data.excerpt], glossaryReader(req.userId, reader));
+    return TranslateExcerptResponseSchema.parse({
+      translation,
+      savedIn: savedIn(body.data.excerpt),
+    });
   });
 
   // POST /readings/explain-word
@@ -219,7 +269,7 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
       return reply.code(502).send(aiUnavailable(err));
     }
 
-    const { word, wordNormalized } = wordFields(explained.word);
+    const { word } = wordFields(explained.word);
 
     // A frase do texto é o melhor exemplo, quando traz a palavra na forma que será salva.
     const examples =
@@ -227,20 +277,13 @@ export const readingsRoutes: FastifyPluginAsync = async (app) => {
         ? [sentence, ...explained.examples].slice(0, 3)
         : explained.examples;
 
-    const saved = await prisma.vocab.findMany({
-      where: {
-        userId: req.userId,
-        wordNormalized,
-        list: { learningLanguageId: activeLanguage.id },
-      },
-      select: { list: { select: { id: true, name: true, isDefault: true } } },
-    });
+    const savedIn = await findSavedIn([word], glossaryReader(req.userId, reader));
 
     return ExplainWordResponseSchema.parse({
       word,
       translation: explained.translation,
       examples,
-      savedIn: saved.map(({ list }) => list),
+      savedIn: savedIn(word),
     });
   });
 };

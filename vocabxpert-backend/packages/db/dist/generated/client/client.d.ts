@@ -97,6 +97,11 @@ export type ReadingText = Prisma.ReadingTextModel;
  */
 export type ReadingGlossary = Prisma.ReadingGlossaryModel;
 /**
+ * Model ReadingTranslation
+ *
+ */
+export type ReadingTranslation = Prisma.ReadingTranslationModel;
+/**
  * Model ReadText
  *
  */

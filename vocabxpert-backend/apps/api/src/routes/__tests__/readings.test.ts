@@ -5,6 +5,7 @@ let interests: string[];
 let stored: any[];
 let savedWords: any[];
 let glossaries: any[];
+let translations: any[];
 let readTexts: any[];
 
 (import.meta.jest as any).unstable_mockModule("@vocabxpert/db", () => ({
@@ -43,6 +44,11 @@ let readTexts: any[];
         glossaries.find((g) => g.readingId === where.readingId_nativeLanguage.readingId) ?? null,
       upsert: async ({ create }: any) => void glossaries.push(create),
     },
+    readingTranslation: {
+      findUnique: async ({ where }: any) =>
+        translations.find((g) => g.readingId === where.readingId_nativeLanguage.readingId) ?? null,
+      upsert: async ({ create }: any) => void translations.push(create),
+    },
     readText: {
       findMany: async () => readTexts,
       upsert: async ({ create }: any) => void readTexts.push(create),
@@ -72,6 +78,14 @@ function explainAll(prompt: string) {
   };
 }
 
+/** Tradução simulada: cada frase entre colchetes. */
+function translateAll(prompt: string) {
+  const line = prompt.split("\n").find((l) => l.startsWith("[{"))!;
+  return {
+    sentences: JSON.parse(line).map(({ id, text }: any) => ({ id, translation: `[${text}]` })),
+  };
+}
+
 describe("/readings", () => {
   const realFetch = globalThis.fetch;
   let app: FastifyInstance;
@@ -85,12 +99,17 @@ describe("/readings", () => {
     stored = [];
     savedWords = [];
     glossaries = [];
+    translations = [];
     readTexts = [];
     prompt = "";
 
     globalThis.fetch = (async (_url: unknown, init: { body: string }) => {
       prompt = JSON.parse(init.body).contents[0].parts[0].text;
-      const answer = prompt.includes("Explain every listed word") ? explainAll(prompt) : aiAnswer;
+      const answer = prompt.includes("Explain every listed word")
+        ? explainAll(prompt)
+        : prompt.includes("Translate every sentence")
+          ? translateAll(prompt)
+          : aiAnswer;
       if (!answer) return Response.json({}, { status: 403 });
       return Response.json({
         candidates: [{ content: { parts: [{ text: JSON.stringify(answer) }] } }],
@@ -176,10 +195,22 @@ describe("/readings", () => {
     const first = (await app.inject("/readings/en-music-beginner")).json();
     expect(first.glossary).toBeNull();
 
-    await until(() => glossaries.length === 1);
+    await until(() => glossaries.length === 1 && translations.length === 1);
+    const sentence = first.paragraphs[0][0].text;
+    savedWords = [
+      { wordNormalized: sentence.toLowerCase(), list: { id: "1", name: "Frases", isDefault: false } },
+    ];
+
     const res = (await app.inject("/readings/en-music-beginner/glossary")).json();
     expect(res.preparing).toBe(false);
     expect(res.glossary["0-0-0"].translation).toBe("every!");
+    expect(res.translations.map((p: any) => p.length)).toEqual(
+      first.paragraphs.map((p: any) => p.length)
+    );
+    expect(res.translations[0][0]).toEqual({
+      translation: `[${sentence}]`,
+      savedIn: [{ id: "1", name: "Frases", isDefault: false }],
+    });
   });
 
   it("marca o texto como lido depois dos exercícios", async () => {
@@ -206,6 +237,18 @@ describe("/readings", () => {
       examples: ["Never give up!", "a", "b"],
       savedIn: [{ id: "1", name: "Verbos", isDefault: false }],
     });
+  });
+
+  it("traduz um trecho e avisa quando a IA não responde", async () => {
+    const payload = { excerpt: "give up now", sentence: "Never give up now!" };
+    aiAnswer = { translation: "desistir agora" };
+    expect((await post("/readings/translate", payload)).json()).toEqual({
+      translation: "desistir agora",
+      savedIn: [],
+    });
+
+    aiAnswer = null;
+    expect((await post("/readings/translate", payload)).statusCode).toBe(502);
   });
 
   it("recusa quem não tem idioma ativo e um texto que não existe", async () => {

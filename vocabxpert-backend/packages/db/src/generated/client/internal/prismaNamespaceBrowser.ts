@@ -66,6 +66,7 @@ export const ModelName = {
   StudyAttempt: 'StudyAttempt',
   ReadingText: 'ReadingText',
   ReadingGlossary: 'ReadingGlossary',
+  ReadingTranslation: 'ReadingTranslation',
   ReadText: 'ReadText'
 } as const
 
@@ -278,6 +279,16 @@ export const ReadingGlossaryScalarFieldEnum = {
 } as const
 
 export type ReadingGlossaryScalarFieldEnum = (typeof ReadingGlossaryScalarFieldEnum)[keyof typeof ReadingGlossaryScalarFieldEnum]
+
+
+export const ReadingTranslationScalarFieldEnum = {
+  readingId: 'readingId',
+  nativeLanguage: 'nativeLanguage',
+  sentences: 'sentences',
+  createdAt: 'createdAt'
+} as const
+
+export type ReadingTranslationScalarFieldEnum = (typeof ReadingTranslationScalarFieldEnum)[keyof typeof ReadingTranslationScalarFieldEnum]
 
 
 export const ReadTextScalarFieldEnum = {

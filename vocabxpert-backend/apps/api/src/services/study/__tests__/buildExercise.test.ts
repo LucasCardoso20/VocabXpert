@@ -175,3 +175,34 @@ describe('correção em idiomas sem espaços', () => {
     expect(evaluate('DICTATION', en, { text: 'apart of it' })).toBe('INCORRECT');
   });
 });
+
+describe('frases longas salvas da leitura', () => {
+  const phrase = vocab('Mi perro duerme en casa por la noche.', 'Meu cachorro dorme em casa à noite.');
+  const other = vocab('Mañana vamos a la playa con Ana.', 'Amanhã vamos à praia com a Ana.');
+
+  it('só usa exercícios que fazem sentido para uma frase', () => {
+    const allowed = ['MULTIPLE_CHOICE_TRANSLATION', 'WORD_ORDER', 'DICTATION'];
+    for (let i = 0; i < 40; i++) expect(allowed).toContain(build({ vocab: phrase }).type);
+    expect(build({ vocab: phrase, others: [], exerciseType: 'FLASHCARD' }).type).toBe('DICTATION');
+  });
+
+  it('ordena e dita a própria frase', () => {
+    expect(build({ vocab: phrase, exerciseType: 'WORD_ORDER' }).payload.targetSentence).toBe(phrase.word);
+    expect(build({ vocab: phrase, exerciseType: 'DICTATION' }).payload.textToDictate).toBe(phrase.word);
+  });
+
+  it('não mistura frases com palavras quando há opções parecidas', () => {
+    const { payload } = build({
+      others: [...spanish.others, other],
+      exerciseType: 'MULTIPLE_CHOICE_TRANSLATION',
+    });
+    expect(payload.options).not.toContain(other.translation);
+    const pairs = build({ others: [other, ...spanish.others], exerciseType: 'MATCH' }).payload.pairs;
+    expect(pairs.map((p: any) => p.word)).not.toContain(other.word);
+  });
+
+  it('não deixa uma lacuna sem contexto', () => {
+    const short = vocab('Me gusta.', 'Eu gosto.', 'Me gusta.');
+    expect(build({ vocab: short, exerciseType: 'CLOZE' }).type).not.toBe('CLOZE');
+  });
+});
