@@ -157,6 +157,11 @@
       "check": "Check answers",
       "restart": "Try again",
       "score": "You got {{score}} out of {{total}}."
+    },
+    "results": {
+      "completed": "Reading complete!",
+      "mistakes": "Mistakes",
+      "review": "See corrections"
     }
   },
   "vocabListDetail": {
