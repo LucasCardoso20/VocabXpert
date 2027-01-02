@@ -1,5 +1,11 @@
 {
   "auth": {
+    "google": {
+      "or": "或",
+      "continue": "使用 Google 继续",
+      "passwordNeeded": "该邮箱已有使用密码的账号。请先用密码登录一次，即可将 Google 关联到同一账号。",
+      "notConfigured": "Google 登录暂不可用，请使用邮箱和密码。"
+    },
     "signIn": {
       "title": "登录",
       "subtitle": "登录后可在任何设备上查看你的单词。",
@@ -41,7 +47,7 @@
       "invalidEmail": "请输入有效的邮箱。",
       "weakPassword": "请使用至少 6 个字符的更强密码。",
       "emailInUse": "该邮箱已有账号，请尝试登录。",
-      "wrongCredentials": "邮箱或密码错误。",
+      "wrongCredentials": "邮箱或密码错误。如果你以前用 Google 登录过，请使用 Google 按钮。",
       "tooManyAttempts": "尝试次数过多。请等几分钟再试。",
       "disabled": "该账号已被停用。",
       "sessionExpired": "登录已过期，请重新登录。",
@@ -50,6 +56,10 @@
       "notConfigured": "Firebase 中尚未配置登录。",
       "unknown": "出了点问题，请重试。"
     }
+  },
+  "notFound": {
+    "title": "找不到页面",
+    "goHome": "前往主页"
   },
   "serverWake": {
     "title": "正在唤醒服务器…",
@@ -157,6 +167,207 @@
       "check": "核对答案",
       "restart": "重做",
       "score": "共 {{total}} 题，你答对了 {{score}} 题。"
+    },
+    "results": {
+      "completed": "阅读完成！",
+      "mistakes": "错题",
+      "review": "查看订正"
+    }
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "听发音",
+      "tabs": {
+        "examples": "例句",
+        "notes": "笔记"
+      },
+      "practiceWord": "练习这个单词",
+      "errors": {
+        "loadFailed": "无法加载这个单词。",
+        "notFound": "找不到单词。"
+      },
+      "retry": "重试",
+      "noExamples": "还没有例句。",
+      "noNotes": "还没有笔记。"
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "正在加载练习...",
+      "finishTitle": "学习完成！",
+      "finishText": "你已完成本次学习的所有练习。",
+      "noExerciseAvailable": "没有可用的练习。",
+      "endSessionButton": "结束学习",
+      "checkAnswer": "检查答案",
+      "nextExercise": "下一题",
+      "score": "得分：{{score}}%",
+      "nextReviewDate": "下次复习：{{date}}",
+      "reviewSoon": "你很快会再次见到这个单词。",
+      "choiceInstruction": {
+        "multipleChoice": "选择正确的翻译",
+        "cloze": "补全句子",
+        "chooseExample": "选择正确的例句"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "单词不可用",
+        "sentenceUnavailable": "句子不可用",
+        "chooseExampleWithWord": "哪个句子正确使用了“{{word}}”？",
+        "chooseExampleDefault": "哪个句子正确使用了这个单词？"
+      },
+      "choice": {
+        "optionsUnavailable": "此练习的选项不可用。"
+      },
+      "label": {
+        "flashcard": "抽认卡",
+        "multipleChoice": "选择题",
+        "cloze": "填空",
+        "chooseExample": "选择例句",
+        "wordOrder": "单词排序",
+        "match": "配对",
+        "dictation": "听写",
+        "createSentence": "造句",
+        "default": "练习"
+      },
+      "verdict": {
+        "correct": "正确！",
+        "partial": "就差一点！",
+        "incorrect": "不正确",
+        "unavailable": "结果不可用"
+      },
+      "nextReview": {
+        "pending": "待定",
+        "invalid": "无效日期"
+      },
+      "direction": {
+        "wordToTranslation": "单词 → 翻译",
+        "translationToWord": "翻译 → 单词"
+      },
+      "unsupported": {
+        "title": "练习不可用",
+        "description1": "本应用尚不支持此类练习：",
+        "description2": "请结束本次学习，换一种形式重新开始。"
+      },
+      "flashcard": {
+        "eyebrow": "翻译是什么？",
+        "defaultWord": "单词",
+        "placeholder": "输入你的答案"
+      },
+      "dictation": {
+        "eyebrow": "听写练习",
+        "audioTitle": "仔细听",
+        "audioDescription": "点按收听，并写下你听到的内容。",
+        "speedLabel": "速度",
+        "speedNormal": "正常",
+        "speedSlow": "慢速",
+        "replay": "播放",
+        "skip": "我现在不方便听",
+        "skipping": "正在跳过...",
+        "hint": "提示：{{hint}}",
+        "placeholder": "写下你听到的内容",
+        "correctAnswerTitle": "正确答案"
+      },
+      "createSentence": {
+        "eyebrow": "用这个单词造句",
+        "defaultWord": "单词",
+        "requirementUseWord": "在句子中使用这个单词",
+        "requirementMinWords_one": "至少写 {{count}} 个单词",
+        "requirementMinWords_other": "至少写 {{count}} 个单词",
+        "requirementLanguage": "用你正在学的语言书写",
+        "placeholder": "写下你的句子",
+        "wordCount": "个单词",
+        "correctionTitle": "修改后的句子",
+        "issuesTitle": "可改进之处"
+      },
+      "wordOrder": {
+        "eyebrow": "组成句子",
+        "instruction": "点按单词，按正确顺序排列。",
+        "emptyText": "你的句子会显示在这里",
+        "availableLabel": "可用的单词",
+        "correctionTitle": "订正",
+        "correctionDescription": "绿色表示位置正确的单词，红色表示位置错误的单词。",
+        "correctAnswerTitle": "正确的句子"
+      },
+      "match": {
+        "eyebrow": "完成配对",
+        "instruction": "先点按一个单词，再点按它的翻译。",
+        "pairsUnavailable": "此练习的配对不可用。",
+        "wordsColumn": "单词",
+        "translationsColumn": "翻译",
+        "progress": "已完成 {{matched}}/{{total}} 组配对",
+        "correctionTitle": "配对订正",
+        "correctionDescription": "查看每个单词的正确翻译。",
+        "yourAnswer": "你的答案：",
+        "notMatched": "未配对",
+        "correctAnswer": "正确：{{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "找不到学习记录。",
+        "initialExerciseNotFound": "找不到第一个练习。",
+        "loadExerciseFailed": "无法加载练习。",
+        "dictationTextMissing": "听写文本不可用。",
+        "dictationLocaleMissing": "听写语言不可用。",
+        "dictationPlaybackFailed": "无法播放音频。",
+        "matchPairsNotLoaded": "配对未能加载。",
+        "typeNotAvailable": "{{type}} 类型的练习尚不可用。",
+        "invalidResponseShape": "答案格式不符合要求。",
+        "exerciseNotFound": "找不到练习。",
+        "evaluateFailed": "无法检查你的答案，请重试。",
+        "nextExerciseFailed": "无法加载下一题。",
+        "skipFailed": "无法跳过练习。"
+      },
+      "alerts": {
+        "chooseAnswerTitle": "选择一个答案",
+        "chooseAnswerMessage": "检查前请先选择一个选项。",
+        "typeAnswerTitle": "输入答案",
+        "typeAnswerMessage": "检查前请先写下答案。",
+        "buildSentenceTitle": "组成句子",
+        "buildSentenceMessage": "检查前请点按单词组成句子。",
+        "incompleteSentenceTitle": "句子不完整",
+        "incompleteSentenceMessage": "请使用所有可用的单词。",
+        "completeAllPairsTitle": "还有未配对的",
+        "completeAllPairsMessage": "检查前请完成所有配对。",
+        "typeWhatYouHeardTitle": "写下你听到的内容",
+        "typeWhatYouHeardMessage": "检查前请输入音频中的句子。",
+        "writeSentenceTitle": "写一个句子",
+        "writeSentenceMessage": "检查前请用这个单词造句。",
+        "endSessionTitle": "结束学习？",
+        "endSessionMessage": "你可以随时开始新的学习。",
+        "continueStudying": "继续学习",
+        "endSessionConfirm": "结束"
+      }
+    },
+    "results": {
+      "preparing": "正在准备结果...",
+      "unavailableTitle": "结果不可用",
+      "unavailableText": "无法加载本次学习的结果。",
+      "sessionCompleted": "学习完成！",
+      "performanceLabel": "表现",
+      "performance": {
+        "excellent": "太棒了！",
+        "veryGood": "非常好！",
+        "goodProgress": "进步不错！",
+        "keepPracticing": "继续练习！"
+      },
+      "metrics": {
+        "answered": "已答",
+        "duration": "用时",
+        "known": "答对",
+        "review": "待复习"
+      },
+      "correct": "正确",
+      "partial": "部分正确",
+      "incorrect": "错误",
+      "skipped": "已跳过",
+      "exercisesPracticed": "已做的练习",
+      "exercisesSkipped": "已跳过的练习",
+      "timesCount_one": "{{count}} 次",
+      "timesCount_other": "{{count}} 次",
+      "viewReviews": "查看复习",
+      "studyAgain": "再学一次",
+      "backToHome": "返回主页",
+      "details": "查看详情",
+      "finish": "完成",
+      "goodbye": "今天已经很棒了。明天见！"
     }
   },
   "vocabListDetail": {
@@ -505,202 +716,6 @@
     "startButton": "开始练习",
     "more": "练习类型"
   },
-  "vocab": {
-    "detail": {
-      "listenPronunciation": "听发音",
-      "tabs": {
-        "examples": "例句",
-        "notes": "笔记"
-      },
-      "practiceWord": "练习这个单词",
-      "errors": {
-        "loadFailed": "无法加载这个单词。",
-        "notFound": "找不到单词。"
-      },
-      "retry": "重试",
-      "noExamples": "还没有例句。",
-      "noNotes": "还没有笔记。"
-    }
-  },
-  "study": {
-    "exercise": {
-      "loadingText": "正在加载练习...",
-      "finishTitle": "学习完成！",
-      "finishText": "你已完成本次学习的所有练习。",
-      "noExerciseAvailable": "没有可用的练习。",
-      "endSessionButton": "结束学习",
-      "checkAnswer": "检查答案",
-      "nextExercise": "下一题",
-      "score": "得分：{{score}}%",
-      "nextReviewDate": "下次复习：{{date}}",
-      "reviewSoon": "你很快会再次见到这个单词。",
-      "choiceInstruction": {
-        "multipleChoice": "选择正确的翻译",
-        "cloze": "补全句子",
-        "chooseExample": "选择正确的例句"
-      },
-      "choicePrompt": {
-        "wordUnavailable": "单词不可用",
-        "sentenceUnavailable": "句子不可用",
-        "chooseExampleWithWord": "哪个句子正确使用了“{{word}}”？",
-        "chooseExampleDefault": "哪个句子正确使用了这个单词？"
-      },
-      "choice": {
-        "optionsUnavailable": "此练习的选项不可用。"
-      },
-      "label": {
-        "flashcard": "抽认卡",
-        "multipleChoice": "选择题",
-        "cloze": "填空",
-        "chooseExample": "选择例句",
-        "wordOrder": "单词排序",
-        "match": "配对",
-        "dictation": "听写",
-        "createSentence": "造句",
-        "default": "练习"
-      },
-      "verdict": {
-        "correct": "正确！",
-        "partial": "就差一点！",
-        "incorrect": "不正确",
-        "unavailable": "结果不可用"
-      },
-      "nextReview": {
-        "pending": "待定",
-        "invalid": "无效日期"
-      },
-      "direction": {
-        "wordToTranslation": "单词 → 翻译",
-        "translationToWord": "翻译 → 单词"
-      },
-      "unsupported": {
-        "title": "练习不可用",
-        "description1": "本应用尚不支持此类练习：",
-        "description2": "请结束本次学习，换一种形式重新开始。"
-      },
-      "flashcard": {
-        "eyebrow": "翻译是什么？",
-        "defaultWord": "单词",
-        "placeholder": "输入你的答案"
-      },
-      "dictation": {
-        "eyebrow": "听写练习",
-        "audioTitle": "仔细听",
-        "audioDescription": "点按收听，并写下你听到的内容。",
-        "speedLabel": "速度",
-        "speedNormal": "正常",
-        "speedSlow": "慢速",
-        "replay": "播放",
-        "skip": "我现在不方便听",
-        "skipping": "正在跳过...",
-        "hint": "提示：{{hint}}",
-        "placeholder": "写下你听到的内容",
-        "correctAnswerTitle": "正确答案"
-      },
-      "createSentence": {
-        "eyebrow": "用这个单词造句",
-        "defaultWord": "单词",
-        "requirementUseWord": "在句子中使用这个单词",
-        "requirementMinWords_one": "至少写 {{count}} 个单词",
-        "requirementMinWords_other": "至少写 {{count}} 个单词",
-        "requirementLanguage": "用你正在学的语言书写",
-        "placeholder": "写下你的句子",
-        "wordCount": "个单词",
-        "correctionTitle": "修改后的句子",
-        "issuesTitle": "可改进之处"
-      },
-      "wordOrder": {
-        "eyebrow": "组成句子",
-        "instruction": "点按单词，按正确顺序排列。",
-        "emptyText": "你的句子会显示在这里",
-        "availableLabel": "可用的单词",
-        "correctionTitle": "订正",
-        "correctionDescription": "绿色表示位置正确的单词，红色表示位置错误的单词。",
-        "correctAnswerTitle": "正确的句子"
-      },
-      "match": {
-        "eyebrow": "完成配对",
-        "instruction": "先点按一个单词，再点按它的翻译。",
-        "pairsUnavailable": "此练习的配对不可用。",
-        "wordsColumn": "单词",
-        "translationsColumn": "翻译",
-        "progress": "已完成 {{matched}}/{{total}} 组配对",
-        "correctionTitle": "配对订正",
-        "correctionDescription": "查看每个单词的正确翻译。",
-        "yourAnswer": "你的答案：",
-        "notMatched": "未配对",
-        "correctAnswer": "正确：{{translation}}"
-      },
-      "errors": {
-        "sessionNotFound": "找不到学习记录。",
-        "initialExerciseNotFound": "找不到第一个练习。",
-        "loadExerciseFailed": "无法加载练习。",
-        "dictationTextMissing": "听写文本不可用。",
-        "dictationLocaleMissing": "听写语言不可用。",
-        "dictationPlaybackFailed": "无法播放音频。",
-        "matchPairsNotLoaded": "配对未能加载。",
-        "typeNotAvailable": "{{type}} 类型的练习尚不可用。",
-        "invalidResponseShape": "答案格式不符合要求。",
-        "exerciseNotFound": "找不到练习。",
-        "evaluateFailed": "无法检查你的答案，请重试。",
-        "nextExerciseFailed": "无法加载下一题。",
-        "skipFailed": "无法跳过练习。"
-      },
-      "alerts": {
-        "chooseAnswerTitle": "选择一个答案",
-        "chooseAnswerMessage": "检查前请先选择一个选项。",
-        "typeAnswerTitle": "输入答案",
-        "typeAnswerMessage": "检查前请先写下答案。",
-        "buildSentenceTitle": "组成句子",
-        "buildSentenceMessage": "检查前请点按单词组成句子。",
-        "incompleteSentenceTitle": "句子不完整",
-        "incompleteSentenceMessage": "请使用所有可用的单词。",
-        "completeAllPairsTitle": "还有未配对的",
-        "completeAllPairsMessage": "检查前请完成所有配对。",
-        "typeWhatYouHeardTitle": "写下你听到的内容",
-        "typeWhatYouHeardMessage": "检查前请输入音频中的句子。",
-        "writeSentenceTitle": "写一个句子",
-        "writeSentenceMessage": "检查前请用这个单词造句。",
-        "endSessionTitle": "结束学习？",
-        "endSessionMessage": "你可以随时开始新的学习。",
-        "continueStudying": "继续学习",
-        "endSessionConfirm": "结束"
-      }
-    },
-    "results": {
-      "preparing": "正在准备结果...",
-      "unavailableTitle": "结果不可用",
-      "unavailableText": "无法加载本次学习的结果。",
-      "sessionCompleted": "学习完成！",
-      "performanceLabel": "表现",
-      "performance": {
-        "excellent": "太棒了！",
-        "veryGood": "非常好！",
-        "goodProgress": "进步不错！",
-        "keepPracticing": "继续练习！"
-      },
-      "metrics": {
-        "answered": "已答",
-        "duration": "用时",
-        "known": "答对",
-        "review": "待复习"
-      },
-      "correct": "正确",
-      "partial": "部分正确",
-      "incorrect": "错误",
-      "skipped": "已跳过",
-      "exercisesPracticed": "已做的练习",
-      "exercisesSkipped": "已跳过的练习",
-      "timesCount_one": "{{count}} 次",
-      "timesCount_other": "{{count}} 次",
-      "viewReviews": "查看复习",
-      "studyAgain": "再学一次",
-      "backToHome": "返回主页",
-      "details": "查看详情",
-      "finish": "完成",
-      "goodbye": "今天已经很棒了。明天见！"
-    }
-  },
   "onboarding": {
     "common": {
       "continueButton": "继续"
@@ -844,8 +859,49 @@
       "customText": "按你的方式"
     }
   },
-  "notFound": {
-    "title": "找不到页面",
-    "goHome": "前往主页"
+  "goalChat": {
+    "opening": "你好，我是 Vox！你为什么想学这门语言？我想让应用更适合你。",
+    "reasons": {
+      "work": "为了工作",
+      "travel": "为了旅行",
+      "study": "为了学习或考试",
+      "living": "为了在国外生活",
+      "culture": "为了看剧、听音乐和读书",
+      "people": "为了和在乎的人交流"
+    },
+    "focusQuestion": "明白了！你最想做到什么？",
+    "focusOptions": {
+      "SPEAKING": "开口说",
+      "LISTENING": "听懂内容",
+      "READING": "阅读",
+      "WRITING": "写作",
+      "BALANCED": "各方面都学一点"
+    },
+    "closing": "好的！我会据此选择你的学习内容。",
+    "placeholder": "用自己的话写",
+    "send": "发送",
+    "thinking": "Vox 正在思考",
+    "privacy": "你的回答会发送给 Google 的 AI。请勿填写姓名、联系方式或个人信息。",
+    "skip": "跳过对话",
+    "finish": "我说完了",
+    "restart": "重新对话",
+    "save": "保存目标",
+    "saveError": "无法保存你的目标，请重试。",
+    "plan": {
+      "title": "你的计划",
+      "topics": "阅读文章",
+      "words": "单词和例句",
+      "wordsText": "与你的目标相关",
+      "exercises": "练习",
+      "focus": {
+        "SPEAKING": "更多自己造句和听写",
+        "LISTENING": "更多听写，锻炼听力",
+        "READING": "更多阅读和填空句子",
+        "WRITING": "更多写句子和排序",
+        "BALANCED": "每种类型都来一点"
+      }
+    },
+    "profileRow": "我的目标",
+    "profileRowEmpty": "告诉 Vox 你为什么想学"
   }
 }

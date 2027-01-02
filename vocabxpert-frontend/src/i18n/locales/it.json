@@ -1,5 +1,11 @@
 {
   "auth": {
+    "google": {
+      "or": "o",
+      "continue": "Continua con Google",
+      "passwordNeeded": "Questa email ha già un account con password. Accedi una volta con la password per collegare Google allo stesso account.",
+      "notConfigured": "L'accesso con Google non è ancora disponibile. Usa email e password."
+    },
     "signIn": {
       "title": "Accedi",
       "subtitle": "Accedi per vedere le tue parole su qualsiasi dispositivo.",
@@ -41,7 +47,7 @@
       "invalidEmail": "Scrivi un'email valida.",
       "weakPassword": "Usa una password più sicura, di almeno 6 caratteri.",
       "emailInUse": "Esiste già un account con questa email. Prova ad accedere.",
-      "wrongCredentials": "Email o password errata.",
+      "wrongCredentials": "Email o password errata. Se hai già effettuato l'accesso con Google, usa il pulsante Google.",
       "tooManyAttempts": "Troppi tentativi. Aspetta qualche minuto e riprova.",
       "disabled": "Questo account è stato disattivato.",
       "sessionExpired": "La sessione è scaduta. Accedi di nuovo.",
@@ -50,6 +56,10 @@
       "notConfigured": "L'accesso non è ancora configurato in Firebase.",
       "unknown": "Qualcosa è andato storto. Riprova."
     }
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "goHome": "Vai alla home"
   },
   "serverWake": {
     "title": "Riattivazione del server…",
@@ -157,6 +167,207 @@
       "check": "Controlla le risposte",
       "restart": "Rifai",
       "score": "Hai indovinato {{score}} su {{total}}."
+    },
+    "results": {
+      "completed": "Lettura completata!",
+      "mistakes": "Errori",
+      "review": "Vedi le correzioni"
+    }
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "Ascolta la pronuncia",
+      "tabs": {
+        "examples": "Esempi",
+        "notes": "Note"
+      },
+      "practiceWord": "Esercita questa parola",
+      "errors": {
+        "loadFailed": "Impossibile caricare questa parola.",
+        "notFound": "Parola non trovata."
+      },
+      "retry": "Riprova",
+      "noExamples": "Ancora nessun esempio.",
+      "noNotes": "Ancora nessuna nota."
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "Caricamento esercizio...",
+      "finishTitle": "Sessione completata!",
+      "finishText": "Hai finito tutti gli esercizi di questa sessione.",
+      "noExerciseAvailable": "Nessun esercizio disponibile.",
+      "endSessionButton": "Termina sessione",
+      "checkAnswer": "Verifica risposta",
+      "nextExercise": "Prossimo esercizio",
+      "score": "Punteggio: {{score}}%",
+      "nextReviewDate": "Prossimo ripasso: {{date}}",
+      "reviewSoon": "Rivedrai presto questa parola.",
+      "choiceInstruction": {
+        "multipleChoice": "Scegli la traduzione corretta",
+        "cloze": "Completa la frase",
+        "chooseExample": "Scegli l'esempio corretto"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "Parola non disponibile",
+        "sentenceUnavailable": "Frase non disponibile",
+        "chooseExampleWithWord": "Quale frase usa correttamente \"{{word}}\"?",
+        "chooseExampleDefault": "Quale frase usa correttamente la parola?"
+      },
+      "choice": {
+        "optionsUnavailable": "Le opzioni di questo esercizio non sono disponibili."
+      },
+      "label": {
+        "flashcard": "Flashcard",
+        "multipleChoice": "Scelta multipla",
+        "cloze": "Riempi gli spazi",
+        "chooseExample": "Scegli l'esempio",
+        "wordOrder": "Ordine delle parole",
+        "match": "Abbina",
+        "dictation": "Dettato",
+        "createSentence": "Crea una frase",
+        "default": "Esercizio"
+      },
+      "verdict": {
+        "correct": "Corretto!",
+        "partial": "Ci sei quasi!",
+        "incorrect": "Sbagliato",
+        "unavailable": "Risultato non disponibile"
+      },
+      "nextReview": {
+        "pending": "da definire",
+        "invalid": "data non valida"
+      },
+      "direction": {
+        "wordToTranslation": "Parola → Traduzione",
+        "translationToWord": "Traduzione → Parola"
+      },
+      "unsupported": {
+        "title": "Esercizio non disponibile",
+        "description1": "L'app non supporta ancora questo tipo di esercizio:",
+        "description2": "Termina la sessione e iniziane un'altra con un formato diverso."
+      },
+      "flashcard": {
+        "eyebrow": "Qual è la traduzione?",
+        "defaultWord": "Parola",
+        "placeholder": "Scrivi la tua risposta"
+      },
+      "dictation": {
+        "eyebrow": "Ascolta e scrivi",
+        "audioTitle": "Ascolta con attenzione",
+        "audioDescription": "Tocca per ascoltare e scrivi quello che senti.",
+        "speedLabel": "Velocità",
+        "speedNormal": "Normale",
+        "speedSlow": "Lenta",
+        "replay": "Ascolta",
+        "skip": "Ora non posso ascoltare",
+        "skipping": "Salto in corso...",
+        "hint": "Suggerimento: {{hint}}",
+        "placeholder": "Scrivi quello che hai sentito",
+        "correctAnswerTitle": "Risposta corretta"
+      },
+      "createSentence": {
+        "eyebrow": "Crea una frase con la parola",
+        "defaultWord": "Parola",
+        "requirementUseWord": "Usa la parola nella frase",
+        "requirementMinWords_one": "Scrivi almeno {{count}} parola",
+        "requirementMinWords_other": "Scrivi almeno {{count}} parole",
+        "requirementLanguage": "Scrivi nella lingua che stai imparando",
+        "placeholder": "Scrivi la tua frase",
+        "wordCount": "parola/e",
+        "correctionTitle": "Correzione della frase",
+        "issuesTitle": "Cosa migliorare"
+      },
+      "wordOrder": {
+        "eyebrow": "Componi la frase",
+        "instruction": "Tocca le parole per metterle nell'ordine giusto.",
+        "emptyText": "La tua frase apparirà qui",
+        "availableLabel": "Parole disponibili",
+        "correctionTitle": "Correzione",
+        "correctionDescription": "In verde le parole al posto giusto. In rosso quelle fuori posto.",
+        "correctAnswerTitle": "Frase corretta"
+      },
+      "match": {
+        "eyebrow": "Abbina le coppie",
+        "instruction": "Tocca una parola e poi la sua traduzione.",
+        "pairsUnavailable": "Le coppie di questo esercizio non sono disponibili.",
+        "wordsColumn": "Parole",
+        "translationsColumn": "Traduzioni",
+        "progress": "{{matched}} coppie formate su {{total}}",
+        "correctionTitle": "Correzione delle coppie",
+        "correctionDescription": "Guarda la traduzione corretta di ogni parola.",
+        "yourAnswer": "La tua risposta:",
+        "notMatched": "non abbinata",
+        "correctAnswer": "Corretto: {{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "Sessione di studio non trovata.",
+        "initialExerciseNotFound": "Impossibile trovare il primo esercizio.",
+        "loadExerciseFailed": "Impossibile caricare l'esercizio.",
+        "dictationTextMissing": "Il testo del dettato non è disponibile.",
+        "dictationLocaleMissing": "La lingua del dettato non è disponibile.",
+        "dictationPlaybackFailed": "Impossibile riprodurre l'audio.",
+        "matchPairsNotLoaded": "Le coppie non sono state caricate.",
+        "typeNotAvailable": "L'esercizio di tipo {{type}} non è ancora disponibile.",
+        "invalidResponseShape": "La risposta non è nel formato previsto.",
+        "exerciseNotFound": "Esercizio non trovato.",
+        "evaluateFailed": "Impossibile valutare la risposta. Riprova.",
+        "nextExerciseFailed": "Impossibile caricare il prossimo esercizio.",
+        "skipFailed": "Impossibile saltare l'esercizio."
+      },
+      "alerts": {
+        "chooseAnswerTitle": "Scegli una risposta",
+        "chooseAnswerMessage": "Seleziona un'opzione prima di verificare.",
+        "typeAnswerTitle": "Scrivi una risposta",
+        "typeAnswerMessage": "Scrivi la tua risposta prima di verificare.",
+        "buildSentenceTitle": "Componi la frase",
+        "buildSentenceMessage": "Tocca le parole per comporre la frase prima di verificare.",
+        "incompleteSentenceTitle": "Frase incompleta",
+        "incompleteSentenceMessage": "Usa tutte le parole disponibili.",
+        "completeAllPairsTitle": "Mancano delle coppie",
+        "completeAllPairsMessage": "Abbina tutte le coppie prima di verificare.",
+        "typeWhatYouHeardTitle": "Scrivi quello che hai sentito",
+        "typeWhatYouHeardMessage": "Scrivi la frase dell'audio prima di verificare.",
+        "writeSentenceTitle": "Scrivi una frase",
+        "writeSentenceMessage": "Crea una frase con la parola prima di verificare.",
+        "endSessionTitle": "Terminare la sessione?",
+        "endSessionMessage": "Puoi iniziarne un'altra quando vuoi.",
+        "continueStudying": "Continua a studiare",
+        "endSessionConfirm": "Termina"
+      }
+    },
+    "results": {
+      "preparing": "Preparazione dei risultati...",
+      "unavailableTitle": "Risultati non disponibili",
+      "unavailableText": "Impossibile caricare i risultati di questa sessione.",
+      "sessionCompleted": "Sessione completata!",
+      "performanceLabel": "Rendimento",
+      "performance": {
+        "excellent": "Eccellente!",
+        "veryGood": "Molto bene!",
+        "goodProgress": "Buoni progressi!",
+        "keepPracticing": "Continua a esercitarti!"
+      },
+      "metrics": {
+        "answered": "Risposte date",
+        "duration": "Durata",
+        "known": "Giuste",
+        "review": "Da ripassare"
+      },
+      "correct": "Corretti",
+      "partial": "Parziali",
+      "incorrect": "Sbagliati",
+      "skipped": "Saltati",
+      "exercisesPracticed": "Esercizi svolti",
+      "exercisesSkipped": "Esercizi saltati",
+      "timesCount_one": "{{count}} volta",
+      "timesCount_other": "{{count}} volte",
+      "viewReviews": "Vedi ripassi",
+      "studyAgain": "Studia di nuovo",
+      "backToHome": "Torna alla home",
+      "details": "Vedi dettagli",
+      "finish": "Fine",
+      "goodbye": "Per oggi va benissimo così. A domani!"
     }
   },
   "vocabListDetail": {
@@ -505,202 +716,6 @@
     "startButton": "Inizia allenamento",
     "more": "Tipo di esercizio"
   },
-  "vocab": {
-    "detail": {
-      "listenPronunciation": "Ascolta la pronuncia",
-      "tabs": {
-        "examples": "Esempi",
-        "notes": "Note"
-      },
-      "practiceWord": "Esercita questa parola",
-      "errors": {
-        "loadFailed": "Impossibile caricare questa parola.",
-        "notFound": "Parola non trovata."
-      },
-      "retry": "Riprova",
-      "noExamples": "Ancora nessun esempio.",
-      "noNotes": "Ancora nessuna nota."
-    }
-  },
-  "study": {
-    "exercise": {
-      "loadingText": "Caricamento esercizio...",
-      "finishTitle": "Sessione completata!",
-      "finishText": "Hai finito tutti gli esercizi di questa sessione.",
-      "noExerciseAvailable": "Nessun esercizio disponibile.",
-      "endSessionButton": "Termina sessione",
-      "checkAnswer": "Verifica risposta",
-      "nextExercise": "Prossimo esercizio",
-      "score": "Punteggio: {{score}}%",
-      "nextReviewDate": "Prossimo ripasso: {{date}}",
-      "reviewSoon": "Rivedrai presto questa parola.",
-      "choiceInstruction": {
-        "multipleChoice": "Scegli la traduzione corretta",
-        "cloze": "Completa la frase",
-        "chooseExample": "Scegli l'esempio corretto"
-      },
-      "choicePrompt": {
-        "wordUnavailable": "Parola non disponibile",
-        "sentenceUnavailable": "Frase non disponibile",
-        "chooseExampleWithWord": "Quale frase usa correttamente \"{{word}}\"?",
-        "chooseExampleDefault": "Quale frase usa correttamente la parola?"
-      },
-      "choice": {
-        "optionsUnavailable": "Le opzioni di questo esercizio non sono disponibili."
-      },
-      "label": {
-        "flashcard": "Flashcard",
-        "multipleChoice": "Scelta multipla",
-        "cloze": "Riempi gli spazi",
-        "chooseExample": "Scegli l'esempio",
-        "wordOrder": "Ordine delle parole",
-        "match": "Abbina",
-        "dictation": "Dettato",
-        "createSentence": "Crea una frase",
-        "default": "Esercizio"
-      },
-      "verdict": {
-        "correct": "Corretto!",
-        "partial": "Ci sei quasi!",
-        "incorrect": "Sbagliato",
-        "unavailable": "Risultato non disponibile"
-      },
-      "nextReview": {
-        "pending": "da definire",
-        "invalid": "data non valida"
-      },
-      "direction": {
-        "wordToTranslation": "Parola → Traduzione",
-        "translationToWord": "Traduzione → Parola"
-      },
-      "unsupported": {
-        "title": "Esercizio non disponibile",
-        "description1": "L'app non supporta ancora questo tipo di esercizio:",
-        "description2": "Termina la sessione e iniziane un'altra con un formato diverso."
-      },
-      "flashcard": {
-        "eyebrow": "Qual è la traduzione?",
-        "defaultWord": "Parola",
-        "placeholder": "Scrivi la tua risposta"
-      },
-      "dictation": {
-        "eyebrow": "Ascolta e scrivi",
-        "audioTitle": "Ascolta con attenzione",
-        "audioDescription": "Tocca per ascoltare e scrivi quello che senti.",
-        "speedLabel": "Velocità",
-        "speedNormal": "Normale",
-        "speedSlow": "Lenta",
-        "replay": "Ascolta",
-        "skip": "Ora non posso ascoltare",
-        "skipping": "Salto in corso...",
-        "hint": "Suggerimento: {{hint}}",
-        "placeholder": "Scrivi quello che hai sentito",
-        "correctAnswerTitle": "Risposta corretta"
-      },
-      "createSentence": {
-        "eyebrow": "Crea una frase con la parola",
-        "defaultWord": "Parola",
-        "requirementUseWord": "Usa la parola nella frase",
-        "requirementMinWords_one": "Scrivi almeno {{count}} parola",
-        "requirementMinWords_other": "Scrivi almeno {{count}} parole",
-        "requirementLanguage": "Scrivi nella lingua che stai imparando",
-        "placeholder": "Scrivi la tua frase",
-        "wordCount": "parola/e",
-        "correctionTitle": "Correzione della frase",
-        "issuesTitle": "Cosa migliorare"
-      },
-      "wordOrder": {
-        "eyebrow": "Componi la frase",
-        "instruction": "Tocca le parole per metterle nell'ordine giusto.",
-        "emptyText": "La tua frase apparirà qui",
-        "availableLabel": "Parole disponibili",
-        "correctionTitle": "Correzione",
-        "correctionDescription": "In verde le parole al posto giusto. In rosso quelle fuori posto.",
-        "correctAnswerTitle": "Frase corretta"
-      },
-      "match": {
-        "eyebrow": "Abbina le coppie",
-        "instruction": "Tocca una parola e poi la sua traduzione.",
-        "pairsUnavailable": "Le coppie di questo esercizio non sono disponibili.",
-        "wordsColumn": "Parole",
-        "translationsColumn": "Traduzioni",
-        "progress": "{{matched}} coppie formate su {{total}}",
-        "correctionTitle": "Correzione delle coppie",
-        "correctionDescription": "Guarda la traduzione corretta di ogni parola.",
-        "yourAnswer": "La tua risposta:",
-        "notMatched": "non abbinata",
-        "correctAnswer": "Corretto: {{translation}}"
-      },
-      "errors": {
-        "sessionNotFound": "Sessione di studio non trovata.",
-        "initialExerciseNotFound": "Impossibile trovare il primo esercizio.",
-        "loadExerciseFailed": "Impossibile caricare l'esercizio.",
-        "dictationTextMissing": "Il testo del dettato non è disponibile.",
-        "dictationLocaleMissing": "La lingua del dettato non è disponibile.",
-        "dictationPlaybackFailed": "Impossibile riprodurre l'audio.",
-        "matchPairsNotLoaded": "Le coppie non sono state caricate.",
-        "typeNotAvailable": "L'esercizio di tipo {{type}} non è ancora disponibile.",
-        "invalidResponseShape": "La risposta non è nel formato previsto.",
-        "exerciseNotFound": "Esercizio non trovato.",
-        "evaluateFailed": "Impossibile valutare la risposta. Riprova.",
-        "nextExerciseFailed": "Impossibile caricare il prossimo esercizio.",
-        "skipFailed": "Impossibile saltare l'esercizio."
-      },
-      "alerts": {
-        "chooseAnswerTitle": "Scegli una risposta",
-        "chooseAnswerMessage": "Seleziona un'opzione prima di verificare.",
-        "typeAnswerTitle": "Scrivi una risposta",
-        "typeAnswerMessage": "Scrivi la tua risposta prima di verificare.",
-        "buildSentenceTitle": "Componi la frase",
-        "buildSentenceMessage": "Tocca le parole per comporre la frase prima di verificare.",
-        "incompleteSentenceTitle": "Frase incompleta",
-        "incompleteSentenceMessage": "Usa tutte le parole disponibili.",
-        "completeAllPairsTitle": "Mancano delle coppie",
-        "completeAllPairsMessage": "Abbina tutte le coppie prima di verificare.",
-        "typeWhatYouHeardTitle": "Scrivi quello che hai sentito",
-        "typeWhatYouHeardMessage": "Scrivi la frase dell'audio prima di verificare.",
-        "writeSentenceTitle": "Scrivi una frase",
-        "writeSentenceMessage": "Crea una frase con la parola prima di verificare.",
-        "endSessionTitle": "Terminare la sessione?",
-        "endSessionMessage": "Puoi iniziarne un'altra quando vuoi.",
-        "continueStudying": "Continua a studiare",
-        "endSessionConfirm": "Termina"
-      }
-    },
-    "results": {
-      "preparing": "Preparazione dei risultati...",
-      "unavailableTitle": "Risultati non disponibili",
-      "unavailableText": "Impossibile caricare i risultati di questa sessione.",
-      "sessionCompleted": "Sessione completata!",
-      "performanceLabel": "Rendimento",
-      "performance": {
-        "excellent": "Eccellente!",
-        "veryGood": "Molto bene!",
-        "goodProgress": "Buoni progressi!",
-        "keepPracticing": "Continua a esercitarti!"
-      },
-      "metrics": {
-        "answered": "Risposte date",
-        "duration": "Durata",
-        "known": "Giuste",
-        "review": "Da ripassare"
-      },
-      "correct": "Corretti",
-      "partial": "Parziali",
-      "incorrect": "Sbagliati",
-      "skipped": "Saltati",
-      "exercisesPracticed": "Esercizi svolti",
-      "exercisesSkipped": "Esercizi saltati",
-      "timesCount_one": "{{count}} volta",
-      "timesCount_other": "{{count}} volte",
-      "viewReviews": "Vedi ripassi",
-      "studyAgain": "Studia di nuovo",
-      "backToHome": "Torna alla home",
-      "details": "Vedi dettagli",
-      "finish": "Fine",
-      "goodbye": "Per oggi va benissimo così. A domani!"
-    }
-  },
   "onboarding": {
     "common": {
       "continueButton": "Continua"
@@ -844,8 +859,49 @@
       "customText": "A modo tuo"
     }
   },
-  "notFound": {
-    "title": "Pagina non trovata",
-    "goHome": "Vai alla home"
+  "goalChat": {
+    "opening": "Ciao, sono Vox! Perché vuoi imparare questa lingua? Voglio adattare l'app a te.",
+    "reasons": {
+      "work": "Per lavoro",
+      "travel": "Per viaggiare",
+      "study": "Per studiare o fare un esame",
+      "living": "Per vivere all'estero",
+      "culture": "Per serie, musica e libri",
+      "people": "Per parlare con le persone a cui tengo"
+    },
+    "focusQuestion": "Capito! E cosa vorresti soprattutto riuscire a fare?",
+    "focusOptions": {
+      "SPEAKING": "Parlare",
+      "LISTENING": "Capire quello che sento",
+      "READING": "Leggere",
+      "WRITING": "Scrivere",
+      "BALANCED": "Un po' di tutto"
+    },
+    "closing": "Perfetto! Userò queste informazioni per scegliere cosa studierai.",
+    "placeholder": "Scrivi a modo tuo",
+    "send": "Invia",
+    "thinking": "Vox sta pensando",
+    "privacy": "Le tue risposte vanno all'IA di Google. Non scrivere nomi, contatti o dati personali.",
+    "skip": "Salta la conversazione",
+    "finish": "Ho detto tutto",
+    "restart": "Parliamone di nuovo",
+    "save": "Salva obiettivo",
+    "saveError": "Impossibile salvare il tuo obiettivo. Riprova.",
+    "plan": {
+      "title": "Il tuo piano",
+      "topics": "Testi da leggere",
+      "words": "Parole ed esempi",
+      "wordsText": "Legati al tuo obiettivo",
+      "exercises": "Esercizi",
+      "focus": {
+        "SPEAKING": "Più frasi create da te e dettati",
+        "LISTENING": "Più dettati per allenare l'orecchio",
+        "READING": "Più frasi da leggere e completare",
+        "WRITING": "Più frasi da scrivere e ordinare",
+        "BALANCED": "Un po' di ogni tipo"
+      }
+    },
+    "profileRow": "Il mio obiettivo",
+    "profileRowEmpty": "Racconta a Vox perché vuoi imparare"
   }
 }

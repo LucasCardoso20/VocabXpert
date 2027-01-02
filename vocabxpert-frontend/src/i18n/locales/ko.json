@@ -1,5 +1,11 @@
 {
   "auth": {
+    "google": {
+      "or": "또는",
+      "continue": "Google로 계속하기",
+      "passwordNeeded": "이 이메일로 만든 비밀번호 계정이 이미 있어요. 비밀번호로 한 번 로그인하면 같은 계정에 Google을 연결할 수 있어요.",
+      "notConfigured": "Google 로그인은 아직 사용할 수 없어요. 이메일과 비밀번호를 사용하세요."
+    },
     "signIn": {
       "title": "로그인",
       "subtitle": "로그인하면 어떤 기기에서든 단어를 볼 수 있어요.",
@@ -41,7 +47,7 @@
       "invalidEmail": "올바른 이메일을 입력하세요.",
       "weakPassword": "6자 이상의 더 안전한 비밀번호를 사용하세요.",
       "emailInUse": "이 이메일로 된 계정이 이미 있어요. 로그인해 보세요.",
-      "wrongCredentials": "이메일 또는 비밀번호가 틀렸어요.",
+      "wrongCredentials": "이메일 또는 비밀번호가 틀렸어요. 전에 Google로 로그인했다면 Google 버튼을 사용하세요.",
       "tooManyAttempts": "시도 횟수가 너무 많아요. 몇 분 뒤에 다시 시도해 주세요.",
       "disabled": "비활성화된 계정이에요.",
       "sessionExpired": "세션이 만료됐어요. 다시 로그인해 주세요.",
@@ -50,6 +56,10 @@
       "notConfigured": "Firebase에 로그인이 아직 설정되지 않았어요.",
       "unknown": "문제가 생겼어요. 다시 시도해 주세요."
     }
+  },
+  "notFound": {
+    "title": "페이지를 찾을 수 없어요",
+    "goHome": "홈으로 가기"
   },
   "serverWake": {
     "title": "서버를 깨우는 중…",
@@ -157,6 +167,207 @@
       "check": "정답 확인",
       "restart": "다시 풀기",
       "score": "{{total}}문제 중 {{score}}문제를 맞혔어요."
+    },
+    "results": {
+      "completed": "읽기 완료!",
+      "mistakes": "틀린 문제",
+      "review": "정답 확인하기"
+    }
+  },
+  "vocab": {
+    "detail": {
+      "listenPronunciation": "발음 듣기",
+      "tabs": {
+        "examples": "예문",
+        "notes": "메모"
+      },
+      "practiceWord": "이 단어 연습하기",
+      "errors": {
+        "loadFailed": "이 단어를 불러오지 못했어요.",
+        "notFound": "단어를 찾을 수 없어요."
+      },
+      "retry": "다시 시도",
+      "noExamples": "아직 예문이 없어요.",
+      "noNotes": "아직 메모가 없어요."
+    }
+  },
+  "study": {
+    "exercise": {
+      "loadingText": "문제 불러오는 중...",
+      "finishTitle": "학습 완료!",
+      "finishText": "이번 학습의 문제를 모두 끝냈어요.",
+      "noExerciseAvailable": "풀 수 있는 문제가 없어요.",
+      "endSessionButton": "학습 끝내기",
+      "checkAnswer": "정답 확인",
+      "nextExercise": "다음 문제",
+      "score": "점수: {{score}}%",
+      "nextReviewDate": "다음 복습: {{date}}",
+      "reviewSoon": "이 단어는 곧 다시 나와요.",
+      "choiceInstruction": {
+        "multipleChoice": "알맞은 뜻을 고르세요",
+        "cloze": "문장을 완성하세요",
+        "chooseExample": "알맞은 예문을 고르세요"
+      },
+      "choicePrompt": {
+        "wordUnavailable": "단어를 표시할 수 없음",
+        "sentenceUnavailable": "문장을 표시할 수 없음",
+        "chooseExampleWithWord": "\"{{word}}\"을(를) 바르게 쓴 문장은 무엇인가요?",
+        "chooseExampleDefault": "단어를 바르게 쓴 문장은 무엇인가요?"
+      },
+      "choice": {
+        "optionsUnavailable": "이 문제의 선택지를 표시할 수 없어요."
+      },
+      "label": {
+        "flashcard": "플래시카드",
+        "multipleChoice": "객관식",
+        "cloze": "빈칸 채우기",
+        "chooseExample": "예문 고르기",
+        "wordOrder": "단어 순서",
+        "match": "짝짓기",
+        "dictation": "받아쓰기",
+        "createSentence": "문장 만들기",
+        "default": "문제"
+      },
+      "verdict": {
+        "correct": "정답이에요!",
+        "partial": "거의 맞았어요!",
+        "incorrect": "틀렸어요",
+        "unavailable": "결과를 표시할 수 없음"
+      },
+      "nextReview": {
+        "pending": "미정",
+        "invalid": "잘못된 날짜"
+      },
+      "direction": {
+        "wordToTranslation": "단어 → 뜻",
+        "translationToWord": "뜻 → 단어"
+      },
+      "unsupported": {
+        "title": "사용할 수 없는 문제",
+        "description1": "이 앱은 아직 다음 유형의 문제를 지원하지 않아요:",
+        "description2": "학습을 끝내고 다른 형식으로 다시 시작하세요."
+      },
+      "flashcard": {
+        "eyebrow": "뜻이 무엇인가요?",
+        "defaultWord": "단어",
+        "placeholder": "답을 입력하세요"
+      },
+      "dictation": {
+        "eyebrow": "듣고 쓰세요",
+        "audioTitle": "잘 들어 보세요",
+        "audioDescription": "탭해서 듣고 들은 대로 쓰세요.",
+        "speedLabel": "속도",
+        "speedNormal": "보통",
+        "speedSlow": "느리게",
+        "replay": "듣기",
+        "skip": "지금은 들을 수 없어요",
+        "skipping": "건너뛰는 중...",
+        "hint": "힌트: {{hint}}",
+        "placeholder": "들은 내용을 쓰세요",
+        "correctAnswerTitle": "정답"
+      },
+      "createSentence": {
+        "eyebrow": "단어로 문장을 만드세요",
+        "defaultWord": "단어",
+        "requirementUseWord": "문장에 단어 사용하기",
+        "requirementMinWords_one": "단어 {{count}}개 이상 쓰기",
+        "requirementMinWords_other": "단어 {{count}}개 이상 쓰기",
+        "requirementLanguage": "배우고 있는 언어로 쓰기",
+        "placeholder": "문장을 쓰세요",
+        "wordCount": "단어",
+        "correctionTitle": "고친 문장",
+        "issuesTitle": "개선할 점"
+      },
+      "wordOrder": {
+        "eyebrow": "문장을 만드세요",
+        "instruction": "단어를 탭해서 올바른 순서로 놓으세요.",
+        "emptyText": "여기에 문장이 나타나요",
+        "availableLabel": "사용할 수 있는 단어",
+        "correctionTitle": "정답 비교",
+        "correctionDescription": "초록색은 자리가 맞는 단어, 빨간색은 자리가 틀린 단어예요.",
+        "correctAnswerTitle": "올바른 문장"
+      },
+      "match": {
+        "eyebrow": "짝을 맞추세요",
+        "instruction": "단어를 탭한 다음 그 뜻을 탭하세요.",
+        "pairsUnavailable": "이 문제의 짝을 표시할 수 없어요.",
+        "wordsColumn": "단어",
+        "translationsColumn": "뜻",
+        "progress": "{{total}}쌍 중 {{matched}}쌍 완성",
+        "correctionTitle": "짝 정답 비교",
+        "correctionDescription": "각 단어의 올바른 뜻을 확인하세요.",
+        "yourAnswer": "내 답:",
+        "notMatched": "짝 없음",
+        "correctAnswer": "정답: {{translation}}"
+      },
+      "errors": {
+        "sessionNotFound": "학습 세션을 찾을 수 없어요.",
+        "initialExerciseNotFound": "첫 문제를 찾을 수 없어요.",
+        "loadExerciseFailed": "문제를 불러오지 못했어요.",
+        "dictationTextMissing": "받아쓰기 문장을 사용할 수 없어요.",
+        "dictationLocaleMissing": "받아쓰기 언어를 사용할 수 없어요.",
+        "dictationPlaybackFailed": "소리를 재생하지 못했어요.",
+        "matchPairsNotLoaded": "짝을 불러오지 못했어요.",
+        "typeNotAvailable": "{{type}} 유형의 문제는 아직 사용할 수 없어요.",
+        "invalidResponseShape": "답의 형식이 올바르지 않아요.",
+        "exerciseNotFound": "문제를 찾을 수 없어요.",
+        "evaluateFailed": "답을 확인하지 못했어요. 다시 시도해 주세요.",
+        "nextExerciseFailed": "다음 문제를 불러오지 못했어요.",
+        "skipFailed": "문제를 건너뛰지 못했어요."
+      },
+      "alerts": {
+        "chooseAnswerTitle": "답을 고르세요",
+        "chooseAnswerMessage": "확인하기 전에 선택지를 고르세요.",
+        "typeAnswerTitle": "답을 입력하세요",
+        "typeAnswerMessage": "확인하기 전에 답을 쓰세요.",
+        "buildSentenceTitle": "문장을 만드세요",
+        "buildSentenceMessage": "확인하기 전에 단어를 탭해서 문장을 만드세요.",
+        "incompleteSentenceTitle": "문장이 완성되지 않았어요",
+        "incompleteSentenceMessage": "모든 단어를 사용하세요.",
+        "completeAllPairsTitle": "짝이 모자라요",
+        "completeAllPairsMessage": "확인하기 전에 모든 짝을 맞추세요.",
+        "typeWhatYouHeardTitle": "들은 내용을 쓰세요",
+        "typeWhatYouHeardMessage": "확인하기 전에 들은 문장을 입력하세요.",
+        "writeSentenceTitle": "문장을 쓰세요",
+        "writeSentenceMessage": "확인하기 전에 단어로 문장을 만드세요.",
+        "endSessionTitle": "학습을 끝낼까요?",
+        "endSessionMessage": "언제든지 새로 시작할 수 있어요.",
+        "continueStudying": "계속 공부하기",
+        "endSessionConfirm": "끝내기"
+      }
+    },
+    "results": {
+      "preparing": "결과를 준비하고 있어요...",
+      "unavailableTitle": "결과를 볼 수 없어요",
+      "unavailableText": "이번 학습의 결과를 불러오지 못했어요.",
+      "sessionCompleted": "학습 완료!",
+      "performanceLabel": "성적",
+      "performance": {
+        "excellent": "훌륭해요!",
+        "veryGood": "아주 잘했어요!",
+        "goodProgress": "잘하고 있어요!",
+        "keepPracticing": "계속 연습해요!"
+      },
+      "metrics": {
+        "answered": "푼 문제",
+        "duration": "시간",
+        "known": "맞힘",
+        "review": "복습 필요"
+      },
+      "correct": "정답",
+      "partial": "부분 정답",
+      "incorrect": "오답",
+      "skipped": "건너뜀",
+      "exercisesPracticed": "연습한 문제",
+      "exercisesSkipped": "건너뛴 문제",
+      "timesCount_one": "{{count}}회",
+      "timesCount_other": "{{count}}회",
+      "viewReviews": "복습 보기",
+      "studyAgain": "다시 공부하기",
+      "backToHome": "홈으로 돌아가기",
+      "details": "자세히 보기",
+      "finish": "완료",
+      "goodbye": "오늘은 이만하면 충분해요. 내일 만나요!"
     }
   },
   "vocabListDetail": {
@@ -505,202 +716,6 @@
     "startButton": "연습 시작",
     "more": "문제 유형"
   },
-  "vocab": {
-    "detail": {
-      "listenPronunciation": "발음 듣기",
-      "tabs": {
-        "examples": "예문",
-        "notes": "메모"
-      },
-      "practiceWord": "이 단어 연습하기",
-      "errors": {
-        "loadFailed": "이 단어를 불러오지 못했어요.",
-        "notFound": "단어를 찾을 수 없어요."
-      },
-      "retry": "다시 시도",
-      "noExamples": "아직 예문이 없어요.",
-      "noNotes": "아직 메모가 없어요."
-    }
-  },
-  "study": {
-    "exercise": {
-      "loadingText": "문제 불러오는 중...",
-      "finishTitle": "학습 완료!",
-      "finishText": "이번 학습의 문제를 모두 끝냈어요.",
-      "noExerciseAvailable": "풀 수 있는 문제가 없어요.",
-      "endSessionButton": "학습 끝내기",
-      "checkAnswer": "정답 확인",
-      "nextExercise": "다음 문제",
-      "score": "점수: {{score}}%",
-      "nextReviewDate": "다음 복습: {{date}}",
-      "reviewSoon": "이 단어는 곧 다시 나와요.",
-      "choiceInstruction": {
-        "multipleChoice": "알맞은 뜻을 고르세요",
-        "cloze": "문장을 완성하세요",
-        "chooseExample": "알맞은 예문을 고르세요"
-      },
-      "choicePrompt": {
-        "wordUnavailable": "단어를 표시할 수 없음",
-        "sentenceUnavailable": "문장을 표시할 수 없음",
-        "chooseExampleWithWord": "\"{{word}}\"을(를) 바르게 쓴 문장은 무엇인가요?",
-        "chooseExampleDefault": "단어를 바르게 쓴 문장은 무엇인가요?"
-      },
-      "choice": {
-        "optionsUnavailable": "이 문제의 선택지를 표시할 수 없어요."
-      },
-      "label": {
-        "flashcard": "플래시카드",
-        "multipleChoice": "객관식",
-        "cloze": "빈칸 채우기",
-        "chooseExample": "예문 고르기",
-        "wordOrder": "단어 순서",
-        "match": "짝짓기",
-        "dictation": "받아쓰기",
-        "createSentence": "문장 만들기",
-        "default": "문제"
-      },
-      "verdict": {
-        "correct": "정답이에요!",
-        "partial": "거의 맞았어요!",
-        "incorrect": "틀렸어요",
-        "unavailable": "결과를 표시할 수 없음"
-      },
-      "nextReview": {
-        "pending": "미정",
-        "invalid": "잘못된 날짜"
-      },
-      "direction": {
-        "wordToTranslation": "단어 → 뜻",
-        "translationToWord": "뜻 → 단어"
-      },
-      "unsupported": {
-        "title": "사용할 수 없는 문제",
-        "description1": "이 앱은 아직 다음 유형의 문제를 지원하지 않아요:",
-        "description2": "학습을 끝내고 다른 형식으로 다시 시작하세요."
-      },
-      "flashcard": {
-        "eyebrow": "뜻이 무엇인가요?",
-        "defaultWord": "단어",
-        "placeholder": "답을 입력하세요"
-      },
-      "dictation": {
-        "eyebrow": "듣고 쓰세요",
-        "audioTitle": "잘 들어 보세요",
-        "audioDescription": "탭해서 듣고 들은 대로 쓰세요.",
-        "speedLabel": "속도",
-        "speedNormal": "보통",
-        "speedSlow": "느리게",
-        "replay": "듣기",
-        "skip": "지금은 들을 수 없어요",
-        "skipping": "건너뛰는 중...",
-        "hint": "힌트: {{hint}}",
-        "placeholder": "들은 내용을 쓰세요",
-        "correctAnswerTitle": "정답"
-      },
-      "createSentence": {
-        "eyebrow": "단어로 문장을 만드세요",
-        "defaultWord": "단어",
-        "requirementUseWord": "문장에 단어 사용하기",
-        "requirementMinWords_one": "단어 {{count}}개 이상 쓰기",
-        "requirementMinWords_other": "단어 {{count}}개 이상 쓰기",
-        "requirementLanguage": "배우고 있는 언어로 쓰기",
-        "placeholder": "문장을 쓰세요",
-        "wordCount": "단어",
-        "correctionTitle": "고친 문장",
-        "issuesTitle": "개선할 점"
-      },
-      "wordOrder": {
-        "eyebrow": "문장을 만드세요",
-        "instruction": "단어를 탭해서 올바른 순서로 놓으세요.",
-        "emptyText": "여기에 문장이 나타나요",
-        "availableLabel": "사용할 수 있는 단어",
-        "correctionTitle": "정답 비교",
-        "correctionDescription": "초록색은 자리가 맞는 단어, 빨간색은 자리가 틀린 단어예요.",
-        "correctAnswerTitle": "올바른 문장"
-      },
-      "match": {
-        "eyebrow": "짝을 맞추세요",
-        "instruction": "단어를 탭한 다음 그 뜻을 탭하세요.",
-        "pairsUnavailable": "이 문제의 짝을 표시할 수 없어요.",
-        "wordsColumn": "단어",
-        "translationsColumn": "뜻",
-        "progress": "{{total}}쌍 중 {{matched}}쌍 완성",
-        "correctionTitle": "짝 정답 비교",
-        "correctionDescription": "각 단어의 올바른 뜻을 확인하세요.",
-        "yourAnswer": "내 답:",
-        "notMatched": "짝 없음",
-        "correctAnswer": "정답: {{translation}}"
-      },
-      "errors": {
-        "sessionNotFound": "학습 세션을 찾을 수 없어요.",
-        "initialExerciseNotFound": "첫 문제를 찾을 수 없어요.",
-        "loadExerciseFailed": "문제를 불러오지 못했어요.",
-        "dictationTextMissing": "받아쓰기 문장을 사용할 수 없어요.",
-        "dictationLocaleMissing": "받아쓰기 언어를 사용할 수 없어요.",
-        "dictationPlaybackFailed": "소리를 재생하지 못했어요.",
-        "matchPairsNotLoaded": "짝을 불러오지 못했어요.",
-        "typeNotAvailable": "{{type}} 유형의 문제는 아직 사용할 수 없어요.",
-        "invalidResponseShape": "답의 형식이 올바르지 않아요.",
-        "exerciseNotFound": "문제를 찾을 수 없어요.",
-        "evaluateFailed": "답을 확인하지 못했어요. 다시 시도해 주세요.",
-        "nextExerciseFailed": "다음 문제를 불러오지 못했어요.",
-        "skipFailed": "문제를 건너뛰지 못했어요."
-      },
-      "alerts": {
-        "chooseAnswerTitle": "답을 고르세요",
-        "chooseAnswerMessage": "확인하기 전에 선택지를 고르세요.",
-        "typeAnswerTitle": "답을 입력하세요",
-        "typeAnswerMessage": "확인하기 전에 답을 쓰세요.",
-        "buildSentenceTitle": "문장을 만드세요",
-        "buildSentenceMessage": "확인하기 전에 단어를 탭해서 문장을 만드세요.",
-        "incompleteSentenceTitle": "문장이 완성되지 않았어요",
-        "incompleteSentenceMessage": "모든 단어를 사용하세요.",
-        "completeAllPairsTitle": "짝이 모자라요",
-        "completeAllPairsMessage": "확인하기 전에 모든 짝을 맞추세요.",
-        "typeWhatYouHeardTitle": "들은 내용을 쓰세요",
-        "typeWhatYouHeardMessage": "확인하기 전에 들은 문장을 입력하세요.",
-        "writeSentenceTitle": "문장을 쓰세요",
-        "writeSentenceMessage": "확인하기 전에 단어로 문장을 만드세요.",
-        "endSessionTitle": "학습을 끝낼까요?",
-        "endSessionMessage": "언제든지 새로 시작할 수 있어요.",
-        "continueStudying": "계속 공부하기",
-        "endSessionConfirm": "끝내기"
-      }
-    },
-    "results": {
-      "preparing": "결과를 준비하고 있어요...",
-      "unavailableTitle": "결과를 볼 수 없어요",
-      "unavailableText": "이번 학습의 결과를 불러오지 못했어요.",
-      "sessionCompleted": "학습 완료!",
-      "performanceLabel": "성적",
-      "performance": {
-        "excellent": "훌륭해요!",
-        "veryGood": "아주 잘했어요!",
-        "goodProgress": "잘하고 있어요!",
-        "keepPracticing": "계속 연습해요!"
-      },
-      "metrics": {
-        "answered": "푼 문제",
-        "duration": "시간",
-        "known": "맞힘",
-        "review": "복습 필요"
-      },
-      "correct": "정답",
-      "partial": "부분 정답",
-      "incorrect": "오답",
-      "skipped": "건너뜀",
-      "exercisesPracticed": "연습한 문제",
-      "exercisesSkipped": "건너뛴 문제",
-      "timesCount_one": "{{count}}회",
-      "timesCount_other": "{{count}}회",
-      "viewReviews": "복습 보기",
-      "studyAgain": "다시 공부하기",
-      "backToHome": "홈으로 돌아가기",
-      "details": "자세히 보기",
-      "finish": "완료",
-      "goodbye": "오늘은 이만하면 충분해요. 내일 만나요!"
-    }
-  },
   "onboarding": {
     "common": {
       "continueButton": "계속"
@@ -844,8 +859,49 @@
       "customText": "내 방식대로"
     }
   },
-  "notFound": {
-    "title": "페이지를 찾을 수 없어요",
-    "goHome": "홈으로 가기"
+  "goalChat": {
+    "opening": "안녕하세요, 저는 Vox예요! 왜 이 언어를 배우고 싶나요? 앱을 당신에게 맞추고 싶어요.",
+    "reasons": {
+      "work": "일 때문에",
+      "travel": "여행하려고",
+      "study": "공부나 시험을 위해",
+      "living": "해외에서 살려고",
+      "culture": "드라마, 음악, 책을 즐기려고",
+      "people": "소중한 사람들과 이야기하려고"
+    },
+    "focusQuestion": "알겠어요! 가장 잘하고 싶은 것은 무엇인가요?",
+    "focusOptions": {
+      "SPEAKING": "말하기",
+      "LISTENING": "듣고 이해하기",
+      "READING": "읽기",
+      "WRITING": "쓰기",
+      "BALANCED": "모두 조금씩"
+    },
+    "closing": "좋아요! 이 내용을 바탕으로 학습할 내용을 고를게요.",
+    "placeholder": "자유롭게 써 보세요",
+    "send": "보내기",
+    "thinking": "Vox가 생각하고 있어요",
+    "privacy": "답변은 Google의 AI로 전송돼요. 이름, 연락처, 개인 정보는 쓰지 마세요.",
+    "skip": "대화 건너뛰기",
+    "finish": "다 말했어요",
+    "restart": "다시 대화하기",
+    "save": "목표 저장",
+    "saveError": "목표를 저장하지 못했어요. 다시 시도하세요.",
+    "plan": {
+      "title": "나의 계획",
+      "topics": "읽을 글",
+      "words": "단어와 예문",
+      "wordsText": "목표와 관련된 내용",
+      "exercises": "문제",
+      "focus": {
+        "SPEAKING": "직접 만드는 문장과 받아쓰기를 더 많이",
+        "LISTENING": "듣기 연습을 위한 받아쓰기를 더 많이",
+        "READING": "읽고 완성하는 문장을 더 많이",
+        "WRITING": "쓰고 순서를 맞추는 문장을 더 많이",
+        "BALANCED": "모든 유형을 조금씩"
+      }
+    },
+    "profileRow": "나의 목표",
+    "profileRowEmpty": "배우고 싶은 이유를 Vox에게 알려 주세요"
   }
 }

@@ -57,6 +57,10 @@
       "unknown": "Algo deu errado. Tente de novo."
     }
   },
+  "notFound": {
+    "title": "Página não encontrada",
+    "goHome": "Ir para o início"
+  },
   "serverWake": {
     "title": "Acordando o servidor…",
     "message": "Depois de um tempo sem uso, isso leva cerca de um minuto."
@@ -862,9 +866,5 @@
       "custom": "Treino livre",
       "customText": "Do seu jeito"
     }
-  },
-  "notFound": {
-    "title": "Página não encontrada",
-    "goHome": "Ir para o início"
   }
 }

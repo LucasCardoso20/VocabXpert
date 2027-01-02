@@ -57,6 +57,10 @@
       "unknown": "Something went wrong. Try again."
     }
   },
+  "notFound": {
+    "title": "Page not found",
+    "goHome": "Go to home"
+  },
   "serverWake": {
     "title": "Waking up the server…",
     "message": "After a while without use, this takes about a minute."
@@ -854,9 +858,5 @@
       "custom": "Custom practice",
       "customText": "Your way"
     }
-  },
-  "notFound": {
-    "title": "Page not found",
-    "goHome": "Go to home"
   }
 }

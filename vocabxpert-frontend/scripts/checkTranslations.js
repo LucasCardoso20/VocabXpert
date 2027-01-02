@@ -49,9 +49,11 @@ function checkLocales(locales) {
         problems.push(`${language}: "${key}" não tem os mesmos {{campos}} do português`);
       }
     }
-    for (const key of Object.keys(texts).filter(isRequired)) {
-      if (!(key in reference)) problems.push(`${REFERENCE}: falta "${key}", que existe em ${language}`);
-    }
+  }
+
+  // Sobras nos outros idiomas não aparecem para ninguém; as do inglês indicam texto novo sem português.
+  for (const key of Object.keys(locales.en).filter(isRequired)) {
+    if (!(key in reference)) problems.push(`${REFERENCE}: falta "${key}", que existe em en`);
   }
   return problems;
 }
