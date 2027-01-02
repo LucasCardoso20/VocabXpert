@@ -102,6 +102,7 @@ export declare const VocabScalarFieldEnum: {
     readonly updatedAt: "updatedAt";
     readonly wordNormalized: "wordNormalized";
     readonly misuses: "misuses";
+    readonly learnedAt: "learnedAt";
 };
 export type VocabScalarFieldEnum = (typeof VocabScalarFieldEnum)[keyof typeof VocabScalarFieldEnum];
 export declare const VocabExampleScalarFieldEnum: {
