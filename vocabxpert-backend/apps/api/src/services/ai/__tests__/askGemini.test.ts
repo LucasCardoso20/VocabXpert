@@ -3,10 +3,13 @@ import { FALLBACK_MODEL, MAIN_MODEL } from "../models.js";
 
 const realFetch = globalThis.fetch;
 let models: string[];
+let configs: any[];
 
 function mockAi(...answers: (Response | string)[]) {
   models = [];
-  globalThis.fetch = (async (url: unknown) => {
+  configs = [];
+  globalThis.fetch = (async (url: unknown, init: { body: string }) => {
+    configs.push(JSON.parse(init.body).generationConfig);
     models.push(/models\/([^:]+)/.exec(String(url))![1]);
     const answer = answers.shift()!;
     return typeof answer === "string"
@@ -35,6 +38,10 @@ describe("askGeminiForJson", () => {
     mockAi(failure(status), '{"ok":true}');
     expect(await ask()).toEqual({ ok: true });
     expect(models).toEqual([MAIN_MODEL, FALLBACK_MODEL]);
+    expect(configs).toEqual([
+      { responseMimeType: "application/json" },
+      { responseMimeType: "application/json", thinkingConfig: { thinkingLevel: "low" } },
+    ]);
   });
 
   it("tenta de novo quando a resposta vem fora do formato", async () => {

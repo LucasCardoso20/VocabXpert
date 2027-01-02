@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI, GoogleGenerativeAIFetchError } from "@google/generative-ai";
-import { FALLBACK_MODEL, MAIN_MODEL } from "./models.js";
+import { FALLBACK_MODEL, generationConfigFor, MAIN_MODEL } from "./models.js";
 
 export type AiFailure = "KEY" | "MODEL" | "QUOTA" | "OVERLOADED" | "TIMEOUT" | "FORMAT" | "OTHER";
 
@@ -75,7 +75,7 @@ export async function askGeminiForJson<T>(
         genAI.getGenerativeModel({ model }).generateContent({
           contents: [{ role: "user", parts: [{ text: prompt }] }],
           // Sem isto, aspas dentro de um diálogo podem chegar sem escape e quebrar o JSON.
-          generationConfig: { responseMimeType: "application/json" },
+          generationConfig: generationConfigFor(model, { responseMimeType: "application/json" }),
         }),
         ms
       );

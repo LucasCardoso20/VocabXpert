@@ -1,5 +1,5 @@
 import { GoogleGenerativeAI, GenerativeModel, GoogleGenerativeAIFetchError, GenerationConfig } from "@google/generative-ai";
-import { FALLBACK_MODEL, MAIN_MODEL } from "./models.js";
+import { FALLBACK_MODEL, generationConfigFor, MAIN_MODEL } from "./models.js";
 
 const MAX_RETRIES = 3;
 const RETRY_DELAY_MS = 1000; // 1 segundo
@@ -37,12 +37,13 @@ export async function callGeminiWithResilience<T>(
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
     try {
       // Depois da primeira falha, usa o modelo reserva.
-      const model = getGeminiModel(attempt === 1 ? MAIN_MODEL : FALLBACK_MODEL);
+      const modelName = attempt === 1 ? MAIN_MODEL : FALLBACK_MODEL;
+      const model = getGeminiModel(modelName);
       console.info({ ...context, attempt }, "Calling Gemini API...");
      const result = await model.generateContent({
         contents: [{ role: "user", parts: [{ text: prompt }] }],
         // ✅ NOVO: Passar o generationConfig aqui
-        generationConfig: generationConfig,
+        generationConfig: generationConfigFor(modelName, generationConfig),
       });
       const response = result.response;
       const text = response.text();
